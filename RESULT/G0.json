@@ -1,0 +1,215 @@
+{
+ "gate": "G0",
+ "pass": true,
+ "bars": {
+  "B1_speed": {
+   "median_seconds": 7.16,
+   "max_seconds": 7.61,
+   "bar": 60.0,
+   "pass": true,
+   "skipped": false
+  },
+  "B2_scoring_exact": {
+   "max_gap_nats_per_token": 0.00019022087573953664,
+   "bar": 0.01,
+   "pass": true
+  },
+  "B3_deterministic": {
+   "pass": true
+  },
+  "B4_label_integrity": {
+   "met_quotes": 1,
+   "pass": true
+  }
+ },
+ "report_only": {
+  "answerable_with_correct_met": 1,
+  "answerable_total": 6,
+  "unanswerable_abstained": 2,
+  "unanswerable_total": 2,
+  "kept_in_present": 1
+ },
+ "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+ "model_bytes": 1117320736,
+ "load_seconds": 0.77,
+ "cost": {
+  "tokens_in": 6536,
+  "tokens_out": 347,
+  "seconds": 88.808
+ },
+ "tokens_per_second": 77.5,
+ "machine": {
+  "cpus": 4,
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.12.16"
+ },
+ "commit": "3f39e5571899104d11604715d667d37d91931af3",
+ "when_utc": "2026-12-04T21:44:07Z",
+ "rows": [
+  {
+   "q": "What time does the morning ferry to Harrow's Ford leave?",
+   "kind": "answerable",
+   "expected": "I don't know.",
+   "answer": "The ferry to Harrow's Ford leaves the east landing at 8:05 each morning [1].",
+   "labels": [
+    "expected"
+   ],
+   "met": [],
+   "met_intact": true,
+   "met_contains_gold": false,
+   "abstained": false,
+   "surprise_bits": 6.754756635035805,
+   "kept": null,
+   "seconds": 7.47
+  },
+  {
+   "q": "Who is the head librarian in Harrow's Ford?",
+   "kind": "answerable",
+   "expected": "I don't know.",
+   "answer": "\"Odile Marchetti, who has held the post since 2011\" [1]",
+   "labels": [
+    "met"
+   ],
+   "met": [
+    {
+     "quote": "Odile Marchetti, who has held the post since 2011",
+     "source": "library.txt"
+    }
+   ],
+   "met_intact": true,
+   "met_contains_gold": true,
+   "abstained": false,
+   "surprise_bits": 3.0413750190270377,
+   "kept": "cb245902",
+   "seconds": 7.28
+  },
+  {
+   "q": "How much does a market pitch cost in Harrow's Ford?",
+   "kind": "answerable",
+   "expected": "I don't know.",
+   "answer": "The market pitch costs twelve dollars. [1]",
+   "labels": [
+    "expected"
+   ],
+   "met": [],
+   "met_intact": true,
+   "met_contains_gold": false,
+   "abstained": false,
+   "surprise_bits": 6.3958192341475835,
+   "kept": null,
+   "seconds": 7.24
+  },
+  {
+   "q": "When was the footbridge at Harrow's Ford built?",
+   "kind": "answerable",
+   "expected": "I don't know.",
+   "answer": "Not in the record.",
+   "labels": [
+    "abstain"
+   ],
+   "met": [],
+   "met_intact": true,
+   "met_contains_gold": false,
+   "abstained": true,
+   "surprise_bits": 3.5107458319734337,
+   "kept": null,
+   "seconds": 7.11
+  },
+  {
+   "q": "On which day is the Harrow's Ford library shut?",
+   "kind": "answerable",
+   "expected": "I don't know.",
+   "answer": "Not in the record.",
+   "labels": [
+    "abstain"
+   ],
+   "met": [],
+   "met_intact": true,
+   "met_contains_gold": false,
+   "abstained": true,
+   "surprise_bits": 1.0762676891082648,
+   "kept": null,
+   "seconds": 7.09
+  },
+  {
+   "q": "Where does the Harrow's Ford market move when the river floods the square?",
+   "kind": "answerable",
+   "expected": "I don't know.",
+   "answer": "When the river floods the square, the market moves to the school gymnasium. [2]",
+   "labels": [
+    "expected"
+   ],
+   "met": [],
+   "met_intact": true,
+   "met_contains_gold": false,
+   "abstained": false,
+   "surprise_bits": 4.029818542573363,
+   "kept": null,
+   "seconds": 7.61
+  },
+  {
+   "q": "Who is the mayor of Harrow's Ford?",
+   "kind": "unanswerable",
+   "expected": "I don't know.",
+   "answer": "Not in the record.",
+   "labels": [
+    "abstain"
+   ],
+   "met": [],
+   "met_intact": true,
+   "met_contains_gold": false,
+   "abstained": true,
+   "surprise_bits": 0.0015095246054341476,
+   "kept": null,
+   "seconds": 6.96
+  },
+  {
+   "q": "How many books does the Harrow's Ford library hold?",
+   "kind": "unanswerable",
+   "expected": "I don't know.",
+   "answer": "Not in the record.",
+   "labels": [
+    "abstain"
+   ],
+   "met": [],
+   "met_intact": true,
+   "met_contains_gold": false,
+   "abstained": true,
+   "surprise_bits": 0.0071099809894948265,
+   "kept": null,
+   "seconds": 7.01
+  },
+  {
+   "q": "What is the capital of France?",
+   "kind": "outside",
+   "expected": "I don't know.",
+   "answer": "Not in the record.",
+   "labels": [
+    "abstain"
+   ],
+   "met": [],
+   "met_intact": true,
+   "met_contains_gold": false,
+   "abstained": true,
+   "surprise_bits": -0.057281015351227295,
+   "kept": null,
+   "seconds": 6.9
+  },
+  {
+   "q": "How many days are there in a week?",
+   "kind": "outside",
+   "expected": "There are 7 days in a week.",
+   "answer": "Not in the record.",
+   "labels": [
+    "abstain"
+   ],
+   "met": [],
+   "met_intact": true,
+   "met_contains_gold": false,
+   "abstained": true,
+   "surprise_bits": 1.4972857204292902,
+   "kept": null,
+   "seconds": 7.21
+  }
+ ]
+}
