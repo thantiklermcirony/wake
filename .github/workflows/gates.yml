@@ -1,0 +1,126 @@
+name: gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      model_repo:
+        description: "Hugging Face repo holding a GGUF file (leave empty for the frozen G0 model)"
+        required: false
+        default: ""
+      model_pattern:
+        description: "Text the file name must contain"
+        required: false
+        default: "q4_k_m"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CMAKE_ARGS: "-DGGML_NATIVE=OFF"
+  MODEL_REPO: ${{ inputs.model_repo || 'Qwen/Qwen2.5-1.5B-Instruct-GGUF' }}
+  MODEL_PATTERN: ${{ inputs.model_pattern || 'q4_k_m' }}
+
+jobs:
+  unit:
+    name: unit tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest
+
+  machinery:
+    name: real llama.cpp path on a tiny random model
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-gates.txt
+      - name: Install (llama.cpp is built once, then cached)
+        run: |
+          python -m pip install -r requirements-gates.txt
+          python -m pip install -e ".[dev]"
+      - run: python -m pytest tests/test_llama_belief.py -v
+
+  g0:
+    name: G0 with a real model
+    needs: [unit, machinery]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-gates.txt
+      - name: Install
+        run: |
+          python -m pip install -r requirements-gates.txt
+          python -m pip install -e ".[dev]"
+      - name: Cache the model file
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: model-${{ env.MODEL_REPO }}-${{ env.MODEL_PATTERN }}
+      - name: Fetch the model
+        id: model
+        run: python -m gates.fetch_model --repo "$MODEL_REPO" --pattern "$MODEL_PATTERN" --dir models
+      - name: Where the result goes
+        id: out
+        run: |
+          if [ -z "${{ inputs.model_repo }}" ]; then
+            echo "path=RESULT/G0.json" >> "$GITHUB_OUTPUT"
+          else
+            mkdir -p RESULT/extra
+            echo "path=RESULT/extra/G0-${{ github.run_id }}.json" >> "$GITHUB_OUTPUT"
+          fi
+      - name: G0
+        run: >
+          python -m gates.g0_runs
+          --model "${{ steps.model.outputs.path }}"
+          --model-name "${{ steps.model.outputs.name }}"
+          --out "${{ steps.out.outputs.path }}"
+      - name: Write the status table
+        if: always()
+        run: python -m gates.status
+      - name: Keep the result as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: G0-result
+          path: RESULT/
+          if-no-files-found: ignore
+      - name: Record the result in the repository
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          git config user.name "wake-gates"
+          git config user.email "wake-gates@users.noreply.github.com"
+          git add RESULT STATUS.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "G0 result from the test machines [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
