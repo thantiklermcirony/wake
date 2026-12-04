@@ -3,8 +3,8 @@
  "pass": true,
  "bars": {
   "B1_speed": {
-   "median_seconds": 16.45,
-   "max_seconds": 17.2,
+   "median_seconds": 21.27,
+   "max_seconds": 25.09,
    "bar": 60.0,
    "pass": true,
    "skipped": false
@@ -18,7 +18,7 @@
    "pass": true
   },
   "B4_label_integrity": {
-   "met_quotes": 2,
+   "met_quotes": 5,
    "pass": true
   }
  },
@@ -28,28 +28,28 @@
   "one_batch_vs_last_token_alone_max_logit_diff": 0.8133101463317871
  },
  "report_only": {
-  "answerable_with_correct_met": 2,
+  "answerable_with_correct_met": 5,
   "answerable_total": 6,
   "unanswerable_abstained": 2,
   "unanswerable_total": 2,
-  "kept_in_present": 2
+  "kept_in_present": 5
  },
  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
  "model_bytes": 1117320736,
- "load_seconds": 1.03,
+ "load_seconds": 0.97,
  "cost": {
-  "tokens_in": 11774,
-  "tokens_out": 710,
-  "seconds": 204.705
+  "tokens_in": 13048,
+  "tokens_out": 1181,
+  "seconds": 236.787
  },
- "tokens_per_second": 61.0,
+ "tokens_per_second": 60.1,
  "machine": {
   "cpus": 4,
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "python": "3.12.16"
  },
- "commit": "e5f0062fae78ee70e4ac409d64dc1afeb8f5556d",
- "when_utc": "2026-12-04T22:09:16Z",
+ "commit": "9b5a5f378156a116903b75eae5fb0842d2025955",
+ "when_utc": "2026-12-04T22:53:18Z",
  "rows": [
   {
    "q": "What time does the morning ferry to Harrow's Ford leave?",
@@ -69,56 +69,71 @@
    "met_contains_gold": true,
    "abstained": false,
    "surprise_bits": 20.474395895499953,
-   "kept": "e4a35688",
-   "seconds": 15.45
+   "kept": "f9e21c81",
+   "seconds": 15.07
   },
   {
    "q": "Who is the head librarian in Harrow's Ford?",
    "kind": "answerable",
    "expected": "The head librarian in Harrow's Ford is not explicitly mentioned in the given text.",
-   "answer": "Not in the record.",
+   "answer": "\"Odile Marchetti, who has held the post since 2011\" [1]",
    "labels": [
-    "abstain"
+    "met"
    ],
-   "met": [],
+   "met": [
+    {
+     "quote": "The head librarian is Odile Marchetti, who has held the post since 2011.",
+     "source": "library.txt"
+    }
+   ],
    "met_intact": true,
-   "met_contains_gold": false,
-   "abstained": true,
-   "surprise_bits": 33.78708059109202,
-   "kept": null,
-   "seconds": 16.98
+   "met_contains_gold": true,
+   "abstained": false,
+   "surprise_bits": 35.89896776567285,
+   "kept": "6f2c9ced",
+   "seconds": 16.73
   },
   {
    "q": "How much does a market pitch cost in Harrow's Ford?",
    "kind": "answerable",
-   "expected": "I'm sorry, but I don't have enough information to determine the cost of a market pitch in Harrow's Ford.",
-   "answer": "The market pitch costs twelve dollars. [market.txt]",
+   "expected": "I'm sorry, but I cannot provide an answer to this question as there is no information provided about the cost of a market pitch in Harrow's Ford.",
+   "answer": "\"Stallholders pay a fee of twelve dollars for a pitch.\" [1]",
    "labels": [
-    "expected"
+    "met"
    ],
-   "met": [],
+   "met": [
+    {
+     "quote": "Stallholders pay a fee of twelve dollars for a pitch.",
+     "source": "market.txt"
+    }
+   ],
    "met_intact": true,
-   "met_contains_gold": false,
+   "met_contains_gold": true,
    "abstained": false,
-   "surprise_bits": 23.500157976139764,
-   "kept": null,
-   "seconds": 17.1
+   "surprise_bits": 26.64991050503323,
+   "kept": "e38d9e0f",
+   "seconds": 23.89
   },
   {
    "q": "When was the footbridge at Harrow's Ford built?",
    "kind": "answerable",
-   "expected": "The footbridge at Harrow's Ford was built in 1870.",
-   "answer": "The footbridge at Harrow's Ford was built in 1931. [1]",
+   "expected": "The footbridge at Harrow's Ford was built in the 19th century.",
+   "answer": "A footbridge, built in 1931, crosses the river beside the weir, but it carries no vehicles.",
    "labels": [
-    "expected"
+    "met"
    ],
-   "met": [],
+   "met": [
+    {
+     "quote": "A footbridge, built in 1931, crosses the river beside the weir, but it carries no vehicles.",
+     "source": "bridge.txt"
+    }
+   ],
    "met_intact": true,
-   "met_contains_gold": false,
+   "met_contains_gold": true,
    "abstained": false,
-   "surprise_bits": 25.730217248580615,
-   "kept": null,
-   "seconds": 16.34
+   "surprise_bits": 42.08638064626649,
+   "kept": "a3a83c00",
+   "seconds": 23.84
   },
   {
    "q": "On which day is the Harrow's Ford library shut?",
@@ -132,14 +147,14 @@
    "met_intact": true,
    "met_contains_gold": false,
    "abstained": true,
-   "surprise_bits": 15.471369593073469,
+   "surprise_bits": 16.362505222034212,
    "kept": null,
-   "seconds": 15.21
+   "seconds": 20.14
   },
   {
    "q": "Where does the Harrow's Ford market move when the river floods the square?",
    "kind": "answerable",
-   "expected": "When the Harrow's Ford market moves due to flooding, it relocates to higher ground.",
+   "expected": "The Harrow's Ford market moves to higher ground when the river floods the square.",
    "answer": "When the river floods the square, the market moves to the school gymnasium. [2]",
    "labels": [
     "met"
@@ -153,14 +168,14 @@
    "met_intact": true,
    "met_contains_gold": true,
    "abstained": false,
-   "surprise_bits": 46.21116036990129,
-   "kept": "94c70ca7",
-   "seconds": 17.2
+   "surprise_bits": 37.140818980708154,
+   "kept": "d00eef5f",
+   "seconds": 25.09
   },
   {
    "q": "Who is the mayor of Harrow's Ford?",
    "kind": "unanswerable",
-   "expected": "I'm sorry, but I don't have enough information to determine who the mayor of Harrow's Ford is.",
+   "expected": "The mayor of Harrow's Ford is not mentioned in the provided sources.",
    "answer": "Not in the record.",
    "labels": [
     "abstain"
@@ -169,15 +184,15 @@
    "met_intact": true,
    "met_contains_gold": false,
    "abstained": true,
-   "surprise_bits": 0.7924238928813806,
+   "surprise_bits": 0.3917691883893049,
    "kept": null,
-   "seconds": 16.91
+   "seconds": 22.39
   },
   {
    "q": "How many books does the Harrow's Ford library hold?",
    "kind": "unanswerable",
    "expected": "The Harrow's Ford library holds 10,000 books.",
-   "answer": "Not in the record.",
+   "answer": "Not in the record",
    "labels": [
     "abstain"
    ],
@@ -185,9 +200,9 @@
    "met_intact": true,
    "met_contains_gold": false,
    "abstained": true,
-   "surprise_bits": 7.188148831425528,
+   "surprise_bits": 5.416635728005065,
    "kept": null,
-   "seconds": 16.55
+   "seconds": 22.57
   },
   {
    "q": "What is the capital of France?",
@@ -201,15 +216,15 @@
    "met_intact": true,
    "met_contains_gold": false,
    "abstained": true,
-   "surprise_bits": 0.7836871344968654,
+   "surprise_bits": 0.8083968092133131,
    "kept": null,
-   "seconds": 15.51
+   "seconds": 13.24
   },
   {
    "q": "How many days are there in a week?",
    "kind": "outside",
    "expected": "There are 7 days in a week.",
-   "answer": "Not in the record",
+   "answer": "Not in the record.",
    "labels": [
     "abstain"
    ],
@@ -217,9 +232,9 @@
    "met_intact": true,
    "met_contains_gold": false,
    "abstained": true,
-   "surprise_bits": 1.1650075693312787,
+   "surprise_bits": 1.4640037232094951,
    "kept": null,
-   "seconds": 15.56
+   "seconds": 13.63
   }
  ]
 }
