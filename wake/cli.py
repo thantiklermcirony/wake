@@ -34,15 +34,22 @@ def paths() -> tuple:
     return os.path.join(h, "world.jsonl"), os.path.join(h, "present.jsonl")
 
 
+EVENT_TEXT = {
+    "kept": "Kept as new",
+    "met_again": "Already kept; met again",
+    "corroborated": "One more source now supports",
+    "source_retracted": "One source no longer says it, but other support stands for",
+    "support_changed": "Same value, new wording in the record; support updated for",
+    "value_changed": "The record now says something else; let go of",
+    "retracted": "The record no longer says it; let go of",
+}
+
+
 def render(result, color: bool = True) -> str:
     def paint(text, lab):
         return f"{COLORS[lab]}{text}{RESET}" if color and lab in COLORS else text
 
-    out = []
-    for it in result.let_go:
-        for m in it.met:
-            out.append(paint(f'Let go: "{m["quote"]}"  ({m["source"]} no longer says this)', ABSTAIN))
-    out.append(paint(f"Expected (before looking): {result.expected}", EXPECTED))
+    out = [paint(f"Expected (before looking): {result.expected}", EXPECTED)]
     if result.held:
         n = len(result.held)
         out.append(f"  formed with {n} kept {'sentence' if n == 1 else 'sentences'} in view; "
@@ -51,23 +58,38 @@ def render(result, color: bool = True) -> str:
         out.append("The world was silent on this, so the expectation stands, unverified.")
         return "\n".join(out)
     out.append("")
+    backing = {s["quote"]: s for s in result.warrant.get("supports", [])}
     for s in result.spans:
         if s.label == GLUE:
             continue
         if s.label in (MET, KEPT):
-            names = ", ".join(result.sources[i]["name"] for i in s.sources)
+            w = backing.get(s.quote, {})
+            names = ", ".join(w.get("sources") or [result.sources[i]["name"] for i in s.sources])
             tag = "Met" if s.label == MET else "Kept"
-            out.append(paint(f'{tag}: "{s.quote}"  ({names})', s.label))   # the source's own sentence
+            line = f'{tag}: "{s.quote}"  ({names})'                 # the source's own sentence
+            if w and not w["on_point"]:
+                line += "  [in the record, but it does not answer the question]"
+            out.append(paint(line, s.label))
         elif s.label == ABSTAIN:
             out.append(paint(s.text.strip(), ABSTAIN))
         else:
             note = "  (in quote marks, but found in no source)" if s.claimed_quote else ""
             out.append(paint(f"Expected, unverified: {s.text.strip()}{note}", EXPECTED))
     out.append("")
+    for e in result.events:
+        if e["type"] in ("kept", "met_again"):
+            continue
+        out.append(paint(f'{EVENT_TEXT[e["type"]]}: "{e["text"]}"', ABSTAIN))
+    w = result.warrant
+    if w.get("supports"):
+        n = w["independent_sources"]
+        out.append("Warrant: " + (f"backed by {n} {'source' if n == 1 else 'independent sources'}."
+                                  if w["warranted"] else
+                                  "none. Nothing shown above answers the question."))
     bits = result.surprise_bits
     if bits is None:
-        out.append(f"The world was not consulted: nothing in it matched. "
-                   f"This rests on what was kept.  {result.seconds:.1f}s")
+        out.append(f"The world had nothing on this. It rests on what was kept.  "
+                   f"{result.seconds:.1f}s")
         return "\n".join(out)
     if result.kept is not None:
         verdict = "kept"
@@ -114,8 +136,8 @@ def main(argv=None) -> int:
             print("Nothing kept yet.")
         for it in present.items:
             when = time.strftime("%Y-%m-%d", time.localtime(it.t))
-            for m in it.met:
-                print(f"{it.id}  {when}  {it.bits:+.1f} bits  \"{m['quote']}\"  ({m['source']})")
+            print(f"{it.id}  {when}  {it.bits:+.1f} bits  \"{it.text()}\"  "
+                  f"({', '.join(it.sources())})")
             print(f"          expected before: {it.expected}")
         return 0
 
@@ -133,15 +155,17 @@ def main(argv=None) -> int:
         from .belief import LlamaBelief
         belief = LlamaBelief(args.model, n_ctx=args.ctx)
         world = World.load(world_path)
-        if world.refresh():                   # the world is what the files say now
-            world.save(world_path)
         wake = Wake(belief, world, Present(present_path))
+        # The files are read again inside ask, after the prediction has been made.
         result = wake.ask(args.question)
+        if result.files_changed:
+            world.save(world_path)
         if args.json:
             print(json.dumps({
                 "question": result.question, "expected": result.expected,
                 "bare": result.bare, "held": [n["text"] for n in result.held],
                 "let_go": [it.text() for it in result.let_go],
+                "events": result.events, "warrant": result.warrant,
                 "answer": result.answer, "surprise_bits": result.surprise_bits,
                 "kept": getattr(result.kept, "id", None),
                 "refreshed": getattr(result.refreshed, "id", None),

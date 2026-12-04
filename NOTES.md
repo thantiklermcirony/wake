@@ -94,3 +94,44 @@ Changed because of fault 1 (a design change, not a tuning step):
 A gate was put in for it: **G1 Carries**. The later gates moved up one number (Honest is now G2, and so on).
 
 Not changed: the G0 bars, questions, world and model. G0 runs on every change with the new loop.
+
+## 2026-12-05 — G1 practice run 1 (commit 9b5a5f3): carrying held, one number was doing three jobs
+
+A practice run on a throwaway town (seed `practice-9b5a5f3`, eight facts, one town). It is not the gate's result. The data are kept as they were written: `RESULT/practice/G1-9b5a5f3.json`, `_rows.jsonl`, `_facts.json`. Every count below is recomputed from those rows.
+
+What carried:
+
+- 6 of 8 facts were kept by the loop itself at the first meeting. One was answered in the model's own words ("Greta Rasmussen [1]") and one was wrongly declined at 29.3 bits of surprise.
+- Second meeting, same world: surprise was 0.00, −0.53, 0.31, −0.18, −0.02 and 0.01 bits, after 22.9, 30.2, 26.9, 22.5, 11.1 and 23.9 bits at the first. 6 of 6 below the 3-bit threshold; median −0.01 after 23.4.
+- World removed: the kept sentence with the answer was shown for 6 of 6, and for 5 of 6 when the question was reworded. In the one miss the prediction was right ("6:55 a.m.") and the answer step put it in its own words instead of quoting.
+- Before looking, belief alone was right for 0 of 6; belief and present together for 6 of 6.
+- Every fact was then given a new value. Of the 6 kept facts, 5 predicted the new value at the next ask. The sixth was declined at the change-meeting, at 23.4 bits.
+
+What failed:
+
+- **Unrelated questions were bent.** 3 of 12 predictions changed once things were kept, and right answers fell from 11 to 9. "Who founded the company Microsoft?" was handed the boathouse and concert-hall founding sentences (13.6 and 12.8 bits) and became "not directly answerable from the provided sources". The football question was handed the library and swimming-pool staffing sentences (15.9 and 16.8 bits) and became "The Lindow swimming pool has 53 people on staff, while the Aldous library has 50 people on staff."
+- **The 3-bit test did not separate right from wrong sentences.** A fact's own sentence: 8 of 8 admitted (23.6 to 47.8 bits). The same kind of fact at another place: 6 of 8 admitted. Another fact about the same place: 4 of 8. A schoolbook sentence: 4 of 8. A town sentence against an unrelated question: 12 of 24. The strongest wrong-place sentence (30.9 bits) scored above the weakest right one (23.6).
+- **Wrong-place sentences entered predictions.** The Corvin boathouse's opening time was predicted as 6:55, which is the Ellwick boathouse's.
+- **The prediction at the change was not a prediction.** At the change-meeting the prediction was the old value in 0 of 6 cases, because the old sentence had been checked against its file, and dropped, before the prediction was formed. The loop had looked first.
+- **Something already believed was stored.** One of ten schoolbook facts ("the Japanese yen (JPY)" against the file's "the yen") scored 19.5 bits and was kept. The surprise was in the wording, not the value.
+- **A sentence beside the point was shown as Met.** "How many days are there in a week?" was answered with the Shakespeare sentence. It was in the file, so the label was true as far as it went. It was not kept (2.9 bits).
+
+The first report of this run also said "5 of 5" took up the new value. That count was taken only over the cases where the change had already been met and kept, so it could not fail. The fixed count is 5 of 6.
+
+The reading: one number, how far a source moves the model's own words, was being used for three different questions. It answers the first and not the other two.
+
+1. **Surprise.** Did the world move the expectation? This decides what is new.
+2. **Relevance.** Does this sentence speak to this question? Measured by surprise, it was mostly measuring that a source had arrived at all.
+3. **Warrant.** Is the answer shown backed by a sentence that is in a standing source and speaks to the question? A string match answers the first half only.
+
+Changed because of this run (post hoc to it; made before any G1 bar is frozen):
+
+- **Relevance is measured on its own.** The model is shown the one sentence as a record and asked to quote what answers the question or decline. Relevance is how many bits it would cost to decline. The source is present either way, so its mere arrival no longer counts.
+- **Warrant is measured on its own.** Every sentence shown as Met or Kept is checked for which standing sources say it word for word, and for whether it speaks to the question. Only a sentence with warrant can be kept or can support something kept.
+- **The prediction comes first, and is on record first.** Recall and relevance use the saved present and the model only. The files are read again, and kept sentences put to their sources, after the prediction exists. The loop counts how often the world was consulted before the prediction (it must be zero), and a caller can take the prediction down before anything outside is touched.
+- **A kept item has supports, and they are handled one at a time.** Each support is a sentence in a named source. What meeting the world does to a kept item is logged as one of: met again, corroborated, one source retracted (other support stands), support changed (same value, new wording), value changed, retracted.
+- **Only what a prediction relied on is put to its source.** Other kept sentences are left until they are used.
+- **Expectations are the fact itself, in as few words as possible.** With a sentence around the fact, a change of wording counted as surprise. This is what stored the yen, and it would make a reworded sentence look like a changed value.
+- **The gate was rebuilt around fixed counts.** Each tested fact is given one of five changes before the run (new value, reworded, one of two sources retracts, retracted, none). Each bar is counted over every eligible fact in its group. Relevance is judged on every tested fact, kept or not, including reworded questions and the two nearest wrong sentences. A bar with too few cases is UNRESOLVED, and then so is the gate. Half of the schoolbook facts and unrelated questions are now held back for the test, as half of the kinds of fact already were. Putting facts into the present by hand was removed.
+
+A separate experiment, TAO, was started on a question this run cannot answer: what decides which source to look at and when to stop. It has its own scorer and its own record (`tao/`, `RESULT/TAO/`), and its result is not part of G1.

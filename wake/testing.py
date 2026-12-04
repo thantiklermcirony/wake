@@ -8,9 +8,10 @@ The script, per question:
 
     expect        what it says before looking, from belief alone
     p_alone       the probability it gives those words alone
-    p_note        the probability of the same words with a kept sentence in view
-                  (a number, or {text found in the prompt: number});
-                  if absent, the kept sentence changes nothing
+    p_decline     the probability that it declines when shown one sentence and
+                  asked to quote (a number, or {text found in the prompt: number}).
+                  If absent, it will not decline a sentence it would itself quote
+                  for that question, and declines any other.
     expect_held   what it says before looking when kept sentences are in view
     p_held        the probability it gives those words
     p_world       the probability of the expectation once world sources are in view
@@ -23,10 +24,12 @@ import math
 import re
 
 from .belief import Belief, Gen
+from .labels import match_key
 from .loop import TAIL_QUOTE
 
 _WORLD_LINE = re.compile(r"^\[\d+\] \(", re.M)
 _NOTE_LINE = re.compile(r"^\[[KC]\d+\] \(", re.M)
+_NOTE_TEXT = re.compile(r"^\[[KC]\d+\] \([^)]*\) (.*)$", re.M)
 
 
 def question_of(messages: list) -> str:
@@ -40,14 +43,14 @@ class ScriptedBelief(Belief):
     def __init__(self, expect: dict, answer: dict | None = None,
                  p_alone: dict | None = None, p_world: dict | None = None,
                  default_p_alone: float = 0.5, default_p_world: float = 0.5,
-                 expect_held: dict | None = None, p_note: dict | None = None,
+                 expect_held: dict | None = None, p_decline: dict | None = None,
                  p_held: dict | None = None, p_held_world: dict | None = None):
         self.expect = expect
         self.answer = answer or {}
         self.p_alone = p_alone or {}
         self.p_world = p_world or {}
         self.expect_held = expect_held or {}
-        self.p_note = p_note or {}
+        self.p_decline = p_decline or {}
         self.p_held = p_held or {}
         self.p_held_world = p_held_world or {}
         self.default_p_alone, self.default_p_world = default_p_alone, default_p_world
@@ -82,12 +85,23 @@ class ScriptedBelief(Belief):
             if _NOTE_LINE.search(user) and q in self.p_held_world:
                 return math.log(self.p_held_world[q])
             return math.log(self.p_world.get(q, self.default_p_world))
-        if _NOTE_LINE.search(user):
-            p = self.p_note.get(q, alone)
-            if isinstance(p, dict):
-                p = next((v for k, v in p.items() if k in user), alone)
-            return math.log(p)
         return math.log(alone)
+
+    def score_text(self, messages: list, text: str) -> float:
+        user = messages[-1]["content"]
+        self.seen.append(user)
+        self.calls += 1
+        q = question_of(messages)
+        p = self.p_decline.get(q)
+        if isinstance(p, dict):
+            p = next((v for k, v in p.items() if k in user), 1.0)
+        if p is None:
+            note = _NOTE_TEXT.search(user)
+            script = self.answer.get(q)
+            said = match_key(script) if isinstance(script, str) else ""
+            shown = match_key(note.group(1)) if note else ""
+            p = 1 / 1024 if shown and said and (shown in said or said in shown) else 1.0
+        return math.log(p)
 
     def cost(self) -> dict:
         return {"calls": self.calls}

@@ -51,7 +51,26 @@ class Kept:
     extra: dict = field(default_factory=dict)   # "cues": later questions that met it again
 
     def text(self) -> str:
-        return " ".join(m["quote"] for m in self.met)
+        """The kept sentences, each once, however many sources say them."""
+        seen, out = set(), []
+        for m in self.met:
+            k = match_key(m["quote"])
+            if k not in seen:
+                seen.add(k)
+                out.append(m["quote"])
+        return " ".join(out)
+
+    def sources(self) -> list:
+        """The sources that support it, each once. Two are independent evidence."""
+        out = []
+        for m in self.met:
+            if m["source"] not in out:
+                out.append(m["source"])
+        return out
+
+    def has(self, quote: str, source: str) -> bool:
+        k = match_key(quote)
+        return any(m["source"] == source and match_key(m["quote"]) == k for m in self.met)
 
     def cues(self) -> list:
         return [self.question] + list(self.extra.get("cues", []))
@@ -109,6 +128,38 @@ class Present:
         if question and match_key(question) not in {match_key(c) for c in item.cues()}:
             item.extra["cues"] = (list(item.extra.get("cues", [])) + [question])[-MAX_CUES:]
         self.fade(now)
+        self.save()
+        return item
+
+    def get(self, item_id: str) -> Kept | None:
+        return next((it for it in self.items if it.id == item_id), None)
+
+    def add_support(self, item: Kept, quote: str, source: str) -> bool:
+        """One more source says it. Returns False if that support was already there."""
+        if item.has(quote, source):
+            return False
+        item.met.append({"quote": quote, "source": source})
+        self.save()
+        return True
+
+    def drop_support(self, item: Kept, quote: str, source: str) -> bool:
+        """One source no longer says it. The item goes only when nothing supports it.
+        Returns True while the item still stands."""
+        k = match_key(quote)
+        item.met = [m for m in item.met
+                    if not (m["source"] == source and match_key(m["quote"]) == k)]
+        if not item.met:
+            self.items = [it for it in self.items if it.id != item.id]
+        self.save()
+        return bool(item.met)
+
+    def replace_supports(self, item: Kept, met: list, now: float | None = None) -> Kept:
+        """The value stands but what supports it has changed."""
+        now = time.time() if now is None else now
+        item.extra.setdefault("earlier_support", []).extend(item.met)
+        item.extra["earlier_support"] = item.extra["earlier_support"][-MAX_CUES:]
+        item.met = [{"quote": q, "source": s} for q, s in met]
+        item.last = now
         self.save()
         return item
 

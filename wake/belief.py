@@ -6,7 +6,9 @@ Wake needs two things from a model and nothing else:
     score(messages, words)    the log-probability of GIVEN words in a context
 
 The second is what makes surprise measurable: the same expected answer is
-scored before and after the world has spoken.
+scored before and after the world has spoken. It also measures whether a
+kept sentence bears on a question: how unlikely the model is to decline
+when that sentence is in view.
 
 LlamaBelief runs any GGUF file through llama.cpp on an ordinary CPU.
 """
@@ -40,6 +42,10 @@ class Belief:
 
     def score(self, messages: list, gen: Gen) -> float:
         """Log-probability (nats) of producing exactly `gen` after `messages`."""
+        raise NotImplementedError
+
+    def score_text(self, messages: list, text: str) -> float:
+        """Log-probability (nats) that the reply to `messages` begins with `text`."""
         raise NotImplementedError
 
     def fits(self, messages: list, reserve: int = 0) -> bool:
@@ -188,6 +194,10 @@ class LlamaBelief(Belief):
                 logits = self._step(tok)
         self.tokens_out += len(seq)
         return total
+
+    def score_text(self, messages: list, text: str) -> float:
+        toks = list(self.llm.tokenize(text.encode("utf-8"), add_bos=False, special=False))
+        return self.score(messages, Gen(text=text, logprob=0.0, tokens=toks, eog=None))
 
     def cost(self) -> dict:
         return {"tokens_in": self.tokens_in, "tokens_out": self.tokens_out,

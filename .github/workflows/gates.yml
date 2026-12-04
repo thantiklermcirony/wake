@@ -15,9 +15,9 @@ on:
         required: false
         default: "q4_k_m"
       gate:
-        description: "Also run this gate (G0 always runs)"
+        description: "Also run this (G0 and the TAO fixture always run)"
         type: choice
-        options: ["none", "G1-practice", "G1"]
+        options: ["none", "G1-practice", "G1", "TAO"]
         default: "none"
 
 permissions:
@@ -40,7 +40,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -72,8 +72,6 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -108,29 +106,47 @@ jobs:
           --model "${{ steps.model.outputs.path }}"
           --model-name "${{ steps.model.outputs.name }}"
           --out "${{ steps.out.outputs.path }}"
-      - name: Write the status table
-        if: always()
-        run: python -m gates.status
-      - name: Keep the result as an artifact
+      - name: Hand the result on
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: G0-result
-          path: RESULT/
+          path: |
+            RESULT/G0.json
+            RESULT/G0_history.jsonl
+            RESULT/extra/
           if-no-files-found: ignore
-      - name: Record the result in the repository
-        if: always() && github.ref == 'refs/heads/main'
-        continue-on-error: true
-        run: |
-          git config user.name "wake-gates"
-          git config user.email "wake-gates@users.noreply.github.com"
-          git add RESULT STATUS.md
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "G0 result from the test machines [skip ci]"
-          git pull --rebase origin main
-          git push origin HEAD:main
 
-  # A practice run of G1 on a throwaway town (a new one each time, never the test
+  # TAO is a separate experiment with its own scorer. It is not a gate and its
+  # result is never part of a gate's verdict.
+  tao:
+    name: TAO (a separate experiment, not a gate)
+    needs: [unit]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
+      - name: The eight-world fixture, exhausted
+        run: python -m tao.run fixture --out RESULT/TAO/fixture.json
+      - name: Held-out trees and costs (only in a commit that froze the forecasts)
+        if: contains(github.event.head_commit.message, '[TAO]') || inputs.gate == 'TAO'
+        run: |
+          test -f PREREG/TAO.md
+          python -m tao.run heldout --seed "${GITHUB_SHA}" --instances 30 --out RESULT/TAO/heldout.json
+      - name: Hand the result on
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TAO-result
+          path: RESULT/TAO/
+          if-no-files-found: ignore
+
+  # A practice run of G1 on a throwaway town (a new one each time, never a test
   # town). It is for finding faults before the bars are frozen. Its numbers are
   # never the gate's result.
   g1-practice:
@@ -140,9 +156,7 @@ jobs:
       github.event_name != 'pull_request' &&
       (contains(github.event.head_commit.message, '[G1-practice]') || inputs.gate == 'G1-practice')
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    permissions:
-      contents: write
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -162,40 +176,27 @@ jobs:
       - name: Fetch the model
         id: model
         run: python -m gates.fetch_model --repo "$MODEL_REPO" --pattern "$MODEL_PATTERN" --dir models
-      - name: Practice run (set A only, with the probe)
+      - name: Practice run (one town, the kinds of fact in set A only)
         run: >
           python -m gates.g1_carries run
           --model "${{ steps.model.outputs.path }}"
           --model-name "${{ steps.model.outputs.name }}"
-          --seed "practice-${GITHUB_SHA::7}" --shard 0 --facts 8 --sets A --probe
+          --seed "practice-${GITHUB_SHA::7}" --shard 0 --facts 8 --sets A
           --out out/shard-0.json
       - name: Judge it (for information only)
         run: |
           mkdir -p RESULT/practice
           python -m gates.g1_carries judge --shards out --out "RESULT/practice/G1-${GITHUB_SHA::7}.json" --practice
-      - name: Keep the result as an artifact
+      - name: Hand the result on
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: G1-practice
-          path: |
-            out/
-            RESULT/practice/
+          name: G1-practice-result
+          path: RESULT/practice/
           if-no-files-found: ignore
-      - name: Record the practice run in the repository
-        if: always() && github.ref == 'refs/heads/main'
-        continue-on-error: true
-        run: |
-          git config user.name "wake-gates"
-          git config user.email "wake-gates@users.noreply.github.com"
-          git add RESULT/practice
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "G1 practice run from the test machines [skip ci]"
-          git pull --rebase origin main
-          git push origin HEAD:main
 
-  # The frozen test. The town is built from the hash of the commit being tested,
-  # so it cannot have been seen before the bars in PREREG/G1.md were fixed.
+  # The frozen test. The towns are built from the hash of the commit being
+  # tested, so they cannot have been seen before the bars in PREREG/G1.md were fixed.
   g1:
     name: G1 town ${{ matrix.shard }}
     needs: [unit, machinery]
@@ -205,9 +206,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - name: The bars must be frozen in this commit
@@ -229,12 +230,13 @@ jobs:
       - name: Fetch the model
         id: model
         run: python -m gates.fetch_model --repo "$MODEL_REPO" --pattern "$MODEL_PATTERN" --dir models
-      - name: Run one town
+      - name: Run one town (the known-fact and unrelated passes run in towns 0 and 1 only)
         run: >
           python -m gates.g1_carries run
           --model "${{ steps.model.outputs.path }}"
           --model-name "${{ steps.model.outputs.name }}"
           --seed "${{ github.sha }}" --shard ${{ matrix.shard }} --facts 12 --sets AB
+          ${{ matrix.shard > 1 && '--no-extras' || '' }}
           --out out/shard-${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:
@@ -247,12 +249,8 @@ jobs:
     if: always() && needs.g1.result == 'success' && needs.g0.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Start from the latest record
-        run: git pull --ff-only origin main || true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -266,25 +264,68 @@ jobs:
         id: judge
         continue-on-error: true
         run: python -m gates.g1_carries judge --shards out --out RESULT/G1.json
-      - name: Write the status table
-        run: python -m gates.status
-      - name: Keep the result as an artifact
+      - name: Hand the result on
         uses: actions/upload-artifact@v4
         with:
           name: G1-result
           path: |
-            out/
-            RESULT/
-      - name: Record the result in the repository
-        if: github.ref == 'refs/heads/main'
+            RESULT/G1.json
+            RESULT/G1_rows.jsonl
+            RESULT/G1_predictions.jsonl
+            RESULT/G1_facts.json
+            RESULT/G1_history.jsonl
+      - name: The job is red unless the gate passed
+        if: steps.judge.outcome != 'success'
+        run: exit 1
+
+  # One job writes everything into the repository, so results never race.
+  record:
+    name: Write the results into the repository
+    needs: [g0, tao, g1-practice, g1-judge]
+    if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start from the latest record
+        run: git pull --ff-only origin main || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: G0-result
+          path: RESULT
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: TAO-result
+          path: RESULT/TAO
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: G1-practice-result
+          path: RESULT/practice
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: G1-result
+          path: RESULT
+      - name: Write the status table
+        run: python -m gates.status
+      - name: Commit
         run: |
           git config user.name "wake-gates"
           git config user.email "wake-gates@users.noreply.github.com"
           git add RESULT STATUS.md
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "G1 result from the test machines [skip ci]"
-          git pull --rebase origin main
-          git push origin HEAD:main
-      - name: The job fails if the gate failed
-        if: steps.judge.outcome != 'success'
-        run: exit 1
+          git commit -m "Results from the test machines [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

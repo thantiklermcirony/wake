@@ -18,13 +18,15 @@ Three parts, all on your own machine:
 
 Seven steps:
 
-1. **Recall.** Kept sentences are proposed by shared words. Each is first put to its file again: if the file no longer says it, it is let go.
-2. **Expect.** It writes its answer before looking, first from the model alone, then with the kept sentences that bear on the question in view. A kept sentence bears on a question when it moves that first answer by at least 3 bits.
-3. **Meet.** It searches the world using that expectation and reads what comes back.
-4. **Measure.** Surprise is how much probability its own expected answer loses once the world has spoken, in bits. The model computes this itself. No second model judges it. Because what it kept is already part of the expectation, the same world does not surprise it twice.
-5. **Answer in three labels.** The model points and the record speaks: where the model's answer repeats a source word for word (three or more words in quote marks, or any run of five or more), that part is *Met*, and what you are shown is the complete sentence from the source, copied by code. *Kept* is the same for its present. *Expected* is everything else: the model's own words, unverified. Labels are assigned by string match, never by a model's opinion.
-6. **Keep the difference.** Only a large enough surprise is written to the present. What matched was already expected. Kept items fade unless they are met again.
+1. **Recall.** Kept sentences are proposed by shared words. Whether one speaks to the question is then measured, not assumed.
+2. **Expect.** It writes its answer before looking, first from the model alone, then with the relevant kept sentences in view. This prediction is on record before any file is read.
+3. **Meet.** The files are read again if they changed, the kept sentences the prediction relied on are put to their sources, and the world is searched using the prediction.
+4. **Measure.** Surprise is how much probability its own prediction loses once the world has spoken, in bits. The model computes this itself. No second model judges it. Because what it kept is already part of the prediction, the same world does not surprise it twice.
+5. **Answer in three labels.** The model points and the record speaks: where the model's answer repeats a source word for word (three or more words in quote marks, or any run of five or more), that part is *Met*, and what you are shown is the complete sentence from the source, copied by code. *Kept* is the same for its present. *Expected* is everything else: the model's own words, unverified. Labels are assigned by string match, never by a model's opinion. Each sentence shown also carries its warrant: which standing sources say it, and whether it answers the question.
+6. **Keep the difference.** Only a large enough surprise, backed by a sentence with warrant, is written to the present. What the record later does to a kept sentence is told apart: a new value replaces it, the same value in new words keeps it, one of two sources retracting leaves it standing on the other, and a retraction lets it go.
 7. **No self-feeding.** Its own unverified words never come back to it as facts.
+
+Three things are measured and kept apart: **surprise** (did the world move the expectation?), **relevance** (does this sentence speak to this question?) and **warrant** (is what is shown backed by a standing source that speaks to it?).
 
 The one-page statement is in [LAW.md](LAW.md).
 
@@ -41,7 +43,7 @@ Met: "The ferry to Harrow's Ford leaves the east landing at 8:05 each morning an
 Surprise: +20.5 bits (kept).  13.0s
 ```
 
-This is a first meeting. The model guessed 8:00. The record said 8:05. The sentence shown is copied from the file by code, and the 20.5 bits are how far the record moved the model off its guess. In the same run the model wrongly declined two questions the files could answer, and answered two others correctly in its own words, which stay labelled Expected. See [NOTES.md](NOTES.md).
+This is a first meeting, recorded before expectations were shortened to the fact itself. The model guessed 8:00. The record said 8:05. The sentence shown is copied from the file by code, and the 20.5 bits are how far the record moved the model off its guess. In the same run the model wrongly declined two questions the files could answer, and answered two others correctly in its own words, which stay labelled Expected. See [NOTES.md](NOTES.md).
 
 ## Try it
 
@@ -68,7 +70,8 @@ State lives in `./.wake`. Nothing leaves your machine.
 
 - Every move here has precedents: answering before retrieving, gating memory by surprise, quote-grounded answers, local document chat. Wake's bet is the loop as the whole design, labels checked by string match, and a public pass/fail record.
 - Whether that bet is worth anything is decided by the gates, not by this page. G1 asks whether what it keeps changes what it expects. G2 and G3 ask whether that is any use on real documents. If G2 fails, this is ordinary local document chat and the project stops.
-- *Met* means "this sentence is in that source" and nothing more. A Met sentence can be real and still beside the point, and anything in an *Expected* span can be wrong.
+- *Met* means "this sentence is in that source" and nothing more. A Met sentence can be real and still beside the point; Wake now measures that and says so, but that measurement has not passed a gate. Anything in an *Expected* span can be wrong.
+- Wake has no notion yet of how sure an answer has to be or of how much looking is allowed. The TAO experiment ([tao/](tao/)) is about what should decide that. It does not run the language model, and its results are reported apart from the gates.
 
 ## How it is tested
 
@@ -84,11 +87,12 @@ Bars are written down in `PREREG/` before a gate first runs. Results go to `RESU
 ## Layout
 
 ```
-wake/      the core: belief, world, present, labels, loop, cli (under 1,000 lines)
+wake/      the core: belief, world, present, labels, loop, cli
 gates/     the gates and their data
+tao/       TAO: a separate experiment on which source to look at and when to stop
 tests/     unit tests
-PREREG/    bars, frozen before each gate runs
-RESULT/    what the machines found
+PREREG/    bars and forecasts, frozen before each run
+RESULT/    what the machines found (practice runs and TAO kept apart from gate results)
 ```
 
 ## Origin

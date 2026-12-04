@@ -19,8 +19,8 @@ GATES = [
 
 
 def _detail(key: str, bar: dict) -> str:
-    if not bar.get("judged", True):
-        mark = "reported only"
+    if "status" in bar:                       # three-valued bars (G1 onwards)
+        mark = {"PASS": "pass", "FAIL": "FAIL", "UNRESOLVED": "unresolved"}[bar["status"]]
     else:
         mark = "skipped" if bar.get("skipped") else ("pass" if bar.get("pass") else "FAIL")
     extra = ""
@@ -37,6 +37,57 @@ def _detail(key: str, bar: dict) -> str:
     return f"{key}: {mark}{extra}"
 
 
+def _tao() -> str:
+    """TAO is reported in its own section. It is not a gate and has no verdict here."""
+    fx = os.path.join("RESULT", "TAO", "fixture.json")
+    ho = os.path.join("RESULT", "TAO", "heldout.json")
+    if not os.path.exists(fx):
+        return ""
+    with open(fx, encoding="utf-8") as f:
+        fixture = json.load(f)
+    out = ["", "## TAO: which observation to make, and when to stop", "",
+           "A separate experiment with its own scorer. It is not a gate and has no part in any "
+           "gate's verdict. It compares decision rules in a world small enough to work out "
+           "exactly; it does not run the language model.", "",
+           "Eight-world fixture (S, A, B; Y is A when S is 0, B when S is 1): "
+           + ("**shows what it must.**" if fixture["shows_what_it_must"]
+              else "**DOES NOT show what it must: " + "; ".join(fixture["differences"]) + "**"),
+           "", "| Asked | Best achievable | Exact planning | Most about the target first | "
+           "Most surprising first (the current loop) |", "|---|---|---|---|---|"]
+
+    def cell(t):
+        extra = (f", {t['false_certificates'] * 8:.2f} false certificates"
+                 if t["false_certificates"] > 0 else "")
+        return f"{t['valid_coverage'] * 8:.2f} of 8, cost {t['cost']:.2f}{extra}"
+
+    for row in fixture["cases"].values():
+        p = row["policies"]
+        best = row["best_achievable"]
+        out.append(f"| {row['asked']} | {best['valid_coverage'] * 8:g} of 8, cost {best['cost']:g} "
+                   f"| {cell(p['exact planning'])} | {cell(p['most about the target first'])} "
+                   f"| {cell(p['most surprising first (the current loop)'])} |")
+    out += ["", "Each cell is the number of worlds, out of eight, in which the rule gave an answer "
+            "that its own looks supported to the required standard. "
+            f"Commit {str(fixture.get('commit', ''))[:7]}, {fixture.get('when_utc', '')}."]
+    if os.path.exists(ho):
+        with open(ho, encoding="utf-8") as f:
+            h = json.load(f)
+        out += ["", f"Held-out selector trees with unequal costs ({h['questions']} questions on "
+                f"{h['instances']} trees drawn from the hash of commit {str(h.get('commit', ''))[:7]}"
+                + ("; soundness checks clean" if not h["soundness_violations"]
+                   else f"; **{len(h['soundness_violations'])} soundness violations**") + "):", "",
+                "| Rule | Supported answer | Share of best | False certificate | Cost |",
+                "|---|---|---|---|---|"]
+        for name, t in h["all"].items():
+            out.append(f"| {name} | {t['valid_coverage']:.3f} | {t['share_of_best_coverage']:.3f} "
+                       f"| {t['false_certificates']:.3f} | {t['cost']:.2f} |")
+        c = h["standard_changes_first_look"]
+        out += ["", f"The required standard changed what exact planning looked at first in "
+                f"{c['first_look_differs']} of {c['pairs_where_both_look']} cases. Forecasts and "
+                "what would count against them are in `PREREG/TAO.md`."]
+    return "\n".join(out) + "\n"
+
+
 def main() -> int:
     lines = ["# Status", "",
              "This table is written by the test machines from the files in `RESULT/`. "
@@ -51,9 +102,8 @@ def main() -> int:
             continue
         with open(path, encoding="utf-8") as f:
             r = json.load(f)
-        verdict = "**PASS**" if r.get("pass") else "**FAIL**"
-        if r.get("assessable") is False:
-            verdict = "**CANNOT BE JUDGED**"
+        verdict = f"**{r['verdict']}**" if "verdict" in r else (
+            "**PASS**" if r.get("pass") else "**FAIL**")
         detail = [_detail(key, bar) for key, bar in (r.get("bars") or {}).items()]
         tail = f"{r.get('model', '')}, {r.get('machine', {}).get('cpus', '?')} CPUs, " \
                f"{r.get('when_utc', '')}, commit {str(r.get('commit', ''))[:7]}"
@@ -72,10 +122,12 @@ def main() -> int:
                 f"{ro['facts']} facts were kept at the first meeting "
                 f"({fm['met_sentence_with_answer']} answers showed the right sentence, "
                 f"{fm['declined']} were wrongly declined, {fm['answered_in_own_words_only']} were "
-                "in the model's own words only). The bars are judged on the facts it kept by "
-                "itself. The world in G1 is an invented town of simple sentences; nothing here "
-                "says how it does on real documents.")
-    text = ("\n".join(lines) + "\n\n" + "\n\n".join(notes)).rstrip() + "\n"
+                "in the model's own words only). Carrying and change are judged on the facts it "
+                "kept by itself, each kind of change on a count fixed before the change; "
+                "relevance is judged on every tested fact. A bar with too few cases to score is "
+                "unresolved, and so is the gate. The world in G1 is an invented town of simple "
+                "sentences; nothing here says how it does on real documents.")
+    text = ("\n".join(lines) + "\n\n" + "\n\n".join(notes)).rstrip() + "\n" + _tao()
     with open("STATUS.md", "w", encoding="utf-8") as f:
         f.write(text)
     print(text)

@@ -34,20 +34,36 @@ def test_render_shows_labels_and_sources():
     assert "+6.0 bits" in text
 
 
-def test_render_shows_what_was_held_and_what_was_let_go():
-    from wake.present import Kept
+def test_render_shows_what_was_held_what_changed_and_the_warrant():
     from wake.labels import KEPT
-    gone = Kept(id="a1", t=0.0, last=0.0, question="q", expected="e",
-                met=[{"quote": "The ferry leaves at 7:40.", "source": "old.txt"}], bits=5.0)
     r = Result(question="q", expected="At 8:05.", bare="At 7:40.", answer="x")
     r.held = [{"kind": "kept", "id": "b2", "text": "The ferry leaves at 8:05.",
-               "name": "timetable.txt", "moved_bits": 9.0}]
-    r.let_go = [gone]
-    r.sources = {"K1": {"name": "timetable.txt", "text": "t", "kind": "kept"}}
+               "name": "timetable.txt", "relevance_bits": 9.0}]
+    r.events = [{"type": "source_retracted", "item": "b2", "text": "The ferry leaves at 8:05.",
+                 "sources": ["notice.txt"], "retracted": ["timetable.txt"]}]
+    r.sources = {"K1": {"name": "notice.txt", "text": "t", "kind": "kept"}}
     r.spans = [Span('"leaves at 8:05"', KEPT, ["K1"], "The ferry leaves at 8:05.")]
+    r.warrant = {"supports": [{"quote": "The ferry leaves at 8:05.", "label": KEPT,
+                               "sources": ["notice.txt"], "standing": "kept; its source still says it",
+                               "relevance_bits": 9.0, "on_point": True}],
+                 "warranted": True, "independent_sources": 1}
     text = cli.render(r, color=False)
-    assert 'Let go: "The ferry leaves at 7:40."  (old.txt no longer says this)' in text
     assert "Expected (before looking): At 8:05." in text
     assert "formed with 1 kept sentence in view" in text and "At 7:40." in text
-    assert 'Kept: "The ferry leaves at 8:05."  (timetable.txt)' in text
+    assert 'Kept: "The ferry leaves at 8:05."  (notice.txt)' in text
+    assert "One source no longer says it, but other support stands for" in text
+    assert "Warrant: backed by 1 source." in text
     assert "rests on what was kept" in text
+
+
+def test_render_says_when_a_shown_sentence_does_not_answer_the_question():
+    r = Result(question="q", expected="At 7:40.", answer="x", surprise_bits=6.0)
+    r.sources = {"1": {"name": "mill.txt", "text": "t", "kind": "world"}}
+    r.spans = [Span('"x"', MET, ["1"], "The mill is now a library.")]
+    r.warrant = {"supports": [{"quote": "The mill is now a library.", "label": MET,
+                               "sources": ["mill.txt"], "standing": "met now",
+                               "relevance_bits": 0.0, "on_point": False}],
+                 "warranted": False, "independent_sources": 0}
+    text = cli.render(r, color=False)
+    assert "[in the record, but it does not answer the question]" in text
+    assert "Warrant: none." in text

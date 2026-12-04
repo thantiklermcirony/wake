@@ -81,3 +81,14 @@ def test_the_whole_loop_runs_on_a_real_model_file(belief):
     r = wake.ask("When does the ferry leave?")
     assert r.surprise_bits is not None and math.isfinite(r.surprise_bits)
     assert r.spans and r.cost["tokens_in"] > 0
+
+
+def test_given_words_are_scored_the_same_way_every_time(belief):
+    """Relevance rests on this: the probability that a reply begins with given words."""
+    a = belief.score_text(WITH, "Not in the record.")
+    belief.generate(ALONE, max_tokens=8)                 # something else in between
+    b = belief.score_text(WITH, "Not in the record.")
+    assert a == b and a < 0.0 and math.isfinite(a)
+    assert belief.score_text(ALONE, "Not in the record.") != a      # the source in view matters
+    longer = belief.score_text(WITH, "Not in the record. Nothing else.")
+    assert longer < a                                    # more words can only be less likely

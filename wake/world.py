@@ -73,6 +73,7 @@ class World:
         self.passages: list = []
         self.roots: list = []      # folders this world was built from (absolute paths)
         self.files: dict = {}      # source -> {"root", "mtime", "size", "sha"}
+        self.touched = 0           # how many times the world has been consulted
         self._index = None
         self._keys = None
 
@@ -131,6 +132,7 @@ class World:
 
     def refresh(self) -> int:
         """Read the folders again. Returns how many files were new, changed or gone."""
+        self.touched += 1
         changed = 0
         for root in self.roots:
             if not os.path.isdir(root):
@@ -176,6 +178,7 @@ class World:
         True or False when the source is at hand; None when it is not, in
         which case nothing can be said either way.
         """
+        self.touched += 1
         if self._keys is None:
             keys = defaultdict(list)
             for p in self.passages:
@@ -201,6 +204,7 @@ class World:
 
     def search(self, query: str, k: int = 4) -> list:
         """Top-k passages for `query`, best first, as (Passage, score)."""
+        self.touched += 1
         if not self.passages:
             return []
         if self._index is None:

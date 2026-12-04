@@ -29,23 +29,30 @@ History: passed, then failed B2 and B3 after two changes, then passed once every
 
 ## G1 Carries — practice runs under way, bars not yet frozen
 
-Does what Wake keeps change what it expects?
+Does what Wake keeps change what it expects, and only as it should?
 
-State that does not carry through time is not state. Until 2026-12-05 the present was only searched as one more source; the expectation always came from the bare model. This gate exists because of that fault (see [NOTES.md](NOTES.md)).
+State that does not carry through time is not state. Until 2026-12-05 the present was only searched as one more source and the expectation always came from the bare model. This gate exists because of that fault. Its first practice run then showed that one number was being used for three different questions (see [NOTES.md](NOTES.md)), so the gate scores surprise, relevance and warrant apart.
 
-The test changes the world and watches the expectation. The world is an invented town built from a seed ([gates/tarn.py](gates/tarn.py)): ten places, twelve one-sentence facts each, every value unique so that a sentence can be checked for the right answer by code. Each fact is met, met again, asked with the files taken away, asked in other words, then changed in the files and asked twice more. Things the model already believes, and questions that have nothing to do with the town, are run beside it.
+The test changes the world and watches the prediction. The world is an invented town built from a seed ([gates/tarn.py](gates/tarn.py)): ten places, twelve one-sentence facts each, every value unique so that a sentence can be checked for the right answer by code. Before the run each tested fact is given one of five changes: a new value, the same value reworded, one of two sources retracting it, retraction with nothing in its place, or none. Each fact is met, met again, asked with the files taken away, asked in other words, then the files change and it is asked twice more. Things the model already believes, and questions that have nothing to do with the town, are run beside it.
 
-Proposed bars, judged on the facts the loop kept by itself at the first meeting:
-- surprise is paid once: at the second meeting it is below the keeping threshold in at least 90% of cases, and its median is at most a tenth of the first;
-- nothing is kept twice;
-- with the files taken away the kept sentence holding the answer is shown in at least 90% of cases (70% when the question is reworded), and nothing is labelled Met;
-- after a fact changes, its old sentence is never shown as Met or Kept;
-- what the model already believed is not stored;
-- unrelated questions get word for word the expectation they got with nothing kept, in at least 90% of cases.
+Rules of scoring:
+- Every prediction is on record before the world is consulted for that question.
+- Every bar is counted over a group fixed before the change happens. Carrying and change are counted over the facts the loop kept by itself; relevance over every tested fact.
+- A bar with too few cases to score is UNRESOLVED, and then so is the gate. A failed bar outranks an unresolved one.
 
-In the frozen test the seed is the hash of the commit being tested, so the town does not exist until the bars are fixed, and half of the kinds of fact are never asked in any practice run.
+Proposed bars:
+- **Relevance.** A fact's own sentence is admitted for its question (90%) and for the reworded question (80%). The nearest wrong sentences (same kind of fact at another place, another fact about the same place) are admitted at most 10% of the time, and a town sentence for an unrelated question at most 5%. A fact's own sentence scores above both of its nearest wrong sentences (95%).
+- **Carrying.** Surprise is paid once (below the keeping threshold at the second meeting in 90%, median at most a tenth of the first), nothing is kept twice, and with the files taken away the prediction is right and the kept sentence is shown (90%; 80% when the question is reworded).
+- **New value.** The first prediction afterwards is still the old value (90%), meeting the change is a surprise (90%), the next prediction is the new value (90%, over every eligible changed fact), and the old sentence is never shown again.
+- **Reworded.** Meeting it is not a surprise (90%), the prediction stays right (90%), the present holds the new wording (80%), and it is logged as a change of support and not of value.
+- **One of two sources retracts.** The fact stands on the other source alone (90%), the prediction stays right (90%), and the retracted file is never named as a source afterwards.
+- **Retracted.** The first prediction afterwards is still the old value (90%), the sentence is then gone from the present (90%) and is never shown again.
+- **Unchanged.** Nothing is logged and the prediction stays right.
+- **Only the difference.** What the model already believed is stored at most 10% of the time, and unrelated questions get word for word the prediction they got with nothing kept (90%).
 
-Kill: if surprise is not paid once, or a kept fact does not stand without the world, kept things do not act as state in this design, and how the present enters the expectation has to be rethought before any later gate is run.
+In the frozen test the seed is the hash of the commit being tested, so the towns do not exist until the bars are fixed. Half of the kinds of fact, of the schoolbook facts and of the unrelated questions are never asked in any practice run.
+
+Kill: if surprise is not paid once, or a kept fact does not stand without the world, kept things do not act as state in this design. If relevance does not separate a fact's own sentence from its nearest wrong ones, nothing may be recalled into an expectation by this measure.
 
 ## G2 Honest — proposed, not yet frozen
 
@@ -95,5 +102,7 @@ Ten people who do not program each install Wake on their own Windows, Mac or Lin
 ## Order
 
 G0, then G1, then G2, then G3. Launch is not considered before G2 and G3 have passed. G4 to G6 follow.
+
+TAO ([tao/](tao/)) is not in this list. It is a separate experiment on what should decide which source to look at and when to stop, with its own scorer, forecasts ([PREREG/TAO.md](PREREG/TAO.md)) and record. It has no part in any gate's verdict.
 
 Gates were renumbered on 2026-12-05 when G1 Carries was put in. What is now G2 Honest was G1, and so on up to G6 Anyone can, which was G5. `PREREG/G0.md` and notes written before that date use the old numbers.
