@@ -2,15 +2,21 @@
 
 No embeddings, no second model. Passages are stored word for word so that
 a quote can be checked against them by string match.
+
+The world is whatever the files say now. When a file changes, its passages
+are read again; a snapshot that has gone stale is not the world.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, asdict
+
+from .labels import match_key
 
 TEXT_EXTS = (".txt", ".md", ".markdown", ".rst")
 TARGET_WORDS = 120
@@ -56,42 +62,94 @@ def split_passages(text: str) -> list:
     return out
 
 
+def _sha(text: str) -> str:
+    return hashlib.sha1(text.encode("utf-8", "replace")).hexdigest()
+
+
 class World:
     K1, B = 1.5, 0.75
 
     def __init__(self):
         self.passages: list = []
+        self.roots: list = []      # folders this world was built from (absolute paths)
+        self.files: dict = {}      # source -> {"root", "mtime", "size", "sha"}
         self._index = None
+        self._keys = None
 
     # ------------------------------------------------------------ building
     def add_text(self, source: str, text: str) -> int:
+        """Add a source, or replace it if it is already there."""
+        self.passages = [p for p in self.passages if p.source != source]
         n0 = len(self.passages)
         for i, piece in enumerate(split_passages(text)):
             self.passages.append(Passage(f"{source}#{i}", source, piece))
-        self._index = None
+        self._index = self._keys = None
         return len(self.passages) - n0
 
-    def add_folder(self, folder: str) -> int:
-        added = 0
-        known = {p.source for p in self.passages}
-        for root, _dirs, files in os.walk(folder):
-            for name in sorted(files):
+    def remove(self, source: str) -> None:
+        self.passages = [p for p in self.passages if p.source != source]
+        self.files.pop(source, None)
+        self._index = self._keys = None
+
+    def _scan(self, root: str) -> tuple:
+        """Read what is new or changed under `root`. Returns (passages added, sources seen)."""
+        added, seen = 0, set()
+        for dirpath, _dirs, names in os.walk(root):
+            for name in sorted(names):
                 if not name.lower().endswith(TEXT_EXTS):
                     continue
-                path = os.path.join(root, name)
-                source = os.path.relpath(path, folder).replace(os.sep, "/")
-                if source in known:
-                    continue
+                path = os.path.join(dirpath, name)
+                source = os.path.relpath(path, root).replace(os.sep, "/")
+                meta = self.files.get(source)
+                if meta is None and any(p.source == source for p in self.passages):
+                    continue                      # the name belongs to text added by hand
+                if meta is not None and meta["root"] != root:
+                    continue                      # another folder already owns this name
+                seen.add(source)
                 try:
+                    st = os.stat(path)
+                    if meta and meta["mtime"] == st.st_mtime_ns and meta["size"] == st.st_size:
+                        continue
                     with open(path, encoding="utf-8", errors="replace") as f:
-                        added += self.add_text(source, f.read())
+                        text = f.read()
                 except OSError:
                     continue
-        return added
+                sha = _sha(text)
+                stamp = {"root": root, "mtime": st.st_mtime_ns, "size": st.st_size, "sha": sha}
+                if meta and meta["sha"] == sha:
+                    self.files[source] = stamp
+                    continue
+                added += self.add_text(source, text)
+                self.files[source] = stamp
+        return added, seen
+
+    def add_folder(self, folder: str) -> int:
+        root = os.path.abspath(folder)
+        if root not in self.roots:
+            self.roots.append(root)
+        return self._scan(root)[0]
+
+    def refresh(self) -> int:
+        """Read the folders again. Returns how many files were new, changed or gone."""
+        changed = 0
+        for root in self.roots:
+            if not os.path.isdir(root):
+                continue                          # the folder is away; what was read stands
+            before = {s: m["sha"] for s, m in self.files.items() if m["root"] == root}
+            _added, seen = self._scan(root)
+            for source in before:
+                if source not in seen:
+                    self.remove(source)
+                    changed += 1
+            changed += sum(1 for s in seen
+                           if s in self.files and before.get(s) != self.files[s]["sha"])
+        return changed
 
     def save(self, path: str) -> None:
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
+            f.write(json.dumps({"_meta": {"roots": self.roots, "files": self.files}},
+                               ensure_ascii=False) + "\n")
             for p in self.passages:
                 f.write(json.dumps(asdict(p), ensure_ascii=False) + "\n")
 
@@ -100,8 +158,34 @@ class World:
         w = cls()
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
-                w.passages = [Passage(**json.loads(line)) for line in f if line.strip()]
+                for line in f:
+                    if not line.strip():
+                        continue
+                    row = json.loads(line)
+                    if "_meta" in row:
+                        w.roots = list(row["_meta"].get("roots", []))
+                        w.files = dict(row["_meta"].get("files", {}))
+                    else:
+                        w.passages.append(Passage(**row))
         return w
+
+    # ----------------------------------------------------- the record's say
+    def says(self, source: str, sentence: str):
+        """Does `source` still contain `sentence`, word for word?
+
+        True or False when the source is at hand; None when it is not, in
+        which case nothing can be said either way.
+        """
+        if self._keys is None:
+            keys = defaultdict(list)
+            for p in self.passages:
+                keys[p.source].append(f" {match_key(p.text)} ")
+            self._keys = dict(keys)
+        have = self._keys.get(source)
+        if have is None:
+            return None
+        want = f" {match_key(sentence)} "
+        return any(want in k for k in have)
 
     # ------------------------------------------------------------- search
     def _build(self):

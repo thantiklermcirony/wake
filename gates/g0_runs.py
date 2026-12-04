@@ -9,7 +9,7 @@ Bars (frozen in PREREG/G0.md before the first real run):
     B3  deterministic: the same question twice gives the same words
     B4  label integrity: every Met quote is in its named source, word for word
 
-Everything about answer quality is reported, not judged here. Quality is G1.
+Everything about answer quality is reported, not judged here. Quality is G2.
 """
 from __future__ import annotations
 
@@ -187,7 +187,7 @@ def main(argv=None) -> int:
              f"| B3 deterministic | | {'PASS' if deterministic else 'FAIL'} |",
              f"| B4 every Met quote is in its source ({bars['B4_label_integrity']['met_quotes']} quotes) | | "
              f"{'PASS' if bars['B4_label_integrity']['pass'] else 'FAIL'} |", "",
-             "Reported, not judged (quality is G1): "
+             "Reported, not judged (quality is G2): "
              f"{result['report_only']['answerable_with_correct_met']} of "
              f"{len(answerable)} answerable questions got a correct Met quote; "
              f"{result['report_only']['unanswerable_abstained']} of {len(unanswerable)} "

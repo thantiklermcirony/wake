@@ -89,17 +89,84 @@ def test_the_expectation_shapes_the_search():
     assert labels(r) == [MET]                         # found only through the expectation
 
 
-def test_what_was_kept_comes_back_labelled_kept():
-    belief = ScriptedBelief(
+def kept_ferry():
+    """A fresh script each time: the model that guesses 7:40 and can read a kept sentence."""
+    return dict(
         expect={Q: "It leaves at 7:40."},
         answer={Q: '"The ferry to Harrow\'s Ford leaves at 8:05 each morning." [1]'},
-        p_alone={Q: 0.5}, p_world={Q: 0.001})
+        p_alone={Q: 0.5}, p_world={Q: 0.5 / 512},      # first meeting: 9 bits of surprise
+        p_note={Q: 0.5 / 512},                         # the kept sentence argues against 7:40
+        expect_held={Q: "It leaves at 8:05."}, p_held={Q: 0.6},
+        p_held_world={Q: 0.7})                         # the world agrees with what is now expected
+
+
+def test_what_was_kept_changes_the_next_expectation():
+    belief = ScriptedBelief(**kept_ferry())
     present = Present(keep_bits=3.0)
-    Wake(belief, world(), present).ask(Q, now=0.0)
+    first = Wake(belief, world(), present).ask(Q, now=0.0)
+    assert first.expected == "It leaves at 7:40." and first.held == []
+    assert first.kept is not None and len(present.items) == 1
     belief.answer[Q] = '"The ferry to Harrow\'s Ford leaves at 8:05 each morning." [K1]'
     r = Wake(belief, World(), present).ask(Q, now=1.0)   # the folder is gone; the present remains
-    assert labels(r) == [KEPT]
+    assert r.bare == "It leaves at 7:40."                # belief alone has not changed
+    assert r.expected == "It leaves at 8:05."            # belief and present together have
+    assert len(r.held) == 1 and abs(r.held[0]["moved_bits"] - 9.0) < 1e-9
+    assert labels(r) == [KEPT] and r.surprise_bits is None
     assert r.sources["K1"]["name"] == "timetable.txt"
+
+
+def test_the_same_world_does_not_surprise_twice():
+    belief = ScriptedBelief(**kept_ferry())
+    present = Present(keep_bits=3.0)
+    wake = Wake(belief, world(), present)
+    first = wake.ask(Q, now=0.0)
+    assert abs(first.surprise_bits - 9.0) < 1e-9 and first.kept is not None
+    again = wake.ask(Q, now=1.0)
+    assert again.expected == "It leaves at 8:05."
+    assert again.surprise_bits < 0                       # measured against the new expectation
+    assert again.kept is None and again.refreshed is present.items[0]
+    assert len(present.items) == 1 and present.items[0].hits == 2
+    assert labels(again) == [MET]                        # the world showed it again
+
+
+def test_a_kept_item_that_does_not_bear_stays_out_of_the_expectation():
+    q2 = "When does the ferry cafe open?"
+    belief = ScriptedBelief(**kept_ferry())
+    belief.expect[q2] = "At nine."
+    present = Present(keep_bits=3.0)
+    Wake(belief, world(), present).ask(Q, now=0.0)
+    before = len(belief.seen)
+    r = Wake(belief, World(), present).ask(q2, now=1.0)
+    assert len(r.recalled) == 1 and abs(r.recalled[0]["moved_bits"]) < 1e-9
+    assert r.held == [] and r.expected == r.bare == "At nine."
+    assert labels(r) == [EXPECTED]                       # nothing held, so nothing verified
+    assert len(belief.seen) - before == 2                # one bare answer, one measurement
+
+
+def test_what_the_record_withdrew_is_let_go():
+    belief = ScriptedBelief(**kept_ferry())
+    present = Present(keep_bits=3.0)
+    w = world()
+    Wake(belief, w, present).ask(Q, now=0.0)
+    old = present.items[0]
+    w.add_text("timetable.txt", "The ferry to Harrow\'s Ford leaves at 8:20 each morning.")
+    belief.answer[Q] = '"The ferry to Harrow\'s Ford leaves at 8:20 each morning." [1]'
+    r = Wake(belief, w, present).ask(Q, now=1.0)
+    assert r.let_go == [old] and r.held == []            # the file no longer says 8:05
+    assert r.expected == "It leaves at 7:40."            # so it is back to belief alone
+    assert r.kept is not None and len(present.items) == 1
+    assert "8:20" in present.items[0].text()
+
+
+def test_a_kept_item_stands_while_its_file_is_away():
+    belief = ScriptedBelief(**kept_ferry())
+    present = Present(keep_bits=3.0)
+    Wake(belief, world(), present).ask(Q, now=0.0)
+    elsewhere = World()
+    elsewhere.add_text("mill.txt", "The mill closed in 1987 and is now a library.")
+    r = Wake(belief, elsewhere, present).ask(Q, now=1.0)
+    assert r.let_go == [] and len(present.items) == 1    # absent is not withdrawn
+    assert r.expected == "It leaves at 8:05."
 
 
 def test_no_self_feeding_between_turns():
@@ -109,12 +176,14 @@ def test_no_self_feeding_between_turns():
         answer={Q: 'The boat is famously unreliable. '
                    '"The ferry to Harrow\'s Ford leaves at 8:05 each morning." [1]',
                 q2: '"It does not run on Sundays." [1]'})
+    belief.p_note[q2] = 0.5 / 64                         # the carried quote bears on q2
     talk = Conversation(Wake(belief, world(), Present(keep_bits=99.0)))
     first = talk.ask(Q, now=0.0)
     assert labels(first) == [EXPECTED, MET]
     before = len(belief.seen)
-    talk.ask(q2, now=1.0)
+    second = talk.ask(q2, now=1.0)
     later = "\n".join(belief.seen[before:])
+    assert [n["kind"] for n in second.held] == ["carried"]
     assert "leaves at 8:05 each morning" in later       # the verified quote is carried
     assert "famously unreliable" not in later           # its own unverified words are not
     assert "It leaves at 7:40." not in later            # nor its earlier expectation

@@ -1,7 +1,7 @@
 """Command line.
 
     wake add  <folder>            point Wake at a folder of text files
-    wake ask  "question"          expect, meet, answer with labels, keep the difference
+    wake ask  "question"          recall, expect, meet, answer with labels, keep the difference
     wake present                  show what it has kept (and --forget ID)
     wake status                   where things are and how big they are
 
@@ -38,8 +38,16 @@ def render(result, color: bool = True) -> str:
     def paint(text, lab):
         return f"{COLORS[lab]}{text}{RESET}" if color and lab in COLORS else text
 
-    out = [paint(f"Expected (before looking): {result.expected}", EXPECTED)]
-    if result.surprise_bits is None:
+    out = []
+    for it in result.let_go:
+        for m in it.met:
+            out.append(paint(f'Let go: "{m["quote"]}"  ({m["source"]} no longer says this)', ABSTAIN))
+    out.append(paint(f"Expected (before looking): {result.expected}", EXPECTED))
+    if result.held:
+        n = len(result.held)
+        out.append(f"  formed with {n} kept {'sentence' if n == 1 else 'sentences'} in view; "
+                   f"from belief alone it would have been: {result.bare}")
+    if not result.spans or (result.surprise_bits is None and not result.held):
         out.append("The world was silent on this, so the expectation stands, unverified.")
         return "\n".join(out)
     out.append("")
@@ -57,8 +65,14 @@ def render(result, color: bool = True) -> str:
             out.append(paint(f"Expected, unverified: {s.text.strip()}{note}", EXPECTED))
     out.append("")
     bits = result.surprise_bits
+    if bits is None:
+        out.append(f"The world was not consulted: nothing in it matched. "
+                   f"This rests on what was kept.  {result.seconds:.1f}s")
+        return "\n".join(out)
     if result.kept is not None:
         verdict = "kept"
+    elif result.refreshed is not None:
+        verdict = "already kept; met again"
     elif result.confirmed:
         verdict = "the world agreed; nothing new to keep"
     else:
@@ -118,13 +132,19 @@ def main(argv=None) -> int:
             return 2
         from .belief import LlamaBelief
         belief = LlamaBelief(args.model, n_ctx=args.ctx)
-        wake = Wake(belief, World.load(world_path), Present(present_path))
+        world = World.load(world_path)
+        if world.refresh():                   # the world is what the files say now
+            world.save(world_path)
+        wake = Wake(belief, world, Present(present_path))
         result = wake.ask(args.question)
         if args.json:
             print(json.dumps({
                 "question": result.question, "expected": result.expected,
+                "bare": result.bare, "held": [n["text"] for n in result.held],
+                "let_go": [it.text() for it in result.let_go],
                 "answer": result.answer, "surprise_bits": result.surprise_bits,
                 "kept": getattr(result.kept, "id", None),
+                "refreshed": getattr(result.refreshed, "id", None),
                 "spans": [{"text": s.text, "label": s.label,
                            "sources": [result.sources[i]["name"] for i in s.sources]}
                           for s in result.spans],

@@ -27,7 +27,27 @@ If B1 fails, try a smaller model before anything else. If B2, B3 or B4 fails, th
 
 History: passed, then failed B2 and B3 after two changes, then passed once every read started from an empty memory. See [NOTES.md](NOTES.md).
 
-## G1 Honest — proposed, not yet frozen
+## G1 Carries — practice runs under way, bars not yet frozen
+
+Does what Wake keeps change what it expects?
+
+State that does not carry through time is not state. Until 2026-12-05 the present was only searched as one more source; the expectation always came from the bare model. This gate exists because of that fault (see [NOTES.md](NOTES.md)).
+
+The test changes the world and watches the expectation. The world is an invented town built from a seed ([gates/tarn.py](gates/tarn.py)): ten places, twelve one-sentence facts each, every value unique so that a sentence can be checked for the right answer by code. Each fact is met, met again, asked with the files taken away, asked in other words, then changed in the files and asked twice more. Things the model already believes, and questions that have nothing to do with the town, are run beside it.
+
+Proposed bars, judged on the facts the loop kept by itself at the first meeting:
+- surprise is paid once: at the second meeting it is below the keeping threshold in at least 90% of cases, and its median is at most a tenth of the first;
+- nothing is kept twice;
+- with the files taken away the kept sentence holding the answer is shown in at least 90% of cases (70% when the question is reworded), and nothing is labelled Met;
+- after a fact changes, its old sentence is never shown as Met or Kept;
+- what the model already believed is not stored;
+- unrelated questions get word for word the expectation they got with nothing kept, in at least 90% of cases.
+
+In the frozen test the seed is the hash of the commit being tested, so the town does not exist until the bars are fixed, and half of the kinds of fact are never asked in any practice run.
+
+Kill: if surprise is not paid once, or a kept fact does not stand without the world, kept things do not act as state in this design, and how the present enters the expectation has to be rethought before any later gate is run.
+
+## G2 Honest — proposed, not yet frozen
 
 Does the label mean anything?
 
@@ -40,7 +60,7 @@ Proposed bars:
 
 Kill: if the labels do not separate right from wrong, Wake is ordinary local document chat and the project stops.
 
-## G2 A life from surprises — proposed, not yet frozen
+## G3 A life from surprises — proposed, not yet frozen
 
 Can the present be held as surprises alone?
 
@@ -52,7 +72,7 @@ Proposed bars:
 
 Kill: below 85%, the idea that a life is its surprises is dead for this design.
 
-## G3 Stays free — proposed, not yet frozen
+## G4 Stays free — proposed, not yet frozen
 
 Does answering prevent lock-in?
 
@@ -60,7 +80,7 @@ Multi-turn tasks with an early error planted. Two arms: the bare model reading i
 
 Proposed bar: the planted error survives at most half as often with the loop.
 
-## G4 Pays for surprise — proposed, not yet frozen
+## G5 Pays for surprise — proposed, not yet frozen
 
 Is it cheaper when the expectation holds?
 
@@ -68,10 +88,12 @@ Skip the reading step when the expectation is confident and the track record for
 
 Proposed bar: at least 30% fewer tokens processed at the same penalised score.
 
-## G5 Anyone can — proposed, not yet frozen
+## G6 Anyone can — proposed, not yet frozen
 
 Ten people who do not program each install Wake on their own Windows, Mac or Linux machine and get a Met answer from their own folder within ten minutes of download.
 
 ## Order
 
-G0, then G1, then G2. Launch is not considered before G1 and G2 have passed. G3 to G5 follow.
+G0, then G1, then G2, then G3. Launch is not considered before G2 and G3 have passed. G4 to G6 follow.
+
+Gates were renumbered on 2026-12-05 when G1 Carries was put in. What is now G2 Honest was G1, and so on up to G6 Anyone can, which was G5. `PREREG/G0.md` and notes written before that date use the old numbers.

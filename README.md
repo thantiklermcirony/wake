@@ -14,16 +14,17 @@ Three parts, all on your own machine:
 
 - **Belief**: an open-weight model file. Used as it is, never retrained.
 - **World**: the folders you point it at.
-- **Present**: one plain text file of the surprises it has kept. You can read it, edit it and move it.
+- **Present**: one plain text file of the surprises it has kept. It is part of what expects next time, not a second place to search. You can read it, edit it and move it.
 
-Six rules:
+Seven steps:
 
-1. **Expect.** It writes its answer before looking.
-2. **Meet.** It searches the world using that expectation and reads what comes back.
-3. **Measure.** Surprise is how much probability its own expected answer loses once the world has spoken, in bits. The model computes this itself. No second model judges it.
-4. **Answer in three labels.** The model points and the record speaks: where the model's answer repeats a source word for word (three or more words in quote marks, or any run of five or more), that part is *Met*, and what you are shown is the complete sentence from the source, copied by code. *Kept* is the same for its present. *Expected* is everything else: the model's own words, unverified. Labels are assigned by string match, never by a model's opinion.
-5. **Keep the difference.** Only a large enough surprise is written to the present. What matched was already belief. Kept items fade unless they are met again.
-6. **No self-feeding.** Its own unverified words never come back to it as facts.
+1. **Recall.** Kept sentences are proposed by shared words. Each is first put to its file again: if the file no longer says it, it is let go.
+2. **Expect.** It writes its answer before looking, first from the model alone, then with the kept sentences that bear on the question in view. A kept sentence bears on a question when it moves that first answer by at least 3 bits.
+3. **Meet.** It searches the world using that expectation and reads what comes back.
+4. **Measure.** Surprise is how much probability its own expected answer loses once the world has spoken, in bits. The model computes this itself. No second model judges it. Because what it kept is already part of the expectation, the same world does not surprise it twice.
+5. **Answer in three labels.** The model points and the record speaks: where the model's answer repeats a source word for word (three or more words in quote marks, or any run of five or more), that part is *Met*, and what you are shown is the complete sentence from the source, copied by code. *Kept* is the same for its present. *Expected* is everything else: the model's own words, unverified. Labels are assigned by string match, never by a model's opinion.
+6. **Keep the difference.** Only a large enough surprise is written to the present. What matched was already expected. Kept items fade unless they are met again.
+7. **No self-feeding.** Its own unverified words never come back to it as facts.
 
 The one-page statement is in [LAW.md](LAW.md).
 
@@ -40,11 +41,11 @@ Met: "The ferry to Harrow's Ford leaves the east landing at 8:05 each morning an
 Surprise: +20.5 bits (kept).  13.0s
 ```
 
-The model guessed 8:00. The record said 8:05. The sentence shown is copied from the file by code, and the 20.5 bits are how far the record moved the model off its guess. In the same run the model wrongly declined two questions the files could answer, and answered two others correctly in its own words, which stay labelled Expected. See [NOTES.md](NOTES.md).
+This is a first meeting. The model guessed 8:00. The record said 8:05. The sentence shown is copied from the file by code, and the 20.5 bits are how far the record moved the model off its guess. In the same run the model wrongly declined two questions the files could answer, and answered two others correctly in its own words, which stay labelled Expected. See [NOTES.md](NOTES.md).
 
 ## Try it
 
-Today this is for people comfortable with Python. One-click installers are gate G5.
+Today this is for people comfortable with Python. One-click installers are gate G6.
 
 ```
 git clone https://github.com/thantiklermcirony/wake
@@ -66,7 +67,7 @@ State lives in `./.wake`. Nothing leaves your machine.
 ## What is and is not claimed
 
 - Every move here has precedents: answering before retrieving, gating memory by surprise, quote-grounded answers, local document chat. Wake's bet is the loop as the whole design, labels checked by string match, and a public pass/fail record.
-- Whether that bet is worth anything is decided by gates G1 and G2, not by this page. If G1 fails, this is ordinary local document chat and the project stops.
+- Whether that bet is worth anything is decided by the gates, not by this page. G1 asks whether what it keeps changes what it expects. G2 and G3 ask whether that is any use on real documents. If G2 fails, this is ordinary local document chat and the project stops.
 - *Met* means "this sentence is in that source" and nothing more. A Met sentence can be real and still beside the point, and anything in an *Expected* span can be wrong.
 
 ## How it is tested
@@ -75,7 +76,8 @@ Every change runs on GitHub's machines:
 
 - unit tests on Linux, Windows and macOS, with a scripted stand-in for the model;
 - the real llama.cpp path, on a tiny random model built on the spot;
-- gate G0, with a real model.
+- gate G0, with a real model;
+- later gates when their bars have been frozen. G1 runs in an invented town built from the hash of the commit under test, so the town cannot have been seen before its bars were fixed.
 
 Bars are written down in `PREREG/` before a gate first runs. Results go to `RESULT/` and `STATUS.md`, failures included.
 

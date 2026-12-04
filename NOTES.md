@@ -72,3 +72,25 @@ So the runtime's numbers depend on how a context is fed in, far beyond rounding 
 Answer quality on the ten questions, reported and not judged, was 1 of 6, then 4 of 6, then 2 of 6 answerable questions with a correct Met sentence across the three runs. Between the second and third runs no prompt changed, only how the context was read. A 1.5-billion-parameter model's answers are that fragile. In all three runs every sentence labelled Met was a real source sentence containing the answer (7 of 7), and surprise was higher on the answerable questions than on the others. Seven sentences and ten questions are not evidence.
 
 In the third run two answers were correct but in the model's own words ("was built in 1931", "costs twelve dollars"), so they stayed Expected. A possible addition, not done: beside an Expected sentence, show the nearest sentence in the cited source, chosen by code. It would need its own label and its own gate.
+
+## 2026-12-05 — the present did not carry (found by reading the loop, not by a run)
+
+Two faults were found by reading the code and the G0 rows against the law, before any gate beyond G0 was frozen.
+
+**1. Nothing Wake kept ever changed what it expected.** The expectation always came from the bare model. Kept sentences were only added to the sources for the answer step, like one more file. By the project's own reading, state that does not carry through time is not state, so the present did not exist as state. It was a diary. The gate then called G1 (Honest) would have tested a search tool.
+
+**2. The measurement and the answer can disagree.** In the last G0 run the world moved the expectation by 34 bits on one question and 15 bits on another, and for both the answer step said "Not in the record." The surprise is measured and then not used: the model is asked to speak a second time and its words are string-matched. This is recorded here and not fixed yet. It is the next piece after this one.
+
+Changed because of fault 1 (a design change, not a tuning step):
+
+- **The expectation comes from belief and present together.** Kept sentences are proposed by shared uncommon words. A proposed sentence enters the expectation only if putting it in view moves the model's bare answer by at least 3 bits, in either direction. That is the surprise measure pointed at the present. The 3 bits were set equal to the keeping threshold before any run.
+- **Surprise is measured against that expectation,** so something already kept does not count as a surprise again.
+- **The record answers the present too.** A recalled kept sentence is checked against its file by string match. If the file is at hand and no longer says it, the sentence is let go. A file that is merely absent changes nothing.
+- **Changed files are read again.** Before this, a file that was edited after `wake add` was never re-read.
+- **Kept and met-again are told apart.** A sentence already in the present is refreshed, and the question that led back to it becomes one more way to recall it.
+- **Recall ranks by closeness of association.** It used to multiply by the size of the original surprise, which let a large old surprise outrank the right sentence.
+- **Within a conversation,** quotes met earlier enter only when they bear on the new question, by the same measure.
+
+A gate was put in for it: **G1 Carries**. The later gates moved up one number (Honest is now G2, and so on).
+
+Not changed: the G0 bars, questions, world and model. G0 runs on every change with the new loop.

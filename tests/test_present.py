@@ -63,3 +63,39 @@ def test_search_and_forget():
     assert p.search("ferry time", k=1, now=0.0)[0] is it
     assert p.search("zebra", now=0.0) == []
     assert p.forget(it.id) is True and len(p.items) == 1
+
+
+def test_a_new_question_that_meets_it_again_becomes_a_way_to_recall_it():
+    p = Present(keep_bits=3.0)
+    it = p.consider("When is the ferry?", "At 7:40.", MET, bits=5.0, now=0.0)
+    assert p.search("first boat of the day", now=0.0) == []
+    p.consider("What time is the first boat of the day?", "At 8:05.", MET, bits=0.0, now=1.0)
+    assert it.extra["cues"] == ["What time is the first boat of the day?"]
+    assert p.search("first boat of the day", now=1.0) == [it]
+    p.consider("What time is the first boat of the day?", "At 8:05.", MET, bits=0.0, now=2.0)
+    assert len(it.extra["cues"]) == 1                 # the same question is not added twice
+
+
+def test_common_words_do_not_associate():
+    p = Present(keep_bits=1.0)
+    p.consider("When is the ferry?", "At 7:40.", MET, bits=5.0, now=0.0)
+    assert p.search("What is the capital of France?", now=0.0) == []
+
+
+def test_closest_association_comes_first_whatever_its_strength():
+    p = Present(keep_bits=1.0)
+    weak = p.consider("Who runs the Calder library?", "e",
+                      [("The Calder library is run by Maud Trevelyan.", "a")], bits=4.0, now=0.0)
+    p.consider("Who runs the Wren museum?", "e",
+               [("The Wren museum is run by Ivo Lindqvist.", "b")], bits=40.0, now=0.0)
+    assert p.search("Who runs the Calder library?", k=1, now=0.0) == [weak]
+
+
+def test_find_keep_and_refresh_are_separate_steps():
+    p = Present(keep_bits=3.0)
+    assert p.find(MET) is None
+    assert p.keep("q", "e", MET, bits=2.9, now=0.0) is None
+    it = p.keep("q", "e", MET, bits=3.0, now=0.0)
+    assert p.find(MET) is it
+    assert p.find([("the ferry was moved to 8:05 in march", "elsewhere")]) is it   # same words
+    assert p.refresh(it, "q", bits=0.0, now=5.0).hits == 2 and it.bits == 3.0

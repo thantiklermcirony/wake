@@ -32,3 +32,22 @@ def test_render_shows_labels_and_sources():
     assert 'Met: "The ferry leaves at 8:05 each morning."  (timetable.txt)' in text
     assert "Expected, unverified: It is always late." in text
     assert "+6.0 bits" in text
+
+
+def test_render_shows_what_was_held_and_what_was_let_go():
+    from wake.present import Kept
+    from wake.labels import KEPT
+    gone = Kept(id="a1", t=0.0, last=0.0, question="q", expected="e",
+                met=[{"quote": "The ferry leaves at 7:40.", "source": "old.txt"}], bits=5.0)
+    r = Result(question="q", expected="At 8:05.", bare="At 7:40.", answer="x")
+    r.held = [{"kind": "kept", "id": "b2", "text": "The ferry leaves at 8:05.",
+               "name": "timetable.txt", "moved_bits": 9.0}]
+    r.let_go = [gone]
+    r.sources = {"K1": {"name": "timetable.txt", "text": "t", "kind": "kept"}}
+    r.spans = [Span('"leaves at 8:05"', KEPT, ["K1"], "The ferry leaves at 8:05.")]
+    text = cli.render(r, color=False)
+    assert 'Let go: "The ferry leaves at 7:40."  (old.txt no longer says this)' in text
+    assert "Expected (before looking): At 8:05." in text
+    assert "formed with 1 kept sentence in view" in text and "At 7:40." in text
+    assert 'Kept: "The ferry leaves at 8:05."  (timetable.txt)' in text
+    assert "rests on what was kept" in text
