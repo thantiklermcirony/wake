@@ -20,8 +20,7 @@ from .present import Present
 from .world import World
 
 SYSTEM = "You are a careful assistant."
-TAIL_SHORT = ("Answer in one short sentence. "
-              "If you do not know, say exactly: I don't know.")
+TAIL_SHORT = "Give your best answer in one short sentence."
 TAIL_QUOTE = ("Answer by copying, word for word and inside double quotes, the sentence "
               "or sentences from the sources that answer the question, each followed by "
               "its source number in square brackets. Add nothing that is not in the "

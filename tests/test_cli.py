@@ -25,10 +25,10 @@ def test_ask_without_a_model_explains_itself(tmp_path, monkeypatch, capsys):
 def test_render_shows_labels_and_sources():
     r = Result(question="q", expected="At 7:40.", answer="x", surprise_bits=6.0)
     r.sources = {"1": {"name": "timetable.txt", "text": "t", "kind": "world"}}
-    r.spans = [Span('"The ferry leaves at 8:05 each morning."', MET, ["1"], "The ferry leaves at 8:05 each morning."),
+    r.spans = [Span('"leaves at 8:05"', MET, ["1"], "The ferry leaves at 8:05 each morning."),
                Span(" It is always late.", EXPECTED)]
     text = cli.render(r, color=False)
     assert "Expected (before looking): At 7:40." in text
-    assert "Met:" in text and "timetable.txt" in text
+    assert 'Met: "The ferry leaves at 8:05 each morning."  (timetable.txt)' in text
     assert "Expected, unverified: It is always late." in text
     assert "+6.0 bits" in text

@@ -10,7 +10,9 @@ Rules for every gate:
 4. Labels are checked by string match. No gate uses a model to judge another model's answer.
 5. A baseline is always run beside the loop: the same model bare, and the same model with ordinary document search.
 
-Current results: [STATUS.md](STATUS.md).
+Current results: [STATUS.md](STATUS.md). What was seen and changed between runs: [NOTES.md](NOTES.md).
+
+G0 is re-run on every change as a regression gate. `RESULT/G0.json` holds the latest run and `RESULT/G0_history.jsonl` one line per run.
 
 ## G0 Runs — frozen ([PREREG/G0.md](PREREG/G0.md))
 

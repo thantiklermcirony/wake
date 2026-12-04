@@ -21,7 +21,7 @@ Six rules:
 1. **Expect.** It writes its answer before looking.
 2. **Meet.** It searches the world using that expectation and reads what comes back.
 3. **Measure.** Surprise is how much probability its own expected answer loses once the world has spoken, in bits. The model computes this itself. No second model judges it.
-4. **Answer in three labels.** *Met* is a word-for-word quote found in a named source. *Kept* is a quote from its present. *Expected* is everything else: its own words, unverified. Labels are assigned by string match in code, never by a model's opinion.
+4. **Answer in three labels.** The model points and the record speaks: where the model's answer repeats a source word for word (three or more words in quote marks, or any run of five or more), that part is *Met*, and what you are shown is the complete sentence from the source, copied by code. *Kept* is the same for its present. *Expected* is everything else: the model's own words, unverified. Labels are assigned by string match, never by a model's opinion.
 5. **Keep the difference.** Only a large enough surprise is written to the present. What matched was already belief. Kept items fade unless they are met again.
 6. **No self-feeding.** Its own unverified words never come back to it as facts.
 
@@ -35,7 +35,7 @@ This shows the format, using the invented test world in `gates/data/harrow`. It 
 $ wake ask "What time does the morning ferry to Harrow's Ford leave?"
 Expected (before looking): It leaves at 7:40.
 
-Met: "The ferry to Harrow's Ford leaves the east landing at 8:05 each morning"  (ferry.txt)
+Met: "The ferry to Harrow's Ford leaves the east landing at 8:05 each morning and returns at 5:30 in the evening."  (ferry.txt)
 
 Surprise: +6.1 bits (kept).  9.4s
 ```
@@ -65,7 +65,7 @@ State lives in `./.wake`. Nothing leaves your machine.
 
 - Every move here has precedents: answering before retrieving, gating memory by surprise, quote-grounded answers, local document chat. Wake's bet is the loop as the whole design, labels checked by string match, and a public pass/fail record.
 - Whether that bet is worth anything is decided by gates G1 and G2, not by this page. If G1 fails, this is ordinary local document chat and the project stops.
-- *Met* means "these words are in that source" and nothing more. A Met quote can be real and still beside the point, and anything in an *Expected* span can be wrong.
+- *Met* means "this sentence is in that source" and nothing more. A Met sentence can be real and still beside the point, and anything in an *Expected* span can be wrong.
 
 ## How it is tested
 

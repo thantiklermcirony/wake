@@ -49,7 +49,7 @@ def render(result, color: bool = True) -> str:
         if s.label in (MET, KEPT):
             names = ", ".join(result.sources[i]["name"] for i in s.sources)
             tag = "Met" if s.label == MET else "Kept"
-            out.append(paint(f"{tag}: {s.text}  ({names})", s.label))
+            out.append(paint(f'{tag}: "{s.quote}"  ({names})', s.label))   # the source's own sentence
         elif s.label == ABSTAIN:
             out.append(paint(s.text.strip(), ABSTAIN))
         else:

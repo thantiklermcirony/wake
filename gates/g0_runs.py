@@ -22,7 +22,6 @@ import sys
 import time
 
 from wake import Wake, World, Present, MET, KEPT, EXPECTED, ABSTAIN, GLUE
-from wake.labels import normalize
 from wake.loop import _messages, TAIL_SHORT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,10 +29,27 @@ MAX_SECONDS = 60.0
 MAX_GAP = 0.01
 
 
+def _bare(text: str) -> str:
+    """Letters, digits and single spaces only: an independent test of 'word for word'."""
+    return " ".join("".join(c if c.isalnum() else " " for c in text.lower()).split())
+
+
 def build_world() -> World:
     w = World()
     w.add_folder(os.path.join(HERE, "data", "harrow"))
     return w
+
+
+def _history_line(path: str, r: dict) -> None:
+    b = r["bars"]
+    line = {"when_utc": r["when_utc"], "commit": r["commit"][:7], "model": r["model"],
+            "pass": r["pass"], "median_seconds": b["B1_speed"]["median_seconds"],
+            "gap_nats_per_token": b["B2_scoring_exact"]["max_gap_nats_per_token"],
+            "deterministic": b["B3_deterministic"]["pass"],
+            "met_quotes": b["B4_label_integrity"]["met_quotes"],
+            "label_integrity": b["B4_label_integrity"]["pass"], **r["report_only"]}
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(line) + "\n")
 
 
 def main(argv=None) -> int:
@@ -64,8 +80,7 @@ def main(argv=None) -> int:
         met = [(s.quote, r.sources[s.sources[0]]["name"], r.sources[s.sources[0]]["text"])
                for s in r.spans if s.label == MET]
         # B4: independent check, plain substring on normalised text
-        intact = all(normalize(q).strip(" .,;:!?").lower() in normalize(text).lower()
-                     for q, _, text in met)
+        intact = all(_bare(q) in _bare(text) for q, _, text in met)
         labels = [s.label for s in r.spans if s.label != GLUE]
         gold_hit = bool(item["gold"]) and any(
             g.lower() in q.lower() for g in item["gold"] for q, _, _ in met)
@@ -133,8 +148,15 @@ def main(argv=None) -> int:
         "rows": rows,
     }
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    history = os.path.join(os.path.dirname(args.out) or ".", "G0_history.jsonl")
+    keep_history = os.path.basename(args.out) == "G0.json"
+    if keep_history and os.path.exists(args.out) and not os.path.exists(history):
+        with open(args.out, encoding="utf-8") as f:      # the earlier run is not lost
+            _history_line(history, json.load(f))
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)
+    if keep_history:
+        _history_line(history, result)
 
     lines = [f"## G0 {'PASS' if result['pass'] else 'FAIL'} — {result['model']}", "",
              "| Bar | Result | Verdict |", "|---|---|---|",

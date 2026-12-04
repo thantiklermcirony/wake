@@ -14,7 +14,7 @@ import time
 import uuid
 from dataclasses import dataclass, asdict, field
 
-from .labels import normalize
+from .labels import match_key
 from .world import words
 
 DAY = 86400.0
@@ -79,9 +79,9 @@ class Present:
         now = time.time() if now is None else now
         if not met:
             return None
-        keys = {normalize(q) for q, _ in met}
+        keys = {match_key(q) for q, _ in met}
         for it in self.items:                      # met again: refresh, do not duplicate
-            if keys & {normalize(m["quote"]) for m in it.met}:
+            if keys & {match_key(m["quote"]) for m in it.met}:
                 it.last = now
                 it.hits += 1
                 it.bits = max(it.bits, bits)

@@ -29,7 +29,7 @@ So Wake does not train a new model. The open weights are already the belief: a c
 ## Two rules
 
 1. **Nothing generated counts as known until something outside has answered it.**
-   In Wake this is the label: only a word-for-word quote found in a named source is *Met*. The check is a string match. A model's opinion of its own output is never used.
+   In Wake this is the label. The model points and the record speaks: where the model repeats a source word for word, that part is *Met*, and the text shown is the complete sentence copied from the source by code. The check is a string match. A model's opinion of its own output is never used.
 2. **Alone it locks; answered, it stays free.**
    In Wake this is the ban on self-feeding: the model's unverified words are shown to the person and then dropped. Only verified quotes re-enter a later turn.
 
