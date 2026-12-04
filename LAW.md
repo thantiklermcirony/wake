@@ -1,0 +1,50 @@
+# The law
+
+Wake is built on one reading of what a mind is. It is a reading, not a result. The gates exist to test what follows from it.
+
+## The reading
+
+**A mind builds its world from belief.** It expects first, the world answers, and it lives on the difference.
+
+A language model has the first half only. It generates what it expects, nothing answers back, and the expectation goes out as fact. That is a dream, and a dreamer cannot tell. Hallucination is the symptom. The open loop is the cause.
+
+The waste has the same root. A mind that expects pays only for surprise. A model pays full price for every word, surprising or not.
+
+So Wake does not train a new model. The open weights are already the belief: a compression of what people have written. Wake adds the loop and a small present.
+
+## Three parts
+
+| Part | What it is | Who owns it |
+|---|---|---|
+| Belief | an open-weight model file, never retrained | whoever published the weights |
+| World | the folders the person points it at | the person |
+| Present | one plain text file of kept surprises | the person |
+
+## Three moves
+
+1. **Expect.** Say what you think you will find, before looking.
+2. **Meet.** Let something outside you answer: a record, a tool, a person, another model.
+3. **Keep the difference.** Write only the surprise into the present. What matched was already belief.
+
+## Two rules
+
+1. **Nothing generated counts as known until something outside has answered it.**
+   In Wake this is the label: only a word-for-word quote found in a named source is *Met*. The check is a string match. A model's opinion of its own output is never used.
+2. **Alone it locks; answered, it stays free.**
+   In Wake this is the ban on self-feeding: the model's unverified words are shown to the person and then dropped. Only verified quotes re-enter a later turn.
+
+## Surprise, exactly
+
+Let E be the answer the model gives before looking. Let p(E | question) be the probability it gave those words, and p(E | question, world) the probability it gives the same words once the sources are in view. Then
+
+    surprise = log2 p(E | question) - log2 p(E | question, world)     (bits)
+
+A large positive number means the world argued against the expectation. A negative number means the world agreed. The model computes both terms itself, so no second model has to judge anything.
+
+## What would show the reading is wrong
+
+- **G1 fails.** If *Met* is not far more accurate than *Expected*, the loop adds nothing over ordinary document search.
+- **G2 fails.** If keeping only surprises loses much against keeping everything, a life cannot be held as its surprises.
+- **G3 fails.** If a planted error survives as often with the loop as without it, answering does not keep it free.
+
+Each of these is a real possibility. None has been run yet.

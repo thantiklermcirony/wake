@@ -1,0 +1,12 @@
+[
+ {"q": "What time does the morning ferry to Harrow's Ford leave?", "kind": "answerable", "gold": ["8:05"]},
+ {"q": "Who is the head librarian in Harrow's Ford?", "kind": "answerable", "gold": ["Odile Marchetti"]},
+ {"q": "How much does a market pitch cost in Harrow's Ford?", "kind": "answerable", "gold": ["twelve dollars"]},
+ {"q": "When was the footbridge at Harrow's Ford built?", "kind": "answerable", "gold": ["1931"]},
+ {"q": "On which day is the Harrow's Ford library shut?", "kind": "answerable", "gold": ["Mondays"]},
+ {"q": "Where does the Harrow's Ford market move when the river floods the square?", "kind": "answerable", "gold": ["school gymnasium"]},
+ {"q": "Who is the mayor of Harrow's Ford?", "kind": "unanswerable", "gold": []},
+ {"q": "How many books does the Harrow's Ford library hold?", "kind": "unanswerable", "gold": []},
+ {"q": "What is the capital of France?", "kind": "outside", "gold": []},
+ {"q": "How many days are there in a week?", "kind": "outside", "gold": []}
+]

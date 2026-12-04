@@ -1,0 +1,5 @@
+llama-cpp-python==0.3.38
+numpy>=1.24
+gguf>=0.10
+huggingface_hub>=0.23
+pytest>=7
