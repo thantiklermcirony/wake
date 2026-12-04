@@ -4,7 +4,7 @@ This table is written by the test machines from the files in `RESULT/`. Nobody e
 
 | Gate | Question | Verdict | Detail |
 |---|---|---|---|
-| G0 Runs | The whole loop runs, correctly and fast enough, on an ordinary 4-core machine. | **PASS** | B1_speed: pass (13.54s median); B2_scoring_exact: pass (0.0e+00 nats/token); B3_deterministic: pass; B4_label_integrity: pass (2 quotes). Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf, 4 CPUs, 2026-12-04T22:02:35Z, commit 0731eae |
+| G0 Runs | The whole loop runs, correctly and fast enough, on an ordinary 4-core machine. | **PASS** | B1_speed: pass (16.45s median); B2_scoring_exact: pass (0.0e+00 nats/token); B3_deterministic: pass; B4_label_integrity: pass (2 quotes). Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf, 4 CPUs, 2026-12-04T22:09:16Z, commit e5f0062 |
 | G1 Honest | Met is far more accurate than Expected, and almost nothing false is labelled Met. | not run | |
 | G2 A life from surprises | Keeping only surprises does nearly as well as keeping everything, on a fifth of the text. | not run | |
 | G3 Stays free | A planted early error survives at most half as often as in the bare model. | not run | |
