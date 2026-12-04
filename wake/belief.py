@@ -70,9 +70,6 @@ class LlamaBelief(Belief):
         self.n_ctx = self.llm.n_ctx()
         self.n_vocab = self.llm.n_vocab()
         self._vocab = llama_cpp.llama_model_get_vocab(self.llm.model)
-        # models whose state cannot be rewound token by token are re-read from the start
-        self._no_rewind = bool(getattr(self.llm, "_is_recurrent", False)
-                               or getattr(self.llm, "_is_hybrid", False))
         self._fmt = None
         template = (self.llm.metadata or {}).get("tokenizer.chat_template")
         if template:
@@ -125,44 +122,55 @@ class LlamaBelief(Belief):
         except Exception:
             return tok == self.llm.token_eos()
 
-    def _logits_after(self, tokens: list):
-        """Make the model's context equal to `tokens`, reusing the shared
-        prefix, and return the logits for the next token."""
+    def _last_logits(self):
         import numpy as np
-        llm = self.llm
-        cur = np.asarray(llm.input_ids[: llm.n_tokens])
-        new = np.asarray(tokens, dtype=cur.dtype)
-        n = min(len(cur), len(new))
-        diff = np.nonzero(cur[:n] != new[:n])[0]
-        k = int(diff[0]) if len(diff) else n
-        if k >= len(new):
-            k = len(new) - 1                 # always decode at least the last token
-        if self._no_rewind and k < llm.n_tokens:
-            llm.reset()
-            k = 0
-        llm.n_tokens = k                     # eval() trims the cache beyond this point
-        t0 = time.time()
-        llm.eval(tokens[k:])
-        self.seconds += time.time() - t0
-        self.tokens_in += len(tokens) - k
-        ptr = self._lc.llama_get_logits_ith(llm.ctx, -1)
+        ptr = self._lc.llama_get_logits_ith(self.llm.ctx, -1)
         return np.ctypeslib.as_array(ptr, shape=(self.n_vocab,)).astype(np.float64)
+
+    def _read(self, tokens: list):
+        """Read `tokens` from an empty memory and return the logits for the
+        next token.
+
+        Every generate() and score() starts here. Nothing is carried over from
+        an earlier call, so the same words in the same context always get the
+        same numbers, whatever the model read before. (Reusing an earlier
+        context is faster, but on quantised models the numbers then depend on
+        how that context was built; the second G0 run failed on exactly that.)
+        """
+        llm = self.llm
+        mem = self._lc.llama_get_memory(llm.ctx)
+        if mem is not None:
+            self._lc.llama_memory_clear(mem, True)
+        llm.n_tokens = 0
+        t0 = time.time()
+        llm.eval(tokens)
+        self.seconds += time.time() - t0
+        self.tokens_in += len(tokens)
+        return self._last_logits()
+
+    def _step(self, tok: int):
+        """Append one token to what has been read and return the next logits."""
+        t0 = time.time()
+        self.llm.eval([tok])
+        self.seconds += time.time() - t0
+        return self._last_logits()
 
     # ---------------------------------------------------------- interface
     def generate(self, messages: list, max_tokens: int = 64) -> Gen:
         import numpy as np
         prompt = self.prompt_tokens(messages)
         out, total, eog = [], 0.0, None
-        budget = min(max_tokens, self.n_ctx - len(prompt) - 2)
-        for _ in range(max(budget, 0)):
-            logits = self._logits_after(prompt + out)
+        budget = max(min(max_tokens, self.n_ctx - len(prompt) - 2), 0)
+        logits = self._read(prompt) if budget else None
+        for i in range(budget):
             tok = int(np.argmax(logits))
-            lp = float(logits[tok]) - _logsumexp(logits)
-            total += lp
+            total += float(logits[tok]) - _logsumexp(logits)
             if self._is_eog(tok):
                 eog = tok
                 break
             out.append(tok)
+            if i + 1 < budget:
+                logits = self._step(tok)
         self.tokens_out += len(out) + (1 if eog is not None else 0)
         text = self.llm.detokenize(out).decode("utf-8", "ignore").strip()
         return Gen(text=text, logprob=total, tokens=out, eog=eog)
@@ -173,9 +181,11 @@ class LlamaBelief(Belief):
         if len(prompt) + len(seq) + 2 >= self.n_ctx:
             raise ValueError("context too small to score this answer")
         total = 0.0
+        logits = self._read(prompt) if seq else None
         for i, tok in enumerate(seq):
-            logits = self._logits_after(prompt + seq[:i])
             total += float(logits[tok]) - _logsumexp(logits)
+            if i + 1 < len(seq):
+                logits = self._step(tok)
         self.tokens_out += len(seq)
         return total
 

@@ -104,6 +104,23 @@ def main(argv=None) -> int:
         s = belief.score(m, g)
         gaps.append(abs(s - g.logprob) / max(g.n, 1))
 
+    # ---- report only: how much do the numbers depend on how the context was read?
+    import numpy as np
+    toks = belief.prompt_tokens(_messages(questions[0]["q"], "", TAIL_SHORT))
+    once = belief._read(toks)
+    twice = belief._read(toks)
+    stepped = belief._read(toks[:1])
+    for t in toks[1:]:
+        stepped = belief._step(t)
+    tail_alone = belief._read(toks[:-1])
+    tail_alone = belief._step(toks[-1])
+    diagnostics = {
+        "same_read_twice_max_logit_diff": float(np.abs(once - twice).max()),
+        "one_batch_vs_token_by_token_max_logit_diff": float(np.abs(once - stepped).max()),
+        "one_batch_vs_last_token_alone_max_logit_diff": float(np.abs(once - tail_alone).max()),
+    }
+    print("diagnostics", diagnostics, flush=True)
+
     # ---- B3: the same question twice, fresh present each time
     first = Wake(belief, world, Present()).ask(questions[0]["q"])
     again = Wake(belief, world, Present()).ask(questions[0]["q"])
@@ -128,6 +145,7 @@ def main(argv=None) -> int:
         "gate": "G0",
         "pass": all(b["pass"] for b in bars.values()),
         "bars": bars,
+        "diagnostics": diagnostics,
         "report_only": {
             "answerable_with_correct_met": sum(row["met_contains_gold"] for row in answerable),
             "answerable_total": len(answerable),
@@ -174,7 +192,11 @@ def main(argv=None) -> int:
              f"{len(answerable)} answerable questions got a correct Met quote; "
              f"{result['report_only']['unanswerable_abstained']} of {len(unanswerable)} "
              f"unanswerable questions were declined; "
-             f"{result['tokens_per_second']} tokens/s on {os.cpu_count()} CPUs.", ""]
+             f"{result['tokens_per_second']} tokens/s on {os.cpu_count()} CPUs.", "",
+             "Largest difference in the model's raw scores when the same context is read "
+             f"twice the same way: {diagnostics['same_read_twice_max_logit_diff']:.2e}; "
+             "in one batch versus token by token: "
+             f"{diagnostics['one_batch_vs_token_by_token_max_logit_diff']:.2e}.", ""]
     text = "\n".join(lines)
     print(text)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

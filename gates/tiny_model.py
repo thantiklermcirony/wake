@@ -20,7 +20,11 @@ EOT_ID = 4
 
 
 def build(path: str, seed: int = 0, n_embd: int = 32, n_head: int = 4,
-          n_layer: int = 2, n_ff: int = 64, n_ctx: int = 4096) -> str:
+          n_layer: int = 2, n_ff: int = 64, n_ctx: int = 4096,
+          quant: str | None = None) -> str:
+    """quant: None for 32-bit floats, or a GGUF quantisation name such as "Q4_0".
+    Real model files are quantised, and quantised arithmetic is where results
+    start to depend on how the context was built, so tests need both kinds."""
     import numpy as np
     import gguf
 
@@ -69,20 +73,27 @@ def build(path: str, seed: int = 0, n_embd: int = 32, n_head: int = 4,
     w.add_add_bos_token(False)
     w.add_chat_template(CHATML)
 
-    w.add_tensor("token_embd.weight", rnd(n_vocab, n_embd, scale=0.5))
+    def matrix(name, arr):
+        if quant:
+            qtype = getattr(gguf.GGMLQuantizationType, quant)
+            w.add_tensor(name, gguf.quants.quantize(arr, qtype), raw_dtype=qtype)
+        else:
+            w.add_tensor(name, arr)
+
+    matrix("token_embd.weight", rnd(n_vocab, n_embd, scale=0.5))
     for i in range(n_layer):
         p = f"blk.{i}."
         w.add_tensor(p + "attn_norm.weight", np.ones(n_embd, dtype=np.float32))
-        w.add_tensor(p + "attn_q.weight", rnd(n_embd, n_embd))
-        w.add_tensor(p + "attn_k.weight", rnd(n_embd, n_embd))
-        w.add_tensor(p + "attn_v.weight", rnd(n_embd, n_embd))
-        w.add_tensor(p + "attn_output.weight", rnd(n_embd, n_embd))
+        matrix(p + "attn_q.weight", rnd(n_embd, n_embd))
+        matrix(p + "attn_k.weight", rnd(n_embd, n_embd))
+        matrix(p + "attn_v.weight", rnd(n_embd, n_embd))
+        matrix(p + "attn_output.weight", rnd(n_embd, n_embd))
         w.add_tensor(p + "ffn_norm.weight", np.ones(n_embd, dtype=np.float32))
-        w.add_tensor(p + "ffn_gate.weight", rnd(n_ff, n_embd))
-        w.add_tensor(p + "ffn_down.weight", rnd(n_embd, n_ff))
-        w.add_tensor(p + "ffn_up.weight", rnd(n_ff, n_embd))
+        matrix(p + "ffn_gate.weight", rnd(n_ff, n_embd))
+        matrix(p + "ffn_down.weight", rnd(n_embd, n_ff))
+        matrix(p + "ffn_up.weight", rnd(n_ff, n_embd))
     w.add_tensor("output_norm.weight", np.ones(n_embd, dtype=np.float32))
-    w.add_tensor("output.weight", rnd(n_vocab, n_embd, scale=0.5))
+    matrix("output.weight", rnd(n_vocab, n_embd, scale=0.5))
 
     w.write_header_to_file()
     w.write_kv_data_to_file()

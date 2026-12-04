@@ -22,10 +22,11 @@ WITH = [ALONE[0],
                                     "Question: When does the ferry leave?\nAnswer in one short sentence."}]
 
 
-@pytest.fixture(scope="module")
-def belief(tmp_path_factory):
+@pytest.fixture(scope="module", params=[None, "Q4_0"], ids=["float32", "quantised"])
+def belief(request, tmp_path_factory):
     path = tmp_path_factory.mktemp("model") / "tiny.gguf"
-    build(str(path))
+    dims = {} if request.param is None else {"n_embd": 64, "n_ff": 128}
+    build(str(path), quant=request.param, **dims)
     return LlamaBelief(str(path), n_ctx=1024)
 
 
@@ -35,16 +36,17 @@ def test_template_comes_from_the_model_file(belief):
     assert belief.prompt_tokens(ALONE)[0] == 3          # the special token, not its letters
 
 
-def test_generation_is_deterministic(belief):
+def test_the_same_question_gives_the_same_words_whatever_came_before(belief):
     a = belief.generate(ALONE, max_tokens=16)
-    belief.generate(WITH, max_tokens=5)                 # disturb the context in between
+    belief.generate(WITH, max_tokens=5)                 # read something else in between
     b = belief.generate(ALONE, max_tokens=16)
-    assert a.tokens == b.tokens and abs(a.logprob - b.logprob) < 1e-4
+    assert a.tokens == b.tokens and a.logprob == b.logprob      # exactly, not approximately
 
 
-def test_forced_scoring_reproduces_generation(belief):
+def test_forced_scoring_reproduces_generation_exactly(belief):
     g = belief.generate(ALONE, max_tokens=16)
-    assert abs(belief.score(ALONE, g) - g.logprob) < 1e-4 * max(g.n, 1)
+    belief.generate(WITH, max_tokens=5)
+    assert belief.score(ALONE, g) == g.logprob
 
 
 def test_the_same_words_score_differently_once_the_world_is_in_view(belief):
@@ -53,14 +55,13 @@ def test_the_same_words_score_differently_once_the_world_is_in_view(belief):
     assert abs(belief.score(WITH, g) - g.logprob) > 1e-6
 
 
-def test_rewinding_gives_the_same_logits_as_a_fresh_read(belief):
+def test_every_read_starts_from_an_empty_memory(belief):
     import numpy as np
     toks = belief.prompt_tokens(ALONE)
-    belief._logits_after(belief.prompt_tokens(WITH))    # leave a different context behind
-    reused = belief._logits_after(toks)
-    belief.llm.reset()
-    fresh = belief._logits_after(toks)
-    assert float(np.abs(reused - fresh).max()) < 1e-3
+    first = belief._read(toks)
+    belief._read(belief.prompt_tokens(WITH))            # leave a different context behind
+    again = belief._read(toks)
+    assert float(np.abs(first - again).max()) == 0.0
 
 
 def test_end_of_turn_is_recognised(belief):

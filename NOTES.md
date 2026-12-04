@@ -25,3 +25,26 @@ Changed because of this (post hoc, before G1 is frozen):
 - **G0 history.** Each run adds a line to `RESULT/G0_history.jsonl`.
 
 Not changed: the G0 bars, the questions, the world, the model.
+
+## 2026-12-04 — second G0 run FAILED (commit 7788c66)
+
+After the two changes above, G0 failed on the same machine type and model:
+
+- B1 9.2 s median: pass
+- **B2 scoring gap 0.0176 nats per token (bar 0.01): FAIL**
+- **B3 the same question twice gave different words: FAIL**
+- B4 label integrity held (4 Met sentences): pass
+
+Reported, not judged: 4 of 6 answerable questions got a correct Met sentence, 2 answerable questions were wrongly declined, 2 of 2 unanswerable questions were declined. The before-looking answers were now real guesses ("departs at 8:00 AM", "holds 10,000 books", "Paris"), and surprise was 16 to 54 bits on the answerable questions against 0.9 to 7.1 bits on the others.
+
+What failed is the machinery, not the idea, and it had to be fixed before anything else (the rule in PREREG/G0.md):
+
+- The wrapper reused whatever context the model had read last and decoded only the part that differed. On the real, quantised model the resulting numbers depended on how the context had been built up. The first run did not show it because every before-looking answer was four tokens long.
+- The tiny random test model did not show it either, in 32-bit floats or in 4-bit and 8-bit quantisation. The test suite therefore had a hole: it could not catch this class of fault.
+
+Changed:
+
+- Every `generate` and `score` now starts from an empty memory and reads its whole prompt from the first token. Nothing carries over between calls. This costs one extra reading of the sources per question.
+- G0 now also reports, without judging, how far the model's raw scores move when the same context is read twice the same way, and when it is read in one batch versus token by token. That tests the explanation above instead of assuming it.
+
+Not changed: the G0 bars. If B2 or B3 fails again, the explanation is wrong.
