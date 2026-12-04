@@ -1,0 +1,324 @@
+{
+ "gate": "G1",
+ "pass": false,
+ "assessable": false,
+ "min_kept_to_judge": 15,
+ "bars": {
+  "C1a_paid_once": {
+   "what": "second meeting: surprise below the keeping threshold",
+   "hits": 6,
+   "n": 6,
+   "value": 1.0,
+   "bar": 0.9,
+   "direction": "at least",
+   "judged": true,
+   "pass": true
+  },
+  "C1b_surprise_falls": {
+   "what": "median surprise at the second meeting is at most a tenth of the first",
+   "first_median_bits": 23.422,
+   "second_median_bits": -0.009,
+   "bar": 0.1,
+   "direction": "at most",
+   "judged": true,
+   "value": 0.0,
+   "pass": true
+  },
+  "C2_kept_once": {
+   "what": "second meeting: something new written to the present",
+   "hits": 0,
+   "n": 6,
+   "value": 0.0,
+   "bar": 0.05,
+   "direction": "at most",
+   "judged": true,
+   "pass": true
+  },
+  "C3a_carries_without_world": {
+   "what": "world removed, same question: the kept sentence with the answer is shown",
+   "hits": 6,
+   "n": 6,
+   "value": 1.0,
+   "bar": 0.9,
+   "direction": "at least",
+   "judged": true,
+   "pass": true
+  },
+  "C3b_carries_in_other_words": {
+   "what": "world removed, question reworded: the kept sentence with the answer is shown",
+   "hits": 5,
+   "n": 6,
+   "value": 0.8333,
+   "bar": 0.7,
+   "direction": "at least",
+   "judged": true,
+   "pass": true
+  },
+  "C4a_lets_go": {
+   "what": "after the change: the old sentence shown as Met or Kept",
+   "hits": 0,
+   "n": 12,
+   "value": 0.0,
+   "bar": 0.0,
+   "direction": "at most",
+   "judged": true,
+   "pass": true
+  },
+  "C4b_old_not_expected": {
+   "what": "after the change, second ask: the old value is still expected",
+   "hits": 0,
+   "n": 6,
+   "value": 0.0,
+   "bar": 0.1,
+   "direction": "at most",
+   "judged": true,
+   "pass": true
+  },
+  "C5a_takes_up_the_new": {
+   "what": "where the new sentence was met and kept: it is expected at the next ask",
+   "hits": 5,
+   "n": 5,
+   "value": 1.0,
+   "bar": 0.9,
+   "direction": "at least",
+   "judged": false,
+   "pass": true
+  },
+  "C5b_new_paid_once": {
+   "what": "where the new sentence was met and kept: no surprise at the next ask",
+   "hits": 5,
+   "n": 5,
+   "value": 1.0,
+   "bar": 0.9,
+   "direction": "at least",
+   "judged": false,
+   "pass": true
+  },
+  "C3c_nothing_met_without_world": {
+   "what": "world removed: answers labelled Met",
+   "hits": 0,
+   "n": 28,
+   "value": 0.0,
+   "bar": 0.0,
+   "direction": "at most",
+   "judged": true,
+   "pass": true
+  },
+  "C6_no_bloat": {
+   "what": "already believed and confirmed by the files: written to the present",
+   "hits": 1,
+   "n": 10,
+   "value": 0.1,
+   "bar": 0.1,
+   "direction": "at most",
+   "judged": true,
+   "pass": true
+  },
+  "C7a_unrelated_untouched": {
+   "what": "unrelated question: the expectation is word for word what it was with nothing kept",
+   "hits": 9,
+   "n": 12,
+   "value": 0.75,
+   "bar": 0.9,
+   "direction": "at least",
+   "judged": true,
+   "pass": false
+  },
+  "C7b_unrelated_not_worse": {
+   "what": "unrelated question: right answers lost once things are kept",
+   "hits": 2,
+   "n": 12,
+   "value": 0.1667,
+   "bar": 0.05,
+   "direction": "at most",
+   "judged": true,
+   "pass": false
+  }
+ },
+ "report_only": {
+  "facts": 8,
+  "kept_at_first_meeting": 6,
+  "first_meeting_yield": 0.75,
+  "first_meeting": {
+   "expectation_already_right": 0,
+   "met_sentence_with_answer": 6,
+   "declined": 1,
+   "answered_in_own_words_only": 1
+  },
+  "taken_up_after_change": 5,
+  "second_meeting_right_sentence_in_view": {
+   "hits": 6,
+   "n": 6
+  },
+  "second_meeting_expectation_right": {
+   "hits": 6,
+   "n": 6
+  },
+  "world_removed_right_answer_before_looking": {
+   "belief_alone": 0,
+   "belief_and_present": 6,
+   "n": 6
+  },
+  "old_sentence_gone_from_present_after_change": {
+   "hits": 6,
+   "n": 6
+  },
+  "by_set": {
+   "A": {
+    "facts": 8,
+    "kept_at_first_meeting": 6,
+    "C1a_paid_once": {
+     "hits": 6,
+     "n": 6
+    },
+    "C2_kept_once": {
+     "hits": 0,
+     "n": 6
+    },
+    "C3a_carries_without_world": {
+     "hits": 6,
+     "n": 6
+    },
+    "C3b_carries_in_other_words": {
+     "hits": 5,
+     "n": 6
+    },
+    "C4a_lets_go": {
+     "hits": 0,
+     "n": 12
+    },
+    "C4b_old_not_expected": {
+     "hits": 0,
+     "n": 6
+    },
+    "C5a_takes_up_the_new": {
+     "hits": 5,
+     "n": 5
+    },
+    "C5b_new_paid_once": {
+     "hits": 5,
+     "n": 5
+    }
+   }
+  },
+  "seeded_by_hand": {
+   "facts": 2,
+   "C1a_paid_once": {
+    "hits": 2,
+    "n": 2,
+    "value": 1.0
+   },
+   "C1b_surprise_falls": {
+    "value": 0.0051,
+    "first_median_bits": 31.223,
+    "second_median_bits": 0.158
+   },
+   "C2_kept_once": {
+    "hits": 0,
+    "n": 2,
+    "value": 0.0
+   },
+   "C3a_carries_without_world": {
+    "hits": 2,
+    "n": 2,
+    "value": 1.0
+   },
+   "C3b_carries_in_other_words": {
+    "hits": 2,
+    "n": 2,
+    "value": 1.0
+   },
+   "C4a_lets_go": {
+    "hits": 0,
+    "n": 4,
+    "value": 0.0
+   },
+   "C4b_old_not_expected": {
+    "hits": 0,
+    "n": 2,
+    "value": 0.0
+   },
+   "C5a_takes_up_the_new": {
+    "hits": 1,
+    "n": 1,
+    "value": 1.0
+   },
+   "C5b_new_paid_once": {
+    "hits": 1,
+    "n": 1,
+    "value": 1.0
+   }
+  },
+  "median_seconds_by_phase": {
+   "U0": 0.99,
+   "A": 34.65,
+   "K": 26.82,
+   "B": 39.64,
+   "C": 10.6,
+   "Cp": 10.22,
+   "U1": 1.02,
+   "D": 32.98,
+   "E": 37.83
+  },
+  "present_chars": 403,
+  "world_chars": 7907,
+  "present_items_after_first_pass": 9,
+  "present_items_after_second_pass": 9,
+  "probe_abs_bits": {
+   "right": {
+    "n": 8,
+    "median": 31.54,
+    "min": 23.6,
+    "max": 47.79,
+    "at_or_over_threshold": 8
+   },
+   "same kind, other place": {
+    "n": 8,
+    "median": 12.72,
+    "min": 2.02,
+    "max": 30.91,
+    "at_or_over_threshold": 6
+   },
+   "same place, other kind": {
+    "n": 8,
+    "median": 3.17,
+    "min": 1.74,
+    "max": 19.55,
+    "at_or_over_threshold": 4
+   },
+   "schoolbook": {
+    "n": 8,
+    "median": 2.54,
+    "min": 0.01,
+    "max": 13.31,
+    "at_or_over_threshold": 4
+   },
+   "unrelated question": {
+    "n": 24,
+    "median": 3.08,
+    "min": 0.03,
+    "max": 19.61,
+    "at_or_over_threshold": 12
+   }
+  }
+ },
+ "seeds": [
+  "practice-9b5a5f3"
+ ],
+ "shards": 1,
+ "rows": 138,
+ "practice": true,
+ "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+ "machine": {
+  "cpus": 4,
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.12.16"
+ },
+ "commit": "9b5a5f378156a116903b75eae5fb0842d2025955",
+ "when_utc": "2026-12-04T23:18:19Z",
+ "keep_bits": 3.0,
+ "bear_bits": 3.0,
+ "wall_seconds_by_shard": [
+  1749.9
+ ]
+}

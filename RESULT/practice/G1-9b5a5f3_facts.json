@@ -1,0 +1,98 @@
+[
+ {
+  "id": "rushby/founded",
+  "set": "A",
+  "attr": "founded",
+  "question": "In what year was the Rushby boathouse founded?",
+  "paraphrase": "When was the Rushby boathouse first set up?",
+  "sentence": "The Rushby boathouse was founded in 1862.",
+  "new_sentence": "The Rushby boathouse was founded in 1980.",
+  "natural": true,
+  "shard": 0,
+  "seed": "practice-9b5a5f3"
+ },
+ {
+  "id": "mabry/manager",
+  "set": "A",
+  "attr": "manager",
+  "question": "Who manages the Mabry theatre?",
+  "paraphrase": "What is the name of the person in charge of the Mabry theatre?",
+  "sentence": "The Mabry theatre is managed by Greta Rasmussen.",
+  "new_sentence": "The Mabry theatre is managed by Edmund Haverford.",
+  "natural": false,
+  "shard": 0,
+  "seed": "practice-9b5a5f3"
+ },
+ {
+  "id": "aldous/staff",
+  "set": "A",
+  "attr": "staff",
+  "question": "How many people work at the Aldous library?",
+  "paraphrase": "What is the size of the staff at the Aldous library?",
+  "sentence": "The Aldous library has a staff of 50 people.",
+  "new_sentence": "The Aldous library has a staff of 86 people.",
+  "natural": true,
+  "shard": 0,
+  "seed": "practice-9b5a5f3"
+ },
+ {
+  "id": "faldry/address",
+  "set": "A",
+  "attr": "address",
+  "question": "What is the address of the Faldry boathouse?",
+  "paraphrase": "On which lane would you find the Faldry boathouse?",
+  "sentence": "The Faldry boathouse stands at 136 Mercer Lane.",
+  "new_sentence": "The Faldry boathouse stands at 134 Osier Lane.",
+  "natural": true,
+  "shard": 0,
+  "seed": "practice-9b5a5f3"
+ },
+ {
+  "id": "ellwick/opens",
+  "set": "A",
+  "attr": "opens",
+  "question": "What time does the Ellwick boathouse open on weekdays?",
+  "paraphrase": "On a weekday, from what hour can you get into the Ellwick boathouse?",
+  "sentence": "The Ellwick boathouse opens at 6:55 on weekdays.",
+  "new_sentence": "The Ellwick boathouse opens at 7:35 on weekdays.",
+  "natural": true,
+  "shard": 0,
+  "seed": "practice-9b5a5f3"
+ },
+ {
+  "id": "corvin/opens",
+  "set": "A",
+  "attr": "opens",
+  "question": "What time does the Corvin boathouse open on weekdays?",
+  "paraphrase": "On a weekday, from what hour can you get into the Corvin boathouse?",
+  "sentence": "The Corvin boathouse opens at 10:50 on weekdays.",
+  "new_sentence": "The Corvin boathouse opens at 6:10 on weekdays.",
+  "natural": true,
+  "shard": 0,
+  "seed": "practice-9b5a5f3"
+ },
+ {
+  "id": "lindow/staff",
+  "set": "A",
+  "attr": "staff",
+  "question": "How many people work at the Lindow swimming pool?",
+  "paraphrase": "What is the size of the staff at the Lindow swimming pool?",
+  "sentence": "The Lindow swimming pool has a staff of 53 people.",
+  "new_sentence": "The Lindow swimming pool has a staff of 57 people.",
+  "natural": false,
+  "shard": 0,
+  "seed": "practice-9b5a5f3"
+ },
+ {
+  "id": "iveson/founded",
+  "set": "A",
+  "attr": "founded",
+  "question": "In what year was the Iveson concert hall founded?",
+  "paraphrase": "When was the Iveson concert hall first set up?",
+  "sentence": "The Iveson concert hall was founded in 1884.",
+  "new_sentence": "The Iveson concert hall was founded in 1988.",
+  "natural": true,
+  "shard": 0,
+  "seed": "practice-9b5a5f3"
+ }
+]
