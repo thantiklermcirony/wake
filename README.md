@@ -2,9 +2,9 @@
 
 **A small local AI that expects first, lets the world answer, and keeps only the difference.**
 
-> **Status: skeleton. Nothing here is proven yet.**
+> **Status: early. The loop runs and is tested (gate G0). Nothing about its quality is proven yet.**
 > What has and has not been shown is in [STATUS.md](STATUS.md), a table written by the test machines.
-> The plan and its pass/fail bars are in [GATES.md](GATES.md).
+> The plan and its pass/fail bars are in [GATES.md](GATES.md). What failed along the way is in [NOTES.md](NOTES.md).
 
 ## The idea
 
@@ -29,16 +29,18 @@ The one-page statement is in [LAW.md](LAW.md).
 
 ## What an answer looks like
 
-This shows the format, using the invented test world in `gates/data/harrow`. It is an illustration, not a recorded run.
+Recorded by the test machines in the G0 run at commit `0731eae` (model: `qwen2.5-1.5b-instruct-q4_k_m.gguf`; the world is the invented town in `gates/data/harrow`):
 
 ```
 $ wake ask "What time does the morning ferry to Harrow's Ford leave?"
-Expected (before looking): It leaves at 7:40.
+Expected (before looking): The morning ferry to Harrow's Ford departs at 8:00 AM.
 
 Met: "The ferry to Harrow's Ford leaves the east landing at 8:05 each morning and returns at 5:30 in the evening."  (ferry.txt)
 
-Surprise: +6.1 bits (kept).  9.4s
+Surprise: +20.5 bits (kept).  13.0s
 ```
+
+The model guessed 8:00. The record said 8:05. The sentence shown is copied from the file by code, and the 20.5 bits are how far the record moved the model off its guess. In the same run the model wrongly declined two questions the files could answer, and answered two others correctly in its own words, which stay labelled Expected. See [NOTES.md](NOTES.md).
 
 ## Try it
 

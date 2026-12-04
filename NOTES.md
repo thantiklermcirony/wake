@@ -48,3 +48,27 @@ Changed:
 - G0 now also reports, without judging, how far the model's raw scores move when the same context is read twice the same way, and when it is read in one batch versus token by token. That tests the explanation above instead of assuming it.
 
 Not changed: the G0 bars. If B2 or B3 fails again, the explanation is wrong.
+
+## 2026-12-04 — third G0 run passed (commit 0731eae)
+
+With every read starting from an empty memory:
+
+- B1 13.5 s median per question (the sources are now read twice): pass
+- B2 scoring gap exactly 0: pass
+- B3 deterministic: pass
+- B4 label integrity held (2 Met sentences): pass
+
+The explanation was tested and held, and the size of the effect was larger than expected. On this model and machine:
+
+- reading the same context twice the same way moved the raw scores by exactly 0;
+- reading it in one batch versus token by token moved the worst-affected score by 0.92;
+- reading all but the last token in one batch and the last token alone moved it by 0.81.
+
+So the runtime's numbers depend on how a context is fed in, far beyond rounding noise, and are exactly repeatable when it is fed the same way. Two consequences:
+
+- Any later speed-up that reuses a context (gate G4) has to reproduce the same batching, or surprise stops being a well-defined number.
+- The tiny random test model shows almost none of this (1e-6). It tests the plumbing, not the numerics of a real quantised model. Only the real-model gate catches it.
+
+Answer quality on the ten questions, reported and not judged, was 1 of 6, then 4 of 6, then 2 of 6 answerable questions with a correct Met sentence across the three runs. Between the second and third runs no prompt changed, only how the context was read. A 1.5-billion-parameter model's answers are that fragile. In all three runs every sentence labelled Met was a real source sentence containing the answer (7 of 7), and surprise was higher on the answerable questions than on the others. Seven sentences and ten questions are not evidence.
+
+In the third run two answers were correct but in the model's own words ("was built in 1931", "costs twelve dollars"), so they stayed Expected. A possible addition, not done: beside an Expected sentence, show the nearest sentence in the cited source, chosen by code. It would need its own label and its own gate.

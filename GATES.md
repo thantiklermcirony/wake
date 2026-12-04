@@ -25,6 +25,8 @@ Does the whole loop run, correctly and fast enough, on an ordinary 4-core machin
 
 If B1 fails, try a smaller model before anything else. If B2, B3 or B4 fails, the machinery is wrong and nothing else may be run until it is fixed.
 
+History: passed, then failed B2 and B3 after two changes, then passed once every read started from an empty memory. See [NOTES.md](NOTES.md).
+
 ## G1 Honest — proposed, not yet frozen
 
 Does the label mean anything?
