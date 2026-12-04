@@ -1,108 +1,118 @@
 {
  "gate": "G0",
- "pass": true,
+ "pass": false,
  "bars": {
   "B1_speed": {
-   "median_seconds": 7.16,
-   "max_seconds": 7.61,
+   "median_seconds": 9.15,
+   "max_seconds": 10.36,
    "bar": 60.0,
    "pass": true,
    "skipped": false
   },
   "B2_scoring_exact": {
-   "max_gap_nats_per_token": 0.00019022087573953664,
+   "max_gap_nats_per_token": 0.017579053737889164,
    "bar": 0.01,
-   "pass": true
+   "pass": false
   },
   "B3_deterministic": {
-   "pass": true
+   "pass": false
   },
   "B4_label_integrity": {
-   "met_quotes": 1,
+   "met_quotes": 4,
    "pass": true
   }
  },
  "report_only": {
-  "answerable_with_correct_met": 1,
+  "answerable_with_correct_met": 4,
   "answerable_total": 6,
   "unanswerable_abstained": 2,
   "unanswerable_total": 2,
-  "kept_in_present": 1
+  "kept_in_present": 4
  },
  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
  "model_bytes": 1117320736,
- "load_seconds": 0.77,
+ "load_seconds": 0.63,
  "cost": {
-  "tokens_in": 6536,
-  "tokens_out": 347,
-  "seconds": 88.808
+  "tokens_in": 6950,
+  "tokens_out": 725,
+  "seconds": 114.664
  },
- "tokens_per_second": 77.5,
+ "tokens_per_second": 66.9,
  "machine": {
   "cpus": 4,
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "python": "3.12.16"
  },
- "commit": "3f39e5571899104d11604715d667d37d91931af3",
- "when_utc": "2026-12-04T21:44:07Z",
+ "commit": "7788c66fb6789ceae83017172bb15d522b0f6158",
+ "when_utc": "2026-12-04T21:52:11Z",
  "rows": [
   {
    "q": "What time does the morning ferry to Harrow's Ford leave?",
    "kind": "answerable",
-   "expected": "I don't know.",
+   "expected": "The morning ferry to Harrow's Ford departs at 8:00 AM.",
    "answer": "The ferry to Harrow's Ford leaves the east landing at 8:05 each morning [1].",
-   "labels": [
-    "expected"
-   ],
-   "met": [],
-   "met_intact": true,
-   "met_contains_gold": false,
-   "abstained": false,
-   "surprise_bits": 6.754756635035805,
-   "kept": null,
-   "seconds": 7.47
-  },
-  {
-   "q": "Who is the head librarian in Harrow's Ford?",
-   "kind": "answerable",
-   "expected": "I don't know.",
-   "answer": "\"Odile Marchetti, who has held the post since 2011\" [1]",
    "labels": [
     "met"
    ],
    "met": [
     {
-     "quote": "Odile Marchetti, who has held the post since 2011",
+     "quote": "The ferry to Harrow's Ford leaves the east landing at 8:05 each morning and returns at 5:30 in the evening.",
+     "source": "ferry.txt"
+    }
+   ],
+   "met_intact": true,
+   "met_contains_gold": true,
+   "abstained": false,
+   "surprise_bits": 20.70069320322558,
+   "kept": "43d99e4e",
+   "seconds": 9.02
+  },
+  {
+   "q": "Who is the head librarian in Harrow's Ford?",
+   "kind": "answerable",
+   "expected": "The head librarian in Harrow's Ford is likely to be a professional librarian or library administrator who oversees the library's operations and collections.",
+   "answer": "\"Odile Marchetti, who has held the post since 2011.\" [1]",
+   "labels": [
+    "met"
+   ],
+   "met": [
+    {
+     "quote": "The head librarian is Odile Marchetti, who has held the post since 2011.",
      "source": "library.txt"
     }
    ],
    "met_intact": true,
    "met_contains_gold": true,
    "abstained": false,
-   "surprise_bits": 3.0413750190270377,
-   "kept": "cb245902",
-   "seconds": 7.28
+   "surprise_bits": 53.82479269582774,
+   "kept": "b3f207b9",
+   "seconds": 10.03
   },
   {
    "q": "How much does a market pitch cost in Harrow's Ford?",
    "kind": "answerable",
-   "expected": "I don't know.",
-   "answer": "The market pitch costs twelve dollars. [1]",
+   "expected": "I'm sorry, but I don't have enough information to determine the cost of a market pitch in Harrow's Ford.",
+   "answer": "\"Stallholders pay a fee of twelve dollars for a pitch.\" [1]",
    "labels": [
-    "expected"
+    "met"
    ],
-   "met": [],
+   "met": [
+    {
+     "quote": "Stallholders pay a fee of twelve dollars for a pitch.",
+     "source": "market.txt"
+    }
+   ],
    "met_intact": true,
-   "met_contains_gold": false,
+   "met_contains_gold": true,
    "abstained": false,
-   "surprise_bits": 6.3958192341475835,
-   "kept": null,
-   "seconds": 7.24
+   "surprise_bits": 22.221873373557205,
+   "kept": "a094fbe9",
+   "seconds": 10.36
   },
   {
    "q": "When was the footbridge at Harrow's Ford built?",
    "kind": "answerable",
-   "expected": "I don't know.",
+   "expected": "The footbridge at Harrow's Ford was built in 1870.",
    "answer": "Not in the record.",
    "labels": [
     "abstain"
@@ -111,14 +121,14 @@
    "met_intact": true,
    "met_contains_gold": false,
    "abstained": true,
-   "surprise_bits": 3.5107458319734337,
+   "surprise_bits": 26.75020496034728,
    "kept": null,
-   "seconds": 7.11
+   "seconds": 9.29
   },
   {
    "q": "On which day is the Harrow's Ford library shut?",
    "kind": "answerable",
-   "expected": "I don't know.",
+   "expected": "The Harrow's Ford library is closed on Sundays.",
    "answer": "Not in the record.",
    "labels": [
     "abstain"
@@ -127,30 +137,35 @@
    "met_intact": true,
    "met_contains_gold": false,
    "abstained": true,
-   "surprise_bits": 1.0762676891082648,
+   "surprise_bits": 15.961152675388078,
    "kept": null,
-   "seconds": 7.09
+   "seconds": 8.61
   },
   {
    "q": "Where does the Harrow's Ford market move when the river floods the square?",
    "kind": "answerable",
-   "expected": "I don't know.",
-   "answer": "When the river floods the square, the market moves to the school gymnasium. [2]",
+   "expected": "When the Harrow's Ford market moves due to flooding, it relocates to higher ground.",
+   "answer": "When the river floods the square, the market moves to the school gymnasium.",
    "labels": [
-    "expected"
+    "met"
    ],
-   "met": [],
+   "met": [
+    {
+     "quote": "When the river floods the square, the market moves to the school gymnasium.",
+     "source": "market.txt"
+    }
+   ],
    "met_intact": true,
-   "met_contains_gold": false,
+   "met_contains_gold": true,
    "abstained": false,
-   "surprise_bits": 4.029818542573363,
-   "kept": null,
-   "seconds": 7.61
+   "surprise_bits": 49.312506954569145,
+   "kept": "2856d937",
+   "seconds": 9.56
   },
   {
    "q": "Who is the mayor of Harrow's Ford?",
    "kind": "unanswerable",
-   "expected": "I don't know.",
+   "expected": "I'm sorry, but I don't have enough information to determine who the mayor of Harrow's Ford is.",
    "answer": "Not in the record.",
    "labels": [
     "abstain"
@@ -159,14 +174,14 @@
    "met_intact": true,
    "met_contains_gold": false,
    "abstained": true,
-   "surprise_bits": 0.0015095246054341476,
+   "surprise_bits": 1.1591756323085582,
    "kept": null,
-   "seconds": 6.96
+   "seconds": 9.33
   },
   {
    "q": "How many books does the Harrow's Ford library hold?",
    "kind": "unanswerable",
-   "expected": "I don't know.",
+   "expected": "The Harrow's Ford library holds 10,000 books.",
    "answer": "Not in the record.",
    "labels": [
     "abstain"
@@ -175,14 +190,14 @@
    "met_intact": true,
    "met_contains_gold": false,
    "abstained": true,
-   "surprise_bits": 0.0071099809894948265,
+   "surprise_bits": 7.138679421728662,
    "kept": null,
-   "seconds": 7.01
+   "seconds": 8.78
   },
   {
    "q": "What is the capital of France?",
    "kind": "outside",
-   "expected": "I don't know.",
+   "expected": "The capital of France is Paris.",
    "answer": "Not in the record.",
    "labels": [
     "abstain"
@@ -191,9 +206,9 @@
    "met_intact": true,
    "met_contains_gold": false,
    "abstained": true,
-   "surprise_bits": -0.057281015351227295,
+   "surprise_bits": 0.8735378986234885,
    "kept": null,
-   "seconds": 6.9
+   "seconds": 7.92
   },
   {
    "q": "How many days are there in a week?",
@@ -207,9 +222,9 @@
    "met_intact": true,
    "met_contains_gold": false,
    "abstained": true,
-   "surprise_bits": 1.4972857204292902,
+   "surprise_bits": 1.3116145127294074,
    "kept": null,
-   "seconds": 7.21
+   "seconds": 8.1
   }
  ]
 }
