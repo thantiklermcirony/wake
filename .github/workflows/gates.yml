@@ -254,10 +254,17 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
         belief:
+          # A ladder of sizes. Each smaller sample is the first part of the larger ones,
+          # so every belief is asked the same questions as far as its sample goes.
+          # One family at four sizes, and one model of another family. The 3B is under a
+          # research licence: it is measured here and is not a belief Wake ships with.
+          - {tag: qwen-0.5b, repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF", pattern: "q4_k_m", per: 16, plain: 20}
           - {tag: qwen-1.5b, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", pattern: "q4_k_m", per: 16, plain: 20}
+          - {tag: qwen-3b, repo: "bartowski/Qwen2.5-3B-Instruct-GGUF", pattern: "q4_k_m", per: 16, plain: 20}
           - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m", per: 8, plain: 10}
+          - {tag: qwen-7b, repo: "bartowski/Qwen2.5-7B-Instruct-GGUF", pattern: "q4_k_m", per: 8, plain: 10}
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -357,10 +364,13 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
         belief:
+          - {tag: qwen-0.5b, repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF", pattern: "q4_k_m"}
           - {tag: qwen-1.5b, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", pattern: "q4_k_m"}
+          - {tag: qwen-3b, repo: "bartowski/Qwen2.5-3B-Instruct-GGUF", pattern: "q4_k_m"}
           - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m"}
+          - {tag: qwen-7b, repo: "bartowski/Qwen2.5-7B-Instruct-GGUF", pattern: "q4_k_m"}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -450,6 +460,11 @@ jobs:
             fi
             if ls "$d"docs_*.json >/dev/null 2>&1; then
               python -m gates.docs tally --shards "$d" --out "RESULT/practice/DOCS-${GITHUB_SHA::7}-$tag.json"
+              # What each of this belief's numbers is worth, and whether a tare fixed
+              # before the run carries to these articles (gates/tares.json).
+              python -m gates.weigh report --tag "$tag" --commit "${GITHUB_SHA::7}" \
+                --rows "RESULT/practice/DOCS-${GITHUB_SHA::7}-${tag}_rows.jsonl" \
+                --out "RESULT/practice/WEIGH-${GITHUB_SHA::7}-$tag.json" > /dev/null || echo "weigh: no report for $tag"
             fi
             if ls "$d"parts_*.json >/dev/null 2>&1; then
               python -m gates.parts tally --shards "$d" --out "RESULT/practice/PARTS-${GITHUB_SHA::7}-$tag.json"

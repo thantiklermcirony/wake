@@ -1,6 +1,14 @@
 """The documents practice: its sampling and counting, on a made-up file of the same shape."""
+import pytest
+
 from gates import docs
 from wake.testing import ScriptedBelief
+
+@pytest.fixture(autouse=True)
+def small_articles(monkeypatch):
+    """The made-up articles here have two questions of each kind, not eight."""
+    monkeypatch.setattr(docs, "MIN_EACH", 2)
+
 
 DATA = {"version": "v2.0", "data": [
     {"title": "Harrow", "paragraphs": [
@@ -118,6 +126,25 @@ def _or_none(sample, *args):
         return sample(*args)[0]
     except ValueError:                                    # past the end of that half
         return []
+
+
+def test_a_smaller_sample_is_the_first_part_of_a_larger_one(monkeypatch):
+    import copy
+    monkeypatch.setattr(docs, "MIN_EACH", 4)
+    many = {"data": []}
+    for i in range(6):
+        a = {"title": f"Town{i}", "paragraphs": []}
+        for j in range(4 + i % 3):                     # some articles have more questions than others
+            a["paragraphs"].append({"context": f"Page {j} of town {i}. The ferry leaves at 8:0{j}.", "qas": [
+                {"id": f"c{i}-{j}", "question": f"When does ferry {j} of town {i} leave?", "is_impossible": False,
+                 "answers": [{"text": f"8:0{j}"}]},
+                {"id": f"n{i}-{j}", "question": f"When does ferry {j} of town {i} return?", "is_impossible": True,
+                 "answers": [], "plausible_answers": [{"text": f"8:0{j}"}]}]})
+        many["data"].append(a)
+    big_articles, big = docs.sample(many, "s", 0, 2, 8, off_topic=4)
+    small_articles_, small = docs.sample(many, "s", 0, 2, 4, off_topic=2)
+    assert [a["title"] for a in big_articles] == [a["title"] for a in small_articles_]
+    assert {q["id"] for q in small} < {q["id"] for q in big} and len(small) == 2 * 4 + 2
 
 
 def test_plain_questions_about_other_articles_are_counted_apart():

@@ -1,0 +1,145 @@
+{
+ "_": "Tares fixed before the tenth practice (PREREG/PRACTICE-10.md). Each was drawn on every row in hand for that belief: DOCS-d0b19e5 and DOCS-574d1c1 (dev articles), DOCS-626cfe4 (training articles, practice half). The line is the lowest at which no more than 15% of what would be said on those rows is wrong. Made by: python -m gates.weigh fit [--together] --rows <those three files> --share 0.15",
+ "qwen-1.5b": {
+  "each_weighed": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": false,
+   "weights": [
+    0.3899,
+    0.278,
+    0.1201,
+    0.2301
+   ],
+   "start": -3.4638,
+   "looks": 1743,
+   "right": 396,
+   "line": 1.0070063110987375,
+   "share_wrong_asked_for": 0.15,
+   "drawn_on": [
+    "DOCS-d0b19e5-qwen-1.5b_rows.jsonl",
+    "DOCS-574d1c1-qwen-1.5b_rows.jsonl",
+    "DOCS-626cfe4-qwen-1.5b_rows.jsonl"
+   ],
+   "on_the_rows_it_was_drawn_on": {
+    "said": 241,
+    "right": 205,
+    "wrong": 36,
+    "the_tare_expected_wrong": 43.6,
+    "the_three_lines": {
+     "right": 181,
+     "wrong": 31
+    },
+    "bits_lost_a_look": 0.427
+   }
+  },
+  "one_unit": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.2432
+   ],
+   "start": -3.8396,
+   "looks": 1743,
+   "right": 396,
+   "line": 1.1363183236068641,
+   "share_wrong_asked_for": 0.15,
+   "drawn_on": [
+    "DOCS-d0b19e5-qwen-1.5b_rows.jsonl",
+    "DOCS-574d1c1-qwen-1.5b_rows.jsonl",
+    "DOCS-626cfe4-qwen-1.5b_rows.jsonl"
+   ],
+   "on_the_rows_it_was_drawn_on": {
+    "said": 220,
+    "right": 187,
+    "wrong": 33,
+    "the_tare_expected_wrong": 38.9,
+    "the_three_lines": {
+     "right": 181,
+     "wrong": 31
+    },
+    "bits_lost_a_look": 0.435
+   }
+  }
+ },
+ "phi-3.5-mini": {
+  "each_weighed": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": false,
+   "weights": [
+    0.4829,
+    0.164,
+    -0.0221,
+    0.1372
+   ],
+   "start": -2.6267,
+   "looks": 813,
+   "right": 201,
+   "line": 1.961585759286574,
+   "share_wrong_asked_for": 0.15,
+   "drawn_on": [
+    "DOCS-d0b19e5-phi-3.5-mini_rows.jsonl",
+    "DOCS-574d1c1-phi-3.5-mini_rows.jsonl",
+    "DOCS-626cfe4-phi-3.5-mini_rows.jsonl"
+   ],
+   "on_the_rows_it_was_drawn_on": {
+    "said": 81,
+    "right": 69,
+    "wrong": 12,
+    "the_tare_expected_wrong": 10.8,
+    "the_three_lines": {
+     "right": 135,
+     "wrong": 37
+    },
+    "bits_lost_a_look": 0.418
+   }
+  },
+  "one_unit": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.1313
+   ],
+   "start": -3.2688,
+   "looks": 813,
+   "right": 201,
+   "line": 1.1053916353721847,
+   "share_wrong_asked_for": 0.15,
+   "drawn_on": [
+    "DOCS-d0b19e5-phi-3.5-mini_rows.jsonl",
+    "DOCS-574d1c1-phi-3.5-mini_rows.jsonl",
+    "DOCS-626cfe4-phi-3.5-mini_rows.jsonl"
+   ],
+   "on_the_rows_it_was_drawn_on": {
+    "said": 80,
+    "right": 68,
+    "wrong": 12,
+    "the_tare_expected_wrong": 22.6,
+    "the_three_lines": {
+     "right": 135,
+     "wrong": 37
+    },
+    "bits_lost_a_look": 0.475
+   }
+  }
+ }
+}

@@ -870,3 +870,93 @@ So nearly everything it gets wrong on real documents is a trick question: 12 of 
 **What this practice settles.** Both changes hold in both worlds. By the rule written before the run, the loop as it now stands goes to a fourth frozen run in the towns with the bars unchanged, and real documents get their first frozen bars, with plain questions and trick questions counted apart. Neither has been started.
 
 The loop now differs from the one that passed the third frozen run in four measured ways: a sentence is asked three ways; a line is asked three ways; a line needs the three together and not a firm yes on one; a checked answer needs four fifths of the sureness asked.
+
+## 2026-12-06 (later): ninth practice (commit 626cfe4): articles it had never seen
+
+Forecast: [PREREG/PRACTICE-9.md](PREREG/PRACTICE-9.md). Data: `RESULT/practice/DOCS-626cfe4-*`. Nothing changed in the loop. Twenty articles of SQuAD's training set (practice half), none used before, one accepted answer a question.
+
+| | small: forecast | found | larger: forecast | found |
+|---|---|---|---|---|
+| said right, of what can be answered | 34 to 42% | 46 of 160 (29%) | 48 to 58% | 35 of 80 (44%) |
+| wrong, of what it said | 15 to 23% | 10 of 56 (18%) | 17 to 26% | 18 of 53 (34%) |
+| said something to an off-topic question | at most 2 of 80 | 0 | at most 3 of 40 | 0 |
+| wrong, of what it said to plain questions | 3 to 9% | 8 of 54 (15%) | 6 to 14% | 9 of 44 (20%) |
+| what the line at 0.6 added over 0.75 | at least 8 right, at most 3 wrong | 12 right, 7 wrong | at least 4, at most 3 | 9 right, 3 wrong |
+
+Four of the ten held. Both models said fewer right answers than I forecast. The larger model also missed its ranges for wrong answers, on the trick set and on plain questions.
+
+The same models always answering: right on 89 of 160 and 41 of 80; wrong on 151 of 240 plain questions and 79 of 120.
+
+**Read by hand.** The scorer has one accepted wording here and it is harsh. Of the small model's 10 "wrong": five are right from the page in other words ("13500 km" where "0.55 radii" is accepted, and the sentence gives both; "157" for "one hundred and fifty-seven"), two can be defended from the page, three are wrong. Of the larger model's 18: five right in other words (it answers in sentences: "Yes, political parties typically have a leader"), five that can be defended, eight wrong. So by hand about 3 wrong of 56 (5%) and 8 of 53 (15%). The forecast that at least half of the small model's wrong plain answers would be the scorer's misses held (6 of 8).
+
+The three the small model got wrong are one mistake. Asked what coccus was called in Greek, it gave what the word means. Asked what Jesus was called for coming from Nazareth, it gave "Nazarene", where the page says Christ was called a Nazoraean and Christians Nazarenes. Asked about "patient-assisted suicide", it answered from a sentence about physician-assisted suicide. Each is something near the thing asked, taken for the thing asked.
+
+**The condition I set tripped, as written.** "More than 10% of what it says to plain questions wrong" was to mean the lines do not carry. By the scorer it is 15%. By hand it is 2 of 54. I set the condition on the scorer's count in the same file that forecast the scorer would be wrong about half of them, which was careless. Taken as written it says: more practice on this half before any bars. That is what follows.
+
+**The larger model is worse here than the small one**, and on the dev articles it had looked better. It answered 9 of 80 trick questions (the small one 2 of 160). On 17 of its 18 wrong answers the lowest of its three checks was 0.99 or more, and on 12 it was 0.999 or more.
+
+Where the small model's right readings went: of 105 questions for which a look read the right answer, 46 were said, 32 stopped for want of sureness, 15 at the second check, 6 at the first, 6 at the three together.
+
+## 2026-12-06 (later): one line where the loop has five: the forecast against the rows
+
+Forecast: [PREREG/ONE-LINE-1.md](PREREG/ONE-LINE-1.md), written and committed (`fbfb1e4`) while the ninth practice was running, before its rows were pulled. The four numbers the loop takes for a look, added as odds, on the ninth practice's rows:
+
+| small model | forecast | found |
+|---|---|---|
+| orders right looks above wrong | 0.87 or more, within 0.01 of the best other | 0.917 (best other 0.923) |
+| right at 10 to 15 bits | 25 to 45% | 14 of 45 (31%) |
+| right at 15 to 20 bits | 45 to 65% | 23 of 42 (55%) |
+| right at 20 to 25 bits | 65 to 85% | 28 of 41 (68%) |
+| right at 25 to 30 bits | 85 to 98% | 23 of 25 (92%) |
+| the dev curve, unchanged: bits lost a look | at most 0.56 | 0.418 (knowing only the rate: 0.684) |
+| line fixed at 18.9 bits: wrong, of what it says | 12 to 24% | 18 of 80 (22%) |
+| the same line: right, against the three lines' 46 | 41 or more | 62 |
+| the same line: wrong, against the three lines' 10 | at most 14 | **18** |
+
+Larger model, line fixed at 29.7 bits: 34 right and 17 wrong against the three lines' 35 and 18 (forecast: within 8 and 4).
+
+Everything held but one. The fixed line says more than the three lines do, 80 things against 56, and so it let in 8 more wrong where I had said at most 4. As an ordering the sum is better than the three lines on these articles: at their 46 right it has 6 wrong where they have 10. None of the conditions for dropping it was met.
+
+**A mistake of mine in the forecast.** The curve I wrote down (0.18 bits for a bit, start -2.55) came from a fit I stopped too early. Fitted properly on the same dev rows it is 0.24 and -3.67, and that curve loses 0.386 bits a look on the new articles. The forecast was tested with the curve as written.
+
+## 2026-12-06 (later): zoomed out, after the fact
+
+None of this section was forecast. It is what the rows in hand show when read again, and each claim is put to the next run with numbers fixed first ([PREREG/PRACTICE-10.md](PREREG/PRACTICE-10.md)). The code is [gates/weigh.py](gates/weigh.py).
+
+**One mistake.** Every wrong answer read by hand so far, in the towns and on real pages, is something similar taken for the same: a page about a place like this one, a line about another place, a lane like this lane, a question one word away from the one the page answers.
+
+**One law.** The loop's lines cut four shares, each with a ceiling at 1. Things with a ceiling add as odds, the way two speeds add under a ceiling. That fixes the shape and leaves one thing to measure for each belief: what one of its bits is worth. Measured on dev articles and carried unchanged to the ninth practice's, each number given its own weight (small model):
+
+| asked for a chance of | right | wrong | the tare expected wrong |
+|---|---|---|---|
+| 2 in 3 | 58 | 13 | 13.7 |
+| 3 in 4 | 43 | 6 | 7.4 |
+| 4 in 5 | 35 | 4 | 5.1 |
+| 9 in 10 | 7 | 1 | 0.5 |
+| the loop's three lines | 46 | 10 | |
+
+So the standard could mean what it says: nothing said that has less than the chance asked for, and the count of wrong answers known in advance. Asked for 9 in 10 this belief says almost nothing. That is its ceiling on these pages.
+
+With the four given one weight between them (0.24, the plain sum) it loses 0.386 bits a look on the new articles against 0.374 with four weights. Drawn on ten articles only, the four weights do not hold still (one check came out at 0.07 on one half and 0.23 on the other) and the single unit does (0.26 and 0.23).
+
+**Bigger was surer, not more honest.** One larger model, of another family, so this is one case.
+
+| on the ninth practice's articles | small (1.5B) | larger (3.8B) |
+|---|---|---|
+| looks where all three checks are at 0.99 or more | 27 of 594 (5%) | 75 of 277 (27%) |
+| right, of those | 25 (93%) | 40 (53%) |
+| its tare from dev articles, asked for 3 in 4 | 6 wrong of 49, expected 7.4 | 10 wrong of 32, expected 4.5 |
+
+For the larger model the check that sees the answer (`says`) weighs nothing at all (0.008 of a bit for a bit; for the small one 0.12, the least of its four). In both, sureness of the words weighs most for a bit. The check asked before the answer is shown and the check of the restated claim come next, close together.
+
+**Tried, and found nothing.** Kept because each was a way the loop might have got a second opinion.
+
+- The words of the question that are found in the sentence it stands on (no model at all): 0.785 alone, and nothing added to the four numbers. The trick questions share the page's words. Words in common are likeness, which is the mistake itself.
+- A second model. The two gave the same answer to 74 of the 160 questions both read, and that answer was right 39 times. On 29 of the 80 trick questions they read the same wrong thing. Adding their evidence when they agree: 31 right at 5 wrong against 26 for the small model alone, and 37 at 10 wrong against 38. A little at the strict end and nothing after.
+- A second page. Two looks read the same answer off different pages for 24 of 274 questions, and it was right 4 times. In these articles a fact is on one page.
+- Better string rules for when two wordings say the same (the question's own words left out, endings, words cut short): 2 or 3 more right answers of 160.
+- Sureness counted as agreement among the wordings that were followed, in place of a floor: 0.374 to 0.365 bits a look. The floor does fall with length (0.83 on right answers of one or two words, 0.55 on six or more), but this did not buy much.
+
+Nothing that shares the belief's history added to what the belief had already said. What added was arithmetic on its own numbers.
+
+**What follows.** The belief is the eye and the loop is the arithmetic. Three things are put to the next run: whether a bigger eye of the same family reads better or is only surer; whether a tare fixed beforehand carries to new articles; and whether any belief counts cases as a fair reasoner would, or the loop must.

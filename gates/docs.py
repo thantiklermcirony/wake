@@ -45,6 +45,7 @@ from wake.same import same
 PLACES = ("https://rajpurkar.github.io/SQuAD-explorer/dataset/",
           "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/master/dataset/")
 FILES = {"dev": "dev-v2.0.json", "train": "train-v2.0.json"}
+MIN_EACH = 8          # questions of each kind an article must have to be used at all
 
 
 def _h(*key) -> int:
@@ -88,9 +89,12 @@ def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: 
     next few, so no article, and no question, is in two parts. (Until the
     sixth practice each part drew its own articles, and a quarter of the
     questions were asked twice: NOTES.md.)"""
-    def enough(a) -> bool:          # an article needs this many questions of each kind
+    def enough(a) -> bool:
+        """An article needs eight questions of each kind (or more, if more are asked for).
+        The same articles for any smaller sample, so that a belief given fewer questions
+        is given the first of the ones a belief with more is given."""
         kinds = [bool(qa.get("is_impossible")) for p in a["paragraphs"] for qa in p["qas"]]
-        return min(kinds.count(True), kinds.count(False)) >= per_article // 2
+        return min(kinds.count(True), kinds.count(False)) >= max(MIN_EACH, per_article // 2)
 
     pool = [a for a in data["data"] if half is None or half_of(a["title"]) == half]
     order = sorted((a for a in pool if enough(a)), key=lambda a: _h(seed, a["title"]))
