@@ -80,7 +80,7 @@ def half_of(title: str) -> str:
 
 
 def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: int = 16,
-           off_topic: int = 0, half: str | None = None):
+           off_topic: int = 0, half: str | None = None, skip=()):
     """A few articles, and for each the same number of questions that can and cannot be answered.
     `off_topic` more are plain questions about other articles, which these pages say
     nothing about: what someone asks who does not know what is in their files.
@@ -96,7 +96,11 @@ def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: 
         kinds = [bool(qa.get("is_impossible")) for p in a["paragraphs"] for qa in p["qas"]]
         return min(kinds.count(True), kinds.count(False)) >= max(MIN_EACH, per_article // 2)
 
-    pool = [a for a in data["data"] if half is None or half_of(a["title"]) == half]
+    # `skip`: articles left out altogether, because an earlier practice has used them and a
+    # unit drawn on its rows is to be tried on articles it has had no part of.
+    skip = set(skip or ())
+    pool = [a for a in data["data"] if (half is None or half_of(a["title"]) == half)
+            and a["title"] not in skip]
     order = sorted((a for a in pool if enough(a)), key=lambda a: _h(seed, a["title"]))
     articles = order[shard * n_articles:(shard + 1) * n_articles]
     if not articles:
@@ -167,8 +171,8 @@ def same_place(a: str | None, b: str | None) -> bool:
 
 def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
               per_article: int = 16, log=print, wake_kwargs: dict | None = None,
-              off_topic: int = 0, half: str | None = None) -> dict:
-    articles, questions = sample(data, seed, shard, n_articles, per_article, off_topic, half)
+              off_topic: int = 0, half: str | None = None, skip=()) -> dict:
+    articles, questions = sample(data, seed, shard, n_articles, per_article, off_topic, half, skip)
     places(articles, questions)
     world = World()
     for a in articles:
@@ -383,6 +387,8 @@ def main(argv=None) -> int:
                    help="this many more plain questions about other articles")
     r.add_argument("--half", choices=("practice", "frozen"), default=None,
                    help="use only this half of the articles (a fixed split by title)")
+    r.add_argument("--skip", default=None,
+                   help="a file listing articles to leave out (gates/seen_articles.json)")
     r.add_argument("--measure-all", action="store_true",
                    help="take all three checks for every look (for study; the loop does the same)")
     r.add_argument("--point", choices=("words", "words+point", "point"), default=None,
@@ -437,9 +443,14 @@ def main(argv=None) -> int:
                 kw["tare"] = json.load(fh)[args.tag]["tare"]
         if args.standard is not None:
             kw["standard"] = args.standard
+        skip = ()
+        if args.skip:
+            with open(args.skip, encoding="utf-8") as fh:
+                skip = json.load(fh)["titles"]
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
                         args.articles, args.per_article, log=lambda s: print(s, flush=True),
-                        wake_kwargs=kw or None, off_topic=args.off_topic, half=args.half)
+                        wake_kwargs=kw or None, off_topic=args.off_topic, half=args.half, skip=skip)
+        res["articles_left_out"] = len(skip)
         res["reading"] = kw.get("point") or (
             {"written, and said at the chance asked for": kw["tare"]} if kw.get("tare") else
             "written and checked three ways")

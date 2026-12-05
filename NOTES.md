@@ -963,7 +963,7 @@ Nothing that shares the belief's history added to what the belief had already sa
 
 ## 2026-12-06 (later): tenth practice (commit 5ed58ea): a ladder of sizes, and a tare fixed beforehand
 
-Forecast: [PREREG/PRACTICE-10.md](PREREG/PRACTICE-10.md), written before the run. Records: `RESULT/practice/DOCS-5ed58ea-*`, `WEIGH-5ed58ea-*`, `AHEAD-5ed58ea-*`, one for each of five beliefs. The promised lines were added to the forecast after the run had started and before any of its rows was pulled; they are counted here by running `gates.weigh report` at the present code on the recorded rows. Nothing in the loop changed. Twenty articles it had never seen.
+Forecast: [PREREG/PRACTICE-10.md](PREREG/PRACTICE-10.md), written before the run. Records: `RESULT/practice/DOCS-5ed58ea-*`, `WEIGH-5ed58ea-*`, `AHEAD-5ed58ea-*`, one for each of five beliefs. The promised lines were added to the forecast after the run had started and before any of its rows was pulled; they are counted here by running `gates.weigh report` at the present code on the recorded rows. Nothing in the loop changed. Twenty articles it had never seen. *(Corrected later the same night: three of the twenty had been used in the ninth practice. The counts on the seventeen that were new are in [the correction below](#2026-12-06-later-a-correction-to-the-tenth-practices-record-three-of-its-twenty-articles-were-not-new). The finding stands; two of its numbers are a little less neat.)*
 
 ### The eye hardly grows with size
 
@@ -1098,3 +1098,26 @@ What the three ways of asking cost: of 412 readings checked, 22 were refused, an
 Beside it, as before: the same model on its own was right on 0 of the 96 facts. Reading the best page and always answering, it was right on 64 of 96 and gave an answer to all 16 questions whose answer had been withdrawn.
 
 **What this is and is not.** It is the mark, in the towns, that any loop replacing this one has to match: four frozen runs, thirty-two towns, the last with nothing wrong. The towns are still a toy: one-sentence facts, one small file a place. On real paragraphs this same loop answers four questions in ten and is wrong about one time in seven by hand ([tenth practice](#2026-12-06-later-tenth-practice-commit-5ed58ea-a-ladder-of-sizes-and-a-tare-fixed-beforehand)). No frozen run has been made on real documents yet.
+
+
+## 2026-12-06 (later): a correction to the tenth practice's record: three of its twenty articles were not new
+
+Found by me an hour after writing the record, while setting up the next run. The tenth practice drew its twenty articles from the same pool as the ninth, by a new seed, and nothing kept the two draws apart. Three articles came up in both: Aircraft_carrier, Avicenna and Humanism. Three of the 400 questions were the very same. The tares fixed before the tenth practice had been drawn on the ninth practice's rows among others, so for those three articles they were not being tried on anything new. I wrote "twenty articles it had never seen", and that was wrong for three of them.
+
+The same counts on the seventeen articles that were new (and the plain questions about other articles), 1.5B model:
+
+| asked for a chance of | each number weighed: right, wrong | the tare expected wrong | one unit: right, wrong | expected |
+|---|---|---|---|---|
+| 2 in 3 | 64, 16 | 14.3 | 60, 14 | 13.8 |
+| 3 in 4 | 54, 11 | 10.0 | 49, 10 | 9.5 |
+| 4 in 5 | 40, 6 | 5.8 | 38, 4 | 5.6 |
+| 9 in 10 | 13, 1 | 0.9 | 10, 0 | 0.7 |
+| the loop's three lines | 57, 15 | | | |
+
+So the finding stands, a little less neatly. Every wrong answer was on the seventeen new articles, and none on the three seen before, so the counts of wrong are what they were and the expected counts are lower: within two of what the tare said, where I had written within one. It orders right above wrong at 0.930 and loses 0.391 bits a look (0.398 with one unit) where knowing only the rate loses 0.752.
+
+The promised lines, on the seventeen: three of the four kept their promise and **one broke**, narrowly: one unit at 15% said 48 right and 9 wrong, which is 15.8%. One of the others was kept with nothing to spare (26 wrong of 104 at 25%). The forecast was at least three of four, so it held, but "all four kept" was true only with the three old articles counted in.
+
+For the 3.8B model on the seventeen: asked for 2 in 3, 30 right and 9 wrong where its tare expected 7.1; for 3 in 4, 24 and 5 where it expected 4.2.
+
+What is changed so it cannot happen again: a practice can now leave out every article an earlier practice used ([gates/seen_articles.json](gates/seen_articles.json), `--skip` in [gates/docs.py](gates/docs.py)), and the next one does. The ninth practice was the first on this pool, so it had nothing to overlap with. Nothing about the eye, the firm yes, the half-and-half trials or the lanes depends on this: none of them carries anything over from earlier rows.

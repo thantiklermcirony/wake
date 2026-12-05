@@ -470,7 +470,7 @@ jobs:
           --model-name "${{ steps.model.outputs.name }}"
           --data squad/train-v2.0.json --half practice
           --seed "practice-${GITHUB_SHA::7}" --shard ${{ matrix.shard }} --per-article ${{ matrix.arm.per }}
-          --off-topic ${{ matrix.arm.plain }}
+          --off-topic ${{ matrix.arm.plain }} --skip gates/seen_articles.json
           ${{ matrix.arm.args }}
           --out out/${{ matrix.arm.tag }}/docs_${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
