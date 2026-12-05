@@ -227,6 +227,45 @@ def line_for(rows: list, tare: dict, share: float, least: int = 20):
     return best
 
 
+def at_most(k: int, n: int, sure: float = 0.9) -> float:
+    """Having seen k wrong in n, the largest share wrong that could still be the truth:
+    the share at which seeing k or fewer would happen only 1 time in 1/(1 - sure).
+    Exact, from counting (the binomial), with nothing assumed about how the numbers lie."""
+    if n <= 0:
+        return 1.0
+    if k >= n:
+        return 1.0
+
+    def tail(p: float) -> float:            # chance of k or fewer wrong in n, if the true share is p
+        total, term = 0.0, (1.0 - p) ** n
+        for i in range(k + 1):
+            total += term
+            term = term * (n - i) / (i + 1) * p / (1.0 - p) if p < 1.0 else 0.0
+        return total
+
+    lo, hi = k / n, 1.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if tail(mid) > 1.0 - sure:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def promised_line(rows: list, tare: dict, share: float, sure: float = 0.9, least: int = 10):
+    """The lowest line that can be promised on these rows: having seen what was seen here,
+    no more than `share` of what is said above it is wrong, with `sure` chance of the promise
+    holding on rows not yet seen (if they are like these). A line drawn where the count alone
+    looks good promises too much: the fewer looks it was drawn on, the higher this one sits."""
+    best = None
+    for t, right, wrong in by_line(rows, tare):
+        n = right + wrong
+        if n >= least and at_most(wrong, n, sure) <= share:
+            best = t
+    return best
+
+
 def most_right(curve: list, wrong: int) -> int:
     ok = [r for _, r, w in curve if w <= wrong]
     return max(ok) if ok else 0
@@ -291,7 +330,7 @@ def ceiling(prs: list, at: float = 0.99) -> dict:
             "right_share": round(sum(ok for _, ok in top) / len(top), 3) if top else None}
 
 
-def report(rows: list, tag: str, tares: dict, share: float = 0.15) -> dict:
+def report(rows: list, tag: str, tares: dict, share: float = 0.15, promises: dict | None = None) -> dict:
     prs = pairs(rows)
     can = [r for r in rows if not r.get("off_topic") and not r["impossible"]]
     out = {"study": "what each number is worth", "belief": tag,
@@ -307,6 +346,24 @@ def report(rows: list, tag: str, tares: dict, share: float = 0.15) -> dict:
         out["fixed_before_the_run"] = {
             name: {"tare": t, "on_these_rows": test(rows, t, t.get("line"))}
             for name, t in fixed.items() if isinstance(t, dict) and "weights" in t}
+    promised = (promises or {}).get(tag)
+    if fixed and promised:
+        # lines promised from counts alone before the run: did each keep its promise here?
+        out["promised_before_the_run"] = {}
+        for name, by_share in promised.items():
+            tare = fixed.get(name)
+            if not tare:
+                continue
+            for share, p in by_share.items():
+                if p.get("line") is None:
+                    out["promised_before_the_run"][f"{name}, no more than {float(share):.0%} wrong"] = "no line could be promised"
+                    continue
+                s = said(rows, lambda look: real(look, tare) >= p["line"])
+                out["promised_before_the_run"][f"{name}, no more than {float(share):.0%} wrong"] = {
+                    "line": p["line"], "right": s["right"], "wrong": s["wrong"],
+                    "share_wrong": round(s["wrong"] / s["said"], 3) if s["said"] else None,
+                    "kept": bool(s["said"]) and s["wrong"] / s["said"] <= float(share),
+                    "off_topic_said": s["off_topic_said"]}
     return out
 
 
@@ -326,6 +383,7 @@ def main(argv=None) -> int:
     r.add_argument("--tag", required=True)
     r.add_argument("--rows", nargs="+", required=True)
     r.add_argument("--tares", default=os.path.join(os.path.dirname(__file__), "tares.json"))
+    r.add_argument("--promises", default=os.path.join(os.path.dirname(__file__), "promises.json"))
     r.add_argument("--share", type=float, default=0.15)
     r.add_argument("--commit", default="")
     r.add_argument("--out")
@@ -346,7 +404,11 @@ def main(argv=None) -> int:
         if args.tares and os.path.exists(args.tares):
             with open(args.tares, encoding="utf-8") as fh:
                 tares = json.load(fh)
-        out = report(rows, args.tag, tares, args.share)
+        promises = {}
+        if args.promises and os.path.exists(args.promises):
+            with open(args.promises, encoding="utf-8") as fh:
+                promises = json.load(fh)
+        out = report(rows, args.tag, tares, args.share, promises)
         out["commit"] = args.commit
     text = json.dumps(out, indent=1)
     if getattr(args, "out", None):

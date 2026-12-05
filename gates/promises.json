@@ -1,0 +1,77 @@
+{
+ "_": "Lines promised before the tenth practice's rows were pulled (PREREG/PRACTICE-10.md, the addition of 5 Dec about 22:20 UTC). Each is the lowest line on the rows the tare was drawn on at which, counting alone, no more than `share` of what is said can be wrong, nine times in ten (gates/weigh.py, promised_line). Tares are those of gates/tares.json, unchanged.",
+ "qwen-1.5b": {
+  "each_weighed": {
+   "0.25": {
+    "line": 0.07796049214519618,
+    "sure": 0.9,
+    "on_the_rows_it_was_drawn_on": {
+     "right": 257,
+     "wrong": 71
+    },
+    "could_be_as_many_wrong_as": 0.248
+   },
+   "0.15": {
+    "line": 1.310440087136067,
+    "sure": 0.9,
+    "on_the_rows_it_was_drawn_on": {
+     "right": 183,
+     "wrong": 24
+    },
+    "could_be_as_many_wrong_as": 0.15
+   }
+  },
+  "one_unit": {
+   "0.25": {
+    "line": 0.19539973685180634,
+    "sure": 0.9,
+    "on_the_rows_it_was_drawn_on": {
+     "right": 252,
+     "wrong": 70
+    },
+    "could_be_as_many_wrong_as": 0.25
+   },
+   "0.15": {
+    "line": 1.6372747517590032,
+    "sure": 0.9,
+    "on_the_rows_it_was_drawn_on": {
+     "right": 151,
+     "wrong": 19
+    },
+    "could_be_as_many_wrong_as": 0.149
+   }
+  }
+ },
+ "phi-3.5-mini": {
+  "each_weighed": {
+   "0.25": {
+    "line": 0.4141852960626955,
+    "sure": 0.9,
+    "on_the_rows_it_was_drawn_on": {
+     "right": 143,
+     "wrong": 37
+    },
+    "could_be_as_many_wrong_as": 0.249
+   },
+   "0.15": {
+    "line": null,
+    "note": "no line can be promised on these rows"
+   }
+  },
+  "one_unit": {
+   "0.25": {
+    "line": 0.617273182520651,
+    "sure": 0.9,
+    "on_the_rows_it_was_drawn_on": {
+     "right": 140,
+     "wrong": 36
+    },
+    "could_be_as_many_wrong_as": 0.249
+   },
+   "0.15": {
+    "line": null,
+    "note": "no line can be promised on these rows"
+   }
+  }
+ }
+}

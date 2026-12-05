@@ -102,6 +102,26 @@ def test_the_line_is_the_lowest_that_keeps_the_share_asked_for():
     assert weigh.line_for(rows, t, 0.0, least=10 ** 6) is None
 
 
+def test_what_can_be_promised_from_a_count():
+    """0 wrong in 10 does not promise none wrong: it promises fewer than about 1 in 5, nine times in ten."""
+    assert abs(weigh.at_most(0, 10, 0.9) - (1 - 0.1 ** 0.1)) < 1e-6            # 0.2057
+    assert 0.25 < weigh.at_most(1, 10, 0.9) < 0.4 and weigh.at_most(10, 10) == 1.0
+    assert weigh.at_most(10, 100, 0.9) < weigh.at_most(1, 10, 0.9)            # the same share, seen ten times as often
+    assert weigh.at_most(10, 100, 0.99) > weigh.at_most(10, 100, 0.9) > 0.10
+    assert weigh.at_most(0, 0) == 1.0
+
+
+def test_a_promised_line_sits_above_the_line_the_count_alone_would_draw():
+    rows = _rows(400)
+    t = weigh.fit(weigh.pairs(rows))
+    plain = weigh.line_for(rows, t, 0.25, least=10)
+    promised = weigh.promised_line(rows, t, 0.25, sure=0.9, least=10)
+    assert promised is not None and promised >= plain
+    s = weigh.said(rows, lambda look: weigh.real(look, t) >= promised)
+    assert weigh.at_most(s["wrong"], s["said"], 0.9) <= 0.25
+    assert weigh.promised_line(rows, t, 0.0001, least=10) is None
+
+
 def test_a_report_with_a_tare_fixed_beforehand(tmp_path):
     rows = _rows(480)
     fixed = weigh.fit(weigh.pairs(_rows(300, start=-1.2)))

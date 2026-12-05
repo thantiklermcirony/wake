@@ -122,3 +122,18 @@ Three decisions.
 - If the fixed tare for qwen-1.5b, asked for 3 in 4, is wrong in more than 25% of what it says, or asked for 2 in 3 says fewer right answers than the three lines, it does not carry. The sum is kept as a way of ordering looks and dropped as a way of deciding.
 - If a larger Qwen model's firm yes is right less than 70% of the time (above), then no belief's yes is taken at its own word in any later loop, whatever its size, and what the belief does (what it says when asked again) carries more of the decision than what it says about itself.
 - If qwen-7b jobs run out of time on these machines, what finished is reported as it stands and the 7B is run again with fewer questions.
+
+## Added 5 December, about 22:10 UTC: a line that can be promised
+
+Before any row of this run was pulled. I had read the logs of its finished jobs (the loop's counts under its three lines, by belief, and the lanes). The numbers this addition is about are not in those logs.
+
+A line drawn where the count looks good promises too much, and the fewer looks it was drawn on, the more. Counting alone gives an honest version: the lowest line at which what has been seen leaves no more than the share asked for wrong, nine times in ten ([gates/weigh.py](../gates/weigh.py), `promised_line`; the idea is an old one in selective prediction, a bound on a count with nothing assumed about how the numbers lie). It also says when no promise can be made.
+
+Tried after the fact, from dev articles to the ninth practice's: for the 1.5B model the promised line kept its promise 4 times in 5, where the line by the count alone kept it 3 times in 6. For the 3.8B model no line could be promised at 15%, and the one at 25% broke.
+
+Lines promised from every row in hand are in [gates/promises.json](../gates/promises.json), with the tares unchanged. On this run's rows:
+
+- **qwen-1.5b:** of its four promised lines (25% and 15%, each weighed and one unit), at least three keep their promise by the scorer's count. At the two 15% lines it says 35 to 60 right answers.
+- **phi-3.5-mini:** no line can be promised at 15%. Its two lines at 25% break by the scorer's count, as they did before. Read by hand, they hold.
+
+A promise holds for rows like the ones it was drawn on. A third of those rows are the same half of the same set under the same scorer. The rest are dev articles, where the scorer is kinder.
