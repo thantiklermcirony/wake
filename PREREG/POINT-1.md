@@ -95,7 +95,7 @@ One more number, got by joining the two sets of rows look by look: point's share
 - Pointing under 0.6 times the loop for qwen-1.5b on plain questions, or the 1.5B model picking the answer's sentence under half the time on its own page: a model this small cannot choose among numbered sentences, and the loop keeps writing and checking.
 - The meter picking the sentence less often than pointing for every belief and ordering pages under 0.72: dropped.
 
-## Added about 20:55 UTC the same day, still before any result of this study or of the tenth practice
+## Added about 20:42 UTC the same day, still before any result of this study or of the tenth practice
 
 Counted with no model at all, on the ninth practice's 160 questions that can be answered: the sentence of the question's page that shares the most words with the question is the answer's sentence 118 times (74%). Picking at random would be right 23% of the time. Through the loop's own two looks it is 107. The loop said 54 of those questions, 49 of them from the answer's sentence.
 
