@@ -122,7 +122,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
     for f in extras:
         ask(away, "G", f.question, f.gold, f)
     # beside it: the same model reading the best page and always answering, as it writes
-    search = dict({k: v for k, v in kw.items() if k != "point"},
+    search = dict({k: v for k, v in kw.items() if k not in ("point", "tare")},
                   standard=2.0, looks=1, grounded=False, believe=False)
     for f in plan:
         ask(Wake(belief, world, Present(), **search), "S", f.question, town.after(f)["gold"],

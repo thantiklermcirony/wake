@@ -413,67 +413,83 @@ jobs:
     needs: [unit, machinery]
     if: >
       github.event_name != 'pull_request' &&
-      contains(github.event.head_commit.message, '[docs-point]')
+      (contains(github.event.head_commit.message, '[read-written]') ||
+      contains(github.event.head_commit.message, '[read-pointed]'))
     strategy:
       fail-fast: false
       matrix:
         shard: [0, 1, 2, 3]
-        # Each arm is one belief reading one way. All arms of a commit get the same
-        # articles and questions.
+        # Each arm is one belief reading one way. Every arm gets the same articles and
+        # questions, whichever commit starts it: the seed is fixed (env.READING_SEED), and
+        # the articles are ones no earlier practice has used (gates/seen_articles.json).
         #   lines        written, and checked against the three hand-drawn lines (the loop that passed)
         #   unit         written, the four numbers added as odds: said at the chance asked for
         #   point-*      not written: a sentence is pointed at, and vouched for at the chance asked for
+        # An arm runs when its token is in the commit message; otherwise its job does nothing.
         arm:
-          - {tag: qwen-1.5b.lines, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", per: 16, plain: 20,
+          - {tag: qwen-1.5b.lines, when: "[read-written]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
              args: "--measure-all"}
-          - {tag: qwen-1.5b.unit, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", per: 16, plain: 20,
+          - {tag: qwen-1.5b.unit, when: "[read-written]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
              args: "--tares gates/units.json --tag qwen-1.5b"}
-          - {tag: qwen-1.5b.point-words, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", per: 16, plain: 20,
-             args: "--point words --tares gates/point_tares.json --tag qwen-1.5b.words"}
-          - {tag: qwen-1.5b.point-point, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", per: 16, plain: 20,
-             args: "--point point --tares gates/point_tares.json --tag qwen-1.5b.point"}
-          - {tag: qwen-0.5b.unit, repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF", per: 16, plain: 20,
+          - {tag: qwen-0.5b.unit, when: "[read-written]", repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
              args: "--tares gates/units.json --tag qwen-0.5b"}
-          - {tag: qwen-0.5b.point-words, repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF", per: 16, plain: 20,
+          - {tag: qwen-1.5b.point-words, when: "[read-pointed]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+             args: "--point words --tares gates/point_tares.json --tag qwen-1.5b.words"}
+          - {tag: qwen-1.5b.point-point, when: "[read-pointed]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+             args: "--point point --tares gates/point_tares.json --tag qwen-1.5b.point"}
+          - {tag: qwen-0.5b.point-words, when: "[read-pointed]", repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
              args: "--point words --tares gates/point_tares.json --tag qwen-0.5b.words"}
-          - {tag: qwen-0.5b.point-point, repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF", per: 16, plain: 20,
+          - {tag: qwen-0.5b.point-point, when: "[read-pointed]", repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
              args: "--point point --tares gates/point_tares.json --tag qwen-0.5b.point"}
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    env:
+      READING_SEED: practice-11
+      MINE: ${{ contains(github.event.head_commit.message, matrix.arm.when) }}
     steps:
       - uses: actions/checkout@v4
-      - name: The units and the tares for pointing must be in this commit
-        run: test -f gates/point_tares.json && test -f gates/units.json
+      - name: The units must be in this commit (and the tares for pointing, for an arm that points)
+        if: env.MINE == 'true'
+        run: |
+          test -f gates/units.json && test -f gates/seen_articles.json
+          case "${{ matrix.arm.args }}" in *point_tares*) test -f gates/point_tares.json;; esac
       - uses: actions/setup-python@v5
+        if: env.MINE == 'true'
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-gates.txt
       - name: Install
+        if: env.MINE == 'true'
         run: |
           python -m pip install -r requirements-gates.txt
           python -m pip install -e ".[dev]"
       - name: Cache the model file
+        if: env.MINE == 'true'
         uses: actions/cache@v4
         with:
           path: models
           key: model-${{ matrix.arm.repo }}-q4_k_m
       - name: Fetch the model
+        if: env.MINE == 'true'
         id: model
         run: python -m gates.fetch_model --repo "${{ matrix.arm.repo }}" --pattern "q4_k_m" --dir models
       - name: Fetch SQuAD 2.0, the training articles (CC BY-SA 4.0; not kept in this repository)
+        if: env.MINE == 'true'
         run: python -m gates.docs fetch --dir squad --which train
       - name: Questions that can and cannot be answered, read this way
+        if: env.MINE == 'true'
         run: >
           python -m gates.docs run
           --model "${{ steps.model.outputs.path }}"
           --model-name "${{ steps.model.outputs.name }}"
           --data squad/train-v2.0.json --half practice
-          --seed "practice-${GITHUB_SHA::7}" --shard ${{ matrix.shard }} --per-article ${{ matrix.arm.per }}
-          --off-topic ${{ matrix.arm.plain }} --skip gates/seen_articles.json
+          --seed "$READING_SEED" --shard ${{ matrix.shard }} --per-article 16
+          --off-topic 20 --skip gates/seen_articles.json
           ${{ matrix.arm.args }}
           --out out/${{ matrix.arm.tag }}/docs_${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
+        if: env.MINE == 'true'
         with:
           name: docs-${{ matrix.arm.tag }}-shard-${{ matrix.shard }}
           path: out/
@@ -487,48 +503,61 @@ jobs:
     needs: [unit, machinery]
     if: >
       github.event_name != 'pull_request' &&
-      contains(github.event.head_commit.message, '[life-minds]')
+      (contains(github.event.head_commit.message, '[life-written]') ||
+      contains(github.event.head_commit.message, '[life-pointed]'))
     strategy:
       fail-fast: false
       matrix:
         shard: [10, 11, 12, 13]
         mind:
-          - {tag: qwen-1.5b.lines, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", args: ""}
-          - {tag: qwen-1.5b.unit, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+          - {tag: qwen-1.5b.lines, when: "[life-written]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", args: ""}
+          - {tag: qwen-1.5b.unit, when: "[life-written]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
              args: "--tares gates/units.json --tag qwen-1.5b"}
-          - {tag: qwen-1.5b.points, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+          - {tag: qwen-1.5b.points, when: "[life-pointed]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
              args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point"}
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    env:
+      LIFE_SEED: practice-11
+      MINE: ${{ contains(github.event.head_commit.message, matrix.mind.when) }}
     steps:
       - uses: actions/checkout@v4
-      - name: The units and the tares for pointing must be in this commit
-        run: test -f gates/point_tares.json && test -f gates/units.json
+      - name: The units must be in this commit (and the tares for pointing, for the mind that points)
+        if: env.MINE == 'true'
+        run: |
+          test -f gates/units.json
+          case "${{ matrix.mind.args }}" in *point_tares*) test -f gates/point_tares.json;; esac
       - uses: actions/setup-python@v5
+        if: env.MINE == 'true'
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-gates.txt
       - name: Install
+        if: env.MINE == 'true'
         run: |
           python -m pip install -r requirements-gates.txt
           python -m pip install -e ".[dev]"
       - name: Cache the model file
+        if: env.MINE == 'true'
         uses: actions/cache@v4
         with:
           path: models
           key: model-${{ matrix.mind.repo }}-q4_k_m
       - name: Fetch the model
+        if: env.MINE == 'true'
         id: model
         run: python -m gates.fetch_model --repo "${{ matrix.mind.repo }}" --pattern "q4_k_m" --dir models
       - name: One life in a throwaway town
+        if: env.MINE == 'true'
         run: >
           python -m gates.life run
           --model "${{ steps.model.outputs.path }}"
-          --seed "practice-${GITHUB_SHA::7}" --shard ${{ matrix.shard }} --sets A
+          --seed "$LIFE_SEED" --shard ${{ matrix.shard }} --sets AB --room 2000
           ${{ matrix.mind.args }}
           --out out/life-${{ matrix.mind.tag }}/life_${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
+        if: env.MINE == 'true'
         with:
           name: lifeminds-${{ matrix.mind.tag }}-shard-${{ matrix.shard }}
           path: out/
