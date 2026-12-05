@@ -23,7 +23,11 @@ Three things, all in the model's own probabilities, and they are not the same th
 
 **Bits.** When it has looked, Wake asks how much of its first expectation already said what it ended up saying, and how sure it is of that now. The difference, in bits, is how much the look changed its mind. Something it already expected costs nothing and is not kept. Something that changed its mind by 3 bits or more is kept.
 
-**Grounds.** Being sure is not the same as having grounds. A small model holding "who manages the boathouse" will answer "who manages the theatre" with the same name, and be sure. And a full present makes it less sure of things it knows that have nothing to do with it. So the present speaks only through a line that is about the question: the mind forms its first expectation with everything it holds in view, sees which line it is speaking from, and checks that the line is about what was asked. If no line is, it answers from belief alone, as if it held nothing. And before it calls an answer read, it checks that the page states that answer to that question. A page is read, and checked, on its own, so that what it reads is not coloured by what it holds or by the page before.
+**Grounds.** Being sure is not the same as having grounds. A small model holding "who manages the boathouse" will answer "who manages the theatre" with the same name, and be sure. A full present makes it less sure of things it knows that have nothing to do with it. A page that lists several things states the answer, about something else. So everything it says as known has to rest on something that is about what was asked:
+
+- **A line of its present.** The mind forms its first expectation with everything it holds in view, sees which line it is speaking from, and checks that the line is about the question. If no line is, it answers from belief alone, as if it held nothing.
+- **A sentence it read.** A page is read on its own, with nothing else in view. The sentence the answer came from is then found by code, and the check is put to that sentence alone. That sentence is what the person is shown.
+- **Or its own knowledge.** What it says from belief alone it must also say it knows for a fact. Otherwise a guess it happens to be sure of is never looked up.
 
 ## What the question fixes
 

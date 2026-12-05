@@ -333,7 +333,7 @@ jobs:
           if-no-files-found: ignore
 
   # The frozen test. The towns are built from the hash of the commit being
-  # tested, so they cannot have been seen before the bars in PREREG/LIFE-2.md
+  # tested, so they cannot have been seen before the bars in PREREG/LIFE-3.md
   # were fixed.
   life:
     name: a life, town ${{ matrix.shard }}
@@ -350,7 +350,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: The bars must be frozen in this commit
-        run: test -f PREREG/LIFE-2.md && test -f gates/life_bars2.py
+        run: test -f PREREG/LIFE-3.md && test -f gates/life_bars2.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -400,15 +400,15 @@ jobs:
       - name: Judge against the frozen bars
         id: judge
         continue-on-error: true
-        run: python -m gates.life judge --shards out --out RESULT/LIFE-2.json --towns 8 --form 2
+        run: python -m gates.life judge --shards out --out RESULT/LIFE-3.json --towns 8 --form 2
       - name: Hand the result on
         uses: actions/upload-artifact@v4
         with:
           name: life-result
           path: |
-            RESULT/LIFE-2.json
-            RESULT/LIFE-2_rows.jsonl
-            RESULT/LIFE-2_presents.json
+            RESULT/LIFE-3.json
+            RESULT/LIFE-3_rows.jsonl
+            RESULT/LIFE-3_presents.json
       - name: The job is red unless every gate in it passed
         if: steps.judge.outcome != 'success'
         run: exit 1

@@ -44,6 +44,8 @@ Second form, frozen ([PREREG/LIFE-2.md](PREREG/LIFE-2.md)): the loop was changed
 
 History, second form: frozen run at commit d7586ac (eight new towns, 1,744 asks). **G1 Carries PASSED again**, all eleven bars (carried 85 of 96, in other words 62 of 96, the old value said 0 times in 64). **G2 Honest FAILED again, on a different bar**: of 32 counts for facts the world withdrew, it said something as known in 4 (bar 10%, so 3). The other eight passed: 13 wrong of 1,143 things said as known (1.1%), "can't tell" for 47 of 48 facts never met, and the bar that failed the first time is now 128 of 128. Both withdrawn facts were read off a page that lists entries about different places. See [NOTES.md](NOTES.md).
 
+Third run, frozen ([PREREG/LIFE-3.md](PREREG/LIFE-3.md)): the bars are the second form's, unchanged. The loop now puts its check to the sentence an answer was read in, and must say it knows what it says from belief alone.
+
 ## Later gates — proposed, not frozen
 
 - **G3 A life from surprises.** Long histories from outside this project (LongMemEval): a bounded present against keeping everything.

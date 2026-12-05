@@ -26,7 +26,7 @@ The loop is four lines, written from the inside:
 3. If I am sure enough for the question, I say so. If not, I look where I expect the answer, and stop when I am sure enough, or say I can't tell.
 4. What a look taught me I fold into my present. When it is full, I let go of what I would miss least.
 
-Three things are measured, all from the model's own probabilities, and kept apart. **Sure**: the share of what it might say that says the same thing. **Bits**: how much a look changed its mind. **Grounds**: whether the line or page it is speaking from is about what was asked, because a small model is just as sure when something merely similar is in view. No second model judges anything. The one-page statement is in [LAW.md](LAW.md).
+Three things are measured, all from the model's own probabilities, and kept apart. **Sure**: the share of what it might say that says the same thing. **Bits**: how much a look changed its mind. **Grounds**: whether what it is speaking from is about what was asked (a line of its present, the sentence it read, or something it says it knows for a fact), because a small model is just as sure when something merely similar is in view. No second model judges anything. The one-page statement is in [LAW.md](LAW.md).
 
 ## What an answer looks like
 
@@ -78,7 +78,7 @@ State lives in `./.wake`. Nothing leaves your machine.
 
 - Every move here has precedents: answering before retrieving, confidence from token probabilities, stopping rules, memory gated by surprise, local document chat. Wake's bet is that the four lines are the whole design, that the model's own probabilities are enough to run them, and that this is shown or refuted in public.
 - Whether a 1.5B model knows how sure it is well enough for this is the first thing tested. If it does not, the loop as built says things it has no grounds for, and that will be in the record.
-- When Wake says it read something in a file, that means the model was sure after reading that page and firmly agreed the page states it. It does not mean the sentence was checked by code. The first loop did check by code, and gave that up with the rest of its machinery; whether that was the right trade is what the gates decide.
+- When Wake says it read something in a file, it shows the sentence, and that sentence is copied from the page by code. That the sentence answers the question rests on the model's own check, which is right most of the time and not all of it.
 - In practice the rebuilt loop first said 26% of things wrongly as known, nearly all from a note about something similar, then 4% once it checked its grounds, then 1.2% and 1.1% in the two frozen runs ([PREREG/LIFE.md](PREREG/LIFE.md), [PREREG/LIFE-2.md](PREREG/LIFE-2.md), [NOTES.md](NOTES.md)).
 - Two holes are known and open. Reading a page that mixes many things, it can take an entry about something else, and in the last run its check let that through 2 times in 16. And when the model alone is sure of a guess, nothing checks it, and it never looks.
 - The TAO experiment ([tao/](tao/)) is about what should decide where to look and when to stop. It does not run the language model, and its results are reported apart from the gates.

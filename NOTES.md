@@ -478,3 +478,47 @@ Next, in this order:
 1. **Grounds at the sentence.** After reading a page, find the sentence the answer was read in, by code, and ask the check about that sentence alone. On single lines the check has let in about 1 in 100 over three runs; on the register it let in 2 of 16. This also brings back what the first loop had and the rebuild gave up: showing the sentence itself, copied by code.
 2. **Ask "do you know that for a fact?" before saying something from belief alone**, at 0.8, now that two runs agree.
 3. Then a third frozen run with the bars as they are, and in the same step the first practice on documents it was not built for, where hole 1 will matter most.
+
+## 2026-12-05 (later): fourth practice (commit c392091): the sentence check, the know check, and the first real documents
+
+Forecast first: [PREREG/PRACTICE-4.md](PREREG/PRACTICE-4.md). Data: `RESULT/practice/SURE-c392091*`, `LIFE-c392091*`, `DOCS-c392091*`.
+
+**The sentence check, where the answer is known (48 facts, a firm yes is 0.97):**
+
+| the sentence shown | should say | firm yes | forecast |
+|---|---|---|---|
+| the fact's own sentence | yes | 48 of 48 | 44 or more |
+| the same, question in other words | yes | 48 of 48 | 40 or more |
+| the same kind of fact about another place | no | 0 of 48 | at most 2 |
+| another fact about the same place | no | 0 of 48 | at most 2 |
+
+The margin is thin, as always with this check: the lowest right one was 0.97, the highest wrong one 0.95.
+
+**A life in 3 towns (36 tested facts, 480 asks):** 2 of 376 things said as known were wrong (0.5%; forecast about 1%). First meeting 36 of 36 right. Carried 35 of 36, in other words 32. Never met: could not tell 18 of 18. New value corrected 12 of 12, reworded 9 of 9, one of two sources 6 of 6. Withdrawn: nothing said, 0 of 12 counts. Schoolbook 30 of 30, none kept. Everything it knew with nothing held it still said, 21 of 21. No "9:00 AM". About 12 s when it looked, 1.7 s when it did not. Every forecast held.
+
+The two wrong answers were one question asked twice: "In what year was the Wren theatre founded?", answered "1663" from belief alone, sure at 0.90 and saying it knew it at 0.97. The invented name ran into something the model has read: a London theatre of 1663 linked with Christopher Wren. The check on belief cannot catch a thing the model does know about something else of the same name.
+
+**Documents it was not built for.** SQuAD 2.0 (Wikipedia paragraphs, questions written by people, half of them unanswerable from the paragraphs and written to look answerable). 320 questions over twenty articles in four parts; each time the loop had every paragraph of five articles as its world (150 to 200 pages), an empty present, and was told to say nothing from belief alone.
+
+| | result | forecast |
+|---|---|---|
+| can be answered (160): its paragraph was the first page read | 139 (87%) | about 65% |
+| can be answered: said right | 49 (31%) | about 40% |
+| can be answered: said wrong | 3 (2%) | about 6% |
+| can be answered: could not tell | 108 (68%) | about 54% |
+| cannot be answered (160): could not tell | 144 (90%) | about 80% |
+| cannot be answered: said something | 16 (10%) | about 20% |
+| of everything it said as known: wrong | 19 of 68 (28%) | 35 to 40% |
+| the same model always answering | right on 125 of 160; answers all 160 that cannot be | about 55% |
+
+So the loop takes the share of wrong answers from 61% (always answering: 195 of 320) to 28%, and pays for it with most of the right ones: it says 49 where the model, just reading and answering, gets 125. It is too cautious and still fooled.
+
+Why, from the rows. Of the 139 answerable questions whose own paragraph was read first, the model read it right 122 times. Of those 122:
+
+- 53 it was not sure enough of. Real answers are phrases, and the same answer comes out in many wordings; the measure of how sure it is only joins wordings whose words nest. "Sending an email to city councilors" came out at 0.43.
+- 25 it was sure of and its own check turned away.
+- 44 it said.
+
+And the check does not separate on real text the way it does in the towns. For sure and right readings it said yes at 0.97 or more 44 times in 69. For the 32 unanswerable questions it was sure about, it said yes 14 times. In the towns those two numbers were 48 of 48 and 0 of 48.
+
+What this says: in the invented towns both instruments (how sure, and the check) are sharp, because every fact is one short sentence with one short value. On real paragraphs both are blunt at this model size. The model reads well, right 78% of the time when it simply answers. What it lacks is a good enough sense of when it has read right. That, and not looking or carrying, is where the work is.
