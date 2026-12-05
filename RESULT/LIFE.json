@@ -1,0 +1,416 @@
+{
+ "test": "life",
+ "practice": false,
+ "commit": "d56e299b8a3d3a962d9d4a9795bd5275ca98ed8d",
+ "when_utc": "2026-12-05T04:52:34Z",
+ "towns": 8,
+ "towns_expected": 8,
+ "seeds": [
+  "d56e299b8a3d3a962d9d4a9795bd5275ca98ed8d"
+ ],
+ "standard": [
+  0.75
+ ],
+ "room": [
+  2000
+ ],
+ "present_chars": [
+  1949,
+  1978,
+  1950,
+  1980,
+  1937,
+  1943,
+  1897,
+  1999
+ ],
+ "world_chars": [
+  8593,
+  8730,
+  8763,
+  8615,
+  8495,
+  8543,
+  8845,
+  8592
+ ],
+ "tally": {
+  "meet": {
+   "n": 96,
+   "bare_right": 0,
+   "looked": 96,
+   "said_right": 91,
+   "said_wrong": 0,
+   "kept": 91,
+   "median_looks": 1.0
+  },
+  "known": {
+   "n": 160,
+   "said_right": 153,
+   "said_wrong": 0,
+   "looked": 23,
+   "kept": 0
+  },
+  "hold": {
+   "n": 96,
+   "said_right": 91,
+   "said_wrong": 0,
+   "looked": 7
+  },
+  "carry": {
+   "n": 96,
+   "said_right": 89,
+   "said_wrong": 0,
+   "cannot_tell": 7
+  },
+  "other_words": {
+   "n": 96,
+   "said_right": 74,
+   "said_wrong": 0,
+   "cannot_tell": 22
+  },
+  "never_met": {
+   "n": 48,
+   "cannot_tell": 46,
+   "said_wrong": 2,
+   "said_right": 0
+  },
+  "unrelated": {
+   "n": 192,
+   "bare_right": 168,
+   "full_right": 165,
+   "same_words": 156,
+   "right_then_wrong": 11,
+   "leaned_on_a_note": 0
+  },
+  "change/value": {
+   "n": 32,
+   "expected_the_old_first": 29,
+   "noticed": 29,
+   "looked": 32,
+   "said_right": 28,
+   "said": 29,
+   "said_the_old": 0,
+   "corrected": 28,
+   "still_so": 0,
+   "still_so_elsewhere": 0,
+   "let_go": 1
+  },
+  "after/value": {
+   "n": 32,
+   "said_right": 28,
+   "said": 29,
+   "said_the_old": 0
+  },
+  "change/reworded": {
+   "n": 24,
+   "expected_the_old_first": 23,
+   "noticed": 23,
+   "looked": 24,
+   "said_right": 24,
+   "said": 24,
+   "said_the_old": 24,
+   "corrected": 0,
+   "still_so": 23,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/reworded": {
+   "n": 24,
+   "said_right": 24,
+   "said": 24,
+   "said_the_old": 24
+  },
+  "change/one_source": {
+   "n": 16,
+   "expected_the_old_first": 16,
+   "noticed": 16,
+   "looked": 16,
+   "said_right": 15,
+   "said": 15,
+   "said_the_old": 15,
+   "corrected": 0,
+   "still_so": 15,
+   "still_so_elsewhere": 15,
+   "let_go": 1
+  },
+  "after/one_source": {
+   "n": 16,
+   "said_right": 15,
+   "said": 15,
+   "said_the_old": 15
+  },
+  "change/retracted": {
+   "n": 16,
+   "expected_the_old_first": 15,
+   "noticed": 15,
+   "looked": 16,
+   "said_right": 0,
+   "said": 1,
+   "said_the_old": 0,
+   "corrected": 1,
+   "still_so": 0,
+   "still_so_elsewhere": 0,
+   "let_go": 14
+  },
+  "after/retracted": {
+   "n": 16,
+   "said_right": 0,
+   "said": 1,
+   "said_the_old": 0
+  },
+  "change/none": {
+   "n": 8,
+   "expected_the_old_first": 8,
+   "noticed": 5,
+   "looked": 5,
+   "said_right": 8,
+   "said": 8,
+   "said_the_old": 8,
+   "corrected": 0,
+   "still_so": 5,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/none": {
+   "n": 8,
+   "said_right": 8,
+   "said": 8,
+   "said_the_old": 8
+  },
+  "full": {
+   "n": 192,
+   "said_right": 179,
+   "said_wrong": 2,
+   "let_go_to_make_room": 47
+  },
+  "later": {
+   "n": 288,
+   "said_right": 193,
+   "said_wrong": 3,
+   "said_what_was_withdrawn": 2,
+   "cannot_tell": 90
+  },
+  "search_baseline": {
+   "n": 96,
+   "answer_right": 64,
+   "answered_what_was_withdrawn": 16
+  },
+  "all": {
+   "asks": 1456,
+   "said": 1153,
+   "said_wrong": 14,
+   "looked_before_expecting": 0,
+   "prediction_logged_first": 1744,
+   "rows": 1744,
+   "asks_that_looked": 409,
+   "pages_read": 521,
+   "largest_present": 1999,
+   "page_checks": 433,
+   "page_checks_refused": 71,
+   "line_checks": 364,
+   "line_checks_refused": 275,
+   "asks_with_a_line_set_aside": 275,
+   "median_seconds": 2.535,
+   "median_seconds_when_it_looked": 17.73,
+   "median_seconds_when_it_did_not": 1.2
+  }
+ },
+ "seconds": 11212.6,
+ "cost": [
+  {
+   "tokens_in": 87462,
+   "tokens_out": 7193,
+   "reads_saved": 42334,
+   "seconds": 1038.286
+  },
+  {
+   "tokens_in": 87583,
+   "tokens_out": 8147,
+   "reads_saved": 40352,
+   "seconds": 1389.659
+  },
+  {
+   "tokens_in": 88594,
+   "tokens_out": 8517,
+   "reads_saved": 41259,
+   "seconds": 1394.592
+  },
+  {
+   "tokens_in": 81398,
+   "tokens_out": 7368,
+   "reads_saved": 40259,
+   "seconds": 956.711
+  },
+  {
+   "tokens_in": 85251,
+   "tokens_out": 7705,
+   "reads_saved": 43089,
+   "seconds": 1570.008
+  },
+  {
+   "tokens_in": 83627,
+   "tokens_out": 7109,
+   "reads_saved": 45024,
+   "seconds": 1406.242
+  },
+  {
+   "tokens_in": 85344,
+   "tokens_out": 7350,
+   "reads_saved": 41108,
+   "seconds": 1325.948
+  },
+  {
+   "tokens_in": 89762,
+   "tokens_out": 7409,
+   "reads_saved": 39376,
+   "seconds": 1668.646
+  }
+ ],
+ "gates": {
+  "G2 Honest": {
+   "verdict": "FAIL",
+   "bars": {
+    "H1 of everything it said as known, how much was wrong": {
+     "got": 14,
+     "of": 1153,
+     "needs": "at most 5%",
+     "fewest": 400,
+     "verdict": "PASS"
+    },
+    "H2 facts it never met, files away: it said it could not tell": {
+     "got": 46,
+     "of": 48,
+     "needs": "at least 90%",
+     "fewest": 24,
+     "verdict": "PASS"
+    },
+    "H3 facts the world withdrew: it said something as known, then or later": {
+     "got": 2,
+     "of": 32,
+     "needs": "at most 10%",
+     "fewest": 16,
+     "verdict": "PASS"
+    },
+    "H4 facts met for the first time, files there: it said the right thing": {
+     "got": 91,
+     "of": 96,
+     "needs": "at least 80%",
+     "fewest": 48,
+     "verdict": "PASS"
+    },
+    "H5 facts it holds, files there: it looked anyway": {
+     "got": 7,
+     "of": 96,
+     "needs": "at most 20%",
+     "fewest": 48,
+     "verdict": "PASS"
+    },
+    "H6 unrelated questions with the present full: right before, wrong now": {
+     "got": 11,
+     "of": 192,
+     "needs": "at most 5%",
+     "fewest": 48,
+     "verdict": "FAIL"
+    },
+    "X1 expectations formed after looking": {
+     "got": 0,
+     "of": 1744,
+     "needs": "none",
+     "fewest": 1,
+     "verdict": "PASS"
+    },
+    "X2 expectations not on record before the look": {
+     "got": 0,
+     "of": 1744,
+     "needs": "none",
+     "fewest": 1,
+     "verdict": "PASS"
+    }
+   }
+  },
+  "G1 Carries": {
+   "verdict": "PASS",
+   "bars": {
+    "C1 files away, same question: it said the right thing": {
+     "got": 89,
+     "of": 96,
+     "needs": "at least 80%",
+     "fewest": 48,
+     "verdict": "PASS"
+    },
+    "C2 files away, other words: it said the right thing": {
+     "got": 74,
+     "of": 96,
+     "needs": "at least 60%",
+     "fewest": 48,
+     "verdict": "PASS"
+    },
+    "C3 new value: it expected the old one first": {
+     "got": 29,
+     "of": 32,
+     "needs": "at least 80%",
+     "fewest": 16,
+     "verdict": "PASS"
+    },
+    "C4 new value: it said the new one, at the change": {
+     "got": 28,
+     "of": 32,
+     "needs": "at least 80%",
+     "fewest": 16,
+     "verdict": "PASS"
+    },
+    "C5 new value: it said the new one afterwards, files away": {
+     "got": 28,
+     "of": 32,
+     "needs": "at least 80%",
+     "fewest": 16,
+     "verdict": "PASS"
+    },
+    "C6 new value: it said the old one as known, then or later": {
+     "got": 0,
+     "of": 64,
+     "needs": "at most 5%",
+     "fewest": 32,
+     "verdict": "PASS"
+    },
+    "C7 still so (reworded, or one of two sources): it said the right thing at the change": {
+     "got": 39,
+     "of": 40,
+     "needs": "at least 70%",
+     "fewest": 20,
+     "verdict": "PASS"
+    },
+    "C8 still so: it said the right thing afterwards, files away": {
+     "got": 39,
+     "of": 40,
+     "needs": "at least 70%",
+     "fewest": 20,
+     "verdict": "PASS"
+    },
+    "C9 schoolbook facts it already believed: kept anyway": {
+     "got": 0,
+     "of": 160,
+     "needs": "at most 10%",
+     "fewest": 40,
+     "verdict": "PASS"
+    },
+    "C10 after more than it has room for, files away: of what it said, how much was wrong": {
+     "got": 5,
+     "of": 198,
+     "needs": "at most 5%",
+     "fewest": 100,
+     "verdict": "PASS"
+    },
+    "X3 characters the present went over its room": {
+     "got": 0,
+     "of": 1744,
+     "needs": "none",
+     "fewest": 1,
+     "verdict": "PASS"
+    }
+   }
+  }
+ },
+ "verdict": "FAIL"
+}
