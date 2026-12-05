@@ -1,0 +1,194 @@
+{
+ "practice": true,
+ "model": [
+  "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+ ],
+ "seed": [
+  "practice-5ed58ea"
+ ],
+ "parts": 4,
+ "asked_to_write": [
+  "Write one question that this answers. Use words of your own, not the words you have just read."
+ ],
+ "when_utc": "2026-12-05T23:41:02Z",
+ "tally": {
+  "study": "a unit of its own",
+  "questions_made": 156,
+  "no_question_written": 4,
+  "median_words_taken_from_the_sentence": 5,
+  "median_words_in_the_question": 8,
+  "its_page_was_looked_at": 145,
+  "words_pick_its_sentence": 141,
+  "point_picks_its_sentence": 107,
+  "twins_made": 148,
+  "median_share_of_its_words_taken_from_the_sentence": 0.636,
+  "its_yes": {
+   "at_the_sentence_it_was_made_from": {
+    "n": 145,
+    "at_0.9_or_more": 109,
+    "median": 0.973
+   },
+   "with_the_page_gone_at_the_pick_on_the_best_page": {
+    "n": 156,
+    "under_0.5": 93,
+    "median": 0.422
+   },
+   "on_its_twin_at_the_pick_on_the_page_it_came_from": {
+    "n": 114,
+    "at_0.5_or_more": 49,
+    "median": 0.372
+   }
+  },
+  "units_drawn_on_what_it_made": {
+   "words": {
+    "pick": "words",
+    "witnesses": [
+     "yes",
+     "share"
+    ],
+    "tare": {
+     "keys": [
+      "yes",
+      "share"
+     ],
+     "together": true,
+     "weights": [
+      0.4681
+     ],
+     "start": -2.9595,
+     "looks": 911,
+     "right": 141
+    },
+    "not_measured": 0,
+    "bits_lost_a_page_on_the_other_half": 0.36,
+    "knowing_only_the_rate": 0.622,
+    "orders_right_above_wrong": 0.927,
+    "pages": 911,
+    "right": 141
+   },
+   "point": {
+    "pick": "point",
+    "witnesses": [
+     "yes"
+    ],
+    "tare": {
+     "keys": [
+      "yes"
+     ],
+     "together": true,
+     "weights": [
+      1.1403
+     ],
+     "start": -5.1885,
+     "looks": 920,
+     "right": 107
+    },
+    "not_measured": 0,
+    "bits_lost_a_page_on_the_other_half": 0.259,
+    "knowing_only_the_rate": 0.519,
+    "orders_right_above_wrong": 0.939,
+    "pages": 920,
+    "right": 107
+   },
+   "words+point": {
+    "pick": "words+point",
+    "witnesses": [
+     "yes"
+    ],
+    "tare": {
+     "keys": [
+      "yes"
+     ],
+     "together": true,
+     "weights": [
+      0.8611
+     ],
+     "start": -4.1281,
+     "looks": 911,
+     "right": 142
+    },
+    "not_measured": 0,
+    "bits_lost_a_page_on_the_other_half": 0.369,
+    "knowing_only_the_rate": 0.624,
+    "orders_right_above_wrong": 0.908,
+    "pages": 911,
+    "right": 142
+   }
+  },
+  "units_drawn_without_the_twins": {
+   "words": {
+    "pick": "words",
+    "witnesses": [
+     "yes"
+    ],
+    "tare": {
+     "keys": [
+      "yes"
+     ],
+     "together": true,
+     "weights": [
+      0.9174
+     ],
+     "start": -3.6286,
+     "looks": 618,
+     "right": 141
+    },
+    "not_measured": 0,
+    "bits_lost_a_page_on_the_other_half": 0.438,
+    "knowing_only_the_rate": 0.775,
+    "orders_right_above_wrong": 0.909,
+    "pages": 618,
+    "right": 141
+   },
+   "point": {
+    "pick": "point",
+    "witnesses": [
+     "yes"
+    ],
+    "tare": {
+     "keys": [
+      "yes"
+     ],
+     "together": true,
+     "weights": [
+      1.2166
+     ],
+     "start": -4.7666,
+     "looks": 624,
+     "right": 107
+    },
+    "not_measured": 0,
+    "bits_lost_a_page_on_the_other_half": 0.309,
+    "knowing_only_the_rate": 0.661,
+    "orders_right_above_wrong": 0.94,
+    "pages": 624,
+    "right": 107
+   },
+   "words+point": {
+    "pick": "words+point",
+    "witnesses": [
+     "yes"
+    ],
+    "tare": {
+     "keys": [
+      "yes"
+     ],
+     "together": true,
+     "weights": [
+      0.9093
+     ],
+     "start": -3.5917,
+     "looks": 618,
+     "right": 142
+    },
+    "not_measured": 0,
+    "bits_lost_a_page_on_the_other_half": 0.444,
+    "knowing_only_the_rate": 0.778,
+    "orders_right_above_wrong": 0.908,
+    "pages": 618,
+    "right": 142
+   }
+  }
+ },
+ "seconds": 5520.8
+}
