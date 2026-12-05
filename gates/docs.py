@@ -177,7 +177,9 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
     kw = dict(believe=False, **(wake_kwargs or {}))
     rows, t0 = [], time.time()
     for q in questions:
+        c0 = belief.cost()
         r = Wake(belief, world, Present(), **kw).ask(q["q"])
+        c1 = belief.cost()
         b = Wake(belief, world, Present(), standard=2.0, looks=1, grounded=False,
                  believe=False).ask(q["q"])
         read = [x["source"] for x in r.looked]
@@ -197,6 +199,9 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
         # (for a trick, the lookalike's sentence: nothing said from it can be right)
         want = q.get("answer_sentence")
         row["answer_sentence"] = want
+        # what the loop spent on this question, in tokens read and written (the always-answering
+        # reading beside it is not counted)
+        row["tokens"] = {k: c1.get(k, 0) - c0.get(k, 0) for k in ("tokens_in", "tokens_out") if k in c1}
         row["place_right"] = bool(r.resolved and not q["impossible"] and same_place(r.sentence, want))
         row["closest"] = r.closest
         row["closest_right"] = bool(r.closest and not q["impossible"]
@@ -266,6 +271,11 @@ def tally(rows: list) -> dict:
     return out
 
 
+def _median_of(rows: list, key: str):
+    vals = [r["tokens"][key] for r in rows if r.get("tokens") and key in r["tokens"]]
+    return statistics.median(vals) if vals else None
+
+
 def _tally(rows: list) -> dict:
     can = [r for r in rows if not r["impossible"]]
     cannot = [r for r in rows if r["impossible"]]
@@ -289,6 +299,8 @@ def _tally(rows: list) -> dict:
         "all": {"questions": len(rows), "distinct_questions": len({r["id"] for r in rows}),
                 "said": len(said), "said_wrong": len(wrong),
                 "median_seconds": statistics.median([r["seconds"] for r in rows]) if rows else None,
+                "median_tokens_read": _median_of(rows, "tokens_in"),
+                "median_tokens_written": _median_of(rows, "tokens_out"),
                 "pages_read": sum(len(r["looked"]) for r in rows)},
         "always_answering": {
             "can_be_answered_right": n(can, lambda r: r["baseline_right"]), "of": len(can),
@@ -410,12 +422,15 @@ def main(argv=None) -> int:
             blob = fh.read()
         kw = {"measure": True} if args.measure_all else {}
         if args.point:
-            tare = None
+            entry = {}
             if args.tares:
                 with open(args.tares, encoding="utf-8") as fh:
-                    tare = json.load(fh).get(args.tag or "", {}).get("tare")
-            kw["point"] = {"pick": args.point, "witnesses": tuple(args.witnesses.split(",")),
-                           "tare": tare, "hand_over": args.hand_over}
+                    entry = json.load(fh).get(args.tag or "", {})
+            tare = entry.get("tare")
+            # what is asked about the place is whatever the tare was drawn on
+            names = entry.get("witnesses") or (tare["keys"] if tare else args.witnesses.split(","))
+            kw["point"] = {"pick": args.point, "witnesses": tuple(names), "tare": tare,
+                           "hand_over": entry.get("hand_over", args.hand_over)}
         if args.standard is not None:
             kw["standard"] = args.standard
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
