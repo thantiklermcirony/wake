@@ -80,7 +80,7 @@ State lives in `./.wake`. Nothing leaves your machine.
 - Whether a 1.5B model knows how sure it is well enough for this is the first thing tested. If it does not, the loop as built says things it has no grounds for, and that will be in the record.
 - When Wake says it read something in a file, that means the model was sure after reading that page and firmly agreed the page states it. It does not mean the sentence was checked by code. The first loop did check by code, and gave that up with the rest of its machinery; whether that was the right trade is what the gates decide.
 - In practice the rebuilt loop first said 26% of things wrongly as known, nearly all from a note about something similar, then 4% once it checked its grounds, then 1.2% and 1.1% in the two frozen runs ([PREREG/LIFE.md](PREREG/LIFE.md), [PREREG/LIFE-2.md](PREREG/LIFE-2.md), [NOTES.md](NOTES.md)).
-- Two holes are known and open. Reading a page that mixes many things, it can take an entry about something else and its check lets that through about one time in eight. And when the model alone is sure of a guess, nothing checks it, and it never looks.
+- Two holes are known and open. Reading a page that mixes many things, it can take an entry about something else, and in the last run its check let that through 2 times in 16. And when the model alone is sure of a guess, nothing checks it, and it never looks.
 - The TAO experiment ([tao/](tao/)) is about what should decide where to look and when to stop. It does not run the language model, and its results are reported apart from the gates.
 
 ## How it is tested
