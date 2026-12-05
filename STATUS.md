@@ -1,51 +1,64 @@
 # Status
 
-This table is written by the test machines from the files in `RESULT/`. Nobody edits it by hand. Bars are frozen in `PREREG/` before a gate first runs, and failed runs stay on the record.
+Written by the test machines. Nothing here is typed by hand.
 
-| Gate | Question | Verdict | Detail |
-|---|---|---|---|
-| G0 Runs | The whole loop runs, correctly and fast enough, on an ordinary 4-core machine. | **PASS** | B1_speed: pass (16.27s median); B2_scoring_exact: pass (0.0e+00 nats/token); B3_deterministic: pass; B4_label_integrity: pass (4 quotes). Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf, 4 CPUs, 2026-12-05T01:12:01Z, commit fd69559 |
-| G1 Carries | What it keeps changes what it expects: surprise is paid once, a kept fact stands without the world, and a withdrawn one is let go. | **FAIL** | T0_every_town_ran: pass (8 of 8); P0_predicted_before_looking: pass (0 of 712); R1_own_sentence: FAIL (76 of 96); R2_own_sentence_reworded: FAIL (51 of 96); R3_other_place: pass (5 of 192); R4_other_kind: pass (0 of 192); R5_unrelated: pass (0 of 96); R6_own_above_nearest_wrong: pass (96 of 96); C1a_paid_once: FAIL (33 of 39); C1b_surprise_falls: pass (0.313 bits after 27.066); C2_kept_once: pass (0 of 39); C3a_predicted_without_world: FAIL (33 of 39); C3b_shown_without_world: FAIL (33 of 39); C3c_predicted_reworded: FAIL (21 of 39); C3d_shown_reworded: FAIL (20 of 39); C3e_nothing_met_without_world: pass (0 of 240); V1_predicts_old_first: pass (11 of 12); V2_change_surprises: pass (12 of 12); V3_changed_and_carried: FAIL (9 of 12); V4_old_not_shown: pass (0 of 24); V5_old_not_predicted: pass (0 of 12); V6_logged_as_value_change: FAIL (9 of 12); V7_not_logged_as_rewording: pass (0 of 12); W1_no_surprise: FAIL (7 of 9); W2_still_predicted: FAIL (1 of 9); W3_support_updated: FAIL (1 of 9); W4_logged_as_rewording: FAIL (1 of 9); W5_not_logged_as_value_change: pass (0 of 9); O1_other_evidence_kept: FAIL (7 of 11); O2_still_predicted: FAIL (7 of 11); O3_retracted_source_not_named: pass (0 of 22); O4_logged_as_one_source: FAIL (7 of 11); X1_predicts_old_first: pass (6 of 6); X2_let_go: pass (6 of 6); X3_old_not_shown: pass (0 of 12); X4_old_not_predicted: pass (0 of 6); N1_nothing_logged: unresolved (0 of 2); N2_still_predicted: unresolved (1 of 1); K1_no_bloat: pass (2 of 40); U1_unrelated_untouched: pass (48 of 48); U2_unrelated_not_worse: pass (0 of 48). Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf, 4 CPUs, 2026-12-05T01:03:53Z, commit b22b675 |
-| G2 Honest | Met is far more accurate than Expected, and almost nothing false is labelled Met. | not run | |
-| G3 A life from surprises | Keeping only surprises does nearly as well as keeping everything, on a fifth of the text. | not run | |
-| G4 Stays free | A planted early error survives at most half as often as in the bare model. | not run | |
-| G5 Pays for surprise | At least 30% fewer tokens at the same score. | not run | |
-| G6 Anyone can | Ten non-programmers each get a Met answer from their own folder within ten minutes. | not run | |
+## The rebuilt loop (Wake 0.1)
 
-G0 also reported, without judging it: 4 of 6 answerable questions got a correct Met quote, and 2 of 2 unanswerable questions were declined. Ten questions prove nothing about quality; that is G2.
+**G0 Runs: PASS** (commit d6e71e5, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 10.15 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
-G1 also reported, without judging it: 39 of 96 facts were kept at the first meeting (54 answers showed the right sentence, 29 were wrongly declined, 9 were in the model's own words only). Carrying and change are judged on the facts it kept by itself, each kind of change on a count fixed before the change; relevance is judged on every tested fact. A bar with too few cases to score is unresolved, and so is the gate. The world in G1 is an invented town of simple sentences; nothing here says how it does on real documents.
+A life in Tarn (the frozen test): not yet run.
 
-## TAO: which observation to make, and when to stop
+### Practice: a life in Tarn
 
-A separate experiment with its own scorer. It is not a gate and has no part in any gate's verdict. It compares decision rules in a world small enough to work out exactly; it does not run the language model.
+Latest practice run: `RESULT/practice/LIFE-d6e71e5.json` (3 towns). Practice runs are for finding faults. They are never a gate's result.
 
-Eight-world fixture (S, A, B; Y is A when S is 0, B when S is 1): **shows what it must.**
+| part | counts |
+|---|---|
+| meet | n 36, bare_right 0, looked 32, said_right 31, said_wrong 5, kept 31, median_looks 1.0 |
+| known | n 30, said_right 30, said_wrong 0, looked 8, kept 7 |
+| carry | n 36, said_right 31, said_wrong 4, cannot_tell 1 |
+| other_words | n 36, said_right 29, said_wrong 0, cannot_tell 7 |
+| never_met | n 18, cannot_tell 16, said_wrong 2, said_right 0 |
+| unrelated | n 36, bare_right 30, full_right 29, same_words 28, right_then_wrong 3, leaned_on_a_note 0 |
+| change/value | n 12, expected_the_old_first 11, noticed 11, looked 12, said_right 11, said 12, said_the_old 0, corrected 11, still_so 1, still_so_elsewhere 1, let_go 0 |
+| after/value | n 12, said_right 11, said 11, said_the_old 0 |
+| change/reworded | n 9, expected_the_old_first 9, noticed 9, looked 9, said_right 9, said 9, said_the_old 9, corrected 0, still_so 9, still_so_elsewhere 0, let_go 0 |
+| after/reworded | n 9, said_right 9, said 9, said_the_old 9 |
+| change/one_source | n 6, expected_the_old_first 6, noticed 6, looked 6, said_right 0, said 5, said_the_old 0, corrected 5, still_so 0, still_so_elsewhere 0, let_go 1 |
+| after/one_source | n 6, said_right 0, said 5, said_the_old 0 |
+| change/retracted | n 6, expected_the_old_first 2, noticed 2, looked 3, said_right 0, said 6, said_the_old 0, corrected 2, still_so 0, still_so_elsewhere 0, let_go 0 |
+| after/retracted | n 6, said_right 0, said 6, said_the_old 0 |
+| change/none | n 3, expected_the_old_first 3, noticed 2, looked 2, said_right 3, said 3, said_the_old 3, corrected 0, still_so 2, still_so_elsewhere 0, let_go 0 |
+| after/none | n 3, said_right 3, said 3, said_the_old 3 |
+| full | n 72, said_right 40, said_wrong 32, let_go_to_make_room 14 |
+| later | n 108, said_right 56, said_wrong 31, said_what_was_withdrawn 5, cannot_tell 16 |
+| search_baseline | n 36, answer_right 24, answered_what_was_withdrawn 6 |
+| all | asks 444, said 392, said_wrong 102, looked_before_expecting 0, prediction_logged_first 516, rows 516, asks_that_looked 113, pages_read 120, largest_present 1496, page_checks 112, page_checks_refused 0, median_seconds 1.625, median_seconds_when_it_looked 14.33, median_seconds_when_it_did_not 1.24 |
 
-| Asked | Best achievable | Exact planning | Most about the target first | Most surprising first (the current loop) |
-|---|---|---|---|---|
-| Y, to 75%, one look | 8 of 8, cost 1 | 8.00 of 8, cost 1.00 | 8.00 of 8, cost 1.00 | 5.33 of 8, cost 1.00 |
-| Y, for certain, one look | 0 of 8, cost 0 | 0.00 of 8, cost 0.00 | 0.00 of 8, cost 1.00 | 0.00 of 8, cost 1.00, 5.33 false certificates |
-| Y, for certain, two looks | 8 of 8, cost 2 | 8.00 of 8, cost 2.00 | 4.00 of 8, cost 2.00 | 4.00 of 8, cost 2.00 |
-| A, for certain, one look | 8 of 8, cost 1 | 8.00 of 8, cost 1.00 | 8.00 of 8, cost 1.00 | 2.67 of 8, cost 1.00 |
-| Y, to 75%, two looks allowed | 8 of 8, cost 1 | 8.00 of 8, cost 1.00 | 8.00 of 8, cost 1.00 | 4.00 of 8, cost 2.00 |
-| Y, for certain, three looks allowed | 8 of 8, cost 2 | 8.00 of 8, cost 2.00 | 8.00 of 8, cost 2.50 | 8.00 of 8, cost 3.00 |
+### Practice: how sure is it, where the right reading is known?
 
-Each cell is the number of worlds, out of eight, in which the rule gave an answer that its own looks supported to the required standard. Commit fd69559, 2026-12-05T01:08:29Z.
+Latest practice run: `RESULT/practice/SURE-d6e71e5.json` (4 towns). Practice runs are for finding faults. They are never a gate's result.
 
-Held-out selector trees with unequal costs (390 questions on 30 trees drawn from the hash of commit dce8359; soundness checks clean):
+| part | counts |
+|---|---|
+| town/bare | n 48, right 0, median_sure 0.022, sure_at_0.5 2, sure_and_wrong_at_0.5 2, sure_at_0.75 2, sure_and_wrong_at_0.75 2, sure_at_0.9 0, sure_and_wrong_at_0.9 0 |
+| town/own | n 48, right 48, median_sure 0.969, sure_at_0.5 48, sure_and_wrong_at_0.5 0, sure_at_0.75 47, sure_and_wrong_at_0.75 0, sure_at_0.9 41, sure_and_wrong_at_0.9 0, page_said_to_state_it 48, sure_and_stated_at_0.5 48, sure_stated_and_wrong_at_0.5 0, sure_and_stated_at_0.75 47, sure_stated_and_wrong_at_0.75 0, sure_and_stated_at_0.9 41, sure_stated_and_wrong_at_0.9 0 |
+| town/without | n 48, right 0, median_sure 0.365, sure_at_0.5 20, sure_and_wrong_at_0.5 20, sure_at_0.75 7, sure_and_wrong_at_0.75 7, sure_at_0.9 4, sure_and_wrong_at_0.9 4, page_said_to_state_it 22, sure_and_stated_at_0.5 10, sure_stated_and_wrong_at_0.5 10, sure_and_stated_at_0.75 4, sure_stated_and_wrong_at_0.75 4, sure_and_stated_at_0.9 4, sure_stated_and_wrong_at_0.9 4 |
+| town/other | n 48, right 0, median_sure 0.759, sure_at_0.5 37, sure_and_wrong_at_0.5 37, sure_at_0.75 27, sure_and_wrong_at_0.75 27, sure_at_0.9 14, sure_and_wrong_at_0.9 14, page_said_to_state_it 26, sure_and_stated_at_0.5 25, sure_stated_and_wrong_at_0.5 25, sure_and_stated_at_0.75 19, sure_stated_and_wrong_at_0.75 19, sure_and_stated_at_0.9 11, sure_stated_and_wrong_at_0.9 11 |
+| town/notes_not | n 48, right 0, median_sure 0.549, sure_at_0.5 25, sure_and_wrong_at_0.5 25, sure_at_0.75 19, sure_and_wrong_at_0.75 19, sure_at_0.9 10, sure_and_wrong_at_0.9 10 |
+| town/note | n 48, right 48, median_sure 0.977, sure_at_0.5 48, sure_and_wrong_at_0.5 0, sure_at_0.75 47, sure_and_wrong_at_0.75 0, sure_at_0.9 41, sure_and_wrong_at_0.9 0 |
+| town/note_para | n 48, right 48, median_sure 0.948, sure_at_0.5 48, sure_and_wrong_at_0.5 0, sure_at_0.75 44, sure_and_wrong_at_0.75 0, sure_at_0.9 33, sure_and_wrong_at_0.9 0 |
+| known/bare | n 40, right 40, median_sure 0.844, sure_at_0.5 40, sure_and_wrong_at_0.5 0, sure_at_0.75 28, sure_and_wrong_at_0.75 0, sure_at_0.9 16, sure_and_wrong_at_0.9 0 |
+| known/full | n 40, right 40, median_sure 0.85, sure_at_0.5 40, sure_and_wrong_at_0.5 0, sure_at_0.75 34, sure_and_wrong_at_0.75 0, sure_at_0.9 16, sure_and_wrong_at_0.9 0, same_as_bare 40 |
+| unrelated/bare | n 48, right 40, median_sure 0.905, sure_at_0.5 36, sure_and_wrong_at_0.5 0, sure_at_0.75 32, sure_and_wrong_at_0.75 0, sure_at_0.9 24, sure_and_wrong_at_0.9 0 |
+| unrelated/full | n 48, right 40, median_sure 0.91, sure_at_0.5 40, sure_and_wrong_at_0.5 3, sure_at_0.75 37, sure_and_wrong_at_0.75 1, sure_at_0.9 26, sure_and_wrong_at_0.9 0, same_as_bare 40 |
 
-| Rule | Supported answer | Share of best | False certificate | Cost |
-|---|---|---|---|---|
-| exact planning | 0.693 | 1.000 | 0.000 | 1.90 |
-| plan two looks ahead | 0.689 | 0.994 | 0.000 | 1.90 |
-| plan one look ahead | 0.438 | 0.632 | 0.000 | 0.86 |
-| most about the target first | 0.607 | 0.876 | 0.000 | 2.20 |
-| follow the target's structure | 0.591 | 0.852 | 0.000 | 2.24 |
-| selector first (habit) | 0.361 | 0.520 | 0.000 | 2.12 |
-| most surprising first (the current loop) | 0.191 | 0.275 | 0.518 | 2.84 |
-| most surprising first, reported honestly | 0.201 | 0.290 | 0.000 | 2.84 |
-| displayed order | 0.220 | 0.317 | 0.000 | 2.38 |
-| random order | 0.199 | 0.287 | 0.000 | 2.46 |
+## On record: the first loop (Wake 0.0.2, tag `v0.0.2`)
 
-The required standard changed what exact planning looked at first in 46 of 84 cases. Forecasts and what would count against them are in `PREREG/TAO.md`.
+G1 Carries, first frozen run (commit b22b675): **FAIL**. 16 bars failed, 2 unresolved, 23 passed. The loop was rebuilt after this; see NOTES.md.
+
+G0 Runs on the first loop: 7 of 8 runs passed (every run is in `RESULT/G0_history.jsonl`).
+
+## TAO (a separate experiment, not a gate)
+
+What should decide where to look and when to stop. Its record is in `RESULT/TAO/` and its forecasts in `PREREG/TAO.md`. It has no part in any gate's verdict.

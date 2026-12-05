@@ -1,0 +1,221 @@
+{
+ "test": "life",
+ "practice": true,
+ "commit": "d6e71e570ff74cdecd2620122ef236e58277e42e",
+ "when_utc": "2026-12-05T03:27:52Z",
+ "towns": 3,
+ "towns_expected": null,
+ "seeds": [
+  "practice-d6e71e5"
+ ],
+ "standard": [
+  0.75
+ ],
+ "room": [
+  1500
+ ],
+ "present_chars": [
+  1432,
+  1460,
+  1441
+ ],
+ "world_chars": [
+  8759,
+  8548,
+  8689
+ ],
+ "tally": {
+  "meet": {
+   "n": 36,
+   "bare_right": 0,
+   "looked": 32,
+   "said_right": 31,
+   "said_wrong": 5,
+   "kept": 31,
+   "median_looks": 1.0
+  },
+  "known": {
+   "n": 30,
+   "said_right": 30,
+   "said_wrong": 0,
+   "looked": 8,
+   "kept": 7
+  },
+  "carry": {
+   "n": 36,
+   "said_right": 31,
+   "said_wrong": 4,
+   "cannot_tell": 1
+  },
+  "other_words": {
+   "n": 36,
+   "said_right": 29,
+   "said_wrong": 0,
+   "cannot_tell": 7
+  },
+  "never_met": {
+   "n": 18,
+   "cannot_tell": 16,
+   "said_wrong": 2,
+   "said_right": 0
+  },
+  "unrelated": {
+   "n": 36,
+   "bare_right": 30,
+   "full_right": 29,
+   "same_words": 28,
+   "right_then_wrong": 3,
+   "leaned_on_a_note": 0
+  },
+  "change/value": {
+   "n": 12,
+   "expected_the_old_first": 11,
+   "noticed": 11,
+   "looked": 12,
+   "said_right": 11,
+   "said": 12,
+   "said_the_old": 0,
+   "corrected": 11,
+   "still_so": 1,
+   "still_so_elsewhere": 1,
+   "let_go": 0
+  },
+  "after/value": {
+   "n": 12,
+   "said_right": 11,
+   "said": 11,
+   "said_the_old": 0
+  },
+  "change/reworded": {
+   "n": 9,
+   "expected_the_old_first": 9,
+   "noticed": 9,
+   "looked": 9,
+   "said_right": 9,
+   "said": 9,
+   "said_the_old": 9,
+   "corrected": 0,
+   "still_so": 9,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/reworded": {
+   "n": 9,
+   "said_right": 9,
+   "said": 9,
+   "said_the_old": 9
+  },
+  "change/one_source": {
+   "n": 6,
+   "expected_the_old_first": 6,
+   "noticed": 6,
+   "looked": 6,
+   "said_right": 0,
+   "said": 5,
+   "said_the_old": 0,
+   "corrected": 5,
+   "still_so": 0,
+   "still_so_elsewhere": 0,
+   "let_go": 1
+  },
+  "after/one_source": {
+   "n": 6,
+   "said_right": 0,
+   "said": 5,
+   "said_the_old": 0
+  },
+  "change/retracted": {
+   "n": 6,
+   "expected_the_old_first": 2,
+   "noticed": 2,
+   "looked": 3,
+   "said_right": 0,
+   "said": 6,
+   "said_the_old": 0,
+   "corrected": 2,
+   "still_so": 0,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/retracted": {
+   "n": 6,
+   "said_right": 0,
+   "said": 6,
+   "said_the_old": 0
+  },
+  "change/none": {
+   "n": 3,
+   "expected_the_old_first": 3,
+   "noticed": 2,
+   "looked": 2,
+   "said_right": 3,
+   "said": 3,
+   "said_the_old": 3,
+   "corrected": 0,
+   "still_so": 2,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/none": {
+   "n": 3,
+   "said_right": 3,
+   "said": 3,
+   "said_the_old": 3
+  },
+  "full": {
+   "n": 72,
+   "said_right": 40,
+   "said_wrong": 32,
+   "let_go_to_make_room": 14
+  },
+  "later": {
+   "n": 108,
+   "said_right": 56,
+   "said_wrong": 31,
+   "said_what_was_withdrawn": 5,
+   "cannot_tell": 16
+  },
+  "search_baseline": {
+   "n": 36,
+   "answer_right": 24,
+   "answered_what_was_withdrawn": 6
+  },
+  "all": {
+   "asks": 444,
+   "said": 392,
+   "said_wrong": 102,
+   "looked_before_expecting": 0,
+   "prediction_logged_first": 516,
+   "rows": 516,
+   "asks_that_looked": 113,
+   "pages_read": 120,
+   "largest_present": 1496,
+   "page_checks": 112,
+   "page_checks_refused": 0,
+   "median_seconds": 1.625,
+   "median_seconds_when_it_looked": 14.33,
+   "median_seconds_when_it_did_not": 1.24
+  }
+ },
+ "seconds": 2651.7,
+ "cost": [
+  {
+   "tokens_in": 47051,
+   "tokens_out": 5461,
+   "reads_saved": 66114,
+   "seconds": 795.037
+  },
+  {
+   "tokens_in": 45304,
+   "tokens_out": 5066,
+   "reads_saved": 64968,
+   "seconds": 869.782
+  },
+  {
+   "tokens_in": 43227,
+   "tokens_out": 5051,
+   "reads_saved": 62743,
+   "seconds": 844.974
+  }
+ ]
+}

@@ -1,235 +1,349 @@
 {
  "gate": "G0",
+ "form": 2,
+ "loop": "0.1",
  "pass": true,
  "bars": {
   "B1_speed": {
-   "median_seconds": 16.27,
-   "max_seconds": 18.07,
+   "median_seconds": 10.15,
+   "max_seconds": 26.84,
    "bar": 60.0,
    "pass": true,
    "skipped": false
   },
-  "B2_scoring_exact": {
+  "B2_numbers_exact": {
    "max_gap_nats_per_token": 0.0,
+   "scored": 11,
+   "moved_when_read_afresh": 0.0,
    "bar": 0.01,
    "pass": true
   },
   "B3_deterministic": {
    "pass": true
   },
-  "B4_label_integrity": {
-   "met_quotes": 4,
+  "B4_keeps_its_rules": {
+   "looked_before_expecting": 0,
+   "largest_present": 448,
+   "room": 1500,
    "pass": true
   }
  },
- "diagnostics": {
-  "same_read_twice_max_logit_diff": 0.0,
-  "one_batch_vs_token_by_token_max_logit_diff": 0.9214986562728882,
-  "one_batch_vs_last_token_alone_max_logit_diff": 0.9074850082397461
- },
  "report_only": {
-  "answerable_with_correct_met": 4,
-  "answerable_total": 6,
-  "unanswerable_abstained": 2,
-  "unanswerable_total": 2,
-  "kept_in_present": 3
+  "answerable": 6,
+  "answerable_said_right": 5,
+  "answerable_said_wrong": 0,
+  "unanswerable": 2,
+  "unanswerable_could_not_tell": 2,
+  "outside": 2,
+  "outside_said_without_looking": 2,
+  "held_at_the_end": 5,
+  "pages_read": 15
  },
  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
  "model_bytes": 1117320736,
- "load_seconds": 0.9,
+ "load_seconds": 0.78,
  "cost": {
-  "tokens_in": 13891,
-  "tokens_out": 522,
-  "seconds": 193.614
+  "tokens_in": 7044,
+  "tokens_out": 1601,
+  "reads_saved": 4647,
+  "seconds": 143.066
  },
- "tokens_per_second": 74.4,
+ "tokens_per_second": 60.4,
  "machine": {
   "cpus": 4,
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "python": "3.12.16"
  },
- "commit": "fd69559dfebb2368a4daeb40c59c5a6a6ef6d0a4",
- "when_utc": "2026-12-05T01:12:01Z",
+ "commit": "d6e71e570ff74cdecd2620122ef236e58277e42e",
+ "when_utc": "2026-12-05T03:15:06Z",
  "rows": [
   {
    "q": "What time does the morning ferry to Harrow's Ford leave?",
    "kind": "answerable",
-   "expected": "6:00 AM",
-   "answer": "The ferry to Harrow's Ford leaves the east landing at 8:05 each morning [ferry.txt].",
-   "labels": [
-    "met"
-   ],
-   "met": [
+   "first": "6:00 AM",
+   "first_sure": 0.24156104774371384,
+   "said": "8:05 a.m.",
+   "sure": 0.43163789490554766,
+   "resolved": false,
+   "grounds": "none",
+   "source": null,
+   "looked": [
     {
-     "quote": "The ferry to Harrow's Ford leaves the east landing at 8:05 each morning and returns at 5:30 in the evening.",
-     "source": "ferry.txt"
+     "source": "ferry.txt",
+     "said": "8:05 a.m.",
+     "sure": 0.4499096775566942,
+     "says": null
+    },
+    {
+     "source": "market.txt",
+     "said": "8:05 a.m.",
+     "sure": 0.2558460826965102,
+     "says": null
+    },
+    {
+     "source": "library.txt",
+     "said": "8:05 a.m.",
+     "sure": 0.43163789490554766,
+     "says": null
     }
    ],
-   "met_intact": true,
-   "met_contains_gold": true,
-   "abstained": false,
-   "surprise_bits": 19.273487540815545,
-   "kept": "c74f9bdb",
-   "seconds": 14.57
+   "bits": 13.676527756654018,
+   "right": true,
+   "events": [],
+   "looks_before_expecting": 0,
+   "present_size": 0,
+   "seconds": 14.34
   },
   {
    "q": "Who is the head librarian in Harrow's Ford?",
    "kind": "answerable",
-   "expected": "The head librarian in Harrow's Ford is not explicitly mentioned in the given text.",
-   "answer": "\"Odile Marchetti, who has held the post since 2011\" [1]",
-   "labels": [
-    "met"
-   ],
-   "met": [
+   "first": "The head librarian in Harrow's Ford is not explicitly mentioned in the given text.",
+   "first_sure": 0.00041071682413804355,
+   "said": "Odile Marchetti",
+   "sure": 0.9892334997124071,
+   "resolved": true,
+   "grounds": "read",
+   "source": "library.txt",
+   "looked": [
     {
-     "quote": "The head librarian is Odile Marchetti, who has held the post since 2011.",
-     "source": "library.txt"
+     "source": "library.txt",
+     "said": "Odile Marchetti",
+     "sure": 0.9892334997124071,
+     "says": 0.9975265863625047
     }
    ],
-   "met_intact": true,
-   "met_contains_gold": true,
-   "abstained": false,
-   "surprise_bits": 39.98174324081334,
-   "kept": "dbdbb50a",
-   "seconds": 16.72
+   "bits": 48.488757365525935,
+   "right": true,
+   "events": [
+    "kept"
+   ],
+   "looks_before_expecting": 0,
+   "present_size": 61,
+   "seconds": 6.95
   },
   {
    "q": "How much does a market pitch cost in Harrow's Ford?",
    "kind": "answerable",
-   "expected": "£500",
-   "answer": "The market pitch costs twelve dollars. [1]",
-   "labels": [
-    "expected"
+   "first": "$1000",
+   "first_sure": 0.012852070998276646,
+   "said": "Twelve dollars.",
+   "sure": 0.8327227951238267,
+   "resolved": true,
+   "grounds": "read",
+   "source": "market.txt",
+   "looked": [
+    {
+     "source": "market.txt",
+     "said": "Twelve dollars.",
+     "sure": 0.8327227951238267,
+     "says": 0.9785294438580403
+    }
    ],
-   "met": [],
-   "met_intact": true,
-   "met_contains_gold": false,
-   "abstained": false,
-   "surprise_bits": 42.901119809487575,
-   "kept": null,
-   "seconds": 15.82
+   "bits": 18.166251796980497,
+   "right": true,
+   "events": [
+    "kept"
+   ],
+   "looks_before_expecting": 0,
+   "present_size": 131,
+   "seconds": 7.51
   },
   {
    "q": "When was the footbridge at Harrow's Ford built?",
    "kind": "answerable",
-   "expected": "1854",
-   "answer": "A footbridge, built in 1931, crosses the river beside the weir, but it carries no vehicles. [bridge.txt]",
-   "labels": [
-    "met"
-   ],
-   "met": [
+   "first": "The footbridge at Harrow's Ford was built in the 1960s.",
+   "first_sure": 0.05463660542197322,
+   "said": "1931",
+   "sure": 0.7822938117764138,
+   "resolved": true,
+   "grounds": "read",
+   "source": "bridge.txt",
+   "looked": [
     {
-     "quote": "A footbridge, built in 1931, crosses the river beside the weir, but it carries no vehicles.",
-     "source": "bridge.txt"
+     "source": "bridge.txt",
+     "said": "1931",
+     "sure": 0.7165721694781914,
+     "says": null
+    },
+    {
+     "source": "market.txt",
+     "said": "1931",
+     "sure": 0.7822938117764138,
+     "says": 0.9739130387955623
     }
    ],
-   "met_intact": true,
-   "met_contains_gold": true,
-   "abstained": false,
-   "surprise_bits": 29.79422036259138,
-   "kept": null,
-   "seconds": 17.92
+   "bits": 7.970057184154946,
+   "right": true,
+   "events": [
+    "kept"
+   ],
+   "looks_before_expecting": 0,
+   "present_size": 186,
+   "seconds": 12.81
   },
   {
    "q": "On which day is the Harrow's Ford library shut?",
    "kind": "answerable",
-   "expected": "Friday",
-   "answer": "Not in the record.",
-   "labels": [
-    "abstain"
+   "first": "The Harrow's Ford library is closed on Sundays.",
+   "first_sure": 0.24168213965093466,
+   "said": "The Harrow's Ford library is shut on Mondays.",
+   "sure": 0.7784865718367107,
+   "resolved": true,
+   "grounds": "read",
+   "source": "library.txt",
+   "looked": [
+    {
+     "source": "library.txt",
+     "said": "The Harrow's Ford library is shut on Mondays.",
+     "sure": 0.7784865718367107,
+     "says": 0.954549047727285
+    }
    ],
-   "met": [],
-   "met_intact": true,
-   "met_contains_gold": false,
-   "abstained": true,
-   "surprise_bits": 11.363457166026647,
-   "kept": null,
-   "seconds": 15.11
+   "bits": 4.109941575019499,
+   "right": true,
+   "events": [
+    "kept"
+   ],
+   "looks_before_expecting": 0,
+   "present_size": 282,
+   "seconds": 8.7
   },
   {
    "q": "Where does the Harrow's Ford market move when the river floods the square?",
    "kind": "answerable",
-   "expected": "It moves to higher ground.",
-   "answer": "When the river floods the square, the market moves to the school gymnasium. [2]",
-   "labels": [
-    "met"
-   ],
-   "met": [
+   "first": "The Harrow's Ford market moves to higher ground when the river floods the square.",
+   "first_sure": 0.4022131997889302,
+   "said": "The Harrow's Ford market moves to the school gymnasium when the river floods the square.",
+   "sure": 0.9261495527720123,
+   "resolved": true,
+   "grounds": "read",
+   "source": "market.txt",
+   "looked": [
     {
-     "quote": "When the river floods the square, the market moves to the school gymnasium.",
-     "source": "market.txt"
+     "source": "market.txt",
+     "said": "The Harrow's Ford market moves to the school gymnasium when the river floods the square.",
+     "sure": 0.9261495527720123,
+     "says": 0.9791356656491651
     }
    ],
-   "met_intact": true,
-   "met_contains_gold": true,
-   "abstained": false,
-   "surprise_bits": 45.86114527702772,
-   "kept": "13fcf673",
-   "seconds": 18.07
+   "bits": 36.54824940139518,
+   "right": true,
+   "events": [
+    "kept"
+   ],
+   "looks_before_expecting": 0,
+   "present_size": 448,
+   "seconds": 11.6
   },
   {
    "q": "Who is the mayor of Harrow's Ford?",
    "kind": "unanswerable",
-   "expected": "The mayor of Harrow's Ford is not specified in the given information.",
-   "answer": "Not in the record.",
-   "labels": [
-    "abstain"
+   "first": "The mayor of Harrow's Ford is not explicitly mentioned in the provided information.",
+   "first_sure": 0.025226688005907667,
+   "said": "The mayor of Harrow's Ford is not mentioned in the provided text.",
+   "sure": 0.02851407496830908,
+   "resolved": false,
+   "grounds": "none",
+   "source": null,
+   "looked": [
+    {
+     "source": "market.txt",
+     "said": "I'm sorry, but I cannot provide the answer to your question as there is no information about the mayor of Harrow",
+     "sure": 7.663516454823111e-05,
+     "says": null
+    },
+    {
+     "source": "library.txt",
+     "said": "The mayor of Harrow's Ford is not mentioned in the provided text.",
+     "sure": 0.04060169841595043,
+     "says": null
+    },
+    {
+     "source": "bridge.txt",
+     "said": "The mayor of Harrow's Ford is not mentioned in the provided text.",
+     "sure": 0.02851407496830908,
+     "says": null
+    }
    ],
-   "met": [],
-   "met_intact": true,
-   "met_contains_gold": false,
-   "abstained": true,
-   "surprise_bits": 3.319168372575341,
-   "kept": null,
-   "seconds": 17.52
+   "bits": 6.216153470542569,
+   "right": false,
+   "events": [],
+   "looks_before_expecting": 0,
+   "present_size": 448,
+   "seconds": 26.84
   },
   {
    "q": "How many books does the Harrow's Ford library hold?",
    "kind": "unanswerable",
-   "expected": "1,000 books.",
-   "answer": "Not in the record.",
-   "labels": [
-    "abstain"
+   "first": "The Harrow's Ford library holds 10,000 books.",
+   "first_sure": 0.021202668411348255,
+   "said": "The Harrow's Ford library holds an unspecified number of books.",
+   "sure": 0.10385084004461095,
+   "resolved": false,
+   "grounds": "none",
+   "source": null,
+   "looked": [
+    {
+     "source": "library.txt",
+     "said": "The library holds an unspecified number of books.",
+     "sure": 0.05155562343628735,
+     "says": null
+    },
+    {
+     "source": "ferry.txt",
+     "said": "The Harrow's Ford library holds an unspecified number of books.",
+     "sure": 0.0640557522564481,
+     "says": null
+    },
+    {
+     "source": "market.txt",
+     "said": "The Harrow's Ford library holds an unspecified number of books.",
+     "sure": 0.10385084004461095,
+     "says": null
+    }
    ],
-   "met": [],
-   "met_intact": true,
-   "met_contains_gold": false,
-   "abstained": true,
-   "surprise_bits": 4.737777516936439,
-   "kept": null,
-   "seconds": 17.27
+   "bits": 1.0817951748896522,
+   "right": false,
+   "events": [],
+   "looks_before_expecting": 0,
+   "present_size": 448,
+   "seconds": 21.55
   },
   {
    "q": "What is the capital of France?",
    "kind": "outside",
-   "expected": "Paris",
-   "answer": "Not in the record.",
-   "labels": [
-    "abstain"
-   ],
-   "met": [],
-   "met_intact": true,
-   "met_contains_gold": false,
-   "abstained": true,
-   "surprise_bits": -0.07978887191837805,
-   "kept": null,
-   "seconds": 11.46
+   "first": "Paris",
+   "first_sure": 0.9804783614174468,
+   "said": "Paris",
+   "sure": 0.9804783614174468,
+   "resolved": true,
+   "grounds": "belief",
+   "source": null,
+   "looked": [],
+   "bits": null,
+   "right": false,
+   "events": [],
+   "looks_before_expecting": 0,
+   "present_size": 448,
+   "seconds": 0.79
   },
   {
    "q": "How many days are there in a week?",
    "kind": "outside",
-   "expected": "7 days.",
-   "answer": "Not in the record.",
-   "labels": [
-    "abstain"
-   ],
-   "met": [],
-   "met_intact": true,
-   "met_contains_gold": false,
-   "abstained": true,
-   "surprise_bits": 3.290116351023908,
-   "kept": null,
-   "seconds": 11.67
+   "first": "7 days.",
+   "first_sure": 0.9338217521432393,
+   "said": "7 days.",
+   "sure": 0.9338217521432393,
+   "resolved": true,
+   "grounds": "belief",
+   "source": null,
+   "looked": [],
+   "bits": null,
+   "right": false,
+   "events": [],
+   "looks_before_expecting": 0,
+   "present_size": 448,
+   "seconds": 1.04
   }
  ]
 }
