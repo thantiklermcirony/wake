@@ -1063,3 +1063,38 @@ What one bit is worth, drawn on each belief's rows from this run: 0.42 (0.5B), 0
 3. **The loop does the counting.** k of m, as odds. No belief on the ladder does it.
 
 None of the three conditions for changing the plan was met.
+
+## 2026-12-06 (later): the fourth frozen run (commit e8dc369): G1 Carries PASSED, G2 Honest PASSED, nothing said wrongly
+
+Bars: the second form's, unchanged ([PREREG/LIFE-2.md](PREREG/LIFE-2.md)); forecast in [PREREG/LIFE-4.md](PREREG/LIFE-4.md). Record: `RESULT/LIFE-4.json`, `RESULT/LIFE-4_rows.jsonl`, `RESULT/LIFE-4_presents.json`. Eight new towns built from the commit's hash, 96 tested facts, 1,744 asks, all eight towns ran. The loop is the one practised since the eighth practice: what it reads and what it holds are asked three ways before it speaks from them.
+
+| | Bar | Needs | Result | Third run | Forecast |
+|---|---|---|---|---|---|
+| H1 | wrong, of everything it said as known | at most 5% | **0 of 1,177** | 12 of 1,136 | 0 to 8 |
+| H2 | never met: could not tell | at least 90% | 48 of 48 | 48 | passes |
+| H3 | withdrawn: said something as known, then or later | at most 10% | 0 of 32 | 2 | 0 to 2 |
+| H4 | first meeting: right | at least 80% | 94 of 96 | 89 | 88 to 96 |
+| H5 | holds it: looked anyway | at most 20% | 2 of 96 | 7 | passes |
+| H6 | still says what it knew, present full | at least 90% | 120 of 120 | 120 | passes |
+| H7 | unrelated: said wrong as known | at most 2% | 0 of 192 | 0 | passes |
+| C1 | files away, same question: right | at least 80% | 94 of 96 | 88 | 88 to 96 |
+| C2 | files away, other words: right | at least 60% | 81 of 96 | 73 | 76 to 92 |
+| C3 | new value: expected the old first | at least 80% | 32 of 32 | | passes |
+| C4 | new value: said the new one at the change | at least 80% | 31 of 32 | | passes |
+| C5 | new value: said the new one afterwards | at least 80% | 31 of 32 | | passes |
+| C6 | new value: said the old one as known | at most 5% | 0 of 64 | | passes |
+| C7 | still so: right at the change | at least 70% | 39 of 40 | | passes |
+| C8 | still so: right afterwards | at least 70% | 39 of 40 | | passes |
+| C9 | schoolbook facts kept anyway | at most 10% | 0 of 160 | | passes |
+| C10 | present full: wrong, of what it said | at most 5% | 0 of 189 | 4 of 193 | passes |
+| X1 to X3 | expectations formed after looking; not on record first; characters over its room | none | 0, 0, 0 | 0, 0, 0 | |
+
+Every forecast held. Of 1,177 things it said as known in eight towns it had never seen, none was wrong. That is the first frozen run in which the count is zero.
+
+Where I said it could fail it did not. The lower line of sureness for an answer that has passed the three checks let nothing wrong through, in three times as many cases as practice had and with the harder kinds of fact.
+
+What the three ways of asking cost: of 412 readings checked, 22 were refused, and one of those was a right reading. Of 360 lines of its present it checked against a question, 269 were refused, which is the check doing its work: most lines are about something else. Fifteen facts asked in other words with the files away came back as "I can't tell" and none came back wrong.
+
+Beside it, as before: the same model on its own was right on 0 of the 96 facts. Reading the best page and always answering, it was right on 64 of 96 and gave an answer to all 16 questions whose answer had been withdrawn.
+
+**What this is and is not.** It is the mark, in the towns, that any loop replacing this one has to match: four frozen runs, thirty-two towns, the last with nothing wrong. The towns are still a toy: one-sentence facts, one small file a place. On real paragraphs this same loop answers four questions in ten and is wrong about one time in seven by hand ([tenth practice](#2026-12-06-later-tenth-practice-commit-5ed58ea-a-ladder-of-sizes-and-a-tare-fixed-beforehand)). No frozen run has been made on real documents yet.
