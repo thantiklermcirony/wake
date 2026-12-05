@@ -4,7 +4,7 @@ Written by the test machines. Nothing here is typed by hand.
 
 ## The rebuilt loop (Wake 0.1)
 
-**G0 Runs: PASS** (commit 79418f5, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 8.86 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
+**G0 Runs: PASS** (commit c51c018, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 10.04 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
 **A life in Tarn, third frozen run: PASS** (commit 79418f5, 8 towns).
 
@@ -68,14 +68,25 @@ A life in Tarn, first frozen run (commit d56e299): **FAIL** (G2 Honest FAIL; G1 
 
 ### Practice: documents it was not built for (SQuAD 2.0)
 
-Latest practice run: `RESULT/practice/DOCS-c392091.json` (4 towns). Practice runs are for finding faults. They are never a gate's result.
+Wikipedia paragraphs; half the questions cannot be answered from them. Practice runs are for finding faults. They are never a gate's result.
+
+`RESULT/practice/DOCS-c51c018-phi-3.5-mini.json`, belief: bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf
 
 | part | counts |
 |---|---|
-| can_be_answered | n 160, said_right 49, said_wrong 3, cannot_tell 108, best_page_is_its_paragraph 139, its_paragraph_was_read 144, said_right_when_it_was_read 45, best_guess_right_but_not_said 71 |
-| cannot_be_answered | n 160, cannot_tell 144, said_something 16, said_the_lookalike 13 |
-| all | questions 320, said 68, said_wrong 19, median_seconds 12.035, pages_read 577 |
-| always_answering | can_be_answered_right 125, of 160, answered_what_cannot_be 160 |
+| can_be_answered | n 160, said_right 84, said_wrong 13, cannot_tell 63, best_page_is_its_paragraph 121, its_paragraph_was_read 136, said_right_when_it_was_read 79, best_guess_right_but_not_said 29 |
+| cannot_be_answered | n 160, cannot_tell 138, said_something 22, said_the_lookalike 18 |
+| all | questions 320, said 119, said_wrong 35, median_seconds 40.385, pages_read 535 |
+| always_answering | can_be_answered_right 106, of 160, answered_what_cannot_be 160 |
+
+`RESULT/practice/DOCS-c51c018-qwen-1.5b.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
+
+| part | counts |
+|---|---|
+| can_be_answered | n 160, said_right 54, said_wrong 6, cannot_tell 100, best_page_is_its_paragraph 121, its_paragraph_was_read 138, said_right_when_it_was_read 52, best_guess_right_but_not_said 56 |
+| cannot_be_answered | n 160, cannot_tell 144, said_something 16, said_the_lookalike 14 |
+| all | questions 320, said 76, said_wrong 22, median_seconds 10.85, pages_read 572 |
+| always_answering | can_be_answered_right 105, of 160, answered_what_cannot_be 160 |
 
 ### Practice: a life in Tarn
 
