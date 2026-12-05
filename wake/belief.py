@@ -55,6 +55,20 @@ class Belief:
         """Of Yes and No, the share it gives to Yes as the first word of its reply."""
         raise NotImplementedError
 
+    def words(self, text: str) -> list:
+        """A piece of text as this belief reads it: the tokens to hand to `score` or `each`."""
+        raise NotImplementedError
+
+    def each(self, messages: list, tokens: list) -> list:
+        """Log-probability (nats) of each of `tokens` in turn, as the reply to `messages`.
+        Their sum is `score`. Less the logarithm of 2, each is the surprise of one token in bits."""
+        raise NotImplementedError
+
+    def begins(self, messages: list, options: list) -> list:
+        """The chance that the reply to `messages` begins with each of `options`.
+        Each option is one short word, such as a digit. The chances are not made to add to one."""
+        raise NotImplementedError
+
     def fits(self, messages: list, reserve: int = 0) -> bool:
         """Can the model read `messages` and still write `reserve` tokens?"""
         return True
@@ -107,6 +121,7 @@ class LlamaBelief(Belief):
         self._last = [0] * len(self._slots)      # when each memory was last used
         self._clock = 0
         self._yes_no = None
+        self._spelt = None           # single tokens by the short word they spell
         self.forks = []         # other openings of the last expectation: (tokens, log-probability)
         self.tokens_in = 0      # tokens read as context
         self.tokens_out = 0     # tokens written or force-scored
@@ -297,6 +312,44 @@ class LlamaBelief(Belief):
             if i + 1 < len(tokens):
                 logits = self._step(tok)
         return total
+
+    def words(self, text: str) -> list:
+        return self._tok(text, False)
+
+    def spell(self, tokens: list) -> list:
+        """Each token as text, to show which word a number belongs to."""
+        return [self._token_text(t) for t in tokens]
+
+    def each(self, messages: list, tokens: list) -> list:
+        prompt, cuts = self.prompt_tokens(messages)
+        if len(prompt) + len(tokens) + 2 >= self.n_ctx:
+            raise ValueError("context too small to score this answer")
+        out = []
+        logits = self._read(prompt, cuts) if tokens else None
+        for i, tok in enumerate(tokens):
+            out.append(float(_log_softmax(logits)[tok]))
+            if i + 1 < len(tokens):
+                logits = self._step(tok)
+        return out
+
+    def _spellings(self, word: str) -> list:
+        """Every single token that is this word and nothing more (with or without a space before it)."""
+        if self._spelt is None:
+            self._spelt = {}
+            for tok in range(self.n_vocab):
+                text = self._token_text(tok).replace("\u2581", " ")
+                if 0 < len(text) <= 3 and text.strip():
+                    self._spelt.setdefault(text.strip(), []).append(tok)
+        return self._spelt.get(word, [])
+
+    def begins(self, messages: list, options: list) -> list:
+        toks = [self._spellings(o) for o in options]
+        missing = [o for o, t in zip(options, toks) if not t]
+        if missing:
+            raise ValueError(f"not single tokens for this model: {missing}")
+        prompt, cuts = self.prompt_tokens(messages)
+        logp = _log_softmax(self._read(prompt, cuts))
+        return [sum(math.exp(float(logp[t])) for t in ts) for ts in toks]
 
     def yes(self, messages: list) -> float:
         if self._yes_no is None:

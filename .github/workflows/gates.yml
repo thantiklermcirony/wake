@@ -402,12 +402,68 @@ jobs:
           name: ahead-${{ matrix.belief.tag }}-shard-${{ matrix.shard }}
           path: out/
 
+  # Is the answer already on the page, and can the belief point at it? Nothing in
+  # the loop changes. The questions are the tenth practice's (its seed), so that
+  # pointing and the loop can be compared question by question. Practice, never a gate.
+  point-practice:
+    name: practice, pointing (${{ matrix.belief.tag }}, part ${{ matrix.shard }})
+    needs: [unit, machinery]
+    if: >
+      github.event_name != 'pull_request' &&
+      contains(github.event.head_commit.message, '[point]')
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+        belief:
+          - {tag: qwen-0.5b, repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF", pattern: "q4_k_m"}
+          - {tag: qwen-1.5b, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", pattern: "q4_k_m"}
+          - {tag: qwen-3b, repo: "bartowski/Qwen2.5-3B-Instruct-GGUF", pattern: "q4_k_m"}
+          - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m"}
+          - {tag: qwen-7b, repo: "bartowski/Qwen2.5-7B-Instruct-GGUF", pattern: "q4_k_m"}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-gates.txt
+      - name: Install
+        run: |
+          python -m pip install -r requirements-gates.txt
+          python -m pip install -e ".[dev]"
+      - name: Cache the model file
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: model-${{ matrix.belief.repo }}-${{ matrix.belief.pattern }}
+      - name: Fetch the model
+        id: model
+        run: python -m gates.fetch_model --repo "${{ matrix.belief.repo }}" --pattern "${{ matrix.belief.pattern }}" --dir models
+      - name: Fetch SQuAD 2.0, the training articles (CC BY-SA 4.0; not kept in this repository)
+        run: python -m gates.docs fetch --dir squad --which train
+      - name: Which sentence of the page answers the question, or none
+        run: >
+          python -m gates.point run
+          --model "${{ steps.model.outputs.path }}"
+          --model-name "${{ steps.model.outputs.name }}"
+          --data squad/train-v2.0.json --half practice
+          --seed "practice-5ed58ea" --shard ${{ matrix.shard }} --per-article 8 --off-topic 10
+          --out out/${{ matrix.belief.tag }}/point_${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: point-${{ matrix.belief.tag }}-shard-${{ matrix.shard }}
+          path: out/
+
   practice-tally:
     name: practice, counted
-    needs: [sure, life-practice, docs-practice, parts-practice, ahead-practice]
+    needs: [sure, life-practice, docs-practice, parts-practice, ahead-practice, point-practice]
     if: >
       always() && (needs.sure.result == 'success' || needs.sure.result == 'failure' ||
       needs.ahead-practice.result == 'success' || needs.ahead-practice.result == 'failure' ||
+      needs.point-practice.result == 'success' || needs.point-practice.result == 'failure' ||
       needs.life-practice.result == 'success' || needs.life-practice.result == 'failure' ||
       needs.docs-practice.result == 'success' || needs.docs-practice.result == 'failure' ||
       needs.parts-practice.result == 'success' || needs.parts-practice.result == 'failure')
@@ -449,6 +505,12 @@ jobs:
           pattern: ahead-*-shard-*
           path: out
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: point-*-shard-*
+          path: out
+          merge-multiple: true
       - name: Count (for information only)
         run: |
           mkdir -p RESULT/practice
@@ -471,6 +533,10 @@ jobs:
             fi
             if ls "$d"ahead_*.json >/dev/null 2>&1; then
               python -m gates.ahead tally --shards "$d" --out "RESULT/practice/AHEAD-${GITHUB_SHA::7}-$tag.json"
+            fi
+            if ls "$d"point_*.json >/dev/null 2>&1; then
+              python -m gates.point tally --shards "$d" --out "RESULT/practice/POINT-${GITHUB_SHA::7}-$tag.json" \
+                --loop-rows "RESULT/practice/DOCS-5ed58ea-${tag}_rows.jsonl"
             fi
           done
           if ls out/life_*.json >/dev/null 2>&1; then

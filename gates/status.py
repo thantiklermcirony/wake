@@ -89,7 +89,9 @@ def main() -> int:
             ("Practice: how sure is it, where the right reading is known?",
              "RESULT/practice/SURE-*.json", town),
             ("Practice: does what it holds let it expect what it has not met?",
-             "RESULT/practice/AHEAD-*.json", town)):
+             "RESULT/practice/AHEAD-*.json", town),
+            ("Practice: is the answer already on the page, and can it point at it?",
+             "RESULT/practice/POINT-*.json", real)):
         docs = [dict(d, _path=p) for p in sorted(glob.glob(pattern)) for d in [_load(p)] if d]
         if not docs:
             continue

@@ -160,3 +160,31 @@ def test_the_three_checks_on_a_reading_give_the_same_numbers_inside_the_loop_as_
     for k in ("can", "says", "claim", "claim_says", "together"):
         assert fresh[k] == look[k], k
 
+
+
+def test_the_surprise_of_each_token_adds_up_to_the_score(belief):
+    tokens = belief.words("When does the ferry leave?")
+    each = belief.each(WITH, tokens)
+    assert len(each) == len(tokens) and all(x < 0 for x in each)
+    total = 0.0
+    for x in each:                                               # added one at a time, as score adds them
+        total += x                                               # (sum() rounds differently from Python 3.12 on)
+    assert total == belief.score(WITH, tokens)
+    belief.expect(ALONE, max_tokens=5)                           # read something else in between
+    assert belief.each(WITH, tokens) == each
+    assert len(belief.spell(tokens)) == len(tokens) and "".join(belief.spell(tokens)).strip()
+    assert belief.each(WITH, []) == []
+    assert sum(belief.each(ALONE, tokens)) != sum(each)          # what was read changes the surprise
+
+
+def test_how_a_reply_might_begin_is_a_chance_for_each_option(belief):
+    ask = [SELF_ONLY, {"role": "user", "content": "You have just read:\n1. The ferry leaves at 8:05.\n2. It is red.\n\n"
+                                                  "Question: When does the ferry leave?\nWhich sentence? Reply 0, 1 or 2.",
+                       "keep": len("You have just read:\n1. The ferry leaves at 8:05.\n2. It is red.\n\n")}]
+    a = belief.begins(ask, ["0", "1", "2"])
+    assert len(a) == 3 and all(0 < p < 1 for p in a) and sum(a) <= 1.0 + 1e-9
+    belief.expect(WITH, max_tokens=5)
+    assert belief.begins(ask, ["0", "1", "2"]) == a              # whatever came before
+    assert belief.begins(ask, ["2", "0"]) == [a[2], a[0]]
+    with pytest.raises(ValueError):
+        belief.begins(ask, ["0", "eleven"])
