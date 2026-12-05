@@ -149,6 +149,14 @@ def _refused(look: dict) -> str | None:
     return "says" if look["says"] is not None and look["says"] < SAYS else None
 
 
+def _line_passed(check: dict) -> bool:
+    """Did the check on a line of the present let it be spoken from? (Rows from
+    before the seventh practice have only the one check.)"""
+    if "passes" in check:
+        return check["passes"]
+    return check["says"] >= SAYS
+
+
 def said_right(r) -> bool:
     return bool(r["resolved"] and r["right"])
 
@@ -246,7 +254,7 @@ def tally(rows: list) -> dict:
                    if ok and _refused(x) == k) for k in ("can", "says", "together")},
         "line_checks": sum(len(r["note_checks"]) for r in loop),
         "line_checks_refused": sum(1 for r in loop for c in r["note_checks"]
-                                   if c["says"] < SAYS),
+                                   if not _line_passed(c)),
         "asks_with_a_line_set_aside": _n(loop, lambda r: r["set_aside"]),
         "median_seconds": statistics.median([r["seconds"] for r in loop]) if loop else None,
         "median_seconds_when_it_looked": (statistics.median([r["seconds"] for r in read])

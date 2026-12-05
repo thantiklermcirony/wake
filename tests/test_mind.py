@@ -136,6 +136,21 @@ def test_the_first_expectation_is_formed_with_the_whole_present_in_view():
     assert NOTES in system and f"- {Q} 8:05" in system
 
 
+def test_a_line_of_the_present_is_asked_three_ways_too():
+    """A line about something similar can pass one check. It has to pass all three."""
+    other = "When does the ferry return?"
+    for cans, held_up in (({}, True), ({other: 0.1}, False)):
+        wake = met_the_ferry()                      # it holds "When does the ferry leave? 8:05"
+        wake.belief.borrows[other] = Q              # and gives that answer to a similar question
+        wake.belief.states[other] = 0.99            # the one check says yes
+        wake.belief.cans.update(cans or {other: 0.99})
+        r = Wake(wake.belief, None, wake.present).ask(other)
+        check = r.note_checks[0]
+        assert r.first == "8:05" and check["says"] in (0.99, None)
+        assert check["passes"] is held_up and (r.leaned is not None) is held_up
+        assert r.resolved is held_up and r.set_aside == (0 if held_up else 1)
+
+
 def test_a_full_present_does_not_blur_what_it_knows():
     """Holding notes about other things makes a small model less sure of what it
     knows. If no line it holds is about the question, it answers from belief alone."""
@@ -235,6 +250,18 @@ def test_asking_three_ways_can_be_turned_off():
     b = ScriptedBelief(reads=reads, claims={staff: 0.1}, cans={staff: 0.1})
     r = Wake(b, w, Present(), together=None).ask(staff)
     assert r.resolved and r.looked[0]["says"] == 0.99 and r.looked[0]["can"] is None
+
+
+def test_for_study_every_number_is_taken_and_nothing_it_does_changes():
+    staff, w, reads = _staff()
+    unsure = {staff: [("staff of 97 people", "97 people.", 0.5)]}
+    for script in (dict(reads=reads), dict(reads=reads, cans={staff: 0.3}),
+                   dict(reads=reads, states={staff: 0.5}), dict(reads=unsure)):
+        plain = Wake(ScriptedBelief(**script), w, Present()).ask(staff)
+        studied = Wake(ScriptedBelief(**script), w, Present(), measure=True).ask(staff)
+        assert (plain.resolved, plain.said, plain.grounds) == (studied.resolved, studied.said, studied.grounds)
+        assert [x["stopped"] for x in plain.looked] == [x["stopped"] for x in studied.looked]
+        assert all(x["together"] is not None for x in studied.looked)
 
 
 def test_the_three_ways_can_be_measured_without_a_verdict():

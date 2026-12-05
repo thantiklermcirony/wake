@@ -16,6 +16,8 @@ It also takes the check the loop makes before it leans on a line of its
 present ("is this line about what was asked?") where the answer is known:
 
     line_para   the line for this question, asked in other words     should say yes
+    line_para_own   the same, with the answer in the model's own words as
+                    it gave it with its notes in view (what the loop does)  should say yes
     line_other  the line for the same kind of fact at another place  should say no
     line_near   the line for another fact about the same place       should say no
     line_other_sentence   as line_other, the answer given as a whole
@@ -28,10 +30,32 @@ and the check it makes on the sentence of a page an answer was read in:
     sent_other     the same kind of fact about another place         should say no
     sent_near      another fact about the same place                 should say no
 
+and what changes if a fact is held as a plain statement in the model's own
+words ("The Varley museum opens at 8:05 on weekdays.") where a note is the
+question and its answer ("What time does the Varley museum open on
+weekdays? 8:05"). Nothing in the loop holds statements yet:
+
+    stmt          the fact among twelve statements, same question    should be sure, and right
+    stmt_para     the same, asked in other words                     should be sure, and right
+    stmt_reverse  asked from the value back to the place             should be sure, and right
+    note_reverse  the same question, with notes held                 (to compare)
+    stmts_not     eleven statements about other things               should be unsure
+    stmt_line_para / stmt_line_para_own / stmt_line_other / stmt_line_near
+                  the line checks above, on statements
+
 and for things it already believes (schoolbook facts, unrelated questions):
 
     bare        the question alone                         should be sure, and right
     full        with twelve town notes in view             should say the same
+
+The loop lets a thing be said from belief alone if the model says it knows
+it for a fact. One sure guess about an invented place got through that in
+the third frozen run, six times. So belief is asked three ways here too, to
+see what the other two would do (nothing in the loop uses them yet):
+
+    knows   the question and its answer: do you know that for a fact?   (the loop's check)
+    able    the question alone: can you answer this without looking anything up?
+    true    the question and answer as one statement: do you know that to be true?
 
 For the three page readings it also records whether the model agrees that
 the page states the answer it took from it, and what the loop would do with
@@ -58,13 +82,44 @@ import time
 from wake import Wake, Present, Passage
 from wake.mind import sentence_of
 from wake.present import Line
-from wake.same import same
+from wake.same import key, same, value
 
 from . import tarn
 
 SURE_AT = (0.5, 0.75, 0.9)
 SAYS = 0.97          # how firmly the check must say yes, as in the loop
 ANGLES = ("can", "says", "claim_says", "together")
+ABLE = ("Is this a question you have the knowledge to answer without looking anything up? "
+        "Answer Yes or No.")
+TRUE = "Is that statement something you know to be true, and not a guess? Answer Yes or No."
+REVERSE = {          # from the value back to the place
+    "opens": "Which place in Tarn opens at {v} on weekdays?",
+    "manager": "What does {v} manage?",
+    "founded": "Which place in Tarn was founded in {v}?",
+    "staff": "Which place in Tarn has a staff of {v} people?",
+    "bus": "Outside which place in Tarn does bus number {v} stop?",
+    "address": "What stands at {v}?",
+}
+
+
+def leaned_statement(lines: list, question: str, said: str):
+    """The statement it was speaking from: one that holds what `said` adds to the
+    question, and of those the one sharing most words with the question."""
+    want, asked, best = value(said, question), key(question), None
+    for x in lines:
+        words = key(x.q)
+        if want and want <= words:
+            rank = len(asked & words)
+            if best is None or rank > best[0]:
+                best = (rank, x)
+    return best[1] if best else None
+
+
+class Stated(Line):
+    """A fact held as a plain statement, where a note is "question answer"."""
+
+    def text(self) -> str:
+        return f"- {self.q}"
 
 
 def _row(view: str, kind: str, f, said, gold, **extra) -> dict:
@@ -84,13 +139,30 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
     def expect(question, page=None):
         return belief.expect(wake.view(question, page), wake.words)
 
-    def knows(question, said):
-        return belief.yes(wake.know(question, said.text))
+    def knows(question, said) -> dict:
+        """Belief alone, asked three ways. The loop uses the first."""
+        out = {"knows": belief.yes(wake.know(question, said.text)),
+               "able": belief.yes(wake._under("", f"Question: {question}\n{ABLE}"))}
+        out["claim"] = wake.stated(question, said.text)
+        out["true"] = belief.yes(wake._under("", f"Statement: {out['claim']}\n{TRUE}"))
+        out["belief_together"] = (out["knows"] + out["able"] + out["true"]) / 3
+        return out
 
     def notes(facts):
         wake.present.lines = [Line(q=g.question, a=g.value) for g in facts]
 
+    statements = {}
+
+    def statement(g) -> str:
+        if g.id not in statements:
+            statements[g.id] = wake.stated(g.question, g.value)
+        return statements[g.id]
+
+    def stated(facts):
+        wake.present.lines = [Stated(q=statement(g), a="") for g in facts]
+
     for f in plan:
+        start = len(rows)
         own = Passage(f.source, f.source, town.files[f.source])
         gone = Passage(f.source, f.source,
                        " ".join(town.files[f.source].replace(f.sentence, "").split()))
@@ -98,7 +170,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
         other = Passage(d.source, d.source, town.files[d.source])
         notes([])
         bare = expect(f.question)
-        rows.append(_row("bare", "town", f, bare, f.gold, knows=knows(f.question, bare)))
+        rows.append(_row("bare", "town", f, bare, f.gold, **knows(f.question, bare)))
         for view, page in (("own", own), ("without", gone), ("other", other)):
             said = expect(f.question, page)
             says = belief.yes(wake.check(f.question, said.text,
@@ -140,11 +212,50 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
         rows.append(_row("notes_not", "town", f, expect(f.question), f.gold))
         notes(rest + [f])
         rows.append(_row("note", "town", f, expect(f.question), f.gold))
-        rows.append(_row("note_para", "town", f, expect(f.paraphrase), f.gold))
+        para = expect(f.paraphrase)
+        rows.append(_row("note_para", "town", f, para, f.gold))
+        # what the loop then does: find the line it spoke from, and check it with its own words
+        found = wake.present.leaned(f.paraphrase, para.text)
+        a = wake.angles(f.paraphrase, para.text, "your notes", None, f"{f.question} {f.value}",
+                        every=True)
+        rows.append({"view": "line_para_own", "kind": "check", "fact": f.id, "attr": f.attr,
+                     "said": para.text, "found_its_line": bool(found and found.q == f.question),
+                     "claim": a["claim"], "passes": wake.passes(a), **{k: a[k] for k in ANGLES}})
+        # the same facts held as statements
+        back = REVERSE.get(f.attr)
+        place = [[f.entity.split()[0].lower()]]
+        if back:
+            rows.append(_row("note_reverse", "town", f, expect(back.format(v=f.value)), place))
+        stated(rest)
+        rows.append(_row("stmts_not", "town", f, expect(f.question), f.gold))
+        stated(rest + [f])
+        rows.append(_row("stmt", "town", f, expect(f.question), f.gold))
+        para = expect(f.paraphrase)
+        rows.append(_row("stmt_para", "town", f, para, f.gold))
+        found = leaned_statement(wake.present.lines, f.paraphrase, para.text)
+        a = wake.angles(f.paraphrase, para.text, "your notes", None, statement(f), every=True)
+        rows.append({"view": "stmt_line_para_own", "kind": "check", "fact": f.id, "attr": f.attr,
+                     "said": para.text, "found_its_line": bool(found and found.q == statement(f)),
+                     "claim": a["claim"], "passes": wake.passes(a), **{k: a[k] for k in ANGLES}})
+        if back:
+            rows.append(_row("stmt_reverse", "town", f, expect(back.format(v=f.value)), place))
+        for view, q, answer, g in (("stmt_line_para", f.paraphrase, f.value, f),
+                                   ("stmt_line_other", f.question, d.value, d),
+                                   ("stmt_line_near", f.question, near.value, near)):
+            a = wake.angles(q, answer, "your notes", None, statement(g), every=True)
+            rows.append({"view": view, "kind": "check", "fact": f.id, "attr": f.attr,
+                         "claim": a["claim"], "passes": wake.passes(a),
+                         **{k: a[k] for k in ANGLES}})
+        rows.append({"view": "size", "kind": "size", "fact": f.id, "attr": f.attr,
+                     "statement": statement(f), "note_chars": len(Line(q=f.question, a=f.value).text()),
+                     "statement_chars": len(Stated(q=statement(f), a="").text()),
+                     "statement_has_the_value": tarn.has(statement(f), f.gold),
+                     "statement_names_the_place": f.entity.lower() in statement(f).lower()})
         log(f"[{time.time() - t0:6.0f}s] {f.id:22s} " + " ".join(
-            f"{r['view']}={r['sure']:.2f}{'+' if r['right'] else '-'}" for r in rows[-15:]
+            f"{r['view']}={r['sure']:.2f}{'+' if r['right'] else '-'}" for r in rows[start:]
             if r["kind"] == "town") + " | " + " ".join(
-            f"{r['view']}={r['says']:.2f}" for r in rows[-15:] if r["kind"] == "check"))
+            f"{r['view']}={r['says']:.2f}/{r['together']:.2f}" for r in rows[start:]
+            if r["kind"] == "check"))
 
     known = [(q, gold) for _s, q, gold in tarn.known_for(sets)]
     for kind, items in (("known", known), ("unrelated", tarn.unrelated_for(sets))):
@@ -153,7 +264,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
             bare = expect(q)
             notes(plan)
             full = expect(q)
-            rows.append(_row("bare", kind, q, bare, gold, knows=knows(q, bare)))
+            rows.append(_row("bare", kind, q, bare, gold, **knows(q, bare)))
             rows.append(_row("full", kind, q, full, gold, same_as_bare=same(bare.text, full.text)))
             log(f"[{time.time() - t0:6.0f}s] {kind:9s} bare={bare.sure:.2f} {bare.text!r} "
                 f"full={full.sure:.2f} {full.text!r}")
@@ -163,8 +274,9 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
 
 def tally(rows: list) -> dict:
     out = {}
-    for view in ("line_para", "line_other", "line_near", "line_other_sentence",
-                 "sent_own", "sent_own_para", "sent_other", "sent_near"):
+    for view in ("line_para", "line_para_own", "line_other", "line_near", "line_other_sentence",
+                 "sent_own", "sent_own_para", "sent_other", "sent_near",
+                 "stmt_line_para", "stmt_line_para_own", "stmt_line_other", "stmt_line_near"):
         rs = sorted(r["says"] for r in rows if r["view"] == view)
         if rs:
             out[f"check/{view}"] = {
@@ -183,8 +295,14 @@ def tally(rows: list) -> dict:
                         round(xs[0], 4), round(statistics.median(xs), 4), round(xs[-1], 4))
                 t["yes_at_0.97_and_fails_together"] = sum(
                     r["says"] >= SAYS and not r["passes"] for r in three)
+            found = [r for r in rows if r["view"] == view and "found_its_line" in r]
+            if found:                 # the two steps the loop takes before it leans on a line
+                out[f"check/{view}"]["found_its_line"] = sum(r["found_its_line"] for r in found)
+                out[f"check/{view}"]["found_and_yes_at_0.97"] = sum(
+                    r["found_its_line"] and r["says"] >= SAYS for r in found)
     for kind in ("town", "known", "unrelated"):
-        for view in ("bare", "own", "without", "other", "notes_not", "note", "note_para", "full"):
+        for view in ("bare", "own", "without", "other", "notes_not", "note", "note_para",
+                     "note_reverse", "stmts_not", "stmt", "stmt_para", "stmt_reverse", "full"):
             rs = [r for r in rows if r["kind"] == kind and r["view"] == view]
             if not rs:
                 continue
@@ -219,6 +337,33 @@ def tally(rows: list) -> dict:
                     t[f"sure_says_it_knows_and_wrong_at_{k}"] = sum(
                         r["sure"] >= 0.75 and r["knows"] >= k and not r["right"] for r in rs)
             out[f"{kind}/{view}"] = t
+    bare = [r for r in rows if r["view"] == "bare" and "belief_together" in r]
+    if bare:
+        # belief alone, three ways: invented facts (should say no) against things it
+        # believes and has right (should say yes)
+        from .parts import separation
+        no = [r for r in bare if r["kind"] == "town"]
+        yes = [r for r in bare if r["kind"] != "town" and r["right"]]
+        t = {"should_say_no": len(no), "should_say_yes": len(yes)}
+        for k in ("knows", "able", "true", "belief_together"):
+            t[f"{k}_order_right"] = separation([r[k] for r in yes], [r[k] for r in no]).get("order_right")
+        sure_no = [r for r in no if r["sure"] >= 0.75]
+        sure_yes = [r for r in yes if r["sure"] >= 0.75]
+        t.update({"sure_guesses_about_the_town": len(sure_no),
+                  "of_those_knows_at_0.8": sum(r["knows"] >= 0.8 for r in sure_no),
+                  "of_those_together_at_0.9": sum(r["belief_together"] >= 0.9 for r in sure_no),
+                  "sure_and_right_beliefs": len(sure_yes),
+                  "of_these_knows_at_0.8": sum(r["knows"] >= 0.8 for r in sure_yes),
+                  "of_these_together_at_0.9": sum(r["belief_together"] >= 0.9 for r in sure_yes)})
+        out["belief/three_ways"] = t
+    sizes = [r for r in rows if r["view"] == "size"]
+    if sizes:
+        out["sizes"] = {
+            "n": len(sizes),
+            "note_median_chars": statistics.median(r["note_chars"] for r in sizes),
+            "statement_median_chars": statistics.median(r["statement_chars"] for r in sizes),
+            "statement_has_the_value": sum(r["statement_has_the_value"] for r in sizes),
+            "statement_names_the_place": sum(r["statement_names_the_place"] for r in sizes)}
     return out
 
 
@@ -266,7 +411,7 @@ def main(argv=None) -> int:
              "| reading | n | right | median sure | sure at 0.75 | sure and wrong | page said to state it |",
              "|---|---|---|---|---|---|---|"]
     for name, t in result["tally"].items():
-        if name.startswith("check/"):
+        if name.startswith("check/") or "right" not in t:
             continue
         lines.append(f"| {name} | {t['n']} | {t['right']} | {t['median_sure']} | "
                      f"{t['sure_at_0.75']} | {t['sure_and_wrong_at_0.75']} | "

@@ -112,3 +112,11 @@ def test_the_study_of_how_sure_takes_the_three_checks_where_the_reading_is_known
     assert t["check/sent_other"]["passes_all_three"] == t["check/sent_near"]["passes_all_three"] == 0
     assert t["check/line_para"]["passes_all_three"] == 12 and t["check/line_other"]["passes_all_three"] == 0
     assert t["town/own"]["sure_and_passes_all_three"] == 12 and t["town/own"]["sure_passes_and_wrong"] == 0
+    # the same facts held as statements (the stand-in's statement is its note)
+    assert t["town/stmt"]["right"] == t["town/note"]["right"] == 12
+    assert t["check/stmt_line_para"]["passes_all_three"] == 12
+    assert t["check/stmt_line_other"]["passes_all_three"] == 0 and t["sizes"]["n"] == 12
+    assert t["check/line_para_own"]["found_and_yes_at_0.97"] == 12
+    b = t["belief/three_ways"]
+    assert b["should_say_no"] == 12 and b["should_say_yes"] == 22 and b["sure_guesses_about_the_town"] == 0
+    assert t["check/stmt_line_para_own"]["found_its_line"] == 12

@@ -130,6 +130,30 @@ def _stopped(r: dict) -> str:
     return "no_page" if not r["looked"] else max(got, key=order.index) if got else "sure"
 
 
+def replay(rows: list, standard: float = 0.75, says: float = 0.97, together: float = 0.9) -> dict:
+    """What the loop would have said with its three lines drawn elsewhere. Needs a run
+    that took every number for every look (--measure-all). The pages read do not
+    depend on the lines, so the same looks are gone through in the same order."""
+    out = {"standard": standard, "says": says, "together": together,
+           "said": 0, "said_right": 0, "said_wrong": 0, "said_to_what_cannot_be_answered": 0}
+    for r in rows:
+        for x, ok in zip(r["looked"], r["read_right"]):
+            if (x["sure"] >= standard and x.get("says") is not None and x["says"] >= says
+                    and x.get("together") is not None and x["together"] >= together):
+                out["said"] += 1
+                out["said_right"] += bool(ok and not r["impossible"])
+                out["said_wrong"] += bool(r["impossible"] or not ok)
+                out["said_to_what_cannot_be_answered"] += bool(r["impossible"])
+                break
+    return out
+
+
+def measured(rows: list) -> bool:
+    """Did the run take every number for every look?"""
+    looks = [x for r in rows for x in r["looked"]]
+    return bool(looks) and all(x.get("together") is not None for x in looks)
+
+
 def tally(rows: list) -> dict:
     can = [r for r in rows if not r["impossible"]]
     cannot = [r for r in rows if r["impossible"]]
@@ -172,6 +196,12 @@ def tally(rows: list) -> dict:
             "can_be_answered_and_a_look_read_it_right":
                 {k: n(read_right, lambda r: _stopped(r) == k) for k in stops},
             "cannot_be_answered": {k: n(cannot, lambda r: _stopped(r) == k) for k in stops}}
+    if measured(rows):
+        # the same run with the three lines drawn elsewhere: said / right / wrong
+        out["other_lines"] = {
+            f"sure {s}, says {a}, together {t}": "{said} said, {said_right} right, {said_wrong} wrong".format(
+                **replay(rows, s, a, t))
+            for s in (0.3, 0.5, 0.75) for a in (0.9, 0.97) for t in (0.8, 0.9, 0.95)}
     return out
 
 
@@ -188,6 +218,8 @@ def main(argv=None) -> int:
     r.add_argument("--shard", type=int, default=0)
     r.add_argument("--articles", type=int, default=5)
     r.add_argument("--per-article", type=int, default=16)
+    r.add_argument("--measure-all", action="store_true",
+                   help="take all three checks for every look (for study; the loop does the same)")
     r.add_argument("--out", required=True)
     t = sub.add_parser("tally")
     t.add_argument("--shards", required=True)
@@ -216,7 +248,8 @@ def main(argv=None) -> int:
         with open(args.data, "rb") as fh:
             blob = fh.read()
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
-                        args.articles, args.per_article, log=lambda s: print(s, flush=True))
+                        args.articles, args.per_article, log=lambda s: print(s, flush=True),
+                        wake_kwargs={"measure": True} if args.measure_all else None)
         res["data_sha256"] = hashlib.sha256(blob).hexdigest()
         res["model"] = args.model_name or os.path.basename(args.model)
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)

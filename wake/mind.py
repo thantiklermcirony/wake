@@ -25,8 +25,9 @@ nothing to do with it. So the present speaks only through a line that is
 about the question. If no line is, the mind answers from belief alone, as
 if it held nothing. A page is read on its own, with nothing else in view.
 The sentence the answer was read in is then found by code and checked
-three ways before the answer is called read. And what it says from belief
-alone it must also say it knows for a fact.
+three ways before the answer is called read, and so is a line of the
+present before it is spoken from. And what it says from belief alone it
+must also say it knows for a fact.
 """
 from __future__ import annotations
 
@@ -105,7 +106,7 @@ class Wake:
                  present: Present | None = None, standard: float = 0.75, looks: int = 2,
                  keep_bits: float = 3.0, grounded: bool = True, says: float = 0.97,
                  knows: float | None = 0.8, believe: bool = True,
-                 together: float | None = 0.9, words: int = 24):
+                 together: float | None = 0.9, measure: bool = False, words: int = 24):
         self.belief = belief
         self.world = world              # None: there is nothing to look at
         self.present = present if present is not None else Present()
@@ -117,6 +118,7 @@ class Wake:
         self.knows = knows              # what it merely believes: it must say it knows it, this firmly
         self.believe = believe          # False: it never says a thing from belief alone
         self.together = together        # a reading is checked three ways; together they must reach this
+        self.measure = measure          # for study: take every number for every look. It changes nothing it does.
         self.words = words
 
     # ------------------------------------------------------- what it sees
@@ -156,6 +158,12 @@ class Wake:
         return [{"role": "system", "content": SELF},
                 {"role": "user", "content": shown + tail, "keep": len(shown)}]
 
+    def stated(self, question: str, answer: str) -> str:
+        """The question and its answer as one plain statement, in the model's own words."""
+        return self.belief.expect(
+            self._under("", f"Question: {question}\nAnswer: {answer}\n{CLAIM}"), 48,
+            others=False).text
+
     def angles(self, question: str, answer: str, source: str, sentence: str | None,
                page: str, every: bool = False) -> dict:
         """Three ways of asking whether something read gives this answer to this question.
@@ -182,8 +190,7 @@ class Wake:
         out["says"] = self.belief.yes(self.check(question, answer, shown))
         if not three or (not every and out["says"] < self.says):
             return out
-        qa = f"Question: {question}\nAnswer: {answer}\n"
-        out["claim"] = self.belief.expect(self._under("", qa + CLAIM), 48, others=False).text
+        out["claim"] = self.stated(question, answer)
         out["claim_says"] = self.belief.yes(
             self._under(shown, f"Statement: {out['claim']}\n{SAYS}"))
         out["together"] = (out["can"] + out["says"] + out["claim_says"]) / 3
@@ -203,20 +210,27 @@ class Wake:
         look["sentence"] = sentence_of(question, read.text, page.text)
         if not self.grounded:
             return True
-        look.update(self.angles(question, read.text, page.source, look["sentence"], page.text))
+        look.update(self.angles(question, read.text, page.source, look["sentence"], page.text,
+                                every=self.measure))
         if self.passes(look):
             return True
-        look["stopped"] = ("can" if look["says"] is None else
-                           "says" if look["says"] < self.says else "together")
+        look["stopped"] = (
+            "can" if look["says"] is None or (
+                self.together is not None and look["can"] < 3 * self.together - 2) else
+            "says" if look["says"] < self.says else "together")
         return False
 
     def _about(self, question: str, said, line, res: Answer) -> bool:
-        """Is the line it is speaking from about the question?"""
+        """Is the line it is speaking from about the question? Asked the same
+        three ways as a sentence it read: a line about another place can pass
+        any one of them, and in the towns none passed all three."""
         if line.q == question or not self.grounded:
             return True
-        says = self.belief.yes(self.check(question, said.text, f"[your notes] {line.q} {line.a}"))
-        res.note_checks.append({"q": line.q, "a": line.a, "said": said.text, "says": says})
-        return says >= self.says
+        a = self.angles(question, said.text, "your notes", None, f"{line.q} {line.a}",
+                        every=self.measure)
+        res.note_checks.append({"q": line.q, "a": line.a, "said": said.text, **a,
+                                "passes": self.passes(a)})
+        return self.passes(a)
 
     def _stands(self, line) -> bool:
         """Does anywhere this line was read still stand unchanged? (A place the
@@ -287,6 +301,10 @@ class Wake:
                     surest = read
                 if read.sure < standard:
                     look["stopped"] = "sure"
+                    if self.measure and self.grounded:      # what the checks would have said
+                        look["sentence"] = sentence_of(question, read.text, page.text)
+                        look.update(self.angles(question, read.text, page.source,
+                                                look["sentence"], page.text, every=True))
                     continue
                 if not self._read_right(question, read, page, look):
                     continue

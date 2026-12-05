@@ -87,7 +87,9 @@ def main() -> int:
             ("Practice: documents it was not built for (SQuAD 2.0)", "RESULT/practice/DOCS-*.json", real),
             ("Practice: which check has grounds on real text", "RESULT/practice/PARTS-*.json", real),
             ("Practice: how sure is it, where the right reading is known?",
-             "RESULT/practice/SURE-*.json", town)):
+             "RESULT/practice/SURE-*.json", town),
+            ("Practice: does what it holds let it expect what it has not met?",
+             "RESULT/practice/AHEAD-*.json", town)):
         docs = [dict(d, _path=p) for p in sorted(glob.glob(pattern)) for d in [_load(p)] if d]
         if not docs:
             continue

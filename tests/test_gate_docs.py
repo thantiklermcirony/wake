@@ -66,6 +66,27 @@ def test_the_count_says_where_it_stopped():
     assert t["all"]["distinct_questions"] == 4
 
 
+def test_a_run_that_took_every_number_can_be_replayed_with_other_lines():
+    reads = {"When does the ferry leave?": [("leaves at 8:05", "8:05", 0.96)],
+             "When did the mill close?": [("closed in 1987", "1987", 0.5)],       # right, not sure enough
+             "When does the ferry return?": [("leaves at 8:05", "8:05", 0.9)],    # a lookalike it is sure of
+             "When did the library close?": [("closed in 1987", "1987", 0.6)]}
+    b = ScriptedBelief(reads=reads, states={"When does the ferry return?": 0.93},
+                       claims={"When does the ferry return?": 0.6})
+    rows = docs.run_shard(b, DATA, "s", 0, 1, 4, log=lambda s: None,
+                          wake_kwargs={"measure": True})["rows"]
+    assert docs.measured(rows)
+    t = docs.tally(rows)
+    same = docs.replay(rows)                          # the loop's own lines: what it did
+    assert (same["said"], same["said_wrong"]) == (t["all"]["said"], t["by_the_loops_own_rule"]["said_wrong"]) == (1, 0)
+    lower = docs.replay(rows, standard=0.5)           # less sure is enough: one more right answer
+    assert (lower["said"], lower["said_right"], lower["said_wrong"]) == (3, 2, 1)
+    loose = docs.replay(rows, standard=0.5, says=0.9, together=0.8)      # and the lookalike gets in
+    assert loose["said_to_what_cannot_be_answered"] == 2 and "other_lines" in t
+    plain = docs.run_shard(ScriptedBelief(reads=reads), DATA, "s", 0, 1, 4, log=lambda s: None)["rows"]
+    assert not docs.measured(plain) and "other_lines" not in docs.tally(plain)
+
+
 def test_a_careful_reader_answers_what_is_there_and_not_the_lookalike():
     reads = {"When does the ferry leave?": [("leaves at 8:05", "8:05", 0.96)],
              "When did the mill close?": [("closed in 1987", "1987", 0.96)],

@@ -645,3 +645,69 @@ The second rule was chosen on these same cases, so these are its best numbers, n
 **Found while reading the rows of the last practice: the scorer calls right answers wrong.** Of the 5 different answers the small model gave to answerable questions that were scored wrong, 3 were right ("200-300 receptors" against "around 200–300", "O(n^2)" against "O(n2)", "Immunodeficiency occurs" against "Immunodeficiencies"). Of the larger model's 10, 4 were right. The scorer compares normalised strings, as is usual for this data, and it is unforgiving about a dash or word order. It errs against the loop, never for it, so the shares reported so far are a little too high (about 27% wrong, not 29 to 31%, by the loop's own rule of sameness). From the next run both counts are reported.
 
 **Where the answers it had right were lost** (last practice as it ran, repeats included; small model, 160 answerable): 54 said right and 6 wrong. 37 where no look read it right. 34 where it read it right and was not sure enough. 29 where it read it right, was sure, and the check refused. For the larger model: 84 and 13 said, then 31, 32, and none refused by the check. And for questions that cannot be answered, it was being unsure, not the check, that kept it quiet: 111 of 160 and 132 of 160 never got sure enough.
+
+## 2026-12-05 (later): sixth practice (commit 1a5f8cc): a reading asked three ways, in both worlds
+
+Forecast: [PREREG/PRACTICE-6.md](PREREG/PRACTICE-6.md). Data: `RESULT/practice/SURE-1a5f8cc-*`, `LIFE-1a5f8cc*`, `DOCS-1a5f8cc-*`, `PARTS-1a5f8cc-*`. One change in the loop: before it says something it read, it asks three ways (can the page answer the question; does the sentence state the answer; does the sentence say the question and answer written as one statement). The first must be 0.97 or more and the three together 0.90 or more. No question is asked twice any more.
+
+**Real documents, the loop.** "Before" is the last practice with each question counted once. "Right" is by the loop's own rule of sameness.
+
+| | small before | forecast | small now | larger before | forecast | larger now |
+|---|---|---|---|---|---|---|
+| questions | 240 | | 320 | 240 | | 240 |
+| wrong, of what it said | 17 of 63 (27%) | 15 to 20% | 12 of 63 (19%) | 25 of 94 (27%) | 15 to 20% | 12 of 77 (16%) |
+| said something to a question that cannot be answered | 14 of 120 (12%) | about 5% | 9 of 160 (6%) | 19 of 120 (16%) | about 7% | 7 of 120 (6%) |
+| said right, of what can be answered | 46 of 120 (38%) | 30 to 34% | 51 of 160 (32%) | 69 of 120 (57%) | 50 to 55% | 65 of 120 (54%) |
+| seconds a question | 11 | about 13 | 12 | 40 | about 48 | 42 |
+
+Every line of the forecast held. By the strict scorer the wrong shares are 21% and 18%. The same models always answering: wrong 62% and 64% of the time.
+
+Read by hand, almost all the wrong answers are now lookalikes. Of answers to questions that can be answered, one for each model is plainly wrong ("90" for the low end of a temperature range; "Midsummer's Eve" for "Midsummer's Night"). Two more for the larger model are right and scored wrong ("Cnidaria" for "cnidarians"). And a new thing shows: SQuAD's questions were written for one paragraph, and the loop reads the whole article. Four of each model's answers were read from another paragraph (the Huguenots bought land from two different people in two paragraphs). Counting only what was read from the question's own paragraph, where the labels apply: 9 wrong of 59 (15%) and 9 of 73 (12%), from 23% and 23% before.
+
+**What still gets through** is a question changed in one part: "California's 22 million people" where the text gives that number for southern California; "Major Soccer League" for Major League Soccer; pores "in the comb rows" where the text has them in the skin; "When did Centrum serve as President?" where it was the mayor of the district Centrum. A careful person would miss some of these. And two of the small model's nine read to me as right answers that the data calls unanswerable ("What month did the oil crisis begin?" "October", from "The 1973 oil crisis began in October 1973"). So these shares are a ceiling for trick questions, not what plain questions would give. For the larger model every lookalike that got through passed all three checks at 1.00. When it is fooled, it is fooled every way it is asked. No line stops that.
+
+**The towns, where the right reading is known** (4 towns, 48 facts, both models):
+
+| | small: one check | small: three ways | larger: one check | larger: three ways |
+|---|---|---|---|---|
+| the fact's own sentence (should pass) | 44 of 48 | 44 | 48 of 48 | 47 |
+| the same, question in other words | 47 of 48 | 47 | 48 | 48 |
+| a sentence about another place (should not) | 1 of 48 | 0 | 0 | 0 |
+| another fact about the same place (should not) | 0 | 0 | 0 | 0 |
+| its own line, question in other words (should pass) | 46 of 48 | 46 | 48 | 47 |
+| a line about something else, three kinds (should not) | 1 of 144 | 0 | 4 of 144 | 0 |
+
+Forecast: at least 44 of 48 own sentences pass all three (44, but all four were refused by the old check, at 0.94 to 0.97; the two new checks refused no right sentence for the small model). None of the wrong ones pass: held. For the larger model I forecast that another place's sentence would pass its one check 2 to 8 times in 48. Wrong: none did. In the towns it is sharper than the small model. Its one loss is a statement it wrote with the wrong bus number, which the sentence then rightly did not say.
+
+"Can" is the sharpest of the three in the towns. For a page or line about another place the small model gives it 0.006 in the middle and never more than 0.38. For the right one, never less than 0.67.
+
+**A line about something else is the one hole left in the towns, and three ways closes it in this sample.** The loop checks a line of its present with the one check only. That let in 1 wrong line in 144 for the small model and 4 in 144 for the larger (at 0.98 to 1.00). All five fail the three together. Six of the twelve wrong answers in the third frozen run came through this hole.
+
+**The towns, a life** (3 towns, 36 facts): 371 things said as known, none wrong (forecast: at most 3; before: 2 of 376). First meeting 36 of 36 (forecast 32 to 35). Carried 36 of 36, in other words 28 of 36. Of 150 readings it was sure of, 145 were right and all 145 were accepted; 5 were not right and all 5 were refused (3 by "can", 2 by the sentence check). The cost is time: 15 s when it looks, from 11.6 (forecast: about 15).
+
+In other words, 8 of 36 were not said, and in all 8 its first expectation was right. Five were refused by the line check at 0.958 to 0.970, just under the line. Three passed and were not sure enough (0.70 to 0.73).
+
+**The study of checks again, on new articles** (each question once: 160 and 159 cases for the small model, 120 and 119 for the larger):
+
+| | small, first sample | small, new | larger, first sample | larger, new |
+|---|---|---|---|---|
+| whole, order right | 0.90 | 0.85 | 0.93 | 0.82 |
+| claim | 0.92 | 0.88 | 0.94 | 0.90 |
+| can | 0.88 | 0.84 | 0.90 | 0.89 |
+| the three together | 0.954 | 0.894 | 0.955 | 0.916 |
+| one check: right kept, lookalikes let in | 76%, 11% | 72%, 17% | 100%, 27% | 96%, 52% |
+| three ways: right kept, lookalikes let in | 66%, 3% | 66%, 8% | 95%, 10% | 88%, 16% |
+
+I forecast "a little lower" than the first sample and it is a good deal lower: the first sample flattered every check. What holds on new articles is the direction and roughly the size of the gain: three ways let in half as many lookalikes as one (27 to 13, and 62 to 19) for a tenth fewer right ones.
+
+**Can each model's lines be set in the towns?** No, as I guessed at about 60%. The value 95% of a model's own town sentences reach is 0.98 for the small model's three together and 1.00 for the larger's. Used on real text those lines keep 42% and 34% of right readings, where the fixed lines keep 66% and 88%. The towns are too easy to set lines for real text.
+
+And the towns and real text disagree about the first line. In the towns, dropping "the sentence check must be 0.97" and keeping only "the three together 0.90" would be better on every count (96 of 96 right sentences kept, none wrong let in). On real text it lets in nearly twice as many lookalikes for the small model (24 against 13). The loop keeps both lines.
+
+**Where the right answers are lost on real documents.** For the small model, of 134 answerable questions where a look read the answer right: 51 said, 51 not sure enough, 32 refused by a check (9, 15 and 8 at the three steps). Its best guess was right 128 times in 160 and it vouched for 51. For the larger: of 97, 65 said, 24 not sure enough, 8 refused (best guess right 93 times in 120). So for the small model the largest loss is now sureness, not the checks. Its measure of sureness is a floor: it follows the six likeliest other things it might have said and counts only wordings. A right answer that is a clause ("When the Treaty provisions have a direct effect and are sufficiently clear...") comes out at 0.37 however certain the model is of its content. Merging more wordings would not fix it: only 5 of 65 such readings would cross the line.
+
+What this practice settles:
+
+- Asking three ways does what the first sample said, at about the size forecast, for both models, and costs nothing but time in the towns.
+- Real documents with trick questions: about 1 wrong in 6 things said, from 1 in 4. Not 1 in 100, and not reachable by checking harder with the same model.
+- The loop is now too quiet on real text. The next gain there is in how sureness is measured, with the checks standing behind it.
