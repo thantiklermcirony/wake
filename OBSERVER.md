@@ -15,7 +15,7 @@ Nothing below needs more than these.
 A language model is the compression of a great deal of writing, by many hands, from no time and no place in particular. What such a thing can know of two statements is how alike they are. What it cannot know is whether one of them is *this one, here*, because here needs a position and it has none.
 
 - **Seen:** every wrong answer read by hand so far, in the invented towns and on real pages, is something like the thing asked taken for the thing asked: a page about a place like this one, a line about another place, a question one word away from the one the page answers (NOTES, every practice).
-- **Seen:** the same in what it expects. Shown notes about places on one lane, a model carries their value to a place on another lane (seventh practice; tenth, by size).
+- **Seen:** the same in what it expects. Shown notes about places on one lane, a model carries their value to a place on another lane: 42, 67 and 92 times in 100 for one family at 0.5B, 1.5B and 3B (tenth practice). The 7.6B model of that family does so 14 times in 100, so this is a matter of degree and the largest one tried is much better at it.
 
 So the loop is not a way of managing a model. It is the place the model is given to stand: a present that carries, a page in front of it, a question asked now.
 
@@ -23,9 +23,10 @@ So the loop is not a way of managing a model. It is the place the model is given
 
 The limit of what an observer can know is fixed by what it cannot tell apart. For a model that is a statement and its near twin. Three things follow, and each has been seen.
 
-- **More of the same does not cross it.** Three checks by the same model saturate: weighed together, the small model's four numbers are worth about one witness (their weights add to between 0.99 and 1.2 in five fits). A second model with much the same history read the same wrong answer on 29 of 80 trick questions. **Seen** (ninth practice, read again).
-- **Bigger is surer, and not for that reason more honest.** Carrying a value to the wrong lane goes 0.42, 0.67, 0.92 for one family at 0.5B, 1.5B and 3B. **Seen in logs** (tenth practice; the record is being written).
-- **It has a ceiling it cannot pass alone.** Asked for nine in ten, the small model says almost nothing: 8 things to 320 questions. **Seen** (ninth practice, read again).
+- **More of the same does not cross it.** A second model with much the same history read the same wrong answer on 29 of 80 trick questions, and adding its opinion bought almost nothing. A second page, a second way of comparing wordings and a second way of counting sureness bought nothing either. **Seen** (ninth practice, read again).
+- ~~Weighed together, a model's four numbers are worth about one witness: their weights add to about 1.~~ **Struck.** That was the 1.5B model's number. In the tenth practice they add to 1.9 for the 0.5B model and 0.6 for the 3B. What was seen there instead, in one run: the more of the model's own wording a check looks at, the less it is worth. Whether it would say the same words again weighs most; whether the page can answer at all, asked before any answer is shown, comes next; whether the page says the claim as the model restated it weighs least, in all four Qwen models.
+- **Bigger reads little better, and is surer for the same evidence.** From 0.5B to 7.6B in one family the share of questions read rightly goes from 65% to 75%. What one bit of the model's sureness is worth goes 0.42, 0.27, 0.13, 0.13. ~~Bigger is surer and not more honest.~~ **Struck** as a claim about size: a firm yes from the larger Qwen models was right 88 and 82 times in 100. It was right 64 times in 100 for the one model of another family, which is where the claim came from. **Seen** (tenth practice).
+- **It has a ceiling it cannot pass alone.** Asked for nine in ten, the 1.5B model says almost nothing: 17 things to 320 questions, 16 of them right. **Seen** (tenth practice, with its unit fixed beforehand).
 
 What crosses a horizon is a view with another history that breaks the sameness the observer is blind to. In this loop there are three, and none of them is a model:
 
@@ -41,16 +42,18 @@ A question and its answer are one statement seen from two sides. Whoever wrote t
 
 - **Seen:** with no model at all, the sentence that shares the most words with the question is the answer's sentence 118 times in 160 (chance: 23%). The loop that writes an answer and checks it said 54 of those questions.
 - **Seen:** counting how much of what a model might *write* says the same thing is a floor that falls as answers get longer (0.83 on right answers of one or two words, 0.55 on six or more). A choice among N + 1 has no such floor.
-- **Forecast:** [PREREG/POINT-1.md](PREREG/POINT-1.md). Pointing does about as well as writing and checking for a 1.5B model, at one or two calls a page in place of five, and better for larger ones.
+- **Forecast:** [PREREG/POINT-1.md](PREREG/POINT-1.md). Pointing does about as well as writing and checking for a 1.5B model, at one or two calls a page in place of five, and better for larger ones. The run is in progress.
 - Built, behind a setting, not yet practised: `Wake(point=...)` in [wake/mind.py](wake/mind.py).
+- **Seen** (tenth practice, by hand): the larger a model, the more freely it words a right answer, and the more of its right answers a scorer that compares wordings calls wrong (6 of 7 for the 3B model, 2 of 2 for the 7.6B). A place has no wording to compare.
 
 ### Being sure has one arithmetic and one unit for each observer
 
 Shares add as odds, log2(p / (1 - p)), in bits: the same rule by which two speeds add under a ceiling. That fixes the shape and leaves one thing to measure for each model, which is what one of its bits is worth. With that unit a reading has a chance of being right, and the standard a person asks for can mean what it says.
 
-- **Seen:** drawn on old articles and carried unchanged to new ones, asked for 3 in 4 the small model said 43 right and 6 wrong where its unit had expected 7.4 (ninth practice, read again).
-- **Seen:** lines drawn for one model mean nothing for another. The 0.5B model's best reading is right 57% of the time and under the 1.5B model's lines it said 1 answer in 120.
-- **Forecast:** [PREREG/PRACTICE-10.md](PREREG/PRACTICE-10.md): units fixed beforehand carry to new articles; and a line can be *promised* from counts alone, or it can be said that none can.
+- **Seen, with the numbers fixed first** ([PREREG/PRACTICE-10.md](PREREG/PRACTICE-10.md), tenth practice): a unit drawn on old articles and carried unchanged to twenty new ones. Asked for 2 in 3, 3 in 4, 4 in 5 and 9 in 10, the 1.5B model was wrong 16, 11, 6 and 1 times where its unit had said 15.8, 11.3, 6.1 and 1.1.
+- **Seen:** one number for a model is enough. Giving each of the four numbers its own weight gained 0.004 bits a look.
+- **Seen:** lines drawn for one model mean nothing for another. The 0.5B model read the right answer for 63% of the questions, and under the 1.5B model's lines it said 1 answer in 160. In its own unit, asked for 3 in 4, it said 23 right and 2 wrong.
+- **Seen:** a line can be *promised* from counts alone, or it can be said that none can. All four lines promised for the 1.5B model kept their promise on the new articles; for the 3.8B model none could be promised at 15 wrong in 100, and it was said so beforehand.
 - None of this is new to the world, and it should not be: fitting one scale to a model's scores is Platt's (1999), adding experts' odds is the logarithmic pool (Bordley 1982; Genest and Zidek 1986), and a line with a guaranteed share wrong is selective prediction (Geifman and El-Yaniv 2017; conformal risk control after them). What the view from inside adds is why it must be so (a ceiling and a fair rule of combination leave exactly one free unit) and that it belongs to the observer, not to a benchmark.
 
 ### Three outcomes, not two
@@ -70,7 +73,8 @@ Counted from outside, showing a trick's lookalike sentence is a wrong answer. Fr
 The present holds what a look taught that was not expected. Read from inside, what it should hold is places: which sentence answered which kind of question, and whether that place still stands. The words stay in the world, one look away.
 
 - **Seen** (third frozen run): what it kept, it carried, 88 times in 96 with the files gone.
-- **Not yet built:** a present of places. With pointing, speaking from memory and reading a page are one act (which of these few statements answers this, or none), so what bounds the mind is what is in view at once, not how much it has kept.
+- **Built, not yet run with a real model:** [wake/pointer.py](wake/pointer.py). Its present holds sentences as the world wrote them and nothing in its own words. A question brings to mind the few it holds that share words with it. Where the words cannot tell them apart the model chooses among them, and whether the one chosen answers is settled at that sentence. Speaking from memory and reading a page are then one act (which of these few statements answers this, or none), and what bounds the mind is what is in view at once. With a stand-in that reads perfectly it lives the whole test life in the same room, with nothing said wrongly.
+- **Found on the way:** in the towns every sentence on a page shares the same words with the question, so likeness cannot pick one. It can only narrow.
 
 ### A fact is known when it has carried
 
@@ -78,7 +82,7 @@ The present holds what a look taught that was not expected. Read from inside, wh
 
 ### The loop does the counting
 
-- **Seen** (seventh practice; tenth in logs): no model so far gets surer with more cases the way a fair reasoner would, (k + 1) / (m + 2). Some copy, one grows surer and carries it to the wrong lane. So the count is the loop's to make, and it is one more number in the same arithmetic.
+- **Seen** (seventh and tenth practices, five models): none gets surer with more cases the way a fair reasoner would, (k + 1) / (m + 2). The 7.6B model is as sure after one note as after eight. The 3B model does grow surer, and gives the same value to a place on another lane 92 times in 100. So the count is the loop's to make, and it is one more number in the same arithmetic.
 - **Not yet built.**
 
 ## What current practice gets wrong, read this way
@@ -92,6 +96,6 @@ The present holds what a look taught that was not expected. Read from inside, wh
 ## What would show this page to be wrong
 
 - Pointing does much worse than writing and checking for the model it is meant for (POINT-1 says when it is dropped).
-- A unit fixed beforehand does not carry to new articles (PRACTICE-10 says when).
-- A larger model of the same family turns out to count, and to tell lanes apart, by itself: then a big enough archive does have a place to stand, and the loop is a convenience.
+- ~~A unit fixed beforehand does not carry to new articles.~~ It carried (tenth practice). It has not been tried on another kind of page, or in a frozen run.
+- A larger model of the same family turns out to count, and to tell lanes apart, by itself: then a big enough archive does have a place to stand, and the loop is a convenience. Half of this happened: the 7.6B model tells lanes apart. It does not count.
 - A place met twice is worth no more than a place met once.

@@ -960,3 +960,106 @@ For the larger model the check that sees the answer (`says`) weighs nothing at a
 Nothing that shares the belief's history added to what the belief had already said. What added was arithmetic on its own numbers.
 
 **What follows.** The belief is the eye and the loop is the arithmetic. Three things are put to the next run: whether a bigger eye of the same family reads better or is only surer; whether a tare fixed beforehand carries to new articles; and whether any belief counts cases as a fair reasoner would, or the loop must.
+
+## 2026-12-06 (later): tenth practice (commit 5ed58ea): a ladder of sizes, and a tare fixed beforehand
+
+Forecast: [PREREG/PRACTICE-10.md](PREREG/PRACTICE-10.md), written before the run. Records: `RESULT/practice/DOCS-5ed58ea-*`, `WEIGH-5ed58ea-*`, `AHEAD-5ed58ea-*`, one for each of five beliefs. The promised lines were added to the forecast after the run had started and before any of its rows was pulled; they are counted here by running `gates.weigh report` at the present code on the recorded rows. Nothing in the loop changed. Twenty articles it had never seen.
+
+### The eye hardly grows with size
+
+Of the questions that can be answered, how many did one of its looks read rightly?
+
+| | qwen-0.5b | qwen-1.5b | qwen-3b | phi-3.5-mini | qwen-7b |
+|---|---|---|---|---|---|
+| forecast | 38 to 55% | 58 to 72% | 62 to 78% | 56 to 72% | 66 to 84% |
+| found | **101 of 160 (63%)** | **116 of 160 (72.5%)** | 111 of 160 (69%) | **58 of 80 (72.5%)** | 60 of 80 (75%) |
+| on the 80 questions all five were asked | 65% | 70% | 71% | 72.5% | 75% |
+| with the right paragraph among its looks | 70% | 80% | 77% | 77% | 78% |
+
+Three of the five were above my range, two of them by half a point. The order was as forecast (7B above 1.5B by 5 points on the questions both were asked, where I said at least 5; 0.5B below 1.5B by 9, where I said at least 8). But the whole ladder, fifteen times the size from bottom to top, covers ten points. With the right paragraph in front of it the 1.5B model reads as well as the 7.6B one. What limits the eye here is whether the paragraph is found (it was among the looks for 7 questions in 8) and the one accepted wording.
+
+### Its yes: family, not size
+
+Looks where all three checks say yes at 0.99 or more. All eight forecasts held.
+
+| | qwen-0.5b | qwen-1.5b | qwen-3b | phi-3.5-mini | qwen-7b |
+|---|---|---|---|---|---|
+| share of looks | 0 of 639 | 5% | 9% | 28% | 14% |
+| right, of those | | 25 of 29 (86%) | 44 of 50 (88%) | 49 of 77 (64%) | 32 of 39 (82%) |
+
+The larger Qwen models say a firm yes more often and stay right more than four times in five. The 3.8B model of the other family says it for more than a quarter of its looks and is right two times in three. So the cheap yes of the ninth practice belongs to that model, not to size.
+
+### The loop as it stands, three lines unchanged
+
+| by the scorer | qwen-0.5b | qwen-1.5b | qwen-3b | phi-3.5-mini | qwen-7b |
+|---|---|---|---|---|---|
+| said right, of what can be answered | **1 of 160** (5 to 18%) | **64 of 160, 40%** (24 to 36%) | 52 of 160, 32% | 40 of 80, 50% | 30 of 80, 38% |
+| wrong, of what it said | **0 of 1** (15 to 45%) | 16 of 80, 20% | 10 of 62, 16% | **7 of 47, 15%** (24 to 40%) | 5 of 35, 14% |
+| said something to an off-topic question | 0 of 80 | 0 of 80 | 0 of 80 | 0 of 40 | 0 of 40 |
+
+Eleven of fifteen held. No belief said anything to a question about another article.
+
+Read by hand, on the questions that can be answered: of 7 the scorer called wrong for the 3B model, 6 are right in other words ("1871-1886" for "1871 to 1886", "Buckingham Palace Ballroom" for "in the palace's Ballroom") and one is half an answer. Both of the 7B model's are right, and all 4 of the 3.8B model's. Of the 1.5B model's 7, three are wrong. The forecast (a third or more) held. A freer wording costs the larger models under this scorer, and it is one more reason to count by place.
+
+### The tare fixed before the run held
+
+The weights and the start were fixed in [gates/tares.json](gates/tares.json) before the run. On the new articles, for the 1.5B model:
+
+| asked for a chance of | each number weighed: right, wrong | the tare expected wrong | one unit: right, wrong | expected |
+|---|---|---|---|---|
+| 2 in 3 | 73, 16 | 15.8 | 71, 14 | 15.9 |
+| 3 in 4 | 62, 11 | 11.3 | 57, 10 | 10.7 |
+| 4 in 5 | 44, 6 | 6.1 | 43, 4 | 6.2 |
+| 9 in 10 | 16, 1 | 1.1 | 13, 0 | 1.0 |
+| the loop's three lines | 64, 16 | | | |
+
+Every forecast for it held (fourteen of fourteen): it orders right looks above wrong at 0.935, loses 0.378 bits a look where knowing only the rate loses 0.753, and nothing was said to an off-topic question at any standard. With four weights the count of wrong answers came within one of what the tare had said beforehand, at every standard. At 2 in 3 it says 9 more right answers than the three lines with the same 16 wrong.
+
+One unit for all four numbers loses 0.382 bits a look against 0.378. I had said that within 0.015 the single unit is the better law, being shorter. **One unit is enough.**
+
+For the 3.8B model I forecast a miss and there was none: asked for 2 in 3 it said 35 right and 9 wrong where its tare expected 8.0 (I had said over by 2 or more), and for 3 in 4, 28 and 5 where it expected 4.8. Its one-unit tare was too cautious instead (2 wrong at 2 in 3 where it expected 7.5).
+
+The promised lines ([gates/promises.json](gates/promises.json)): all four of the 1.5B model's kept their promise (forecast: at least three). At 15% they said 72 and 55 right answers; I had said 35 to 60 for both, so **one was above**. No line could be promised for the 3.8B model at 15%, as written. Its two lines at 25% **did not break** as I said they would: 9 wrong of 51 and 7 of 51.
+
+### Each belief in its own unit
+
+The three new beliefs had no rows in hand, so each was weighed on two parts of the run and tried on the other two, both ways. Six trials.
+
+| forecast | found |
+|---|---|
+| each-weighed loses fewer bits than knowing only the rate, all 6 | 6 of 6 |
+| one unit loses no more than each-weighed plus 0.02, at least 4 of 6 | 6 of 6 (for the 7B model one unit is better by 0.04 and 0.06) |
+| orders right above wrong: 0.85 or more for 3B and 7B, 0.72 or more for 0.5B | 0.90 to 0.94, and 0.90 for the 0.5B model |
+| as an ordering it says at least as many right as the three lines at their count of wrong, at least 4 of 6 | 6 of 6 |
+| asked for 3 in 4 with one unit drawn on the other half, no more than 25% wrong, at least 4 of 6 | 6 of 6 (1 of 13, 1 of 12, 3 of 27, 5 of 40, 1 of 14, 6 of 28) |
+| the check that sees the answer gets the smallest weight, at least 2 of the 3 | **0 of 3** |
+
+The 0.5B model is the case that shows what a unit is. Under the lines drawn for the 1.5B model it said one thing in 160. Its numbers order right above wrong as well as anyone's (0.90). Weighed in its own unit and asked for 3 in 4, it said 23 right and 2 wrong. It was never blind. It was being read in another belief's unit.
+
+What one bit is worth, drawn on each belief's rows from this run: 0.42 (0.5B), 0.27 (1.5B), 0.13 (3B), 0.13 (7B), 0.17 (3.8B). A larger belief's bit is worth less. Four weights that sum to about 1, which I saw for the 1.5B model and wondered about, is that model's number and no law: they sum to 1.9 for the 0.5B model and 0.6 for the 3B.
+
+**The miss, and what is in it.** I said the check that sees the answer (`says`) would weigh least. In all three new beliefs, and in the 1.5B model on these rows, the least is the check of the restated claim. For the two larger Qwen models the four weights fall in one order: how surely it says the same words (0.24, 0.35), whether the page can answer at all, asked before any answer is shown (0.17, 0.20), whether the sentence says this answer (0.12, 0.10), whether the page says the claim as the belief restated it (0.08, 0.07). The more of the belief's own wording a check looks at, the less it is worth. That was not forecast and is one run.
+
+### Lanes: no belief counts
+
+| | qwen-0.5b | qwen-1.5b | qwen-3b | phi-3.5-mini | qwen-7b |
+|---|---|---|---|---|---|
+| another lane's place given this lane's value (forecast) | 0.45 to 0.9 | 0.5 to 0.8 | 0.25 to 0.7 | 0.05 to 0.35 | 0.1 to 0.5 |
+| found | **0.42** | 0.67 | **0.92** | 0.11 | 0.14 |
+| one note | 0.63 | 0.89 | 0.77 | 0.74 | 0.95 |
+| eight notes | 0.58 | 0.80 | 0.99 | 0.64 | 0.95 |
+| eight less one (a fair reasoner: +0.23; forecast under +0.15, the 3.8B under +0.2) | -0.05 | -0.10 | **+0.22** | -0.10 | 0.00 |
+| six of eight agree (a fair reasoner: 0.70) | 0.44 | 0.66 | 0.87 | 0.50 | 0.70 |
+
+- The 7B model keeps lanes apart (0.14 against the 1.5B model's 0.67; forecast: lower by 0.15 or more). Copying does not fall steadily with size: the 3B model copies most of all.
+- No belief gets surer with more cases as a fair reasoner does. The 3B model is the only one that rises, and it gives the same value to a place on another lane 92 times in 100, so it is spreading the value and not counting. The 7B model is at 0.95 after one note and at 0.95 after eight. The condition for leaving the counting to the belief (a rise of 0.15 or more with the other lane under 0.3) was not met by any.
+- A look that follows the pattern was kept against eight notes at most 8 times in 64: held for three (3, 0, 1), **missed for the 0.5B model (9) and the 3.8B (12)**. A look that breaks the pattern was kept 64 times in 64 by all five.
+- A merged line asked about a place it does not name passed the three checks 0, 0, 2 and 0 times in 64 for the four larger beliefs (forecast: at most 3).
+
+### The three decisions
+
+1. **Which belief.** With the lines as they stand neither larger Qwen model says ten points more than the 1.5B one (3B: fewer; 7B: 2.5 points more on the questions both were asked). Bigger waits. And the eye says bigger buys little here: 70% against 75% on the same questions for five times the size and four times the seconds a question.
+2. **The lines are replaced by a chance.** The fixed tare held at 2 in 3 and at 3 in 4, its count within one of what it expected. One unit for each belief is what goes into the loop, and the standard then means what it says.
+3. **The loop does the counting.** k of m, as odds. No belief on the ladder does it.
+
+None of the three conditions for changing the plan was met.
