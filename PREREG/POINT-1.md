@@ -1,6 +1,6 @@
 # Forecast: is the answer already on the page, and can the belief point at it?
 
-Written 2026-12-05, about 20:40 UTC, while the tenth practice (commit 5ed58ea) was running and before any of its rows had been pulled or read. Committed then; pushed when that run had finished, because a push would have stopped it. Practice: nothing here is a bar or a gate's result.
+Written 2026-12-05, about 20:40 UTC, while the tenth practice (commit 5ed58ea) was running and before any of its rows had been pulled or read. Committed then (`f867868`, with two dated additions in `a863409` and `d33a8d7`). Pushed about 21:55 UTC, while that run was still going, with the workflow changed so that a push no longer stops a run. Between the last of those commits and the push I read the logs of the tenth practice's finished jobs (counts by size, on the lanes and on documents). Nothing in this file was changed after that except this paragraph. Practice: nothing here is a bar or a gate's result.
 
 ## The idea
 

@@ -23,8 +23,11 @@ on:
 permissions:
   contents: read
 
+# One group for each commit: a new push starts its own run and no longer stops
+# the run before it. (Until the tenth practice a push cancelled whatever was
+# running, which cost hours whenever the next study was ready early.)
 concurrency:
-  group: gates-${{ github.ref }}
+  group: gates-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 env:
@@ -514,6 +517,9 @@ jobs:
       - name: Count (for information only)
         run: |
           mkdir -p RESULT/practice
+          # another run may have written its results since this one began: take them, so
+          # that a study can be set beside an earlier one's rows
+          git fetch --depth 1 origin main && git checkout FETCH_HEAD -- RESULT/practice || true
           ls out
           for d in out/*/; do
             tag=$(basename "$d")
