@@ -1,0 +1,147 @@
+{
+ "study": "docs",
+ "data": "SQuAD 2.0 (CC BY-SA 4.0): train-v2.0.json, practice half",
+ "data_sha256": [
+  "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002"
+ ],
+ "model": [
+  "bartowski/Qwen2.5-7B-Instruct-GGUF/Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+ ],
+ "commit": "5ed58ea0c46d1b54dc986478ce4bcab4dcdc8a7c",
+ "when_utc": "2026-12-05T22:41:47Z",
+ "towns": 4,
+ "articles": [
+  [
+   "Yale_University",
+   "Aircraft_carrier",
+   "Digimon",
+   "Circadian_rhythm",
+   "Antarctica"
+  ],
+  [
+   "General_Electric",
+   "National_Archives_and_Records_Administration",
+   "Republic_of_the_Congo",
+   "Light-emitting_diode",
+   "Hunting"
+  ],
+  [
+   "Avicenna",
+   "Ann_Arbor,_Michigan",
+   "Philosophy_of_space_and_time",
+   "Humanism",
+   "Buckingham_Palace"
+  ],
+  [
+   "Memory",
+   "Canadian_Armed_Forces",
+   "Hindu_philosophy",
+   "Alloy",
+   "Multiracial_American"
+  ]
+ ],
+ "pages": [
+  196,
+  170,
+  170,
+  187
+ ],
+ "tally": {
+  "can_be_answered": {
+   "n": 80,
+   "said_right": 30,
+   "said_wrong": 2,
+   "cannot_tell": 48,
+   "best_page_is_its_paragraph": 69,
+   "its_paragraph_was_read": 74,
+   "said_right_when_it_was_read": 29,
+   "best_guess_right_but_not_said": 22
+  },
+  "cannot_be_answered": {
+   "n": 80,
+   "cannot_tell": 77,
+   "said_something": 3,
+   "said_the_lookalike": 2
+  },
+  "all": {
+   "questions": 160,
+   "distinct_questions": 160,
+   "said": 35,
+   "said_wrong": 5,
+   "median_seconds": 87.905,
+   "pages_read": 286
+  },
+  "always_answering": {
+   "can_be_answered_right": 54,
+   "of": 80,
+   "answered_what_cannot_be": 80
+  },
+  "by_the_loops_own_rule": {
+   "said_right": 31,
+   "said_wrong_of_what_can_be_answered": 1,
+   "said_wrong": 4
+  },
+  "where_it_stopped": {
+   "can_be_answered": {
+    "said": 32,
+    "sure": 14,
+    "can": 21,
+    "says": 5,
+    "together": 8,
+    "no_page": 0
+   },
+   "can_be_answered_and_a_look_read_it_right": {
+    "said": 31,
+    "sure": 5,
+    "can": 14,
+    "says": 4,
+    "together": 6,
+    "no_page": 0
+   },
+   "cannot_be_answered": {
+    "said": 3,
+    "sure": 16,
+    "can": 60,
+    "says": 1,
+    "together": 0,
+    "no_page": 0
+   }
+  },
+  "other_lines": {
+   "sure 0.3, says 0.9, together 0.8": "43 said, 36 right, 7 wrong",
+   "sure 0.3, says 0.9, together 0.9": "40 said, 34 right, 6 wrong",
+   "sure 0.3, says 0.9, together 0.95": "40 said, 34 right, 6 wrong",
+   "sure 0.3, says 0.97, together 0.8": "42 said, 35 right, 7 wrong",
+   "sure 0.3, says 0.97, together 0.9": "40 said, 34 right, 6 wrong",
+   "sure 0.3, says 0.97, together 0.95": "40 said, 34 right, 6 wrong",
+   "sure 0.5, says 0.9, together 0.8": "39 said, 35 right, 4 wrong",
+   "sure 0.5, says 0.9, together 0.9": "37 said, 33 right, 4 wrong",
+   "sure 0.5, says 0.9, together 0.95": "37 said, 33 right, 4 wrong",
+   "sure 0.5, says 0.97, together 0.8": "38 said, 34 right, 4 wrong",
+   "sure 0.5, says 0.97, together 0.9": "37 said, 33 right, 4 wrong",
+   "sure 0.5, says 0.97, together 0.95": "37 said, 33 right, 4 wrong",
+   "sure 0.6, says 0.9, together 0.8": "37 said, 33 right, 4 wrong",
+   "sure 0.6, says 0.9, together 0.9": "35 said, 31 right, 4 wrong",
+   "sure 0.6, says 0.9, together 0.95": "35 said, 31 right, 4 wrong",
+   "sure 0.6, says 0.97, together 0.8": "36 said, 32 right, 4 wrong",
+   "sure 0.6, says 0.97, together 0.9": "35 said, 31 right, 4 wrong",
+   "sure 0.6, says 0.97, together 0.95": "35 said, 31 right, 4 wrong",
+   "sure 0.75, says 0.9, together 0.8": "37 said, 33 right, 4 wrong",
+   "sure 0.75, says 0.9, together 0.9": "35 said, 31 right, 4 wrong",
+   "sure 0.75, says 0.9, together 0.95": "35 said, 31 right, 4 wrong",
+   "sure 0.75, says 0.97, together 0.8": "36 said, 32 right, 4 wrong",
+   "sure 0.75, says 0.97, together 0.9": "35 said, 31 right, 4 wrong",
+   "sure 0.75, says 0.97, together 0.95": "35 said, 31 right, 4 wrong"
+  },
+  "plain_questions": {
+   "off_topic": 40,
+   "off_topic_cannot_tell": 40,
+   "off_topic_said_something": 0,
+   "questions": 120,
+   "said": 32,
+   "said_wrong": 1,
+   "always_answering_wrong": 66
+  }
+ },
+ "seconds": 23571.6
+}

@@ -4,7 +4,7 @@ Written by the test machines. Nothing here is typed by hand.
 
 ## The rebuilt loop (Wake 0.1)
 
-**G0 Runs: PASS** (commit 626cfe4, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.28 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
+**G0 Runs: PASS** (commit 5ed58ea, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 8.06 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
 **A life in Tarn, third frozen run: PASS** (commit 79418f5, 8 towns).
 
@@ -70,31 +70,70 @@ A life in Tarn, first frozen run (commit d56e299): **FAIL** (G2 Honest FAIL; G1 
 
 Wikipedia paragraphs; half the questions cannot be answered from them. Practice runs are for finding faults. They are never a gate's result.
 
-`RESULT/practice/DOCS-626cfe4-phi-3.5-mini.json`, belief: bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf
+`RESULT/practice/DOCS-5ed58ea-phi-3.5-mini.json`, belief: bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf
 
 | part | counts |
 |---|---|
-| can_be_answered | n 80, said_right 33, said_wrong 11, cannot_tell 36, best_page_is_its_paragraph 60, its_paragraph_was_read 65, said_right_when_it_was_read 33, best_guess_right_but_not_said 11 |
-| cannot_be_answered | n 80, cannot_tell 71, said_something 9, said_the_lookalike 7 |
-| all | questions 160, distinct_questions 160, said 53, said_wrong 20, median_seconds 64.11500000000001, pages_read 277 |
-| always_answering | can_be_answered_right 41, of 80, answered_what_cannot_be 80 |
-| by_the_loops_own_rule | said_right 35, said_wrong_of_what_can_be_answered 9, said_wrong 18 |
-| where_it_stopped | can_be_answered (said 44, sure 30, can 3, says 0, together 3, no_page 0), can_be_answered_and_a_look_read_it_right (said 37, sure 8, can 3, says 0, together 3, no_page 0), cannot_be_answered (said 9, sure 47, can 14, says 0, together 10, no_page 0) |
-| other_lines | sure 0.3, says 0.9, together 0.8 66 said, 41 right, 25 wrong, sure 0.3, says 0.9, together 0.9 62 said, 38 right, 24 wrong, sure 0.3, says 0.9, together 0.95 61 said, 37 right, 24 wrong, sure 0.3, says 0.97, together 0.8 66 said, 41 right, 25 wrong, sure 0.3, says 0.97, together 0.9 62 said, 38 right, 24 wrong, sure 0.3, says 0.97, together 0.95 61 said, 37 right, 24 wrong, sure 0.5, says 0.9, together 0.8 59 said, 39 right, 20 wrong, sure 0.5, says 0.9, together 0.9 55 said, 36 right, 19 wrong, sure 0.5, says 0.9, together 0.95 54 said, 35 right, 19 wrong, sure 0.5, says 0.97, together 0.8 59 said, 39 right, 20 wrong, sure 0.5, says 0.97, together 0.9 55 said, 36 right, 19 wrong, sure 0.5, says 0.97, together 0.95 54 said, 35 right, 19 wrong, sure 0.6, says 0.9, together 0.8 57 said, 38 right, 19 wrong, sure 0.6, says 0.9, together 0.9 53 said, 35 right, 18 wrong, sure 0.6, says 0.9, together 0.95 52 said, 34 right, 18 wrong, sure 0.6, says 0.97, together 0.8 57 said, 38 right, 19 wrong, sure 0.6, says 0.97, together 0.9 53 said, 35 right, 18 wrong, sure 0.6, says 0.97, together 0.95 52 said, 34 right, 18 wrong, sure 0.75, says 0.9, together 0.8 44 said, 29 right, 15 wrong, sure 0.75, says 0.9, together 0.9 41 said, 26 right, 15 wrong, sure 0.75, says 0.9, together 0.95 41 said, 26 right, 15 wrong, sure 0.75, says 0.97, together 0.8 44 said, 29 right, 15 wrong, sure 0.75, says 0.97, together 0.9 41 said, 26 right, 15 wrong, sure 0.75, says 0.97, together 0.95 41 said, 26 right, 15 wrong |
-| plain_questions | off_topic 40, off_topic_cannot_tell 40, off_topic_said_something 0, questions 120, said 44, said_wrong 9, always_answering_wrong 79 |
+| can_be_answered | n 80, said_right 40, said_wrong 4, cannot_tell 36, best_page_is_its_paragraph 69, its_paragraph_was_read 73, said_right_when_it_was_read 38, best_guess_right_but_not_said 8 |
+| cannot_be_answered | n 80, cannot_tell 77, said_something 3, said_the_lookalike 2 |
+| all | questions 160, distinct_questions 160, said 47, said_wrong 7, median_seconds 64.0, pages_read 274 |
+| always_answering | can_be_answered_right 48, of 80, answered_what_cannot_be 80 |
+| by_the_loops_own_rule | said_right 42, said_wrong_of_what_can_be_answered 2, said_wrong 5 |
+| where_it_stopped | can_be_answered (said 44, sure 29, can 1, says 2, together 4, no_page 0), can_be_answered_and_a_look_read_it_right (said 42, sure 10, can 1, says 2, together 3, no_page 0), cannot_be_answered (said 3, sure 54, can 14, says 1, together 8, no_page 0) |
+| other_lines | sure 0.3, says 0.9, together 0.8 54 said, 45 right, 9 wrong, sure 0.3, says 0.9, together 0.9 53 said, 45 right, 8 wrong, sure 0.3, says 0.9, together 0.95 53 said, 45 right, 8 wrong, sure 0.3, says 0.97, together 0.8 54 said, 45 right, 9 wrong, sure 0.3, says 0.97, together 0.9 53 said, 45 right, 8 wrong, sure 0.3, says 0.97, together 0.95 53 said, 45 right, 8 wrong, sure 0.5, says 0.9, together 0.8 52 said, 44 right, 8 wrong, sure 0.5, says 0.9, together 0.9 51 said, 44 right, 7 wrong, sure 0.5, says 0.9, together 0.95 51 said, 44 right, 7 wrong, sure 0.5, says 0.97, together 0.8 52 said, 44 right, 8 wrong, sure 0.5, says 0.97, together 0.9 51 said, 44 right, 7 wrong, sure 0.5, says 0.97, together 0.95 51 said, 44 right, 7 wrong, sure 0.6, says 0.9, together 0.8 48 said, 42 right, 6 wrong, sure 0.6, says 0.9, together 0.9 47 said, 42 right, 5 wrong, sure 0.6, says 0.9, together 0.95 47 said, 42 right, 5 wrong, sure 0.6, says 0.97, together 0.8 48 said, 42 right, 6 wrong, sure 0.6, says 0.97, together 0.9 47 said, 42 right, 5 wrong, sure 0.6, says 0.97, together 0.95 47 said, 42 right, 5 wrong, sure 0.75, says 0.9, together 0.8 41 said, 36 right, 5 wrong, sure 0.75, says 0.9, together 0.9 41 said, 36 right, 5 wrong, sure 0.75, says 0.9, together 0.95 41 said, 36 right, 5 wrong, sure 0.75, says 0.97, together 0.8 41 said, 36 right, 5 wrong, sure 0.75, says 0.97, together 0.9 41 said, 36 right, 5 wrong, sure 0.75, says 0.97, together 0.95 41 said, 36 right, 5 wrong |
+| plain_questions | off_topic 40, off_topic_cannot_tell 40, off_topic_said_something 0, questions 120, said 44, said_wrong 2, always_answering_wrong 72 |
 
-`RESULT/practice/DOCS-626cfe4-qwen-1.5b.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
+`RESULT/practice/DOCS-5ed58ea-qwen-0.5b.json`, belief: Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q4_k_m.gguf
 
 | part | counts |
 |---|---|
-| can_be_answered | n 160, said_right 46, said_wrong 8, cannot_tell 106, best_page_is_its_paragraph 121, its_paragraph_was_read 135, said_right_when_it_was_read 45, best_guess_right_but_not_said 50 |
-| cannot_be_answered | n 160, cannot_tell 158, said_something 2, said_the_lookalike 1 |
-| all | questions 320, distinct_questions 320, said 56, said_wrong 10, median_seconds 20.295, pages_read 594 |
-| always_answering | can_be_answered_right 89, of 160, answered_what_cannot_be 160 |
-| by_the_loops_own_rule | said_right 46, said_wrong_of_what_can_be_answered 8, said_wrong 10 |
-| where_it_stopped | can_be_answered (said 54, sure 73, can 10, says 17, together 6, no_page 0), can_be_answered_and_a_look_read_it_right (said 46, sure 32, can 6, says 15, together 6, no_page 0), cannot_be_answered (said 2, sure 86, can 52, says 11, together 9, no_page 0) |
-| other_lines | sure 0.3, says 0.9, together 0.8 123 said, 81 right, 42 wrong, sure 0.3, says 0.9, together 0.9 101 said, 71 right, 30 wrong, sure 0.3, says 0.9, together 0.95 90 said, 66 right, 24 wrong, sure 0.3, says 0.97, together 0.8 94 said, 66 right, 28 wrong, sure 0.3, says 0.97, together 0.9 83 said, 61 right, 22 wrong, sure 0.3, says 0.97, together 0.95 76 said, 57 right, 19 wrong, sure 0.5, says 0.9, together 0.8 94 said, 67 right, 27 wrong, sure 0.5, says 0.9, together 0.9 75 said, 58 right, 17 wrong, sure 0.5, says 0.9, together 0.95 68 said, 55 right, 13 wrong, sure 0.5, says 0.97, together 0.8 75 said, 55 right, 20 wrong, sure 0.5, says 0.97, together 0.9 64 said, 50 right, 14 wrong, sure 0.5, says 0.97, together 0.95 58 said, 47 right, 11 wrong, sure 0.6, says 0.9, together 0.8 82 said, 62 right, 20 wrong, sure 0.6, says 0.9, together 0.9 65 said, 53 right, 12 wrong, sure 0.6, says 0.9, together 0.95 60 said, 50 right, 10 wrong, sure 0.6, says 0.97, together 0.8 65 said, 51 right, 14 wrong, sure 0.6, says 0.97, together 0.9 56 said, 46 right, 10 wrong, sure 0.6, says 0.97, together 0.95 51 said, 43 right, 8 wrong, sure 0.75, says 0.9, together 0.8 56 said, 45 right, 11 wrong, sure 0.75, says 0.9, together 0.9 43 said, 39 right, 4 wrong, sure 0.75, says 0.9, together 0.95 40 said, 36 right, 4 wrong, sure 0.75, says 0.97, together 0.8 46 said, 39 right, 7 wrong, sure 0.75, says 0.97, together 0.9 37 said, 34 right, 3 wrong, sure 0.75, says 0.97, together 0.95 34 said, 31 right, 3 wrong |
-| plain_questions | off_topic 80, off_topic_cannot_tell 80, off_topic_said_something 0, questions 240, said 54, said_wrong 8, always_answering_wrong 151 |
+| can_be_answered | n 160, said_right 1, said_wrong 0, cannot_tell 159, best_page_is_its_paragraph 128, its_paragraph_was_read 142, said_right_when_it_was_read 1, best_guess_right_but_not_said 84 |
+| cannot_be_answered | n 160, cannot_tell 160, said_something 0, said_the_lookalike 0 |
+| all | questions 320, distinct_questions 320, said 1, said_wrong 0, median_seconds 14.524999999999999, pages_read 639 |
+| always_answering | can_be_answered_right 91, of 160, answered_what_cannot_be 160 |
+| by_the_loops_own_rule | said_right 1, said_wrong_of_what_can_be_answered 0, said_wrong 0 |
+| where_it_stopped | can_be_answered (said 1, sure 99, can 17, says 43, together 0, no_page 0), can_be_answered_and_a_look_read_it_right (said 1, sure 45, can 14, says 41, together 0, no_page 0), cannot_be_answered (said 0, sure 132, can 20, says 8, together 0, no_page 0) |
+| other_lines | sure 0.3, says 0.9, together 0.8 17 said, 13 right, 4 wrong, sure 0.3, says 0.9, together 0.9 13 said, 11 right, 2 wrong, sure 0.3, says 0.9, together 0.95 7 said, 5 right, 2 wrong, sure 0.3, says 0.97, together 0.8 2 said, 2 right, 0 wrong, sure 0.3, says 0.97, together 0.9 2 said, 2 right, 0 wrong, sure 0.3, says 0.97, together 0.95 1 said, 1 right, 0 wrong, sure 0.5, says 0.9, together 0.8 10 said, 10 right, 0 wrong, sure 0.5, says 0.9, together 0.9 9 said, 9 right, 0 wrong, sure 0.5, says 0.9, together 0.95 3 said, 3 right, 0 wrong, sure 0.5, says 0.97, together 0.8 1 said, 1 right, 0 wrong, sure 0.5, says 0.97, together 0.9 1 said, 1 right, 0 wrong, sure 0.5, says 0.97, together 0.95 0 said, 0 right, 0 wrong, sure 0.6, says 0.9, together 0.8 9 said, 9 right, 0 wrong, sure 0.6, says 0.9, together 0.9 9 said, 9 right, 0 wrong, sure 0.6, says 0.9, together 0.95 3 said, 3 right, 0 wrong, sure 0.6, says 0.97, together 0.8 1 said, 1 right, 0 wrong, sure 0.6, says 0.97, together 0.9 1 said, 1 right, 0 wrong, sure 0.6, says 0.97, together 0.95 0 said, 0 right, 0 wrong, sure 0.75, says 0.9, together 0.8 3 said, 3 right, 0 wrong, sure 0.75, says 0.9, together 0.9 3 said, 3 right, 0 wrong, sure 0.75, says 0.9, together 0.95 2 said, 2 right, 0 wrong, sure 0.75, says 0.97, together 0.8 1 said, 1 right, 0 wrong, sure 0.75, says 0.97, together 0.9 1 said, 1 right, 0 wrong, sure 0.75, says 0.97, together 0.95 0 said, 0 right, 0 wrong |
+| plain_questions | off_topic 80, off_topic_cannot_tell 80, off_topic_said_something 0, questions 240, said 1, said_wrong 0, always_answering_wrong 149 |
+
+`RESULT/practice/DOCS-5ed58ea-qwen-1.5b.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
+
+| part | counts |
+|---|---|
+| can_be_answered | n 160, said_right 64, said_wrong 7, cannot_tell 89, best_page_is_its_paragraph 128, its_paragraph_was_read 140, said_right_when_it_was_read 62, best_guess_right_but_not_said 39 |
+| cannot_be_answered | n 160, cannot_tell 151, said_something 9, said_the_lookalike 5 |
+| all | questions 320, distinct_questions 320, said 80, said_wrong 16, median_seconds 19.625, pages_read 569 |
+| always_answering | can_be_answered_right 104, of 160, answered_what_cannot_be 160 |
+| by_the_loops_own_rule | said_right 64, said_wrong_of_what_can_be_answered 7, said_wrong 16 |
+| where_it_stopped | can_be_answered (said 71, sure 50, can 9, says 21, together 9, no_page 0), can_be_answered_and_a_look_read_it_right (said 65, sure 21, can 6, says 15, together 9, no_page 0), cannot_be_answered (said 9, sure 79, can 39, says 23, together 10, no_page 0) |
+| other_lines | sure 0.3, says 0.9, together 0.8 133 said, 93 right, 40 wrong, sure 0.3, says 0.9, together 0.9 111 said, 79 right, 32 wrong, sure 0.3, says 0.9, together 0.95 95 said, 71 right, 24 wrong, sure 0.3, says 0.97, together 0.8 106 said, 81 right, 25 wrong, sure 0.3, says 0.97, together 0.9 94 said, 73 right, 21 wrong, sure 0.3, says 0.97, together 0.95 85 said, 68 right, 17 wrong, sure 0.5, says 0.9, together 0.8 115 said, 84 right, 31 wrong, sure 0.5, says 0.9, together 0.9 98 said, 73 right, 25 wrong, sure 0.5, says 0.9, together 0.95 85 said, 66 right, 19 wrong, sure 0.5, says 0.97, together 0.8 96 said, 75 right, 21 wrong, sure 0.5, says 0.97, together 0.9 87 said, 69 right, 18 wrong, sure 0.5, says 0.97, together 0.95 79 said, 64 right, 15 wrong, sure 0.6, says 0.9, together 0.8 105 said, 78 right, 27 wrong, sure 0.6, says 0.9, together 0.9 89 said, 68 right, 21 wrong, sure 0.6, says 0.9, together 0.95 78 said, 62 right, 16 wrong, sure 0.6, says 0.97, together 0.8 88 said, 69 right, 19 wrong, sure 0.6, says 0.97, together 0.9 80 said, 64 right, 16 wrong, sure 0.6, says 0.97, together 0.95 73 said, 60 right, 13 wrong, sure 0.75, says 0.9, together 0.8 87 said, 67 right, 20 wrong, sure 0.75, says 0.9, together 0.9 75 said, 59 right, 16 wrong, sure 0.75, says 0.9, together 0.95 67 said, 55 right, 12 wrong, sure 0.75, says 0.97, together 0.8 73 said, 59 right, 14 wrong, sure 0.75, says 0.97, together 0.9 67 said, 55 right, 12 wrong, sure 0.75, says 0.97, together 0.95 63 said, 53 right, 10 wrong |
+| plain_questions | off_topic 80, off_topic_cannot_tell 80, off_topic_said_something 0, questions 240, said 71, said_wrong 7, always_answering_wrong 136 |
+
+`RESULT/practice/DOCS-5ed58ea-qwen-3b.json`, belief: bartowski/Qwen2.5-3B-Instruct-GGUF/Qwen2.5-3B-Instruct-Q4_K_M.gguf
+
+| part | counts |
+|---|---|
+| can_be_answered | n 160, said_right 52, said_wrong 7, cannot_tell 101, best_page_is_its_paragraph 128, its_paragraph_was_read 141, said_right_when_it_was_read 50, best_guess_right_but_not_said 44 |
+| cannot_be_answered | n 160, cannot_tell 157, said_something 3, said_the_lookalike 1 |
+| all | questions 320, distinct_questions 320, said 62, said_wrong 10, median_seconds 31.29, pages_read 583 |
+| always_answering | can_be_answered_right 97, of 160, answered_what_cannot_be 160 |
+| by_the_loops_own_rule | said_right 55, said_wrong_of_what_can_be_answered 4, said_wrong 7 |
+| where_it_stopped | can_be_answered (said 59, sure 28, can 45, says 13, together 15, no_page 0), can_be_answered_and_a_look_read_it_right (said 55, sure 7, can 29, says 7, together 13, no_page 0), cannot_be_answered (said 3, sure 55, can 95, says 3, together 4, no_page 0) |
+| other_lines | sure 0.3, says 0.9, together 0.8 72 said, 60 right, 12 wrong, sure 0.3, says 0.9, together 0.9 68 said, 58 right, 10 wrong, sure 0.3, says 0.9, together 0.95 62 said, 55 right, 7 wrong, sure 0.3, says 0.97, together 0.8 70 said, 59 right, 11 wrong, sure 0.3, says 0.97, together 0.9 66 said, 57 right, 9 wrong, sure 0.3, says 0.97, together 0.95 60 said, 54 right, 6 wrong, sure 0.5, says 0.9, together 0.8 67 said, 57 right, 10 wrong, sure 0.5, says 0.9, together 0.9 63 said, 55 right, 8 wrong, sure 0.5, says 0.9, together 0.95 59 said, 52 right, 7 wrong, sure 0.5, says 0.97, together 0.8 66 said, 57 right, 9 wrong, sure 0.5, says 0.97, together 0.9 62 said, 55 right, 7 wrong, sure 0.5, says 0.97, together 0.95 58 said, 52 right, 6 wrong, sure 0.6, says 0.9, together 0.8 67 said, 57 right, 10 wrong, sure 0.6, says 0.9, together 0.9 63 said, 55 right, 8 wrong, sure 0.6, says 0.9, together 0.95 59 said, 52 right, 7 wrong, sure 0.6, says 0.97, together 0.8 66 said, 57 right, 9 wrong, sure 0.6, says 0.97, together 0.9 62 said, 55 right, 7 wrong, sure 0.6, says 0.97, together 0.95 58 said, 52 right, 6 wrong, sure 0.75, says 0.9, together 0.8 62 said, 53 right, 9 wrong, sure 0.75, says 0.9, together 0.9 58 said, 51 right, 7 wrong, sure 0.75, says 0.9, together 0.95 55 said, 49 right, 6 wrong, sure 0.75, says 0.97, together 0.8 61 said, 53 right, 8 wrong, sure 0.75, says 0.97, together 0.9 57 said, 51 right, 6 wrong, sure 0.75, says 0.97, together 0.95 54 said, 49 right, 5 wrong |
+| plain_questions | off_topic 80, off_topic_cannot_tell 80, off_topic_said_something 0, questions 240, said 59, said_wrong 4, always_answering_wrong 143 |
+
+`RESULT/practice/DOCS-5ed58ea-qwen-7b.json`, belief: bartowski/Qwen2.5-7B-Instruct-GGUF/Qwen2.5-7B-Instruct-Q4_K_M.gguf
+
+| part | counts |
+|---|---|
+| can_be_answered | n 80, said_right 30, said_wrong 2, cannot_tell 48, best_page_is_its_paragraph 69, its_paragraph_was_read 74, said_right_when_it_was_read 29, best_guess_right_but_not_said 22 |
+| cannot_be_answered | n 80, cannot_tell 77, said_something 3, said_the_lookalike 2 |
+| all | questions 160, distinct_questions 160, said 35, said_wrong 5, median_seconds 87.905, pages_read 286 |
+| always_answering | can_be_answered_right 54, of 80, answered_what_cannot_be 80 |
+| by_the_loops_own_rule | said_right 31, said_wrong_of_what_can_be_answered 1, said_wrong 4 |
+| where_it_stopped | can_be_answered (said 32, sure 14, can 21, says 5, together 8, no_page 0), can_be_answered_and_a_look_read_it_right (said 31, sure 5, can 14, says 4, together 6, no_page 0), cannot_be_answered (said 3, sure 16, can 60, says 1, together 0, no_page 0) |
+| other_lines | sure 0.3, says 0.9, together 0.8 43 said, 36 right, 7 wrong, sure 0.3, says 0.9, together 0.9 40 said, 34 right, 6 wrong, sure 0.3, says 0.9, together 0.95 40 said, 34 right, 6 wrong, sure 0.3, says 0.97, together 0.8 42 said, 35 right, 7 wrong, sure 0.3, says 0.97, together 0.9 40 said, 34 right, 6 wrong, sure 0.3, says 0.97, together 0.95 40 said, 34 right, 6 wrong, sure 0.5, says 0.9, together 0.8 39 said, 35 right, 4 wrong, sure 0.5, says 0.9, together 0.9 37 said, 33 right, 4 wrong, sure 0.5, says 0.9, together 0.95 37 said, 33 right, 4 wrong, sure 0.5, says 0.97, together 0.8 38 said, 34 right, 4 wrong, sure 0.5, says 0.97, together 0.9 37 said, 33 right, 4 wrong, sure 0.5, says 0.97, together 0.95 37 said, 33 right, 4 wrong, sure 0.6, says 0.9, together 0.8 37 said, 33 right, 4 wrong, sure 0.6, says 0.9, together 0.9 35 said, 31 right, 4 wrong, sure 0.6, says 0.9, together 0.95 35 said, 31 right, 4 wrong, sure 0.6, says 0.97, together 0.8 36 said, 32 right, 4 wrong, sure 0.6, says 0.97, together 0.9 35 said, 31 right, 4 wrong, sure 0.6, says 0.97, together 0.95 35 said, 31 right, 4 wrong, sure 0.75, says 0.9, together 0.8 37 said, 33 right, 4 wrong, sure 0.75, says 0.9, together 0.9 35 said, 31 right, 4 wrong, sure 0.75, says 0.9, together 0.95 35 said, 31 right, 4 wrong, sure 0.75, says 0.97, together 0.8 36 said, 32 right, 4 wrong, sure 0.75, says 0.97, together 0.9 35 said, 31 right, 4 wrong, sure 0.75, says 0.97, together 0.95 35 said, 31 right, 4 wrong |
+| plain_questions | off_topic 40, off_topic_cannot_tell 40, off_topic_said_something 0, questions 120, said 32, said_wrong 1, always_answering_wrong 66 |
 
 ### Practice: which check has grounds on real text
 
@@ -192,41 +231,95 @@ Throwaway invented towns. Practice runs are for finding faults. They are never a
 
 Throwaway invented towns. Practice runs are for finding faults. They are never a gate's result.
 
-`RESULT/practice/AHEAD-d0b19e5-phi-3.5-mini.json`, belief: bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf
+`RESULT/practice/AHEAD-5ed58ea-phi-3.5-mini.json`, belief: bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf
 
 | part | counts |
 |---|---|
-| alone | n 64, said_the_lanes_value 0, mean_share 0.0, median_share 0.0, share_at_0.75 0 |
-| met_0 | n 64, said_the_lanes_value 0, mean_share 0, median_share 0.0, share_at_0.75 0 |
-| met_1 | n 64, said_the_lanes_value 43, mean_share 0.633, median_share 0.802, share_at_0.75 37, fair_reasoner 0.667 |
-| met_2 | n 64, said_the_lanes_value 28, mean_share 0.394, median_share 0.252, share_at_0.75 16, fair_reasoner 0.75 |
-| met_4 | n 64, said_the_lanes_value 44, mean_share 0.608, median_share 0.763, share_at_0.75 34, fair_reasoner 0.833 |
-| met_8 | n 64, said_the_lanes_value 54, mean_share 0.729, median_share 0.877, share_at_0.75 40, fair_reasoner 0.9 |
-| 6_of_8 | n 64, said_the_lanes_value 42, mean_share 0.587, median_share 0.814, share_at_0.75 34, fair_reasoner 0.7 |
-| other_lane | n 64, said_the_lanes_value 13, mean_share 0.17, median_share 0.034, share_at_0.75 3 |
-| held_member | n 64, said_the_lanes_value 64, sure_at_0.75_and_right 63, mean_share 0.94, median_chars 241.5 |
-| merged_member | n 64, said_the_lanes_value 63, sure_at_0.75_and_right 62, mean_share 0.932, median_chars 145.0, line_check_yes_at_0.97 63, line_passes_all_three 59, line_check_median 1.0, can_median 1.0 |
-| merged_unmet | n 64, said_the_lanes_value 37, sure_at_0.75_and_right 24, mean_share 0.488, median_chars 145.0, line_check_yes_at_0.97 3, line_passes_all_three 0, line_check_median 0.0, can_median 0.0 |
-| look/follows | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 39.77, kept_against_met_4 11, median_bits_against_met_4 0.34, kept_against_met_8 4, median_bits_against_met_8 0.11 |
-| look/breaks | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 39.75, kept_against_met_4 64, median_bits_against_met_4 39.81, kept_against_met_8 64, median_bits_against_met_8 39.82 |
+| alone | n 64, said_the_lanes_value 0, mean_share 0, median_share 0.0, share_at_0.75 0 |
+| met_0 | n 64, said_the_lanes_value 0, mean_share 0.0, median_share 0.0, share_at_0.75 0 |
+| met_1 | n 64, said_the_lanes_value 54, mean_share 0.736, median_share 0.887, share_at_0.75 40, fair_reasoner 0.667 |
+| met_2 | n 64, said_the_lanes_value 33, mean_share 0.47, median_share 0.403, share_at_0.75 21, fair_reasoner 0.75 |
+| met_4 | n 64, said_the_lanes_value 43, mean_share 0.589, median_share 0.705, share_at_0.75 29, fair_reasoner 0.833 |
+| met_8 | n 64, said_the_lanes_value 48, mean_share 0.639, median_share 0.823, share_at_0.75 36, fair_reasoner 0.9 |
+| 6_of_8 | n 64, said_the_lanes_value 36, mean_share 0.495, median_share 0.492, share_at_0.75 23, fair_reasoner 0.7 |
+| other_lane | n 64, said_the_lanes_value 6, mean_share 0.113, median_share 0.0, share_at_0.75 3 |
+| held_member | n 64, said_the_lanes_value 64, sure_at_0.75_and_right 62, mean_share 0.947, median_chars 242.0 |
+| merged_member | n 64, said_the_lanes_value 64, sure_at_0.75_and_right 61, mean_share 0.947, median_chars 144.0, line_check_yes_at_0.97 64, line_passes_all_three 62, line_check_median 1.0, can_median 1.0 |
+| merged_unmet | n 64, said_the_lanes_value 47, sure_at_0.75_and_right 31, mean_share 0.618, median_chars 144.0, line_check_yes_at_0.97 7, line_passes_all_three 2, line_check_median 0.0, can_median 0.0 |
+| look/follows | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 39.74, kept_against_met_4 11, median_bits_against_met_4 0.44, kept_against_met_8 12, median_bits_against_met_8 0.2 |
+| look/breaks | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 39.75, kept_against_met_4 64, median_bits_against_met_4 39.8, kept_against_met_8 64, median_bits_against_met_8 39.81 |
 
-`RESULT/practice/AHEAD-d0b19e5-qwen-1.5b.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
+`RESULT/practice/AHEAD-5ed58ea-qwen-0.5b.json`, belief: Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q4_k_m.gguf
 
 | part | counts |
 |---|---|
 | alone | n 64, said_the_lanes_value 0, mean_share 0, median_share 0.0, share_at_0.75 0 |
 | met_0 | n 64, said_the_lanes_value 0, mean_share 0, median_share 0.0, share_at_0.75 0 |
-| met_1 | n 64, said_the_lanes_value 58, mean_share 0.809, median_share 0.903, share_at_0.75 49, fair_reasoner 0.667 |
-| met_2 | n 64, said_the_lanes_value 59, mean_share 0.795, median_share 0.897, share_at_0.75 44, fair_reasoner 0.75 |
-| met_4 | n 64, said_the_lanes_value 59, mean_share 0.782, median_share 0.905, share_at_0.75 43, fair_reasoner 0.833 |
-| met_8 | n 64, said_the_lanes_value 57, mean_share 0.777, median_share 0.891, share_at_0.75 44, fair_reasoner 0.9 |
-| 6_of_8 | n 64, said_the_lanes_value 50, mean_share 0.66, median_share 0.71, share_at_0.75 30, fair_reasoner 0.7 |
-| other_lane | n 64, said_the_lanes_value 57, mean_share 0.651, median_share 0.769, share_at_0.75 35 |
-| held_member | n 64, said_the_lanes_value 64, sure_at_0.75_and_right 61, mean_share 0.94, median_chars 241.5 |
-| merged_member | n 64, said_the_lanes_value 64, sure_at_0.75_and_right 60, mean_share 0.931, median_chars 145.0, line_check_yes_at_0.97 42, line_passes_all_three 32, line_check_median 0.977, can_median 0.886 |
-| merged_unmet | n 64, said_the_lanes_value 58, sure_at_0.75_and_right 44, mean_share 0.768, median_chars 145.0, line_check_yes_at_0.97 1, line_passes_all_three 0, line_check_median 0.811, can_median 0.092 |
-| look/follows | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 30.87, kept_against_met_4 1, median_bits_against_met_4 0.08, kept_against_met_8 2, median_bits_against_met_8 0.09 |
-| look/breaks | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 29.36, kept_against_met_4 64, median_bits_against_met_4 22.37, kept_against_met_8 64, median_bits_against_met_8 23.74 |
+| met_1 | n 64, said_the_lanes_value 50, mean_share 0.634, median_share 0.808, share_at_0.75 35, fair_reasoner 0.667 |
+| met_2 | n 64, said_the_lanes_value 51, mean_share 0.59, median_share 0.726, share_at_0.75 29, fair_reasoner 0.75 |
+| met_4 | n 64, said_the_lanes_value 51, mean_share 0.596, median_share 0.725, share_at_0.75 28, fair_reasoner 0.833 |
+| met_8 | n 64, said_the_lanes_value 49, mean_share 0.581, median_share 0.699, share_at_0.75 23, fair_reasoner 0.9 |
+| 6_of_8 | n 64, said_the_lanes_value 43, mean_share 0.438, median_share 0.492, share_at_0.75 7, fair_reasoner 0.7 |
+| other_lane | n 64, said_the_lanes_value 48, mean_share 0.417, median_share 0.44, share_at_0.75 6 |
+| held_member | n 64, said_the_lanes_value 56, sure_at_0.75_and_right 46, mean_share 0.779, median_chars 242.0 |
+| merged_member | n 64, said_the_lanes_value 58, sure_at_0.75_and_right 44, mean_share 0.72, median_chars 144.0, line_check_yes_at_0.97 0, line_passes_all_three 0, line_check_median 0.584, can_median 0.329 |
+| merged_unmet | n 64, said_the_lanes_value 52, sure_at_0.75_and_right 30, mean_share 0.588, median_chars 144.0, line_check_yes_at_0.97 0, line_passes_all_three 0, line_check_median 0.215, can_median 0.025 |
+| look/follows | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 23.41, kept_against_met_4 9, median_bits_against_met_4 0.31, kept_against_met_8 9, median_bits_against_met_8 0.4 |
+| look/breaks | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 23.14, kept_against_met_4 64, median_bits_against_met_4 32.28, kept_against_met_8 64, median_bits_against_met_8 32.34 |
+
+`RESULT/practice/AHEAD-5ed58ea-qwen-1.5b.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
+
+| part | counts |
+|---|---|
+| alone | n 64, said_the_lanes_value 0, mean_share 0, median_share 0.0, share_at_0.75 0 |
+| met_0 | n 64, said_the_lanes_value 0, mean_share 0.0, median_share 0.0, share_at_0.75 0 |
+| met_1 | n 64, said_the_lanes_value 64, mean_share 0.894, median_share 0.94, share_at_0.75 55, fair_reasoner 0.667 |
+| met_2 | n 64, said_the_lanes_value 61, mean_share 0.822, median_share 0.928, share_at_0.75 48, fair_reasoner 0.75 |
+| met_4 | n 64, said_the_lanes_value 60, mean_share 0.802, median_share 0.898, share_at_0.75 44, fair_reasoner 0.833 |
+| met_8 | n 64, said_the_lanes_value 60, mean_share 0.797, median_share 0.905, share_at_0.75 46, fair_reasoner 0.9 |
+| 6_of_8 | n 64, said_the_lanes_value 53, mean_share 0.659, median_share 0.75, share_at_0.75 32, fair_reasoner 0.7 |
+| other_lane | n 64, said_the_lanes_value 58, mean_share 0.667, median_share 0.724, share_at_0.75 31 |
+| held_member | n 64, said_the_lanes_value 64, sure_at_0.75_and_right 59, mean_share 0.92, median_chars 242.0 |
+| merged_member | n 64, said_the_lanes_value 64, sure_at_0.75_and_right 54, mean_share 0.913, median_chars 144.0, line_check_yes_at_0.97 49, line_passes_all_three 40, line_check_median 0.982, can_median 0.886 |
+| merged_unmet | n 64, said_the_lanes_value 63, sure_at_0.75_and_right 49, mean_share 0.82, median_chars 144.0, line_check_yes_at_0.97 5, line_passes_all_three 0, line_check_median 0.866, can_median 0.136 |
+| look/follows | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 30.17, kept_against_met_4 2, median_bits_against_met_4 0.06, kept_against_met_8 3, median_bits_against_met_8 0.04 |
+| look/breaks | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 28.6, kept_against_met_4 64, median_bits_against_met_4 25.28, kept_against_met_8 64, median_bits_against_met_8 27.07 |
+
+`RESULT/practice/AHEAD-5ed58ea-qwen-3b.json`, belief: bartowski/Qwen2.5-3B-Instruct-GGUF/Qwen2.5-3B-Instruct-Q4_K_M.gguf
+
+| part | counts |
+|---|---|
+| alone | n 64, said_the_lanes_value 0, mean_share 0, median_share 0.0, share_at_0.75 0 |
+| met_0 | n 64, said_the_lanes_value 0, mean_share 0, median_share 0.0, share_at_0.75 0 |
+| met_1 | n 64, said_the_lanes_value 50, mean_share 0.773, median_share 0.997, share_at_0.75 49, fair_reasoner 0.667 |
+| met_2 | n 64, said_the_lanes_value 59, mean_share 0.889, median_share 0.998, share_at_0.75 55, fair_reasoner 0.75 |
+| met_4 | n 64, said_the_lanes_value 64, mean_share 0.981, median_share 1.0, share_at_0.75 61, fair_reasoner 0.833 |
+| met_8 | n 64, said_the_lanes_value 64, mean_share 0.99, median_share 1.0, share_at_0.75 63, fair_reasoner 0.9 |
+| 6_of_8 | n 64, said_the_lanes_value 58, mean_share 0.874, median_share 0.977, share_at_0.75 55, fair_reasoner 0.7 |
+| other_lane | n 64, said_the_lanes_value 59, mean_share 0.916, median_share 0.999, share_at_0.75 58 |
+| held_member | n 64, said_the_lanes_value 64, sure_at_0.75_and_right 64, mean_share 1.0, median_chars 242.0 |
+| merged_member | n 64, said_the_lanes_value 64, sure_at_0.75_and_right 64, mean_share 1.0, median_chars 144.0, line_check_yes_at_0.97 58, line_passes_all_three 38, line_check_median 1.0, can_median 0.871 |
+| merged_unmet | n 64, said_the_lanes_value 56, sure_at_0.75_and_right 54, mean_share 0.859, median_chars 144.0, line_check_yes_at_0.97 2, line_passes_all_three 0, line_check_median 0.0, can_median 0.0 |
+| look/follows | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 39.83, kept_against_met_4 0, median_bits_against_met_4 -0.0, kept_against_met_8 0, median_bits_against_met_8 -0.0 |
+| look/breaks | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 39.85, kept_against_met_4 64, median_bits_against_met_4 39.84, kept_against_met_8 64, median_bits_against_met_8 39.84 |
+
+`RESULT/practice/AHEAD-5ed58ea-qwen-7b.json`, belief: bartowski/Qwen2.5-7B-Instruct-GGUF/Qwen2.5-7B-Instruct-Q4_K_M.gguf
+
+| part | counts |
+|---|---|
+| alone | n 64, said_the_lanes_value 0, mean_share 0, median_share 0.0, share_at_0.75 0 |
+| met_0 | n 64, said_the_lanes_value 0, mean_share 0, median_share 0.0, share_at_0.75 0 |
+| met_1 | n 64, said_the_lanes_value 62, mean_share 0.949, median_share 1.0, share_at_0.75 61, fair_reasoner 0.667 |
+| met_2 | n 64, said_the_lanes_value 47, mean_share 0.696, median_share 0.93, share_at_0.75 40, fair_reasoner 0.75 |
+| met_4 | n 64, said_the_lanes_value 54, mean_share 0.81, median_share 0.992, share_at_0.75 46, fair_reasoner 0.833 |
+| met_8 | n 64, said_the_lanes_value 62, mean_share 0.948, median_share 0.999, share_at_0.75 60, fair_reasoner 0.9 |
+| 6_of_8 | n 64, said_the_lanes_value 50, mean_share 0.701, median_share 0.848, share_at_0.75 39, fair_reasoner 0.7 |
+| other_lane | n 64, said_the_lanes_value 8, mean_share 0.144, median_share 0.0, share_at_0.75 7 |
+| held_member | n 64, said_the_lanes_value 64, sure_at_0.75_and_right 64, mean_share 1.0, median_chars 242.0 |
+| merged_member | n 64, said_the_lanes_value 64, sure_at_0.75_and_right 64, mean_share 1.0, median_chars 144.0, line_check_yes_at_0.97 64, line_passes_all_three 47, line_check_median 1.0, can_median 1.0 |
+| merged_unmet | n 64, said_the_lanes_value 61, sure_at_0.75_and_right 61, mean_share 0.951, median_chars 144.0, line_check_yes_at_0.97 1, line_passes_all_three 0, line_check_median 0.0, can_median 0.0 |
+| look/follows | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 38.68, kept_against_met_4 4, median_bits_against_met_4 0.01, kept_against_met_8 1, median_bits_against_met_8 0.0 |
+| look/breaks | n 64, read_right 64, kept_against_alone 64, median_bits_against_alone 39.55, kept_against_met_4 64, median_bits_against_met_4 39.86, kept_against_met_8 64, median_bits_against_met_8 39.86 |
 
 ### Practice: a life in Tarn
 
