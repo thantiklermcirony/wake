@@ -554,7 +554,7 @@ This is not three tries at the same thing until one came up. The loop was change
 
 The 12 wrong answers:
 
-- **6 from one guess.** "9:00 AM" again, for when an art school opens, sure at 0.82, and this time it said it knew it at 0.83, just over the 0.8 it has to reach. So it never looked, at the first meeting or the five times after. The earlier nine cases were 0.74 to 0.78. One line drawn through eleven cases of one guess was never going to be safe.
+- **6 from one guess.** "9:00 AM" again, for when an art school opens, sure at 0.82, and this time it said it knew it at 0.83, just over the 0.8 it has to reach. So it never looked, at the first meeting or the five times after. The earlier nine cases were 0.74 to 0.78. A line drawn from nine cases of one guess was never going to be safe.
 - **6 from a line about another place**, three questions asked twice each, all "who designed the building of", accepted at 0.971 to 0.980.
 
 Against the forecast: both passed, as forecast at a little better than even. The two bars I named as at risk, C2 and H3, both passed.
@@ -571,3 +571,28 @@ Next:
 1. **Real documents.** Three things to try, in this order. Count how sure it is by where its answers point (the same sentence) and not by their wording, since real answers come in many wordings. Run a stronger model as the belief through the same loop on the same questions (started with this commit: Phi-3.5-mini, 3.8B, beside the 1.5B). And measure the check on real text the way the towns measured it, where the right reading is known.
 2. **The deep piece.** The present is a notebook of facts. It does not yet turn many particulars into one belief that predicts what it has not met.
 3. **Anyone can use it.** After 1 holds.
+
+## 2026-12-05 (later): real documents with a stronger model as the belief (commit c51c018)
+
+Practice, no forecast written (it was started with the record of the third frozen run). Data: `RESULT/practice/DOCS-c51c018-qwen-1.5b*` and `DOCS-c51c018-phi-3.5-mini*`. The same loop and the same 320 SQuAD 2.0 questions (a new sample, about 860 pages over four parts), with two models as the belief: Qwen2.5 1.5B as before, and Phi-3.5-mini (3.8B, MIT licence).
+
+| | Qwen 1.5B | Phi-3.5-mini 3.8B |
+|---|---|---|
+| can be answered (160): said right | 54 | 84 |
+| can be answered: said wrong | 6 | 13 |
+| can be answered: could not tell | 100 | 63 |
+| cannot be answered (160): could not tell | 144 | 138 |
+| cannot be answered: said something | 16 | 22 |
+| of everything it said as known: wrong | 22 of 76 (29%) | 35 of 119 (29%) |
+| the same model always answering: right on what can be answered | 105 of 160 | 106 of 160 |
+| seconds a question | 11 | 40 |
+
+**A stronger belief says more and is fooled exactly as often.** It said 84 right answers where the small one said 54, and the share of what it said that was wrong did not move: 29% and 29%.
+
+Its two instruments behave differently from the small model's. It is sure about a question that cannot be answered less often (24 of 160 against 39). But its check is close to useless there: for right readings it said yes at 1.00 every time, 74 of 74, and for the unanswerable questions it was sure about it said yes 17 times in 24. The small model's check said yes to 48 of 74 right readings and 14 of 39 of those.
+
+**The words do not tell them apart either.** I counted, with no model, how many of the question's own words are in the sentence the answer was read from. Right readings and lookalikes have the same spread (middle value 0.60 against 0.50 for the small model, 0.60 against 0.67 for the larger). No rule on shared words separates them. That is how the questions were made.
+
+What this settles: the bluntness on real text is not mostly the size of the model, and not something a rule on words can fix. In the towns, having grounds meant one thing: is this about the place I asked about? A real question has several parts (who, did what, when, under what condition), and a lookalike is right about all but one. One yes-or-no put to the whole sentence says yes.
+
+Next for real documents: put the check to the question part by part, and measure candidate checks where the right reading is known before any of them goes in the loop, the way the towns were measured. SQuAD says which questions cannot be answered, so that study needs no new data.
