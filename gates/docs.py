@@ -431,12 +431,18 @@ def main(argv=None) -> int:
             names = entry.get("witnesses") or (tare["keys"] if tare else args.witnesses.split(","))
             kw["point"] = {"pick": args.point, "witnesses": tuple(names), "tare": tare,
                            "hand_over": entry.get("hand_over", args.hand_over)}
+        elif args.tares:
+            # written and checked as before, with the lines replaced by a chance: the belief's unit
+            with open(args.tares, encoding="utf-8") as fh:
+                kw["tare"] = json.load(fh)[args.tag]["tare"]
         if args.standard is not None:
             kw["standard"] = args.standard
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
                         args.articles, args.per_article, log=lambda s: print(s, flush=True),
                         wake_kwargs=kw or None, off_topic=args.off_topic, half=args.half)
-        res["reading"] = kw.get("point") or "written and checked three ways"
+        res["reading"] = kw.get("point") or (
+            {"written, and said at the chance asked for": kw["tare"]} if kw.get("tare") else
+            "written and checked three ways")
         res["data_sha256"] = hashlib.sha256(blob).hexdigest()
         res["data"] = os.path.basename(args.data) + (f", {args.half} half" if args.half else "")
         res["model"] = args.model_name or os.path.basename(args.model)

@@ -398,3 +398,33 @@ def test_an_unchanged_source_is_not_read_again():
     wake.world.add_text("market.txt", "The market now opens at 6:30.")   # another file changed
     r = wake.ask(Q, now=2000.0)
     assert r.resolved and not r.in_doubt and r.looked == []
+
+
+# ---- with a tare, the standard is a chance of being right
+UNIT = {"keys": ["sure", "can", "says", "claim_says"], "together": True, "weights": [0.24], "start": -3.84}
+
+
+def test_with_a_tare_a_reading_is_said_when_its_chance_is_the_standard_asked_for():
+    r = Wake(belief(), world(), Present(), tare=UNIT).ask(Q)
+    look = r.looked[0]
+    # all four numbers were taken, and added as odds: 0.24 x (4.6 + 3 x 6.6) - 3.84 = about 2 bits
+    assert all(look[k] is not None for k in ("can", "says", "claim_says"))
+    assert math.isclose(look["chance"], 1 / (1 + 2 ** -look["bits"])) and 0.78 < look["chance"] < 0.83
+    assert r.resolved and r.said == "8:05" and r.grounds == "read" and r.sure == look["chance"]
+    assert [e["type"] for e in r.events] == [KEPT]
+
+
+def test_with_a_tare_a_weak_check_lowers_the_chance_instead_of_stopping_it_outright():
+    # the page is thought only half likely to hold an answer: 0 bits from that check
+    b = belief(cans={Q: 0.5})
+    r = Wake(b, world(), Present(), tare=UNIT).ask(Q)
+    assert not r.resolved and r.looked[0]["stopped"] == "chance" and 0.5 < r.looked[0]["chance"] < 0.65
+    easy = Wake(belief(cans={Q: 0.5}), world(), Present(), tare=UNIT).ask(Q, standard=0.55)
+    assert easy.resolved and easy.said == "8:05"            # asked for less, it says so
+    lines = Wake(belief(cans={Q: 0.5}), world(), Present()).ask(Q, standard=0.55)
+    assert not lines.resolved                               # the hand-drawn lines stop it whatever is asked
+
+
+def test_with_a_tare_nothing_is_said_at_a_standard_the_belief_cannot_reach():
+    r = Wake(belief(), world(), Present(), tare=UNIT).ask(Q, standard=0.9)
+    assert not r.resolved and all(x["stopped"] == "chance" for x in r.looked)

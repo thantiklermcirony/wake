@@ -1,0 +1,119 @@
+{
+ "_": "One unit for each belief: what one bit of its sureness is worth, and where it starts (wake/odds.py). Drawn on every row in hand for that belief after the tenth practice, the four numbers of each look added as odds and given one weight. Fixed before the eleventh practice. Made by gates.weigh.fit(pairs(rows), together=True).",
+ "qwen-0.5b": {
+  "tare": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.4236
+   ],
+   "start": -4.7821
+  },
+  "looks": 639,
+  "right": 110,
+  "drawn_on": [
+   "DOCS-5ed58ea-qwen-0.5b_rows.jsonl"
+  ],
+  "bits_lost_a_look_on_those_rows": 0.412,
+  "knowing_only_the_rate": 0.663
+ },
+ "qwen-1.5b": {
+  "tare": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.2492
+   ],
+   "start": -3.9918
+  },
+  "looks": 2312,
+  "right": 519,
+  "drawn_on": [
+   "DOCS-d0b19e5-qwen-1.5b_rows.jsonl",
+   "DOCS-574d1c1-qwen-1.5b_rows.jsonl",
+   "DOCS-626cfe4-qwen-1.5b_rows.jsonl",
+   "DOCS-5ed58ea-qwen-1.5b_rows.jsonl"
+  ],
+  "bits_lost_a_look_on_those_rows": 0.422,
+  "knowing_only_the_rate": 0.768
+ },
+ "qwen-3b": {
+  "tare": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.1312
+   ],
+   "start": -1.6701
+  },
+  "looks": 583,
+  "right": 121,
+  "drawn_on": [
+   "DOCS-5ed58ea-qwen-3b_rows.jsonl"
+  ],
+  "bits_lost_a_look_on_those_rows": 0.369,
+  "knowing_only_the_rate": 0.737
+ },
+ "phi-3.5-mini": {
+  "tare": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.1387
+   ],
+   "start": -3.4931
+  },
+  "looks": 1087,
+  "right": 260,
+  "drawn_on": [
+   "DOCS-d0b19e5-phi-3.5-mini_rows.jsonl",
+   "DOCS-574d1c1-phi-3.5-mini_rows.jsonl",
+   "DOCS-626cfe4-phi-3.5-mini_rows.jsonl",
+   "DOCS-5ed58ea-phi-3.5-mini_rows.jsonl"
+  ],
+  "bits_lost_a_look_on_those_rows": 0.454,
+  "knowing_only_the_rate": 0.794
+ },
+ "qwen-7b": {
+  "tare": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.1306
+   ],
+   "start": -1.8967
+  },
+  "looks": 286,
+  "right": 62,
+  "drawn_on": [
+   "DOCS-5ed58ea-qwen-7b_rows.jsonl"
+  ],
+  "bits_lost_a_look_on_those_rows": 0.359,
+  "knowing_only_the_rate": 0.754
+ }
+}

@@ -147,7 +147,7 @@ class Wake:
                  keep_bits: float = 3.0, grounded: bool = True, says: float = 0.97,
                  knows: float | None = 0.8, believe: bool = True,
                  together: float | None = 0.9, leeway: float = 0.8, measure: bool = False,
-                 words: int = 24, point: dict | None = None):
+                 words: int = 24, point: dict | None = None, tare: dict | None = None):
         self.belief = belief
         self.world = world              # None: there is nothing to look at
         self.present = present if present is not None else Present()
@@ -166,6 +166,11 @@ class Wake:
         # to be on the page already, and reading is pointing at the sentence it is in:
         #   {"pick": "words" or "point", "witnesses": ("yes", "can", "share"), "tare": {...}, "hand_over": 0.1}
         self.point = point
+        # None: a reading must pass the lines above (drawn by hand, for one model). With the
+        # belief's tare (wake/odds.py, gates/weigh.py) its four numbers are added as odds into
+        # one chance of being right, and a reading is said when that chance is the standard
+        # asked for. Lines of the present and what it merely believes are judged as before.
+        self.tare = tare
 
     # ------------------------------------------------------- what it sees
     def view(self, question: str, page=None, alone: bool = False) -> list:
@@ -391,7 +396,7 @@ class Wake:
 
         # 3. sure enough? If not, look where I expect the answer: one page at
         # a time, each read on its own, until one settles it or the looks run out.
-        before, pages, settled, surest, nearest = said, [], None, None, None
+        before, pages, settled, surest, nearest, weighed = said, [], None, None, None, None
         if world is not None and looks > 0 and (doubt or not enough):
             for page in world.pages(question, first=list(lean.where) if doubt else (),
                                     most=looks):
@@ -426,6 +431,19 @@ class Wake:
                 res.looked.append(look)
                 if surest is None or read.sure > surest.sure:
                     surest = read
+                if self.tare is not None:
+                    # every number is taken, and together they are a chance of being right
+                    look["sentence"] = sentence_of(question, read.text, page.text)
+                    look.update(self.angles(question, read.text, page.source,
+                                            look["sentence"], page.text, every=True))
+                    look["bits"] = real(look, self.tare)
+                    look["chance"] = chance(look["bits"])
+                    if look["chance"] < standard:
+                        look["stopped"] = "chance"
+                        continue
+                    settled, said, weighed = page, read, look["chance"]
+                    res.sentence = look["sentence"]
+                    break
                 if read.sure < held:
                     look["stopped"] = "sure"
                     if self.measure and self.grounded:      # what the checks would have said
@@ -452,7 +470,7 @@ class Wake:
         else:
             res.resolved = enough
             res.grounds = ("present" if lean is not None else "belief") if enough else "none"
-        res.said, res.sure = said.text, said.sure
+        res.said, res.sure = said.text, (weighed if weighed is not None else said.sure)
 
         # 4. fold in what the look taught me.
         if pages:

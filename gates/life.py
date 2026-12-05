@@ -303,10 +303,16 @@ def main(argv=None) -> int:
                             "witnesses": tuple(entry.get("witnesses") or entry["tare"]["keys"]),
                             "hand_over": entry.get("hand_over", 0.1)}}
             mind = Pointer
+        elif args.tares:
+            # the loop that writes and checks, with its lines for a page replaced by a chance
+            with open(args.tares, encoding="utf-8") as fh:
+                kw = {"tare": json.load(fh)[args.tag]["tare"]}
         res = run_shard(LlamaBelief(args.model), args.seed, args.shard, args.facts, args.sets,
                         standard=args.standard, room=args.room, extra=args.extra,
                         log=lambda s: print(s, flush=True), wake_kwargs=kw, mind=mind)
-        res["mind"] = "points" if args.point else "writes and checks"
+        res["mind"] = ("points" if args.point else
+                       "writes, and says a reading at the chance asked for" if args.tares else
+                       "writes and checks")
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(res, f, ensure_ascii=False)

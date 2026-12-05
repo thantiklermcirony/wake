@@ -317,7 +317,15 @@ def ceiling(prs: list, at: float = 0.99) -> dict:
             "right_share": round(sum(ok for _, ok in top) / len(top), 3) if top else None}
 
 
-def report(rows: list, tag: str, tares: dict, share: float = 0.15, promises: dict | None = None) -> dict:
+def _for(tag: str, table: dict | None):
+    """A belief's entry in a table kept by belief, where the tag may also name a way of
+    reading after a last dot (qwen-1.5b.unit)."""
+    table = table or {}
+    return table.get(tag) or table.get(tag.rsplit(".", 1)[0])
+
+
+def report(rows: list, tag: str, tares: dict, share: float = 0.15, promises: dict | None = None,
+           units: dict | None = None) -> dict:
     prs = pairs(rows)
     can = [r for r in rows if not r.get("off_topic") and not r["impossible"]]
     out = {"study": "what each number is worth", "belief": tag,
@@ -328,12 +336,17 @@ def report(rows: list, tag: str, tares: dict, share: float = 0.15, promises: dic
            "each_alone_orders": {k: _r(order(prs, lambda look, k=k: look[k])) for k in KEYS},
            "drawn_on_these_rows": {"each_weighed": fit(prs), "one_unit": fit(prs, together=True)},
            "halves": halves(rows, share)}
-    fixed = (tares or {}).get(tag)
+    unit = _for(tag, units)
+    if unit and unit.get("tare"):
+        # one unit for this belief, fixed before the run (gates/units.json)
+        out["unit_fixed_before_the_run"] = {"tare": unit["tare"], "drawn_on": unit.get("drawn_on"),
+                                            "on_these_rows": test(rows, unit["tare"])}
+    fixed = _for(tag, tares)
     if fixed:
         out["fixed_before_the_run"] = {
             name: {"tare": t, "on_these_rows": test(rows, t, t.get("line"))}
             for name, t in fixed.items() if isinstance(t, dict) and "weights" in t}
-    promised = (promises or {}).get(tag)
+    promised = _for(tag, promises)
     if fixed and promised:
         # lines promised from counts alone before the run: did each keep its promise here?
         out["promised_before_the_run"] = {}
@@ -371,6 +384,7 @@ def main(argv=None) -> int:
     r.add_argument("--rows", nargs="+", required=True)
     r.add_argument("--tares", default=os.path.join(os.path.dirname(__file__), "tares.json"))
     r.add_argument("--promises", default=os.path.join(os.path.dirname(__file__), "promises.json"))
+    r.add_argument("--units", default=os.path.join(os.path.dirname(__file__), "units.json"))
     r.add_argument("--share", type=float, default=0.15)
     r.add_argument("--commit", default="")
     r.add_argument("--out")
@@ -395,7 +409,11 @@ def main(argv=None) -> int:
         if args.promises and os.path.exists(args.promises):
             with open(args.promises, encoding="utf-8") as fh:
                 promises = json.load(fh)
-        out = report(rows, args.tag, tares, args.share, promises)
+        units = {}
+        if args.units and os.path.exists(args.units):
+            with open(args.units, encoding="utf-8") as fh:
+                units = json.load(fh)
+        out = report(rows, args.tag, tares, args.share, promises, units)
         out["commit"] = args.commit
     text = json.dumps(out, indent=1)
     if getattr(args, "out", None):
