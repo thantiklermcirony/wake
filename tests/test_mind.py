@@ -80,6 +80,17 @@ def test_it_stops_looking_when_its_looks_run_out_and_says_it_cannot_tell():
     assert r.said == "9:00" and r.sure == 0.2
 
 
+def test_each_page_is_read_on_its_own():
+    w = World()
+    w.add_text("paint.txt", "The ferry was painted green in May.")
+    w.add_text("ferry.txt", "The ferry leaves at 8:05 from the east pier, and the ferry is old.")
+    b = belief()
+    r = Wake(b, w, Present()).ask(Q)
+    reading = [m[-1]["content"] for m in b.seen if READ in m[-1]["content"]]
+    assert r.resolved and r.said == "8:05" and r.source == "ferry.txt"
+    assert all(text.count("\n[") == 1 for text in reading)          # one page in view each time
+
+
 def test_with_nothing_to_look_at_it_says_it_cannot_tell():
     wake = Wake(belief(), None, Present())
     r = wake.ask(Q)

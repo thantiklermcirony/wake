@@ -51,7 +51,7 @@ from wake.same import same
 from . import tarn
 
 SURE_AT = (0.5, 0.75, 0.9)
-SAYS = 0.95          # how firmly the check must say yes, as in the loop
+SAYS = 0.97          # how firmly the check must say yes, as in the loop
 
 
 def _row(view: str, kind: str, f, said, gold, **extra) -> dict:

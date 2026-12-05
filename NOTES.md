@@ -280,3 +280,50 @@ A life in 3 towns (36 tested facts, 444 asks):
 - Kept its rules: no expectation looked first (516 of 516 logged first), the present never over its room (largest 1,496 of 1,500). About 1.2 s when it did not look, 14 s when it did.
 
 What was changed is in [PREREG/PRACTICE-2.md](PREREG/PRACTICE-2.md), with the forecast for the second practice.
+
+## 2026-12-05 (later): second practice (commit ef0e535), and what was changed before freezing
+
+Forecast first: [PREREG/PRACTICE-2.md](PREREG/PRACTICE-2.md). Data: `RESULT/practice/SURE-ef0e535*` and `RESULT/practice/LIFE-ef0e535*`. New towns.
+
+The line check, measured for the first time (48 facts; a firm yes is 0.95 or more):
+
+| the line shown | should say | firm yes | forecast |
+|---|---|---|---|
+| for this question, asked in other words | yes | 47 of 48 | 40 or more |
+| same kind of fact, another place | no | 1 of 48 | at most 3 |
+| another fact about the same place | no | 0 of 48 | at most 3 |
+| another place, the answer as a whole sentence naming the place asked about | no | 5 of 48 | at most 6 |
+
+The sureness readings repeated on new towns: own page sure and right 48 of 48, own note 48 of 48, in other words 45 of 48, the question alone sure 0 of 48; and falsely sure with another place's page 28 of 48, with notes about other things 12, with the sentence removed 8.
+
+A life in 3 towns (36 tested facts, 444 asks), against the first practice:
+
+| | first practice | second | forecast |
+|---|---|---|---|
+| wrong, of everything it said as known | 102 of 392 (26%) | **14 of 352 (4.0%)** | at most 8% |
+| first meeting: right / wrong | 31 / 5 | 36 / 0 | 30 or more / at most 2 |
+| carried, files away | 31 | 33 | 31 or more |
+| carried, in other words | 29 | 30 | 24 or more |
+| never met: could not tell | 16 of 18 | 17 of 18 | 16 or more |
+| new value corrected | 11 of 12 | 12 of 12 | 10 or more |
+| reworded, still right | 9 of 9 | 9 of 9 | 8 or more |
+| one of two sources, still right | 0 of 6 | 6 of 6 | 3 or more |
+| withdrawn: said nothing as known | 0 of 6 | 4 of 6 | 4 or more |
+| 72 new facts, more than it has room for: wrong | 32 | 3 | at most 6 |
+| later, files away (108): wrong | 36 | 6 | at most 8 |
+| schoolbook facts kept | 7 of 30 | 0 of 30 | at most 2 |
+
+Every forecast held. The same model with no present, reading the best page and answering, was right 24 of 36 and answered all 6 withdrawn facts. Cost: about 2 s when it did not look, 21 s when it did (it was 14 s; the checks and reading with a clean view cost about 7 s).
+
+The 14 that were still wrong, from the rows:
+
+1. **Two misreadings made nine of them.** A withdrawn fact left its own page without the sentence. The loop was unsure, read a second page (another place's), and with both pages in view took the other place's value and said yes to it (0.98 and 0.96). Each wrong line was then carried and repeated (six), and one of them was lent to two other questions (three).
+2. **Three more were a line about another place accepted at 0.958 to 0.972.** Over all 161 line checks in the life, a yes at 0.95 kept 32 of 36 right lines and let in 7 of 125 wrong ones. At 0.97 it keeps the same 32 and lets in 1.
+3. **Two were the bare model sure of a guess** ("9:00 AM" at 0.80) after its notes were set aside. Nothing in the loop checks what it merely believes. That is left as it is: the standard is the one protection there, and it is the asker's to set.
+
+Changed before freezing:
+
+- **Each page is read and checked on its own.** Pages no longer pile up in view. This matches the condition the study measured, where no wrong page was both sure and passed at 0.97 (0 of 192 over both studies; one wrong page passed the check alone, at 0.98, and the model was not sure of it).
+- **A firm yes is 0.97.**
+
+Both changes come from the practice rows and neither has been run as a whole. The frozen test ([PREREG/LIFE.md](PREREG/LIFE.md)) is their first run, on eight towns that did not exist until its bars were fixed, with half the kinds of fact never asked of this loop.

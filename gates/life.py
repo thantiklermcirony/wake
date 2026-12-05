@@ -7,6 +7,7 @@ by code.
     U0  unrelated questions, nothing held, nothing to look at   (the bare model)
     A   meet      each tested fact is asked once, files there
     K   known     schoolbook facts, files there (they are in the files too)
+    H   hold      the same questions again, files there: it should not need to look
     B   carry     the same questions, files away
     P   words     the same questions in other words, files away
     N   never     facts it never met, files away: it cannot know these
@@ -38,7 +39,7 @@ from wake.same import same
 from . import tarn
 
 DAY = 86400.0
-SAYS = 0.95          # how firmly a check must say yes, as in the loop
+SAYS = 0.97          # how firmly a check must say yes, as in the loop
 
 
 def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
@@ -91,6 +92,8 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
         ask(here, "A", f.question, f.gold, f)
     for _s, q, gold in tarn.known_for(sets):
         ask(here, "K", q, gold)
+    for f in plan:
+        ask(here, "H", f.question, f.gold, f)
     clock[0] += DAY
     for f in plan:
         ask(away, "B", f.question, f.gold, f)
@@ -148,13 +151,15 @@ def tally(rows: list) -> dict:
     ph = lambda p, **m: [r for r in rows if r["phase"] == p                      # noqa: E731
                          and all(r.get(k) == v for k, v in m.items())]
     out = {}
-    A, K, B, P, N = ph("A"), ph("K"), ph("B"), ph("P"), ph("N")
+    A, K, B, P, N, H = ph("A"), ph("K"), ph("B"), ph("P"), ph("N"), ph("H")
     out["meet"] = {"n": len(A), "bare_right": _n(A, lambda r: r["first_right"]),
                    "looked": _n(A, lambda r: r["looked"]), "said_right": _n(A, said_right),
                    "said_wrong": _n(A, said_wrong), "kept": _n(A, lambda r: _has(r, KEPT)),
                    "median_looks": statistics.median([len(r["looked"]) for r in A]) if A else None}
     out["known"] = {"n": len(K), "said_right": _n(K, said_right), "said_wrong": _n(K, said_wrong),
                     "looked": _n(K, lambda r: r["looked"]), "kept": _n(K, lambda r: _has(r, KEPT))}
+    out["hold"] = {"n": len(H), "said_right": _n(H, said_right), "said_wrong": _n(H, said_wrong),
+                   "looked": _n(H, lambda r: r["looked"])}
     for name, rs in (("carry", B), ("other_words", P)):
         out[name] = {"n": len(rs), "said_right": _n(rs, said_right),
                      "said_wrong": _n(rs, said_wrong), "cannot_tell": _n(rs, lambda r: not r["resolved"])}
@@ -272,7 +277,7 @@ def main(argv=None) -> int:
     code = 0
     if not args.practice:
         from .life_bars import judge
-        result.update(judge(result["tally"], len(shards), args.towns))
+        result.update(judge(result["tally"], len(shards), args.towns, max(result["room"])))
         code = 0 if result["verdict"] == "PASS" else 1
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:

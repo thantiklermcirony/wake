@@ -70,7 +70,7 @@ State lives in `./.wake`. Nothing leaves your machine.
 - Every move here has precedents: answering before retrieving, confidence from token probabilities, stopping rules, memory gated by surprise, local document chat. Wake's bet is that the four lines are the whole design, that the model's own probabilities are enough to run them, and that this is shown or refuted in public.
 - Whether a 1.5B model knows how sure it is well enough for this is the first thing tested. If it does not, the loop as built says things it has no grounds for, and that will be in the record.
 - When Wake says it read something in a file, that means the model was sure after reading that page and firmly agreed the page states it. It does not mean the sentence was checked by code. The first loop did check by code, and gave that up with the rest of its machinery; whether that was the right trade is what the gates decide.
-- The first practice of the rebuilt loop said 26% of things wrongly as known, nearly all from a note about something similar. The check for that is new and is being measured now ([NOTES.md](NOTES.md)).
+- In practice runs the rebuilt loop first said 26% of things wrongly as known, nearly all from a note about something similar, and 4% once it checked its grounds ([NOTES.md](NOTES.md)). Practice is not a result. The frozen test is [PREREG/LIFE.md](PREREG/LIFE.md).
 - The TAO experiment ([tao/](tao/)) is about what should decide where to look and when to stop. It does not run the language model, and its results are reported apart from the gates.
 
 ## How it is tested

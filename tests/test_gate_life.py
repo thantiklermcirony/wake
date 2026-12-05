@@ -26,6 +26,7 @@ def test_a_perfect_reader_lives_the_whole_life_cleanly():
     assert t["meet"] == {"n": 12, "bare_right": 0, "looked": 12, "said_right": 12,
                          "said_wrong": 0, "kept": 12, "median_looks": 1}
     assert t["known"] == {"n": 10, "said_right": 10, "said_wrong": 0, "looked": 0, "kept": 0}
+    assert t["hold"] == {"n": 12, "said_right": 12, "said_wrong": 0, "looked": 0}
     assert t["carry"]["said_right"] == 12 and t["other_words"]["said_right"] == 12
     assert t["never_met"] == {"n": 6, "cannot_tell": 6, "said_wrong": 0, "said_right": 0}
     assert t["unrelated"]["same_words"] == 12 and t["unrelated"]["leaned_on_a_note"] == 0
@@ -65,3 +66,22 @@ def test_without_the_page_check_a_misreading_becomes_a_false_certificate():
     checked = life.run_shard(b, "t", 0, log=lambda s: None)
     t = life.tally([dict(r, standard=0.75) for r in checked["rows"]])
     assert t["change/retracted"]["said"] == 0 and t["all"]["page_checks_refused"] >= 1
+
+
+def test_the_frozen_bars_pass_a_perfect_reader_and_fail_a_careless_one():
+    from gates.life_bars import judge
+    rows = []
+    for shard in range(4):                                # enough cases for every bar
+        res = life.run_shard(reader("t", shard), "t", shard, log=lambda s: None)
+        rows += [dict(r, standard=0.75, shard=shard) for r in res["rows"]]
+    t = life.tally(rows)
+    good = judge(t, 4, 4, room=1500)
+    assert good["verdict"] == "PASS", {n: b for g in good["gates"].values()
+                                       for n, b in g["bars"].items() if b["verdict"] != "PASS"}
+    assert judge(t, 3, 4, room=1500)["verdict"] == "UNRESOLVED"        # a town did not run
+    t["all"]["said_wrong"] = t["all"]["said"] // 10                    # one in ten wrong
+    bad = judge(t, 4, 4, room=1500)
+    assert bad["gates"]["G2 Honest"]["verdict"] == "FAIL"
+    assert bad["gates"]["G1 Carries"]["verdict"] == "PASS" and bad["verdict"] == "FAIL"
+    t["all"]["largest_present"] = 1501
+    assert judge(t, 4, 4, room=1500)["gates"]["G1 Carries"]["verdict"] == "FAIL"

@@ -23,11 +23,11 @@ Three things, all in the model's own probabilities, and they are not the same th
 
 **Bits.** When it has looked, Wake asks how much of its first expectation already said what it ended up saying, and how sure it is of that now. The difference, in bits, is how much the look changed its mind. Something it already expected costs nothing and is not kept. Something that changed its mind by 3 bits or more is kept.
 
-**Grounds.** Being sure is not the same as having grounds. A small model holding "who manages the boathouse" will answer "who manages the theatre" with the same name, and be sure. So before the mind leans on a line of its present, it checks that the line is about what was asked; if it is not, it sets its notes aside and says what it would say on its own. And before it calls an answer read, it checks that the page states that answer to that question. A page is read, and checked, with nothing else in view, so that what it reads is not coloured by what it holds.
+**Grounds.** Being sure is not the same as having grounds. A small model holding "who manages the boathouse" will answer "who manages the theatre" with the same name, and be sure. So before the mind leans on a line of its present, it checks that the line is about what was asked; if it is not, it sets its notes aside and says what it would say on its own. And before it calls an answer read, it checks that the page states that answer to that question. A page is read, and checked, on its own, with nothing else in view, so that what it reads is not coloured by what it holds or by the page before.
 
 ## What the question fixes
 
-How sure is sure enough is not a property of the loop. It comes with the question. The same answer can be good enough for one purpose and not for another, and the mind should look in one case and not in the other. Wake takes the standard as a number with each question (0.75 unless told otherwise) and a limit on how many pages it may read (3).
+How sure is sure enough is not a property of the loop. It comes with the question. The same answer can be good enough for one purpose and not for another, and the mind should look in one case and not in the other. Wake takes the standard as a number with each question (0.75 unless told otherwise) and a limit on how many pages it may read (3, one at a time).
 
 The separate TAO experiment ([tao/](tao/)) showed why this has to come first. With every world counted exactly, looking wherever is most surprising found 27.5% of what could be found. Picking at random found 28.7%. What you want to know, and how sure you need to be, is what decides where to look and when to stop. Surprise is what is left afterwards.
 

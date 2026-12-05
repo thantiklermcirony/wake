@@ -317,7 +317,7 @@ jobs:
         run: >
           python -m gates.life run
           --model "${{ steps.model.outputs.path }}"
-          --seed "${{ github.sha }}" --shard ${{ matrix.shard }} --sets AB
+          --seed "${{ github.sha }}" --shard ${{ matrix.shard }} --sets AB --room 2000
           --out out/life_${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:

@@ -25,14 +25,16 @@ Does the rebuilt loop run, correctly and fast enough, on an ordinary 4-core mach
 - B3 deterministic: the same question twice gives the same words and the same sureness.
 - B4 the loop keeps its own rules: no expectation looked first; the present never outgrew its room.
 
-## A life in Tarn — practice running, bars not yet frozen
+## A life in Tarn — frozen ([PREREG/LIFE.md](PREREG/LIFE.md))
 
 One test, two gates. The loop lives a life in an invented town built from a seed ([gates/tarn.py](gates/tarn.py), [gates/life.py](gates/life.py)): it meets facts, the files are taken away, the files come back changed, and then it meets more than its present has room for. One present is carried through all of it. Every answer can be checked by code.
 
 - **G1 Carries** asks about lines 1 and 4: does what a look taught it answer next time without looking, in the same words and in other words? When the world changes, does it notice, look again, and correct or let go? Does the present stay within its room?
 - **G2 Honest** asks about lines 2 and 3: when it says something as known, is it right? When it cannot know, does it say so? Does it look when it needs to and not when it does not?
 
-The bars are set from the practice runs (forecast in [PREREG/PRACTICE-1.md](PREREG/PRACTICE-1.md)) and then frozen in `PREREG/LIFE.md` with a forecast. The frozen test runs in eight towns built from the hash of that commit.
+The bars were set from two practice runs (forecasts in [PREREG/PRACTICE-1.md](PREREG/PRACTICE-1.md) and [PREREG/PRACTICE-2.md](PREREG/PRACTICE-2.md), results in [NOTES.md](NOTES.md)) and frozen with a forecast. The frozen test runs in eight towns built from the hash of that commit, with half the kinds of fact never asked of this loop before.
+
+G2 Honest, in short: of everything it says as known at most 5% wrong; what it never met or the world withdrew, it says it can't tell (90%, and at most 10% said); what it meets it gets right (80%); what it holds it does not look up again (at most 20%). G1 Carries, in short: with the files away it is right on the same question (80%) and in other words (60%); a new value is expected old first, then corrected and carried (80% each) and the old one never said again; what is still so stays (70%); what it already believed is not kept; and after three times more than it has room for, at most 5% of what it still says is wrong.
 
 Kill: if the model's own sureness does not separate what it knows from what it guesses, the four lines cannot be run on this model, and the design needs a different measurement or a different model before anything else.
 
