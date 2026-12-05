@@ -38,6 +38,7 @@ from wake.same import same
 from . import tarn
 
 DAY = 86400.0
+SAYS = 0.95          # how firmly a check must say yes, as in the loop
 
 
 def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
@@ -69,6 +70,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
             "first_old": tarn.has(r.first, old) if old else None,
             "logged_first": logged.get("first") == r.first,
             "looks_before_expecting": r.looks_before_expecting,
+            "leaned": r.leaned, "set_aside": r.set_aside, "note_checks": r.note_checks,
             "in_doubt": r.in_doubt, "looked": r.looked, "said": r.said, "sure": r.sure,
             "resolved": r.resolved, "grounds": r.grounds, "source": r.source, "bits": r.bits,
             "events": r.events, "right": tarn.has(r.said, gold) if gold else None,
@@ -78,7 +80,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
         rows.append(row)
         mark = "?" if row["right"] is None else "+" if row["right"] else "-"
         log(f"[{time.time() - t0:6.0f}s] {phase:2s} {'said' if r.resolved else 'cant'} "
-            f"{r.sure:.2f}{mark} looks={len(r.looked)} {r.grounds:7s} "
+            f"{r.sure:.2f}{mark} looks={len(r.looked)} aside={r.set_aside} {r.grounds:7s} "
             f"{[e['type'] for e in r.events]} {r.first!r}->{r.said!r} :: {q}")
         return row
 
@@ -210,7 +212,11 @@ def tally(rows: list) -> dict:
         "largest_present": max((r["present_size"] for r in loop), default=0),
         "page_checks": sum(1 for r in read for x in r["looked"] if x["says"] is not None),
         "page_checks_refused": sum(1 for r in read for x in r["looked"]
-                                   if x["says"] is not None and x["says"] < 0.5),
+                                   if x["says"] is not None and x["says"] < SAYS),
+        "line_checks": sum(len(r["note_checks"]) for r in loop),
+        "line_checks_refused": sum(1 for r in loop for c in r["note_checks"]
+                                   if c["says"] < SAYS),
+        "asks_with_a_line_set_aside": _n(loop, lambda r: r["set_aside"]),
         "median_seconds": statistics.median([r["seconds"] for r in loop]) if loop else None,
         "median_seconds_when_it_looked": (statistics.median([r["seconds"] for r in read])
                                           if read else None),

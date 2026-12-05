@@ -141,6 +141,71 @@ def test_the_present_never_outgrows_its_room():
     assert max(map(int, let_go)) < min(map(int, held))      # the least surprising went first
 
 
+# ---- grounds: being sure is not the same as having grounds
+THEATRE = "Who manages the theatre?"
+BOATHOUSE = "Who manages the boathouse?"
+
+
+def holding_the_boathouse(world=None, **kw):
+    present = Present()
+    present.keep(BOATHOUSE, "Ada Marsh", "boathouse.txt", "s1", bits=14.0, now=1000.0)
+    b = ScriptedBelief(borrows={THEATRE: BOATHOUSE},
+                       reads={THEATRE: [("theatre is managed by Ivo Lind", "Ivo Lind", 0.96)]})
+    return Wake(b, world, present, **kw)
+
+
+def test_a_note_about_something_else_is_set_aside_and_it_says_it_cannot_tell():
+    wake = holding_the_boathouse()
+    r = wake.ask(THEATRE)
+    assert (r.first, r.first_sure) == ("Ada Marsh", 0.97)        # sure, and wrong
+    assert r.note_checks[0]["q"] == BOATHOUSE and r.note_checks[0]["says"] == 0.05
+    assert r.set_aside == 1 and r.leaned is None
+    assert not r.resolved and r.said == "I don't know" and r.grounds == "none"
+    assert len(wake.present.lines) == 1                          # set aside for this question only
+
+
+def test_without_that_check_it_says_the_wrong_name_as_known():
+    r = holding_the_boathouse(grounded=False).ask(THEATRE)
+    assert r.resolved and r.said == "Ada Marsh" and r.grounds == "present"
+
+
+def test_set_aside_then_it_looks_and_reads_the_right_page():
+    w = World()
+    w.add_text("theatre.txt", "The theatre is managed by Ivo Lind.")
+    wake = holding_the_boathouse(w)
+    r = wake.ask(THEATRE)
+    assert r.set_aside == 1 and r.resolved and r.said == "Ivo Lind" and r.grounds == "read"
+    assert [x.a for x in wake.present.lines] == ["Ada Marsh", "Ivo Lind"]
+
+
+def test_what_it_reads_is_read_with_nothing_else_in_view():
+    w = World()
+    w.add_text("theatre.txt", "The theatre is managed by Ivo Lind.")
+    wake = holding_the_boathouse(w)
+    wake.ask(THEATRE)
+    reading = [m for m in wake.belief.seen if READ in m[-1]["content"]]
+    assert reading and all(NOTES not in m[0]["content"] for m in reading)
+
+
+def test_the_same_value_by_chance_does_not_stop_it_saying_what_it_knows():
+    spider = "How many legs does a spider have?"
+    present = Present()
+    present.keep("How many people work at the mill?", "8", "mill.txt", "s2", bits=9.0, now=1000.0)
+    wake = Wake(ScriptedBelief(knows={spider: ("8", 0.99)}), None, present)
+    r = wake.ask(spider)
+    assert r.set_aside == 1 and r.resolved and r.said == "8" and r.grounds == "belief"
+    assert wake.present.lines[0].used == 0
+
+
+def test_a_line_asked_in_other_words_is_checked_and_holds():
+    other = "At what time does the ferry go?"
+    wake = met_the_ferry()
+    wake.belief.means[other] = Q
+    r = Wake(wake.belief, None, wake.present).ask(other)
+    assert r.note_checks[0]["says"] == 0.99 and r.leaned == Q and r.set_aside == 0
+    assert r.resolved and r.grounds == "present"
+
+
 # ---- 4: what a look taught it is folded in; the rest is not
 def test_meeting_what_it_expected_keeps_nothing():
     b = belief(knows={PARIS: ("Paris", 0.6)},

@@ -14,7 +14,7 @@ Current results: [STATUS.md](STATUS.md). What was seen and changed between runs:
 
 ## The loop was rebuilt on 2026-12-05
 
-The first loop (Wake 0.0.2, tag `v0.0.2`) passed G0 and **failed G1** in its first frozen run. Its bars and record are kept below under "On record". The rebuilt loop (Wake 0.1) starts again from G0, and its gates follow its four lines ([LAW.md](LAW.md)).
+The first loop (Wake 0.0.2, the code at commit `1dfc5b8`) passed G0 and **failed G1** in its first frozen run. Its bars and record are kept below under "On record". The rebuilt loop (Wake 0.1) starts again from G0, and its gates follow its four lines ([LAW.md](LAW.md)).
 
 ## G0 Runs — second form, frozen ([PREREG/G0-2.md](PREREG/G0-2.md))
 

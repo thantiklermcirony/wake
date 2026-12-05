@@ -6,10 +6,14 @@ what its script says about that:
     knows   {question: (answer, probability)}    what it says from belief alone
     reads   {question: [(text, answer, probability), ...]}
             what it says when a page in view contains `text` (first match wins)
-    states  {question: probability}   how likely it is to agree that a page
-            states the answer it gave (default: 0.95 if the page contains the
-            answer's words, else 0.05)
+    states  {question: probability}   how likely it is to agree that what it
+            read states the answer it gave. By default it reads well: 0.99 for
+            a page it would itself take that answer from, or a note for the
+            same question (in either wording); 0.05 for anything else.
     means   {another wording: question}   questions it takes to be the same
+    borrows {question: another question}  with a note for the other question
+            in view, it gives that note's answer to this one (as a small
+            model does with a note about something similar)
 
 A note in its present that answers the question (in either wording) is said
 back with probability `p_note`. Anything else gets `guess`.
@@ -21,7 +25,7 @@ import math
 
 from .belief import Belief, Said
 from .mind import NOTES, READ
-from .same import key
+from .same import same
 
 
 def parse(messages: list) -> dict:
@@ -47,9 +51,10 @@ def parse(messages: list) -> dict:
 class ScriptedBelief(Belief):
     def __init__(self, knows: dict | None = None, reads: dict | None = None,
                  states: dict | None = None, means: dict | None = None,
+                 borrows: dict | None = None,
                  p_note: float = 0.97, guess: tuple = ("I don't know", 0.2)):
         self.knows, self.reads = knows or {}, reads or {}
-        self.states, self.means = states or {}, means or {}
+        self.states, self.means, self.borrows = states or {}, means or {}, borrows or {}
         self.p_note, self.guess = p_note, guess
         self.seen: list = []
         self.calls = 0
@@ -60,7 +65,7 @@ class ScriptedBelief(Belief):
         for text, answer, p in self.reads.get(q, []):
             if any(text in page for page in v["pages"]):
                 return answer, p
-        for wording in (v["question"], q):
+        for wording in (v["question"], q, self.borrows.get(q)):
             if wording in v["notes"]:
                 return v["notes"][wording], self.p_note
         return self.knows.get(q, self.guess)
@@ -84,8 +89,16 @@ class ScriptedBelief(Belief):
         q = self.means.get(v["question"], v["question"])
         if q in self.states:
             return self.states[q]
-        want = key(v["answer"] or "")
-        return 0.95 if want and any(want <= key(page) for page in v["pages"]) else 0.05
+        for page in v["pages"]:
+            if "?" in page:                           # a line of its own notes
+                noted, answer = page.split("?", 1)
+                noted = noted.strip() + "?"
+                if self.means.get(noted, noted) == q and same(answer, v["answer"] or ""):
+                    return 0.99
+            for text, answer, _p in self.reads.get(q, []):
+                if text in page and same(answer, v["answer"] or ""):
+                    return 0.99
+        return 0.05
 
     def cost(self) -> dict:
         return {"calls": self.calls}

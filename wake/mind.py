@@ -8,26 +8,32 @@
        go of what I would miss least.
 
 Nothing is consulted before the first expectation: it comes from the model
-and the saved present only, so it is a real prediction. After it, the mind
-glances at the world (have the places I read changed?) and, only if it needs
-to, reads.
+and the saved present only, so it is a real prediction.
 
-Two things are measured, both in the model's own probabilities:
+Three things are measured, all in the model's own probabilities, and they
+are not the same thing:
 
-    sure   the share of what it might say that says the same thing
-    bits   how much a look changed its mind about what it ended up saying
+    sure      the share of what it might say that says the same thing
+    bits      how much a look changed its mind about what it ended up saying
+    grounds   whether what it is speaking from is about what was asked:
+              the line of its present it leaned on, or the page it read
 
-and one thing is checked before it calls something read: that the page it
-read states the answer it took from it.
+Being sure is not grounds. A small model holding "who manages the boathouse"
+will answer "who manages the theatre" with the same name, and be sure. So a
+line it leans on is checked against the question. If it is about something
+else, the mind sets its notes aside and asks what it would say on its own.
+And a page is read with nothing else in view, and checked the same way
+before the answer is called read.
 """
 from __future__ import annotations
 
+import math
 import time
 from dataclasses import dataclass, field
 
-from .belief import Belief, LN2
+from .belief import Belief
 from .present import Present
-from .same import key, same
+from .same import key, same_for
 from .world import World
 
 SELF = "You are a careful assistant."
@@ -49,15 +55,18 @@ class Answer:
     question: str
     said: str = ""                  # what it says
     sure: float = 0.0               # how sure it is of that, 0 to 1
-    resolved: bool = False          # sure enough for the standard that was asked
+    resolved: bool = False          # sure enough, with grounds, for the standard asked
     standard: float = 0.0
     grounds: str = "none"           # "belief", "present", "read" or "none"
     source: str | None = None       # where it read it, when it did
-    first: str = ""                 # what it expected before looking
+    first: str = ""                 # what it expected before anything else happened
     first_sure: float = 0.0
     looks_before_expecting: int = 0     # must be 0: the expectation did not look
-    in_doubt: bool = False          # it leaned on a line whose source has changed
-    looked: list = field(default_factory=list)    # one entry per look, in order
+    leaned: str | None = None       # the question of the line it spoke from, if it held up
+    note_checks: list = field(default_factory=list)   # lines it checked against the question
+    set_aside: int = 0              # 1 if the line it spoke from was about something else
+    in_doubt: bool = False          # the line it spoke from was read somewhere that has changed
+    looked: list = field(default_factory=list)    # one entry per page read, in order
     bits: float | None = None       # how much looking changed its mind; None if it did not look
     events: list = field(default_factory=list)    # what this did to the present
     present_size: int = 0
@@ -68,7 +77,7 @@ class Answer:
 class Wake:
     def __init__(self, belief: Belief, world: World | None = None,
                  present: Present | None = None, standard: float = 0.75, looks: int = 3,
-                 keep_bits: float = 3.0, grounded: bool = True, says: float = 0.5,
+                 keep_bits: float = 3.0, grounded: bool = True, says: float = 0.95,
                  words: int = 24):
         self.belief = belief
         self.world = world              # None: there is nothing to look at
@@ -76,30 +85,43 @@ class Wake:
         self.standard = standard        # how sure it must be before it says so
         self.looks = looks              # how many pages it may read for one question
         self.keep_bits = keep_bits      # a look must change its mind this much to be kept
-        self.grounded = grounded        # check that the page states what was taken from it
-        self.says = says
+        self.grounded = grounded        # check that what it speaks from is about the question
+        self.says = says                # how firmly that check must say yes
         self.words = words
 
     # ------------------------------------------------------- what it sees
-    def _self(self, aside=()) -> dict:
+    def view(self, question: str, pages=(), aside=()) -> list:
+        """What the model reads before it answers. Without pages: itself and
+        all it holds (but for lines set aside). With pages: itself and the
+        pages only, because what it reads should not be coloured by what it holds."""
+        ask = f"Question: {question}\n{TAIL}"
+        if pages:
+            shown = "\n".join(f"[{p.source}] {p.text}" for p in pages)
+            return [{"role": "system", "content": SELF},
+                    {"role": "user", "content": f"{READ}\n{shown}\n\n{ask}"}]
         notes = self.present.text(aside)
-        return {"role": "system",
-                "content": SELF + (f"\n\n{NOTES}\n{notes}" if notes else "")}
+        return [{"role": "system", "content": SELF + (f"\n\n{NOTES}\n{notes}" if notes else "")},
+                {"role": "user", "content": ask}]
 
     @staticmethod
-    def _read(pages) -> str:
-        return READ + "\n" + "\n".join(f"[{p.source}] {p.text}" for p in pages) + "\n\n"
+    def check(question: str, answer: str, shown: list) -> list:
+        """Is this (a line of the present, or pages) about what was asked?"""
+        body = (f"{READ}\n" + "\n".join(shown)
+                + f"\n\nQuestion: {question}\nAnswer: {answer}\n{CHECK}")
+        return [{"role": "system", "content": SELF}, {"role": "user", "content": body}]
 
-    def view(self, question: str, pages=(), aside=()) -> list:
-        body = (self._read(pages) if pages else "") + f"Question: {question}\n{TAIL}"
-        return [self._self(aside), {"role": "user", "content": body}]
-
-    def check(self, question: str, answer: str, pages, aside=()) -> list:
-        body = self._read(pages) + f"Question: {question}\nAnswer: {answer}\n{CHECK}"
-        return [self._self(aside), {"role": "user", "content": body}]
+    def _lean(self, question: str, said, aside: list, res: Answer) -> tuple:
+        """The line it is speaking from, and whether that line is about the question."""
+        line = self.present.leaned(question, said.text, skip=aside)
+        if line is None or line.q == question or not self.grounded:
+            return line, True
+        says = self.belief.yes(self.check(question, said.text,
+                                          [f"[your notes] {line.q} {line.a}"]))
+        res.note_checks.append({"q": line.q, "a": line.a, "said": said.text, "says": says})
+        return line, says >= self.says
 
     def _stands(self, line) -> bool:
-        """Does anywhere this line was met still stand unchanged? (A place the
+        """Does anywhere this line was read still stand unchanged? (A place the
         world cannot speak for, such as a folder that is away, counts.)"""
         if not line.where:
             return True
@@ -123,21 +145,29 @@ class Wake:
         res.looks_before_expecting = (world.touched if world is not None else 0) - touched
         if on_expect is not None:
             on_expect(res)
-        lean = present.leaned(question, first.text)
+
+        # Am I speaking from a line that is about something else? Then it is
+        # not grounds: set my notes aside and ask what I would say on my own.
+        said = first
+        lean, about = self._lean(question, said, [], res)
+        if lean is not None and not about:
+            res.set_aside = 1
+            lean = None
+            said = self.belief.expect(self.view(question, aside=present.lines), self.words)
+        res.leaned = lean.q if lean is not None else None
 
         # a glance: has anywhere I read this changed since?
         if world is not None:
             world.refresh()
         doubt = bool(lean is not None and world is not None and not self._stands(lean))
         res.in_doubt = doubt
-        aside = [lean] if doubt else []
 
         # 3. sure enough? If not, look where I expect the answer.
-        said, pages, settled = first, [], None
-        if world is not None and looks > 0 and (doubt or first.sure < standard):
+        pages, settled = [], None
+        if world is not None and looks > 0 and (doubt or said.sure < standard):
             for page in world.pages(question, first=list(lean.where) if doubt else (),
                                     most=looks):
-                seen = self.view(question, pages + [page], aside)
+                seen = self.view(question, pages + [page])
                 if not self.belief.fits(seen, self.words + 8):
                     break
                 pages.append(page)
@@ -148,8 +178,8 @@ class Wake:
                 if said.sure < standard:
                     continue
                 if self.grounded:
-                    look["says"] = self.belief.yes(
-                        self.check(question, said.text, pages, aside))
+                    look["says"] = self.belief.yes(self.check(
+                        question, said.text, [f"[{p.source}] {p.text}" for p in pages]))
                     if look["says"] < self.says:
                         continue
                 settled = self._read_in(said.text, pages)
@@ -159,17 +189,21 @@ class Wake:
             res.grounds = "read" if res.resolved else "none"
             res.source = settled.source if settled is not None else None
         else:
-            res.resolved = first.sure >= standard
+            res.resolved = said.sure >= standard
             res.grounds = ("present" if lean is not None else "belief") if res.resolved else "none"
         res.said, res.sure = said.text, said.sure
 
         # 4. fold in what the look taught me.
         if pages:
-            res.bits = ((said.logprob - self.belief.score(before, said.tokens)) / LN2
-                        if said.tokens else 0.0)
+            # how much of what I expected at first already said this?
+            prior = sum(p for text, p in [(first.text, first.p)] + list(first.others)
+                        if same_for(question, text, said.text))
+            if said.tokens:
+                prior = max(prior, math.exp(self.belief.score(before, said.tokens)))
+            res.bits = math.log2(max(said.sure, 1e-12) / max(prior, 1e-12))
         if res.resolved and settled is not None:
             src, stamp = settled.source, world.stamp(settled.source)
-            if lean is not None and same(said.text, lean.a):
+            if lean is not None and same_for(question, said.text, lean.a):
                 moved = src not in lean.where
                 lean.where = {s: v for s, v in lean.where.items() if world.stamp(s) == v}
                 lean.where[src] = stamp
@@ -206,9 +240,9 @@ class Wake:
 
     @staticmethod
     def _read_in(answer: str, pages):
-        """The page the answer was read in: the first one that has its words."""
+        """The page the answer was read in: the last one read that has its words."""
         want = key(answer)
-        for p in pages:
+        for p in reversed(pages):
             if want and want <= key(p.text):
                 return p
         return pages[-1]

@@ -21,12 +21,21 @@ def test_the_same_question_has_one_answer():
     assert len(p.lines) == 3 and p.lines[0].a == "9:40" and p.lines[0].where == {"ferry.txt": "s3"}
 
 
-def test_the_line_it_spoke_from_says_the_same_about_a_question_that_shares_a_word():
+def test_the_line_it_spoke_from_holds_what_its_answer_adds_to_the_question():
     p = filled()
     assert p.leaned("At what time does the ferry go?", "8:05 AM").a == "8:05"
     assert p.leaned("At what time does the ferry go?", "9:00") is None       # another answer
-    assert p.leaned("How many legs does a spider have?", "8") is None        # nothing shared
-    assert p.leaned("How many people play in a team?", "8").q.endswith("mill?")
+    # a whole sentence about something else still came from the line with the name in it
+    assert p.leaned("Who runs the mill?", "Ada Marsh runs the mill").q == "Who runs the ferry?"
+    # the same value by chance is still a line it may be speaking from; the loop checks it
+    spider = p.leaned("How many legs does a spider have?", "8")
+    assert spider.q.endswith("mill?") and p.leaned("How many legs?", "8", skip=[spider]) is None
+
+
+def test_a_line_for_this_very_question_comes_first():
+    p = filled()
+    p.keep("Who paints the ferry?", "Ada Marsh", "paint.txt", "s9", bits=5.0, now=3000.0)
+    assert p.leaned("Who runs the ferry?", "Ada Marsh").q == "Who runs the ferry?"
 
 
 def test_when_full_it_lets_go_of_what_would_be_missed_least():

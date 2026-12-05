@@ -39,3 +39,18 @@ def same(a: str, b: str) -> bool:
     if not ka or not kb:
         return " ".join((a or "").lower().split()) == " ".join((b or "").lower().split())
     return ka <= kb or kb <= ka
+
+
+def value(text: str, question: str) -> frozenset:
+    """What an answer adds to its question: its words that the question lacks.
+    "Ada Marsh manages the theatre", asked who manages the theatre, adds Ada Marsh."""
+    k = key(text)
+    return (k - key(question)) or k
+
+
+def same_for(question: str, a: str, b: str) -> bool:
+    """Do two answers to this question say the same thing?"""
+    va, vb = value(a, question), value(b, question)
+    if not va or not vb:
+        return same(a, b)
+    return va <= vb or vb <= va

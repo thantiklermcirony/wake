@@ -72,7 +72,7 @@ def main() -> int:
                     f"Latest practice run: `{d['_path']}` ({d['towns']} towns). "
                     "Practice runs are for finding faults. They are never a gate's result.", ""]
             out += _table(d["tally"]) + [""]
-    out += ["## On record: the first loop (Wake 0.0.2, tag `v0.0.2`)", ""]
+    out += ["## On record: the first loop (Wake 0.0.2, the code at commit `1dfc5b8`)", ""]
     g1 = _load("RESULT/G1.json")
     if g1:
         bars = g1.get("bars", {})

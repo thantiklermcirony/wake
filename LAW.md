@@ -17,13 +17,13 @@ The two faults this is meant to remove are the same fault seen twice. Saying som
 
 ## What is measured
 
-Everything is measured in the model's own probabilities. No second model judges it.
+Three things, all in the model's own probabilities, and they are not the same thing. No second model judges anything.
 
 **Sure.** The model says what it expects, in as few words as it can. Wake follows the other things it gave real weight to saying, and adds up the share that says the same thing. "Bus 512" and "512" say the same thing; "512" and "612" do not. That share, from 0 to 1, is how sure it is.
 
-**Bits.** When it has looked, Wake asks how likely the answer it ended on would have been before the look, and how likely it is after. The difference, in bits, is how much the look changed its mind. Something it already expected costs nothing and is not kept. Something that changed its mind by 3 bits or more is kept.
+**Bits.** When it has looked, Wake asks how much of its first expectation already said what it ended up saying, and how sure it is of that now. The difference, in bits, is how much the look changed its mind. Something it already expected costs nothing and is not kept. Something that changed its mind by 3 bits or more is kept.
 
-**Grounds.** Before it calls an answer read, it is asked one more thing: does the page state that answer to that question? Being sure after reading a page is not the same as the page saying so.
+**Grounds.** Being sure is not the same as having grounds. A small model holding "who manages the boathouse" will answer "who manages the theatre" with the same name, and be sure. So before the mind leans on a line of its present, it checks that the line is about what was asked; if it is not, it sets its notes aside and says what it would say on its own. And before it calls an answer read, it checks that the page states that answer to that question. A page is read, and checked, with nothing else in view, so that what it reads is not coloured by what it holds.
 
 ## What the question fixes
 

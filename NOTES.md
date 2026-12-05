@@ -241,6 +241,42 @@ What is new: how sure it is (the share of what it might say that says the same t
 
 The cost of this honesty: Wake 0.1 no longer shows a sentence copied from the file by code. "Read in ferry.txt" rests on the model's reading and its own check.
 
-The first loop is tag `v0.0.2`. Its failed G1 stays on record. The rebuilt loop starts again from G0. Its first practice was forecast in [PREREG/PRACTICE-1.md](PREREG/PRACTICE-1.md) before it ran.
+The first loop is the code at commit `1dfc5b8`. Its failed G1 stays on record. The rebuilt loop starts again from G0. Its first practice was forecast in [PREREG/PRACTICE-1.md](PREREG/PRACTICE-1.md) before it ran.
 
 Machinery, for the record: every prompt now puts who the model is and what it holds first, and that part is read once and stays read. This was done so that the numbers cannot depend on it: they are computed from the same stored values either way, and the unit tests demand exact equality. Following the other things it might have said is done by winding the model's memory back to the fork. The first version followed the forks in order of weight and got the numbers wrong, because following one fork writes over the path the next one needs. The test that compares each fork against a fresh forced reading caught it. They are now followed deepest first.
+
+## 2026-12-05 (later): first practice of the rebuilt loop (commit d6e71e5)
+
+Forecast first: [PREREG/PRACTICE-1.md](PREREG/PRACTICE-1.md). Data: `RESULT/practice/SURE-d6e71e5*` and `RESULT/practice/LIFE-d6e71e5*`. G0 passed in its second form (5 of 6 answerable questions said right, 0 wrong, both unanswerable ones "can't tell", median 10 s).
+
+How sure, 48 invented facts in 4 towns, where the right reading is known:
+
+| reading | right | sure (0.75 or more) | forecast |
+|---|---|---|---|
+| the question alone | 0 | 2 | at most 5 |
+| its own page | 48 | 47 | 38 or more |
+| its own page, sentence removed | 0 | 7 | about 20 |
+| another place's page | 0 | 27 | about 20 |
+| the answer among twelve notes | 48 | 47 | 43 or more |
+| the same, in other words | 48 | 44 | 36 or more |
+| eleven notes about other things | 0 | 19 | about 8 |
+
+So the measurement does half its job. When the answer is in view the model is right every time and sure nearly every time; with nothing in view it is unsure. But "something like it is in view" also makes it sure. Sureness is not grounds.
+
+Counting how sure by the share that says the same thing mattered: sure on its own page 47 of 48 by share, 40 by the probability of the first words alone, 31 by the probability of the exact reply.
+
+The page check (does the page state that answer to that question?) said yes at 0.988 or more for all 48 own pages, at 0.895 or less for all 48 pages of another place, and up to 0.98 for a page with the sentence removed, but never above 0.61 where the model was also sure. At a firm yes (0.95) with sureness it passes 47, 0 and 0. At an even yes (0.5), which is what the loop used, it passes 47, 4 and 19.
+
+A life in 3 towns (36 tested facts, 444 asks):
+
+- Meet: said and right 31 of 36, said and wrong 5 (forecast 28 or more, at most 3). Carry with the files away: 31 right, 4 wrong. In other words: 29 right, 0 wrong, 7 "can't tell".
+- Never met: could not tell 16 of 18.
+- New value: expected the old first 11 of 12, noticed 11, corrected 11, said the old 0. Reworded 9 of 9.
+- One of two sources: 0 of 6. Withdrawn: said something as known 6 of 6.
+- More than it has room for: of 72 new facts, said right 40 and wrong 32.
+- **Of everything it said as known, 102 of 392 were wrong (26%; forecast at most 8%).** 91 of the 102 came without looking: holding a note about one place, it answered the same question about another place with that note's answer, and was sure. The other 11 came after reading a page that did not hold the answer; the page check passed all of them at 0.5.
+- The page check refused nothing in 112 checks. In the life it also saw the notes while reading and checking, which the clean study did not, and wrong readings scored 0.87 to 0.98.
+- Schoolbook facts kept: 7 of 30 (forecast: none stated; the old bar was 10%). All seven were wording: "Japanese yen." before, "The currency of Japan is the yen." after, counted as 6 bits.
+- Kept its rules: no expectation looked first (516 of 516 logged first), the present never over its room (largest 1,496 of 1,500). About 1.2 s when it did not look, 14 s when it did.
+
+What was changed is in [PREREG/PRACTICE-2.md](PREREG/PRACTICE-2.md), with the forecast for the second practice.

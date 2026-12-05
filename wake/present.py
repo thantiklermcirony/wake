@@ -13,7 +13,7 @@ import os
 import time
 from dataclasses import dataclass, field, asdict
 
-from .same import key, same
+from .same import key, value
 
 DAY = 86400.0
 
@@ -54,15 +54,20 @@ class Present:
     def size(self) -> int:
         return len(self.text())
 
-    def leaned(self, question: str, said: str):
-        """The line the mind was speaking from when it said `said`, if any:
-        a line that says the same thing about a question that shares a word."""
-        want, best, score = key(question), None, 0
+    def leaned(self, question: str, said: str, skip=()):
+        """The line the mind was speaking from when it said `said`, if any: a
+        line whose answer holds what `said` adds to the question. A line for
+        this very question comes first, then the one whose question is nearest."""
+        va, want, out = value(said, question), key(question), None
+        skip = {id(x) for x in skip}
         for x in self.lines:
-            shared = len(want & key(x.q))
-            if shared and same(said, x.a) and (shared, x.last) > (score, getattr(best, "last", 0)):
-                best, score = x, shared
-        return best
+            vb = value(x.a, question)
+            if id(x) in skip or not va or not vb or not (va <= vb or vb <= va):
+                continue
+            rank = (x.q == question, len(want & key(x.q)), x.last)
+            if out is None or rank > out[0]:
+                out = (rank, x)
+        return out[1] if out else None
 
     def weight(self, line: Line, now: float | None = None) -> float:
         """What would be missed if it went: what it taught, fading while unused."""
