@@ -55,7 +55,8 @@ def main() -> int:
     else:
         out += ["G0 Runs: not yet run on the rebuilt loop.", ""]
     shown = False
-    for title, path in (("third frozen run", "RESULT/LIFE-3.json"),
+    for title, path in (("fourth frozen run", "RESULT/LIFE-4.json"),
+                        ("third frozen run", "RESULT/LIFE-3.json"),
                         ("second frozen run", "RESULT/LIFE-2.json"),
                         ("first frozen run", "RESULT/LIFE.json")):
         life = _load(path)
