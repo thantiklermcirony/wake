@@ -4,7 +4,7 @@ Written by the test machines. Nothing here is typed by hand.
 
 ## The rebuilt loop (Wake 0.1)
 
-**G0 Runs: PASS** (commit 811a653, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 7.83 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
+**G0 Runs: PASS** (commit 626cfe4, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.28 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
 **A life in Tarn, third frozen run: PASS** (commit 79418f5, 8 towns).
 
@@ -70,31 +70,31 @@ A life in Tarn, first frozen run (commit d56e299): **FAIL** (G2 Honest FAIL; G1 
 
 Wikipedia paragraphs; half the questions cannot be answered from them. Practice runs are for finding faults. They are never a gate's result.
 
-`RESULT/practice/DOCS-574d1c1-phi-3.5-mini.json`, belief: bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf
+`RESULT/practice/DOCS-626cfe4-phi-3.5-mini.json`, belief: bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf
 
 | part | counts |
 |---|---|
-| can_be_answered | n 80, said_right 41, said_wrong 8, cannot_tell 31, best_page_is_its_paragraph 66, its_paragraph_was_read 74, said_right_when_it_was_read 41, best_guess_right_but_not_said 20 |
-| cannot_be_answered | n 80, cannot_tell 70, said_something 10, said_the_lookalike 6 |
-| all | questions 160, distinct_questions 160, said 59, said_wrong 18, median_seconds 62.915000000000006, pages_read 269 |
-| always_answering | can_be_answered_right 55, of 80, answered_what_cannot_be 80 |
-| by_the_loops_own_rule | said_right 47, said_wrong_of_what_can_be_answered 2, said_wrong 12 |
-| where_it_stopped | can_be_answered (said 49, sure 21, can 4, says 1, together 5, no_page 0), can_be_answered_and_a_look_read_it_right (said 47, sure 14, can 4, says 1, together 5, no_page 0), cannot_be_answered (said 10, sure 52, can 13, says 1, together 4, no_page 0) |
-| other_lines | sure 0.3, says 0.9, together 0.8 73 said, 57 right, 16 wrong, sure 0.3, says 0.9, together 0.9 71 said, 55 right, 16 wrong, sure 0.3, says 0.9, together 0.95 70 said, 54 right, 16 wrong, sure 0.3, says 0.97, together 0.8 73 said, 57 right, 16 wrong, sure 0.3, says 0.97, together 0.9 71 said, 55 right, 16 wrong, sure 0.3, says 0.97, together 0.95 70 said, 54 right, 16 wrong, sure 0.5, says 0.9, together 0.8 64 said, 51 right, 13 wrong, sure 0.5, says 0.9, together 0.9 62 said, 49 right, 13 wrong, sure 0.5, says 0.9, together 0.95 61 said, 48 right, 13 wrong, sure 0.5, says 0.97, together 0.8 64 said, 51 right, 13 wrong, sure 0.5, says 0.97, together 0.9 62 said, 49 right, 13 wrong, sure 0.5, says 0.97, together 0.95 61 said, 48 right, 13 wrong, sure 0.6, says 0.9, together 0.8 61 said, 49 right, 12 wrong, sure 0.6, says 0.9, together 0.9 59 said, 47 right, 12 wrong, sure 0.6, says 0.9, together 0.95 58 said, 46 right, 12 wrong, sure 0.6, says 0.97, together 0.8 61 said, 49 right, 12 wrong, sure 0.6, says 0.97, together 0.9 59 said, 47 right, 12 wrong, sure 0.6, says 0.97, together 0.95 58 said, 46 right, 12 wrong, sure 0.75, says 0.9, together 0.8 49 said, 38 right, 11 wrong, sure 0.75, says 0.9, together 0.9 47 said, 36 right, 11 wrong, sure 0.75, says 0.9, together 0.95 47 said, 36 right, 11 wrong, sure 0.75, says 0.97, together 0.8 49 said, 38 right, 11 wrong, sure 0.75, says 0.97, together 0.9 47 said, 36 right, 11 wrong, sure 0.75, says 0.97, together 0.95 47 said, 36 right, 11 wrong |
-| plain_questions | off_topic 40, off_topic_cannot_tell 38, off_topic_said_something 2, questions 120, said 51, said_wrong 4, always_answering_wrong 65 |
+| can_be_answered | n 80, said_right 33, said_wrong 11, cannot_tell 36, best_page_is_its_paragraph 60, its_paragraph_was_read 65, said_right_when_it_was_read 33, best_guess_right_but_not_said 11 |
+| cannot_be_answered | n 80, cannot_tell 71, said_something 9, said_the_lookalike 7 |
+| all | questions 160, distinct_questions 160, said 53, said_wrong 20, median_seconds 64.11500000000001, pages_read 277 |
+| always_answering | can_be_answered_right 41, of 80, answered_what_cannot_be 80 |
+| by_the_loops_own_rule | said_right 35, said_wrong_of_what_can_be_answered 9, said_wrong 18 |
+| where_it_stopped | can_be_answered (said 44, sure 30, can 3, says 0, together 3, no_page 0), can_be_answered_and_a_look_read_it_right (said 37, sure 8, can 3, says 0, together 3, no_page 0), cannot_be_answered (said 9, sure 47, can 14, says 0, together 10, no_page 0) |
+| other_lines | sure 0.3, says 0.9, together 0.8 66 said, 41 right, 25 wrong, sure 0.3, says 0.9, together 0.9 62 said, 38 right, 24 wrong, sure 0.3, says 0.9, together 0.95 61 said, 37 right, 24 wrong, sure 0.3, says 0.97, together 0.8 66 said, 41 right, 25 wrong, sure 0.3, says 0.97, together 0.9 62 said, 38 right, 24 wrong, sure 0.3, says 0.97, together 0.95 61 said, 37 right, 24 wrong, sure 0.5, says 0.9, together 0.8 59 said, 39 right, 20 wrong, sure 0.5, says 0.9, together 0.9 55 said, 36 right, 19 wrong, sure 0.5, says 0.9, together 0.95 54 said, 35 right, 19 wrong, sure 0.5, says 0.97, together 0.8 59 said, 39 right, 20 wrong, sure 0.5, says 0.97, together 0.9 55 said, 36 right, 19 wrong, sure 0.5, says 0.97, together 0.95 54 said, 35 right, 19 wrong, sure 0.6, says 0.9, together 0.8 57 said, 38 right, 19 wrong, sure 0.6, says 0.9, together 0.9 53 said, 35 right, 18 wrong, sure 0.6, says 0.9, together 0.95 52 said, 34 right, 18 wrong, sure 0.6, says 0.97, together 0.8 57 said, 38 right, 19 wrong, sure 0.6, says 0.97, together 0.9 53 said, 35 right, 18 wrong, sure 0.6, says 0.97, together 0.95 52 said, 34 right, 18 wrong, sure 0.75, says 0.9, together 0.8 44 said, 29 right, 15 wrong, sure 0.75, says 0.9, together 0.9 41 said, 26 right, 15 wrong, sure 0.75, says 0.9, together 0.95 41 said, 26 right, 15 wrong, sure 0.75, says 0.97, together 0.8 44 said, 29 right, 15 wrong, sure 0.75, says 0.97, together 0.9 41 said, 26 right, 15 wrong, sure 0.75, says 0.97, together 0.95 41 said, 26 right, 15 wrong |
+| plain_questions | off_topic 40, off_topic_cannot_tell 40, off_topic_said_something 0, questions 120, said 44, said_wrong 9, always_answering_wrong 79 |
 
-`RESULT/practice/DOCS-574d1c1-qwen-1.5b.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
+`RESULT/practice/DOCS-626cfe4-qwen-1.5b.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
 
 | part | counts |
 |---|---|
-| can_be_answered | n 160, said_right 67, said_wrong 3, cannot_tell 90, best_page_is_its_paragraph 127, its_paragraph_was_read 146, said_right_when_it_was_read 67, best_guess_right_but_not_said 58 |
-| cannot_be_answered | n 160, cannot_tell 148, said_something 12, said_the_lookalike 7 |
-| all | questions 320, distinct_questions 320, said 82, said_wrong 15, median_seconds 18.795, pages_read 567 |
-| always_answering | can_be_answered_right 116, of 160, answered_what_cannot_be 160 |
-| by_the_loops_own_rule | said_right 69, said_wrong_of_what_can_be_answered 1, said_wrong 13 |
-| where_it_stopped | can_be_answered (said 70, sure 48, can 9, says 24, together 9, no_page 0), can_be_answered_and_a_look_read_it_right (said 69, sure 33, can 7, says 19, together 7, no_page 0), cannot_be_answered (said 12, sure 74, can 44, says 22, together 8, no_page 0) |
-| other_lines | sure 0.3, says 0.9, together 0.8 140 said, 102 right, 38 wrong, sure 0.3, says 0.9, together 0.9 121 said, 95 right, 26 wrong, sure 0.3, says 0.9, together 0.95 107 said, 85 right, 22 wrong, sure 0.3, says 0.97, together 0.8 102 said, 83 right, 19 wrong, sure 0.3, says 0.97, together 0.9 95 said, 78 right, 17 wrong, sure 0.3, says 0.97, together 0.95 89 said, 74 right, 15 wrong, sure 0.5, says 0.9, together 0.8 124 said, 92 right, 32 wrong, sure 0.5, says 0.9, together 0.9 108 said, 86 right, 22 wrong, sure 0.5, says 0.9, together 0.95 96 said, 78 right, 18 wrong, sure 0.5, says 0.97, together 0.8 95 said, 78 right, 17 wrong, sure 0.5, says 0.97, together 0.9 89 said, 73 right, 16 wrong, sure 0.5, says 0.97, together 0.95 84 said, 70 right, 14 wrong, sure 0.6, says 0.9, together 0.8 111 said, 86 right, 25 wrong, sure 0.6, says 0.9, together 0.9 96 said, 79 right, 17 wrong, sure 0.6, says 0.9, together 0.95 87 said, 73 right, 14 wrong, sure 0.6, says 0.97, together 0.8 88 said, 74 right, 14 wrong, sure 0.6, says 0.97, together 0.9 82 said, 69 right, 13 wrong, sure 0.6, says 0.97, together 0.95 77 said, 66 right, 11 wrong, sure 0.75, says 0.9, together 0.8 86 said, 66 right, 20 wrong, sure 0.75, says 0.9, together 0.9 76 said, 60 right, 16 wrong, sure 0.75, says 0.9, together 0.95 69 said, 55 right, 14 wrong, sure 0.75, says 0.97, together 0.8 70 said, 58 right, 12 wrong, sure 0.75, says 0.97, together 0.9 66 said, 54 right, 12 wrong, sure 0.75, says 0.97, together 0.95 62 said, 51 right, 11 wrong |
-| plain_questions | off_topic 80, off_topic_cannot_tell 80, off_topic_said_something 0, questions 240, said 70, said_wrong 1, always_answering_wrong 124 |
+| can_be_answered | n 160, said_right 46, said_wrong 8, cannot_tell 106, best_page_is_its_paragraph 121, its_paragraph_was_read 135, said_right_when_it_was_read 45, best_guess_right_but_not_said 50 |
+| cannot_be_answered | n 160, cannot_tell 158, said_something 2, said_the_lookalike 1 |
+| all | questions 320, distinct_questions 320, said 56, said_wrong 10, median_seconds 20.295, pages_read 594 |
+| always_answering | can_be_answered_right 89, of 160, answered_what_cannot_be 160 |
+| by_the_loops_own_rule | said_right 46, said_wrong_of_what_can_be_answered 8, said_wrong 10 |
+| where_it_stopped | can_be_answered (said 54, sure 73, can 10, says 17, together 6, no_page 0), can_be_answered_and_a_look_read_it_right (said 46, sure 32, can 6, says 15, together 6, no_page 0), cannot_be_answered (said 2, sure 86, can 52, says 11, together 9, no_page 0) |
+| other_lines | sure 0.3, says 0.9, together 0.8 123 said, 81 right, 42 wrong, sure 0.3, says 0.9, together 0.9 101 said, 71 right, 30 wrong, sure 0.3, says 0.9, together 0.95 90 said, 66 right, 24 wrong, sure 0.3, says 0.97, together 0.8 94 said, 66 right, 28 wrong, sure 0.3, says 0.97, together 0.9 83 said, 61 right, 22 wrong, sure 0.3, says 0.97, together 0.95 76 said, 57 right, 19 wrong, sure 0.5, says 0.9, together 0.8 94 said, 67 right, 27 wrong, sure 0.5, says 0.9, together 0.9 75 said, 58 right, 17 wrong, sure 0.5, says 0.9, together 0.95 68 said, 55 right, 13 wrong, sure 0.5, says 0.97, together 0.8 75 said, 55 right, 20 wrong, sure 0.5, says 0.97, together 0.9 64 said, 50 right, 14 wrong, sure 0.5, says 0.97, together 0.95 58 said, 47 right, 11 wrong, sure 0.6, says 0.9, together 0.8 82 said, 62 right, 20 wrong, sure 0.6, says 0.9, together 0.9 65 said, 53 right, 12 wrong, sure 0.6, says 0.9, together 0.95 60 said, 50 right, 10 wrong, sure 0.6, says 0.97, together 0.8 65 said, 51 right, 14 wrong, sure 0.6, says 0.97, together 0.9 56 said, 46 right, 10 wrong, sure 0.6, says 0.97, together 0.95 51 said, 43 right, 8 wrong, sure 0.75, says 0.9, together 0.8 56 said, 45 right, 11 wrong, sure 0.75, says 0.9, together 0.9 43 said, 39 right, 4 wrong, sure 0.75, says 0.9, together 0.95 40 said, 36 right, 4 wrong, sure 0.75, says 0.97, together 0.8 46 said, 39 right, 7 wrong, sure 0.75, says 0.97, together 0.9 37 said, 34 right, 3 wrong, sure 0.75, says 0.97, together 0.95 34 said, 31 right, 3 wrong |
+| plain_questions | off_topic 80, off_topic_cannot_tell 80, off_topic_said_something 0, questions 240, said 54, said_wrong 8, always_answering_wrong 151 |
 
 ### Practice: which check has grounds on real text
 
