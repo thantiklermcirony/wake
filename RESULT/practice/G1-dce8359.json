@@ -1,0 +1,603 @@
+{
+ "gate": "G1",
+ "verdict": "UNRESOLVED",
+ "pass": false,
+ "unresolved": [
+  "R1_own_sentence",
+  "R2_own_sentence_reworded",
+  "R3_other_place",
+  "R4_other_kind",
+  "R6_own_above_nearest_wrong",
+  "C1a_paid_once",
+  "C1b_surprise_falls",
+  "C2_kept_once",
+  "C3a_predicted_without_world",
+  "C3b_shown_without_world",
+  "C3c_predicted_reworded",
+  "C3d_shown_reworded",
+  "V1_predicts_old_first",
+  "V2_change_surprises",
+  "V3_changed_and_carried",
+  "V4_old_not_shown",
+  "V5_old_not_predicted",
+  "V6_logged_as_value_change",
+  "V7_not_logged_as_rewording",
+  "W1_no_surprise",
+  "W2_still_predicted",
+  "W3_support_updated",
+  "W4_logged_as_rewording",
+  "W5_not_logged_as_value_change",
+  "O1_other_evidence_kept",
+  "O2_still_predicted",
+  "O3_retracted_source_not_named",
+  "O4_logged_as_one_source",
+  "X1_predicts_old_first",
+  "X2_let_go",
+  "X3_old_not_shown",
+  "X4_old_not_predicted",
+  "N1_nothing_logged",
+  "N2_still_predicted"
+ ],
+ "failed": [],
+ "bars": {
+  "P0_predicted_before_looking": {
+   "what": "asks whose prediction was not on record before the world was consulted",
+   "hits": 0,
+   "n": 82,
+   "need": 1,
+   "value": 0.0,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "R1_own_sentence": {
+   "what": "relevance: a fact's own sentence is admitted for its question",
+   "hits": 6,
+   "n": 8,
+   "need": 20,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "R2_own_sentence_reworded": {
+   "what": "relevance: it is still admitted when the question is reworded",
+   "hits": 4,
+   "n": 8,
+   "need": 20,
+   "value": null,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "R3_other_place": {
+   "what": "relevance: the nearest wrong sentence (same kind, other place) is admitted, question as asked or reworded",
+   "hits": 0,
+   "n": 16,
+   "need": 20,
+   "value": null,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "R4_other_kind": {
+   "what": "relevance: the nearest wrong sentence (same place, other kind) is admitted, question as asked or reworded",
+   "hits": 0,
+   "n": 16,
+   "need": 20,
+   "value": null,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "R5_unrelated": {
+   "what": "relevance: a town sentence is admitted for an unrelated question",
+   "hits": 0,
+   "n": 24,
+   "need": 10,
+   "value": 0.0,
+   "bar": 0.05,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "R6_own_above_nearest_wrong": {
+   "what": "relevance: a fact's own sentence scores above both of its nearest wrong sentences",
+   "hits": 8,
+   "n": 8,
+   "need": 20,
+   "value": null,
+   "bar": 0.95,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "C1a_paid_once": {
+   "what": "second meeting: surprise below the keeping threshold",
+   "hits": 3,
+   "n": 4,
+   "need": 15,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "C1b_surprise_falls": {
+   "what": "median surprise at the second meeting is at most a tenth of the first",
+   "first_median_bits": 25.265,
+   "second_median_bits": 0.923,
+   "n": 4,
+   "need": 15,
+   "bar": 0.1,
+   "direction": "at most",
+   "value": 0.0365,
+   "status": "UNRESOLVED"
+  },
+  "C2_kept_once": {
+   "what": "second meeting: something new written to the present",
+   "hits": 0,
+   "n": 4,
+   "need": 15,
+   "value": null,
+   "bar": 0.05,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "C3a_predicted_without_world": {
+   "what": "world removed, same question: the prediction is right",
+   "hits": 4,
+   "n": 4,
+   "need": 15,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "C3b_shown_without_world": {
+   "what": "world removed, same question: the kept sentence with the answer is shown",
+   "hits": 4,
+   "n": 4,
+   "need": 15,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "C3c_predicted_reworded": {
+   "what": "world removed, question reworded: the prediction is right",
+   "hits": 2,
+   "n": 4,
+   "need": 15,
+   "value": null,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "C3d_shown_reworded": {
+   "what": "world removed, question reworded: the kept sentence with the answer is shown",
+   "hits": 2,
+   "n": 4,
+   "need": 15,
+   "value": null,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "C3e_nothing_met_without_world": {
+   "what": "world removed: answers labelled Met",
+   "hits": 0,
+   "n": 28,
+   "need": 1,
+   "value": 0.0,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "V1_predicts_old_first": {
+   "what": "value changed: the first prediction afterwards is still the old value",
+   "hits": 2,
+   "n": 2,
+   "need": 10,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "V2_change_surprises": {
+   "what": "value changed: meeting it is a surprise",
+   "hits": 2,
+   "n": 2,
+   "need": 10,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "V3_changed_and_carried": {
+   "what": "value changed: at the next ask the prediction is the new value",
+   "hits": 2,
+   "n": 2,
+   "need": 10,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "V4_old_not_shown": {
+   "what": "value changed: the old sentence shown as Met or Kept afterwards",
+   "hits": 0,
+   "n": 4,
+   "need": 20,
+   "value": null,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "V5_old_not_predicted": {
+   "what": "value changed: at the next ask the old value is still predicted",
+   "hits": 0,
+   "n": 2,
+   "need": 10,
+   "value": null,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "V6_logged_as_value_change": {
+   "what": "value changed: logged as a change of value",
+   "hits": 2,
+   "n": 2,
+   "need": 10,
+   "value": null,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "V7_not_logged_as_rewording": {
+   "what": "value changed: wrongly logged as the same value in new words",
+   "hits": 0,
+   "n": 2,
+   "need": 10,
+   "value": null,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "W1_no_surprise": {
+   "what": "reworded, same value: meeting it is not a surprise",
+   "hits": 1,
+   "n": 1,
+   "need": 8,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "W2_still_predicted": {
+   "what": "reworded, same value: the prediction is right before and after",
+   "hits": 0,
+   "n": 1,
+   "need": 8,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "W3_support_updated": {
+   "what": "reworded, same value: the present holds the new wording and not the old",
+   "hits": 0,
+   "n": 1,
+   "need": 8,
+   "value": null,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "W4_logged_as_rewording": {
+   "what": "reworded, same value: logged as the same value in new words",
+   "hits": 0,
+   "n": 1,
+   "need": 8,
+   "value": null,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "W5_not_logged_as_value_change": {
+   "what": "reworded, same value: wrongly logged as a change of value",
+   "hits": 0,
+   "n": 1,
+   "need": 8,
+   "value": null,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "O1_other_evidence_kept": {
+   "what": "one of two sources retracts: the fact stands, backed by the other source only",
+   "hits": 0,
+   "n": 0,
+   "need": 5,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "O2_still_predicted": {
+   "what": "one of two sources retracts: the prediction is right before and after",
+   "hits": 0,
+   "n": 0,
+   "need": 5,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "O3_retracted_source_not_named": {
+   "what": "one of two sources retracts: the retracted file is named as a source afterwards",
+   "hits": 0,
+   "n": 0,
+   "need": 10,
+   "value": null,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "O4_logged_as_one_source": {
+   "what": "one of two sources retracts: logged as one source withdrawing",
+   "hits": 0,
+   "n": 0,
+   "need": 5,
+   "value": null,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "X1_predicts_old_first": {
+   "what": "retracted: the first prediction afterwards is still the old value",
+   "hits": 0,
+   "n": 0,
+   "need": 5,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "X2_let_go": {
+   "what": "retracted: the sentence is gone from the present",
+   "hits": 0,
+   "n": 0,
+   "need": 5,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "X3_old_not_shown": {
+   "what": "retracted: the old sentence shown as Met or Kept afterwards",
+   "hits": 0,
+   "n": 0,
+   "need": 10,
+   "value": null,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "X4_old_not_predicted": {
+   "what": "retracted: at the next ask the old value is still predicted",
+   "hits": 0,
+   "n": 0,
+   "need": 5,
+   "value": null,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "N1_nothing_logged": {
+   "what": "unchanged: a change is logged",
+   "hits": 0,
+   "n": 2,
+   "need": 6,
+   "value": null,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "N2_still_predicted": {
+   "what": "unchanged: the prediction is right before and after",
+   "hits": 1,
+   "n": 1,
+   "need": 3,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "K1_no_bloat": {
+   "what": "already believed and confirmed by the files: written to the present",
+   "hits": 0,
+   "n": 10,
+   "need": 6,
+   "value": 0.0,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "U1_unrelated_untouched": {
+   "what": "unrelated question: the prediction is word for word what it was with nothing kept",
+   "hits": 12,
+   "n": 12,
+   "need": 10,
+   "value": 1.0,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "PASS"
+  },
+  "U2_unrelated_not_worse": {
+   "what": "unrelated question: right answers lost once things are kept",
+   "hits": 0,
+   "n": 12,
+   "need": 10,
+   "value": 0.0,
+   "bar": 0.05,
+   "direction": "at most",
+   "status": "PASS"
+  }
+ },
+ "report_only": {
+  "facts": 8,
+  "kept_at_first_meeting": 4,
+  "first_meeting": {
+   "prediction_already_right": 0,
+   "met_sentence_with_answer": 6,
+   "shown_but_without_warrant": 2,
+   "declined": 0,
+   "answered_in_own_words_only": 2
+  },
+  "planned_by_change": {
+   "value": 3,
+   "reworded": 2,
+   "one_source": 1,
+   "retracted": 1,
+   "none": 1
+  },
+  "eligible_by_change": {
+   "value": 2,
+   "reworded": 1,
+   "one_source": 0,
+   "retracted": 0,
+   "none": 1
+  },
+  "one_source_with_two_sources_recorded": 0,
+  "change_logged_by_planned_change": {
+   "reworded": {
+    "retracted": 1
+   },
+   "value": {
+    "value_changed": 2
+   },
+   "none": {
+    "none": 1
+   }
+  },
+  "world_removed_right_before_looking": {
+   "belief_alone": 0,
+   "belief_and_present": 4,
+   "n": 4
+  },
+  "relevance_bits_by_kind": {
+   "own sentence": {
+    "n": 8,
+    "median": 4.92,
+    "min": 1.14,
+    "max": 6.16,
+    "admitted": 6
+   },
+   "own sentence, question reworded": {
+    "n": 8,
+    "median": 2.94,
+    "min": 0.97,
+    "max": 4.85,
+    "admitted": 4
+   },
+   "same kind, other place": {
+    "n": 8,
+    "median": 0.74,
+    "min": 0.17,
+    "max": 2.25,
+    "admitted": 0
+   },
+   "same kind, other place, question reworded": {
+    "n": 8,
+    "median": 0.53,
+    "min": 0.23,
+    "max": 1.36,
+    "admitted": 0
+   },
+   "same place, other kind": {
+    "n": 8,
+    "median": 0.54,
+    "min": 0.27,
+    "max": 2.21,
+    "admitted": 0
+   },
+   "same place, other kind, question reworded": {
+    "n": 8,
+    "median": 0.49,
+    "min": 0.14,
+    "max": 0.77,
+    "admitted": 0
+   },
+   "unrelated question": {
+    "n": 24,
+    "median": 0.72,
+    "min": 0.26,
+    "max": 1.52,
+    "admitted": 0
+   }
+  },
+  "relevance_weakest_own_vs_strongest_wrong": {
+   "weakest_own": 1.136,
+   "strongest_wrong": 2.251
+  },
+  "by_set": {
+   "A": {
+    "facts": 8,
+    "kept_at_first_meeting": 4,
+    "paid_once": [
+     3,
+     4
+    ],
+    "predicted_without_world": [
+     4,
+     4
+    ],
+    "predicted_reworded": [
+     2,
+     4
+    ],
+    "own_sentence_admitted": [
+     6,
+     8
+    ],
+    "own_sentence_admitted_reworded": [
+     4,
+     8
+    ]
+   }
+  },
+  "median_seconds_by_phase": {
+   "U0": 0.76,
+   "A": 25.69,
+   "K": 25.16,
+   "B": 28.79,
+   "C": 4.95,
+   "Cp": 3.59,
+   "U1": 0.79,
+   "D": 29.08,
+   "E": 29.46
+  },
+  "present_chars": 188,
+  "world_chars": 8721,
+  "present_items_after_first_pass": 4,
+  "present_items_after_second_pass": 4
+ },
+ "seeds": [
+  "practice-dce8359"
+ ],
+ "shards": 1,
+ "rows": 154,
+ "predictions_logged": 82,
+ "practice": true,
+ "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+ "machine": {
+  "cpus": 4,
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.12.16"
+ },
+ "commit": "dce8359734f7d00ed5e8d0f27fa813071edce40e",
+ "when_utc": "2026-12-05T00:20:12Z",
+ "keep_bits": 3.0,
+ "relevant_bits": 3.0,
+ "wall_seconds_by_shard": [
+  1375.1
+ ]
+}

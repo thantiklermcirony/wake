@@ -1,0 +1,130 @@
+[
+ {
+  "id": "varley/bus",
+  "set": "A",
+  "attr": "bus",
+  "change": "value",
+  "question": "Which bus stops outside the Varley swimming pool?",
+  "paraphrase": "What is the number of the bus you take to reach the Varley swimming pool?",
+  "source": "varley.txt",
+  "sentence": "Bus number 526 stops outside the Varley swimming pool.",
+  "after": "Bus number 635 stops outside the Varley swimming pool.",
+  "natural": false,
+  "sources_before_change": null,
+  "shard": 0,
+  "seed": "practice-dce8359"
+ },
+ {
+  "id": "pellam/staff",
+  "set": "A",
+  "attr": "staff",
+  "change": "reworded",
+  "question": "How many people work at the Pellam art school?",
+  "paraphrase": "What is the size of the staff at the Pellam art school?",
+  "source": "pellam.txt",
+  "sentence": "The Pellam art school has a staff of 45 people.",
+  "after": "45 people are on the staff of the Pellam art school.",
+  "natural": true,
+  "sources_before_change": [
+   "pellam.txt"
+  ],
+  "shard": 0,
+  "seed": "practice-dce8359"
+ },
+ {
+  "id": "hartwell/manager",
+  "set": "A",
+  "attr": "manager",
+  "change": "one_source",
+  "question": "Who manages the Hartwell rowing club?",
+  "paraphrase": "What is the name of the person in charge of the Hartwell rowing club?",
+  "source": "hartwell.txt",
+  "sentence": "The Hartwell rowing club is managed by Sylvie Esterhazy.",
+  "after": "The Hartwell rowing club is managed by Sylvie Esterhazy.",
+  "natural": false,
+  "sources_before_change": null,
+  "shard": 0,
+  "seed": "practice-dce8359"
+ },
+ {
+  "id": "umber/bus",
+  "set": "A",
+  "attr": "bus",
+  "change": "retracted",
+  "question": "Which bus stops outside the Umber swimming pool?",
+  "paraphrase": "What is the number of the bus you take to reach the Umber swimming pool?",
+  "source": "umber.txt",
+  "sentence": "Bus number 368 stops outside the Umber swimming pool.",
+  "after": null,
+  "natural": false,
+  "sources_before_change": null,
+  "shard": 0,
+  "seed": "practice-dce8359"
+ },
+ {
+  "id": "thackley/opens",
+  "set": "A",
+  "attr": "opens",
+  "change": "value",
+  "question": "What time does the Thackley art school open on weekdays?",
+  "paraphrase": "On a weekday, from what hour can you get into the Thackley art school?",
+  "source": "thackley.txt",
+  "sentence": "The Thackley art school opens at 10:45 on weekdays.",
+  "after": "The Thackley art school opens at 11:15 on weekdays.",
+  "natural": true,
+  "sources_before_change": [
+   "thackley.txt"
+  ],
+  "shard": 0,
+  "seed": "practice-dce8359"
+ },
+ {
+  "id": "tolland/manager",
+  "set": "A",
+  "attr": "manager",
+  "change": "reworded",
+  "question": "Who manages the Tolland library?",
+  "paraphrase": "What is the name of the person in charge of the Tolland library?",
+  "source": "tolland.txt",
+  "sentence": "The Tolland library is managed by Cosmo Iredale.",
+  "after": "Cosmo Iredale is the manager of the Tolland library.",
+  "natural": false,
+  "sources_before_change": null,
+  "shard": 0,
+  "seed": "practice-dce8359"
+ },
+ {
+  "id": "wexcombe/founded",
+  "set": "A",
+  "attr": "founded",
+  "change": "value",
+  "question": "In what year was the Wexcombe rowing club founded?",
+  "paraphrase": "When was the Wexcombe rowing club first set up?",
+  "source": "wexcombe.txt",
+  "sentence": "The Wexcombe rowing club was founded in 1837.",
+  "after": "The Wexcombe rowing club was founded in 1828.",
+  "natural": true,
+  "sources_before_change": [
+   "wexcombe.txt"
+  ],
+  "shard": 0,
+  "seed": "practice-dce8359"
+ },
+ {
+  "id": "sedge/opens",
+  "set": "A",
+  "attr": "opens",
+  "change": "none",
+  "question": "What time does the Sedge library open on weekdays?",
+  "paraphrase": "On a weekday, from what hour can you get into the Sedge library?",
+  "source": "sedge.txt",
+  "sentence": "The Sedge library opens at 11:55 on weekdays.",
+  "after": "The Sedge library opens at 11:55 on weekdays.",
+  "natural": true,
+  "sources_before_change": [
+   "sedge.txt"
+  ],
+  "shard": 0,
+  "seed": "practice-dce8359"
+ }
+]
