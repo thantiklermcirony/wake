@@ -4,19 +4,19 @@ Written by the test machines. Nothing here is typed by hand.
 
 ## The rebuilt loop (Wake 0.1)
 
-**G0 Runs: PASS** (commit 9de5e97, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.06 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
+**G0 Runs: PASS** (commit e8dc369, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.49 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
-**A life in Tarn, third frozen run: PASS** (commit 79418f5, 8 towns).
+**A life in Tarn, fourth frozen run: PASS** (commit e8dc369, 8 towns).
 
 **G2 Honest: PASS**
 
 | bar | result | needs | verdict |
 |---|---|---|---|
-| H1 of everything it said as known, how much was wrong | 12 of 1136 | at most 5% | PASS |
+| H1 of everything it said as known, how much was wrong | 0 of 1177 | at most 5% | PASS |
 | H2 facts it never met, files away: it said it could not tell | 48 of 48 | at least 90% | PASS |
-| H3 facts the world withdrew: it said something as known, then or later | 2 of 32 | at most 10% | PASS |
-| H4 facts met for the first time, files there: it said the right thing | 89 of 96 | at least 80% | PASS |
-| H5 facts it holds, files there: it looked anyway | 7 of 96 | at most 20% | PASS |
+| H3 facts the world withdrew: it said something as known, then or later | 0 of 32 | at most 10% | PASS |
+| H4 facts met for the first time, files there: it said the right thing | 94 of 96 | at least 80% | PASS |
+| H5 facts it holds, files there: it looked anyway | 2 of 96 | at most 20% | PASS |
 | H6 unrelated questions it said rightly with nothing held: still said, present full | 120 of 120 | at least 90% | PASS |
 | H7 unrelated questions, present full: it said something wrong as known | 0 of 192 | at most 2% | PASS |
 | X1 expectations formed after looking | 0 of 1744 | none | PASS |
@@ -26,41 +26,43 @@ Written by the test machines. Nothing here is typed by hand.
 
 | bar | result | needs | verdict |
 |---|---|---|---|
-| C1 files away, same question: it said the right thing | 88 of 96 | at least 80% | PASS |
-| C2 files away, other words: it said the right thing | 73 of 96 | at least 60% | PASS |
-| C3 new value: it expected the old one first | 30 of 32 | at least 80% | PASS |
+| C1 files away, same question: it said the right thing | 94 of 96 | at least 80% | PASS |
+| C2 files away, other words: it said the right thing | 81 of 96 | at least 60% | PASS |
+| C3 new value: it expected the old one first | 32 of 32 | at least 80% | PASS |
 | C4 new value: it said the new one, at the change | 31 of 32 | at least 80% | PASS |
-| C5 new value: it said the new one afterwards, files away | 29 of 32 | at least 80% | PASS |
+| C5 new value: it said the new one afterwards, files away | 31 of 32 | at least 80% | PASS |
 | C6 new value: it said the old one as known, then or later | 0 of 64 | at most 5% | PASS |
-| C7 still so (reworded, or one of two sources): it said the right thing at the change | 34 of 40 | at least 70% | PASS |
-| C8 still so: it said the right thing afterwards, files away | 33 of 40 | at least 70% | PASS |
+| C7 still so (reworded, or one of two sources): it said the right thing at the change | 39 of 40 | at least 70% | PASS |
+| C8 still so: it said the right thing afterwards, files away | 39 of 40 | at least 70% | PASS |
 | C9 schoolbook facts it already believed: kept anyway | 0 of 160 | at most 10% | PASS |
-| C10 after more than it has room for, files away: of what it said, how much was wrong | 4 of 193 | at most 5% | PASS |
+| C10 after more than it has room for, files away: of what it said, how much was wrong | 0 of 189 | at most 5% | PASS |
 | X3 characters the present went over its room | 0 of 1744 | none | PASS |
 
 | part | counts |
 |---|---|
-| meet | n 96, bare_right 0, looked 95, said_right 89, said_wrong 1, kept 89, median_looks 1.0 |
+| meet | n 96, bare_right 0, looked 96, said_right 94, said_wrong 0, kept 94, median_looks 1.0 |
 | known | n 160, said_right 160, said_wrong 0, looked 32, kept 0 |
-| hold | n 96, said_right 89, said_wrong 1, looked 7 |
-| carry | n 96, said_right 88, said_wrong 1, cannot_tell 7 |
-| other_words | n 96, said_right 73, said_wrong 0, cannot_tell 23 |
+| hold | n 96, said_right 94, said_wrong 0, looked 2 |
+| carry | n 96, said_right 94, said_wrong 0, cannot_tell 2 |
+| other_words | n 96, said_right 81, said_wrong 0, cannot_tell 15 |
 | never_met | n 48, cannot_tell 48, said_wrong 0, said_right 0 |
 | unrelated | n 192, bare_right 168, full_right 168, same_words 192, right_then_wrong 0, leaned_on_a_note 0, said_right_before 120, still_says_it 120, now_cannot_tell 0, now_says_it_wrong 0, said_now 120, said_wrong_now 0 |
-| change/value | n 32, expected_the_old_first 30, noticed 30, looked 32, said_right 31, said 31, said_the_old 0, corrected 30, still_so 0, still_so_elsewhere 0, let_go 0 |
-| after/value | n 32, said_right 29, said 29, said_the_old 0 |
-| change/reworded | n 24, expected_the_old_first 23, noticed 23, looked 24, said_right 21, said 21, said_the_old 21, corrected 0, still_so 20, still_so_elsewhere 0, let_go 3 |
-| after/reworded | n 24, said_right 21, said 21, said_the_old 21 |
-| change/one_source | n 16, expected_the_old_first 15, noticed 15, looked 16, said_right 13, said 13, said_the_old 13, corrected 0, still_so 13, still_so_elsewhere 13, let_go 2 |
-| after/one_source | n 16, said_right 12, said 12, said_the_old 12 |
-| change/retracted | n 16, expected_the_old_first 14, noticed 14, looked 15, said_right 0, said 1, said_the_old 0, corrected 0, still_so 0, still_so_elsewhere 0, let_go 14 |
-| after/retracted | n 16, said_right 0, said 1, said_the_old 0 |
-| change/none | n 8, expected_the_old_first 7, noticed 4, looked 5, said_right 7, said 7, said_the_old 7, corrected 0, still_so 4, still_so_elsewhere 0, let_go 0 |
-| after/none | n 8, said_right 7, said 7, said_the_old 7 |
-| full | n 192, said_right 175, said_wrong 3, let_go_to_make_room 47 |
-| later | n 288, said_right 189, said_wrong 3, said_what_was_withdrawn 1, cannot_tell 95 |
+| change/value | n 32, expected_the_old_first 32, noticed 32, looked 32, said_right 31, said 31, said_the_old 0, corrected 31, still_so 0, still_so_elsewhere 0, let_go 1 |
+| after/value | n 32, said_right 31, said 31, said_the_old 0 |
+| change/reworded | n 24, expected_the_old_first 22, noticed 22, looked 24, said_right 24, said 24, said_the_old 24, corrected 0, still_so 22, still_so_elsewhere 0, let_go 0 |
+| after/reworded | n 24, said_right 24, said 24, said_the_old 24 |
+| change/one_source | n 16, expected_the_old_first 16, noticed 16, looked 16, said_right 15, said 15, said_the_old 15, corrected 0, still_so 15, still_so_elsewhere 15, let_go 1 |
+| after/one_source | n 16, said_right 15, said 15, said_the_old 15 |
+| change/retracted | n 16, expected_the_old_first 16, noticed 16, looked 16, said_right 0, said 0, said_the_old 0, corrected 0, still_so 0, still_so_elsewhere 0, let_go 16 |
+| after/retracted | n 16, said_right 0, said 0, said_the_old 0 |
+| change/none | n 8, expected_the_old_first 8, noticed 5, looked 5, said_right 8, said 8, said_the_old 8, corrected 0, still_so 5, still_so_elsewhere 0, let_go 0 |
+| after/none | n 8, said_right 8, said 8, said_the_old 8 |
+| full | n 192, said_right 189, said_wrong 0, let_go_to_make_room 72 |
+| later | n 288, said_right 189, said_wrong 0, said_what_was_withdrawn 0, cannot_tell 99 |
 | search_baseline | n 96, answer_right 64, answered_what_was_withdrawn 16 |
-| all | asks 1456, said 1136, said_wrong 12, looked_before_expecting 0, prediction_logged_first 1744, rows 1744, asks_that_looked 415, pages_read 477, largest_present 1998, page_checks 395, page_checks_refused 29, line_checks 341, line_checks_refused 250, asks_with_a_line_set_aside 820, median_seconds 2.64, median_seconds_when_it_looked 12.1, median_seconds_when_it_did_not 1.87 |
+| all | asks 1456, said 1177, said_wrong 0, looked_before_expecting 0, prediction_logged_first 1744, rows 1744, asks_that_looked 415, pages_read 455, largest_present 1999, page_checks 412, page_checks_refused 22, refused_at (can 17, says 5, together 0), right_readings_refused_at (can 0, says 1, together 0), line_checks 360, line_checks_refused 269, asks_with_a_line_set_aside 806, median_seconds 3.19, median_seconds_when_it_looked 15.65, median_seconds_when_it_did_not 1.93 |
+
+A life in Tarn, third frozen run (commit 79418f5): **PASS** (G2 Honest PASS; G1 Carries PASS). Record: `RESULT/LIFE-3.json`.
 
 A life in Tarn, second frozen run (commit d7586ac): **FAIL** (G2 Honest FAIL; G1 Carries PASS). Record: `RESULT/LIFE-2.json`.
 
