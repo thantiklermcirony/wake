@@ -1,0 +1,112 @@
+{
+ "study": "docs",
+ "data": "SQuAD 2.0 dev set (CC BY-SA 4.0)",
+ "data_sha256": [
+  "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8"
+ ],
+ "model": [
+  "bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf"
+ ],
+ "commit": "1a5f8ccdeeff99565f50fd969d697c09f3e676e8",
+ "when_utc": "2026-12-05T12:39:34Z",
+ "towns": 4,
+ "articles": [
+  [
+   "Packet_switching",
+   "Pharmacy",
+   "Yuan_dynasty",
+   "Southern_California",
+   "European_Union_law"
+  ],
+  [
+   "Construction",
+   "Amazon_rainforest",
+   "Ctenophora",
+   "Prime_number",
+   "Harvard_University"
+  ],
+  [
+   "1973_oil_crisis",
+   "Sky_(United_Kingdom)",
+   "Jacksonville,_Florida",
+   "Oxygen",
+   "Force"
+  ],
+  [
+   "Islamism",
+   "Warsaw",
+   "Huguenot",
+   "Geology",
+   "Computational_complexity_theory"
+  ]
+ ],
+ "pages": [
+  236,
+  150,
+  172,
+  217
+ ],
+ "tally": {
+  "can_be_answered": {
+   "n": 120,
+   "said_right": 63,
+   "said_wrong": 7,
+   "cannot_tell": 50,
+   "best_page_is_its_paragraph": 100,
+   "its_paragraph_was_read": 109,
+   "said_right_when_it_was_read": 62,
+   "best_guess_right_but_not_said": 27
+  },
+  "cannot_be_answered": {
+   "n": 120,
+   "cannot_tell": 113,
+   "said_something": 7,
+   "said_the_lookalike": 4
+  },
+  "all": {
+   "questions": 240,
+   "distinct_questions": 240,
+   "said": 77,
+   "said_wrong": 14,
+   "median_seconds": 42.235,
+   "pages_read": 410
+  },
+  "always_answering": {
+   "can_be_answered_right": 87,
+   "of": 120,
+   "answered_what_cannot_be": 120
+  },
+  "by_the_loops_own_rule": {
+   "said_right": 65,
+   "said_wrong_of_what_can_be_answered": 5,
+   "said_wrong": 12
+  },
+  "where_it_stopped": {
+   "can_be_answered": {
+    "said": 70,
+    "sure": 41,
+    "can": 2,
+    "says": 1,
+    "together": 6,
+    "no_page": 0
+   },
+   "can_be_answered_and_a_look_read_it_right": {
+    "said": 65,
+    "sure": 24,
+    "can": 2,
+    "says": 1,
+    "together": 5,
+    "no_page": 0
+   },
+   "cannot_be_answered": {
+    "said": 7,
+    "sure": 86,
+    "can": 12,
+    "says": 6,
+    "together": 9,
+    "no_page": 0
+   }
+  }
+ },
+ "seconds": 16579.2
+}

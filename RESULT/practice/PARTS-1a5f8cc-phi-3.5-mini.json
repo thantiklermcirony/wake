@@ -1,0 +1,95 @@
+{
+ "study": "parts",
+ "data": "SQuAD 2.0 dev set (CC BY-SA 4.0)",
+ "model": [
+  "bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf"
+ ],
+ "commit": "1a5f8ccdeeff99565f50fd969d697c09f3e676e8",
+ "when_utc": "2026-12-05T12:39:34Z",
+ "towns": 4,
+ "tally": {
+  "cases": {
+   "n": 240,
+   "sentence_found": 239,
+   "should_say_yes": 120,
+   "should_say_no": 119,
+   "distinct_questions": 240
+  },
+  "whole_sentence": {
+   "order_right": 0.821,
+   "best_line": 1.0,
+   "at_best_line_yes_kept": 106,
+   "at_best_line_no_let_in": 32,
+   "no_let_in_when_80%_of_yes_kept": 31
+  },
+  "whole_paragraph": {
+   "order_right": 0.812,
+   "best_line": 1.0,
+   "at_best_line_yes_kept": 106,
+   "at_best_line_no_let_in": 39,
+   "no_let_in_when_80%_of_yes_kept": 37
+  },
+  "gap_sentence": {
+   "order_right": 0.694,
+   "best_line": 0.993,
+   "at_best_line_yes_kept": 91,
+   "at_best_line_no_let_in": 46,
+   "no_let_in_when_80%_of_yes_kept": 60
+  },
+  "gap_paragraph": {
+   "order_right": 0.584,
+   "best_line": 0.991,
+   "at_best_line_yes_kept": 78,
+   "at_best_line_no_let_in": 54,
+   "no_let_in_when_80%_of_yes_kept": 80
+  },
+  "claim_sentence": {
+   "order_right": 0.896,
+   "best_line": 1.0,
+   "at_best_line_yes_kept": 101,
+   "at_best_line_no_let_in": 15,
+   "no_let_in_when_80%_of_yes_kept": 15
+  },
+  "claim_paragraph": {
+   "order_right": 0.903,
+   "best_line": 1.0,
+   "at_best_line_yes_kept": 103,
+   "at_best_line_no_let_in": 21,
+   "no_let_in_when_80%_of_yes_kept": 18
+  },
+  "back": {
+   "order_right": 0.739,
+   "best_line": 0.0,
+   "at_best_line_yes_kept": 69,
+   "at_best_line_no_let_in": 21,
+   "no_let_in_when_80%_of_yes_kept": 62
+  },
+  "can": {
+   "order_right": 0.887,
+   "best_line": 1.0,
+   "at_best_line_yes_kept": 104,
+   "at_best_line_no_let_in": 23,
+   "no_let_in_when_80%_of_yes_kept": 19
+  },
+  "three_together": {
+   "order_right": 0.916,
+   "best_line": 0.669,
+   "at_best_line_yes_kept": 112,
+   "at_best_line_no_let_in": 23,
+   "no_let_in_when_80%_of_yes_kept": 13
+  },
+  "rule_one_check": {
+   "keeps": 115,
+   "of": 120,
+   "lets_in": 62,
+   "of_lookalikes": 119
+  },
+  "rule_three_ways": {
+   "keeps": 105,
+   "of": 120,
+   "lets_in": 19,
+   "of_lookalikes": 119
+  }
+ },
+ "seconds": 8907.0
+}

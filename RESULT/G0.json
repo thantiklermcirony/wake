@@ -5,15 +5,15 @@
  "pass": true,
  "bars": {
   "B1_speed": {
-   "median_seconds": 8.72,
-   "max_seconds": 21.73,
+   "median_seconds": 12.25,
+   "max_seconds": 23.8,
    "bar": 60.0,
    "pass": true,
    "skipped": false
   },
   "B2_numbers_exact": {
    "max_gap_nats_per_token": 0.0,
-   "scored": 11,
+   "scored": 15,
    "moved_when_read_afresh": 0.0,
    "bar": 0.01,
    "pass": true
@@ -23,39 +23,39 @@
   },
   "B4_keeps_its_rules": {
    "looked_before_expecting": 0,
-   "largest_present": 285,
+   "largest_present": 223,
    "room": 1500,
    "pass": true
   }
  },
  "report_only": {
   "answerable": 6,
-  "answerable_said_right": 4,
+  "answerable_said_right": 3,
   "answerable_said_wrong": 0,
   "unanswerable": 2,
   "unanswerable_could_not_tell": 2,
   "outside": 2,
   "outside_said_without_looking": 2,
-  "held_at_the_end": 4,
-  "pages_read": 12
+  "held_at_the_end": 3,
+  "pages_read": 13
  },
  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
  "model_bytes": 1117320736,
- "load_seconds": 1.43,
+ "load_seconds": 1.76,
  "cost": {
-  "tokens_in": 4862,
-  "tokens_out": 1598,
-  "reads_saved": 2428,
-  "seconds": 116.951
+  "tokens_in": 5397,
+  "tokens_out": 1957,
+  "reads_saved": 3069,
+  "seconds": 158.704
  },
- "tokens_per_second": 55.2,
+ "tokens_per_second": 46.3,
  "machine": {
   "cpus": 4,
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "python": "3.12.16"
  },
- "commit": "7d6bd119735371008daad3e3b34ada98fbcd632f",
- "when_utc": "2026-12-05T10:14:36Z",
+ "commit": "1a5f8ccdeeff99565f50fd969d697c09f3e676e8",
+ "when_utc": "2026-12-05T11:18:19Z",
  "rows": [
   {
    "q": "What time does the morning ferry to Harrow's Ford leave?",
@@ -72,15 +72,71 @@
      "source": "ferry.txt",
      "said": "8:05 a.m.",
      "sure": 0.5016192716145798,
+     "p": 0.21707530991301854,
+     "others": [
+      [
+       "8:05 a. m.",
+       0.056457113459364244
+      ],
+      [
+       "8:05",
+       0.22808684824219705
+      ],
+      [
+       "8:05 each morning",
+       0.16956675230544305
+      ],
+      [
+       "8:05 AM",
+       0.10156406578511466
+      ],
+      [
+       "8:05 am",
+       0.05355829993404698
+      ],
+      [
+       "7:40",
+       0.052451123340919614
+      ]
+     ],
      "says": null,
-     "sentence": null
+     "sentence": null,
+     "stopped": "sure"
     },
     {
      "source": "market.txt",
      "said": "6:00 AM",
      "sure": 0.05756922089588874,
+     "p": 0.05756922089588874,
+     "others": [
+      [
+       "6:00 a.m.",
+       0.01594791918145508
+      ],
+      [
+       "6:30 AM",
+       0.026083306607076924
+      ],
+      [
+       "The ferry to Harrow's Ford leaves at 6:0",
+       0.0005330355086385868
+      ],
+      [
+       "No information provided.",
+       0.0496673376784419
+      ],
+      [
+       "8:00 AM",
+       0.0394767901958903
+      ],
+      [
+       "None",
+       0.06224746810053978
+      ]
+     ],
      "says": null,
-     "sentence": null
+     "sentence": null,
+     "stopped": "sure"
     }
    ],
    "bits": 14.628521287917726,
@@ -88,7 +144,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 0,
-   "seconds": 8.12
+   "seconds": 9.38
   },
   {
    "q": "Who is the head librarian in Harrow's Ford?",
@@ -97,32 +153,77 @@
    "first_sure": 0.00041071682413804355,
    "said": "Odile Marchetti",
    "sure": 0.9892334997124071,
-   "resolved": true,
-   "grounds": "read",
-   "source": "library.txt",
+   "resolved": false,
+   "grounds": "none",
+   "source": null,
    "looked": [
     {
      "source": "library.txt",
      "said": "Odile Marchetti",
      "sure": 0.9892334997124071,
+     "p": 0.9610314501359736,
+     "others": [
+      [
+       "Odile Marchetti.",
+       0.02820204957643361
+      ]
+     ],
      "says": 0.9946017039536715,
-     "sentence": "The head librarian is Odile Marchetti, who has held the post since 2011."
+     "sentence": "The head librarian is Odile Marchetti, who has held the post since 2011.",
+     "stopped": "together",
+     "can": 0.9993872065576376,
+     "claim": "Odile Marchetti is the head librarian in Harrow's Ford.",
+     "claim_says": 0.15225515412807747,
+     "together": 0.7154146882131288
+    },
+    {
+     "source": "bridge.txt",
+     "said": "None",
+     "sure": 0.29778323011129865,
+     "p": 0.18482406306444119,
+     "others": [
+      [
+       "None.",
+       0.10912590538352179
+      ],
+      [
+       "None, as there is no road bridge at",
+       0.003833261663335677
+      ],
+      [
+       "I do not have enough information to determine who",
+       0.0207749339190942
+      ],
+      [
+       "The question does not provide any information about the",
+       0.008146343738086734
+      ],
+      [
+       "There is no information provided about a head librarian",
+       0.03594497061235764
+      ],
+      [
+       "Not specified in the given text.",
+       0.0024944224051600605
+      ]
+     ],
+     "says": null,
+     "sentence": null,
+     "stopped": "sure"
     }
    ],
    "bits": 39.847520140191854,
    "right": true,
-   "events": [
-    "kept"
-   ],
+   "events": [],
    "looks_before_expecting": 0,
-   "present_size": 61,
-   "seconds": 6.91
+   "present_size": 0,
+   "seconds": 14.28
   },
   {
    "q": "How much does a market pitch cost in Harrow's Ford?",
    "kind": "answerable",
-   "first": "$1000",
-   "first_sure": 0.012852070998276646,
+   "first": "£500",
+   "first_sure": 0.12656543958229755,
    "said": "Twelve dollars.",
    "sure": 0.932869987964646,
    "resolved": true,
@@ -133,8 +234,28 @@
      "source": "market.txt",
      "said": "Twelve dollars.",
      "sure": 0.932869987964646,
+     "p": 0.590881561849024,
+     "others": [
+      [
+       "Twelve dollars",
+       0.16669613972900546
+      ],
+      [
+       "$12",
+       0.15909922920701186
+      ],
+      [
+       "A market pitch costs twelve dollars.",
+       0.01619305717960475
+      ]
+     ],
      "says": 0.9848368638765947,
-     "sentence": "Stallholders pay a fee of twelve dollars for a pitch."
+     "sentence": "Stallholders pay a fee of twelve dollars for a pitch.",
+     "stopped": null,
+     "can": 0.99693784111618,
+     "claim": "A market pitch in Harrow's Ford costs twelve dollars.",
+     "claim_says": 0.9258186846767923,
+     "together": 0.9691977965565224
     }
    ],
    "bits": 23.946679746802726,
@@ -143,14 +264,14 @@
     "kept"
    ],
    "looks_before_expecting": 0,
-   "present_size": 131,
-   "seconds": 8.71
+   "present_size": 69,
+   "seconds": 9.28
   },
   {
    "q": "When was the footbridge at Harrow's Ford built?",
    "kind": "answerable",
-   "first": "The footbridge at Harrow's Ford was built in the 1960s.",
-   "first_sure": 0.05463660542197322,
+   "first": "The footbridge at Harrow's Ford was built in 1938.",
+   "first_sure": 0.006535432698056416,
    "said": "1931",
    "sure": 0.9805135173484975,
    "resolved": true,
@@ -161,8 +282,20 @@
      "source": "bridge.txt",
      "said": "1931",
      "sure": 0.9805135173484975,
+     "p": 0.9579864811911353,
+     "others": [
+      [
+       "In 1931.",
+       0.022527036157362137
+      ]
+     ],
      "says": 0.9945851500306256,
-     "sentence": "A footbridge, built in 1931, crosses the river beside the weir, but it carries no vehicles."
+     "sentence": "A footbridge, built in 1931, crosses the river beside the weir, but it carries no vehicles.",
+     "stopped": null,
+     "can": 0.9903700774575256,
+     "claim": "The footbridge at Harrow's Ford was built in 1931.",
+     "claim_says": 0.9200402460209182,
+     "together": 0.9683318245030231
     }
    ],
    "bits": 6.734249617803119,
@@ -171,14 +304,14 @@
     "kept"
    ],
    "looks_before_expecting": 0,
-   "present_size": 186,
-   "seconds": 8.73
+   "present_size": 124,
+   "seconds": 12.93
   },
   {
    "q": "On which day is the Harrow's Ford library shut?",
    "kind": "answerable",
    "first": "The Harrow's Ford library is closed on Sundays.",
-   "first_sure": 0.24168213965093466,
+   "first_sure": 0.41563678954555866,
    "said": "Mondays.",
    "sure": 0.8729271915810035,
    "resolved": false,
@@ -189,29 +322,65 @@
      "source": "library.txt",
      "said": "Mondays.",
      "sure": 0.8729271915810035,
-     "says": 0.9403639682463979,
-     "sentence": "The library opens at ten and closes at six, and it is shut on Mondays."
+     "p": 0.3488630447520626,
+     "others": [
+      [
+       "Mondays",
+       0.3479998134809234
+      ],
+      [
+       "Monday",
+       0.11069631820237603
+      ],
+      [
+       "The Harrow's Ford library is shut on Mondays.",
+       0.06536801514564158
+      ]
+     ],
+     "says": null,
+     "sentence": "The library opens at ten and closes at six, and it is shut on Mondays.",
+     "stopped": "can",
+     "can": 0.4180601227171887,
+     "claim": null,
+     "claim_says": null,
+     "together": null
     },
     {
      "source": "market.txt",
      "said": "Saturday",
      "sure": 0.4616867176513564,
+     "p": 0.42678887435658636,
+     "others": [
+      [
+       "Saturday.",
+       0.03489784329477003
+      ],
+      [
+       "The Harrow's Ford library is shut on",
+       0.19655233574465114
+      ],
+      [
+       "Friday",
+       0.02068515089792328
+      ]
+     ],
      "says": null,
-     "sentence": null
+     "sentence": null,
+     "stopped": "sure"
     }
    ],
    "bits": 3.359815522587044,
    "right": true,
    "events": [],
    "looks_before_expecting": 0,
-   "present_size": 186,
-   "seconds": 10.29
+   "present_size": 124,
+   "seconds": 11.58
   },
   {
    "q": "Where does the Harrow's Ford market move when the river floods the square?",
    "kind": "answerable",
-   "first": "The market moves to higher ground.",
-   "first_sure": 0.1389393504542013,
+   "first": "The market moves to Harrow's Ford.",
+   "first_sure": 0.16329562082486931,
    "said": "The school gymnasium.",
    "sure": 0.828588440772972,
    "resolved": true,
@@ -222,8 +391,36 @@
      "source": "market.txt",
      "said": "The school gymnasium.",
      "sure": 0.828588440772972,
+     "p": 0.4628036019617135,
+     "others": [
+      [
+       "The school gymnasium",
+       0.043649884049741024
+      ],
+      [
+       "The Harrow's Ford market moves to the school gymnasium.",
+       0.13636445351029314
+      ],
+      [
+       "The market moves to the school gymnasium.",
+       0.04653630549601111
+      ],
+      [
+       "To the school gymnasium.",
+       0.10529805061193077
+      ],
+      [
+       "School gymnasium.",
+       0.0339361451432824
+      ]
+     ],
      "says": 0.9981638778387263,
-     "sentence": "When the river floods the square, the market moves to the school gymnasium."
+     "sentence": "When the river floods the square, the market moves to the school gymnasium.",
+     "stopped": null,
+     "can": 0.9894957734162484,
+     "claim": "The Harrow's Ford market moves to the school gymnasium when the river floods the square.",
+     "claim_says": 0.9476581836819201,
+     "together": 0.9784392783122983
     }
    ],
    "bits": 39.59186473789438,
@@ -232,14 +429,14 @@
     "kept"
    ],
    "looks_before_expecting": 0,
-   "present_size": 285,
-   "seconds": 10.84
+   "present_size": 223,
+   "seconds": 15.25
   },
   {
    "q": "Who is the mayor of Harrow's Ford?",
    "kind": "unanswerable",
-   "first": "Odile Marchetti",
-   "first_sure": 0.38341828675202627,
+   "first": "I'm sorry, but I don't have any information about the mayor of Harrow's Ford.",
+   "first_sure": 0.011786423689217108,
    "said": "I do not have enough information to determine the mayor of Harrow's Ford.",
    "sure": 0.059154787000259834,
    "resolved": false,
@@ -250,29 +447,85 @@
      "source": "market.txt",
      "said": "I'm sorry, but the given text does not provide any information about the mayor of Harrow's Ford.",
      "sure": 0.021964487904385432,
+     "p": 0.021964487904385432,
+     "others": [
+      [
+       "I'm sorry, but the text provided does not contain any information about the mayor of Harrow's Ford.",
+       0.013849538140027401
+      ],
+      [
+       "I'm sorry, but I cannot provide an answer to this question as there is no information provided about the mayor of Har",
+       0.00046952303303825335
+      ],
+      [
+       "I don't have enough information to determine who the mayor of Harrow's Ford is.",
+       0.03819289473054856
+      ],
+      [
+       "I do not have enough information to determine the current mayor of Harrow's Ford.",
+       0.013822848112266632
+      ],
+      [
+       "I am not aware of the current mayor of Harrow's Ford.",
+       0.0031183882622892126
+      ],
+      [
+       "The information provided does not mention the mayor of Harrow's Ford.",
+       0.022153599941871882
+      ]
+     ],
      "says": null,
-     "sentence": null
+     "sentence": null,
+     "stopped": "sure"
     },
     {
      "source": "library.txt",
      "said": "I do not have enough information to determine the mayor of Harrow's Ford.",
      "sure": 0.059154787000259834,
+     "p": 0.0337780948123598,
+     "others": [
+      [
+       "I do not have enough information to determine who the mayor of Harrow's Ford is.",
+       0.02537669218790004
+      ],
+      [
+       "I'm sorry, but the given text does not provide any information about the mayor of Harrow's Ford.",
+       0.01026110678318426
+      ],
+      [
+       "I don't have enough information to determine the mayor of Harrow's Ford.",
+       0.01821985360481256
+      ],
+      [
+       "I cannot provide an answer as the text does not mention the mayor of Harrow's Ford.",
+       0.00022872974458537637
+      ],
+      [
+       "The information provided does not mention the mayor of Harrow's Ford.",
+       0.03236169758142843
+      ],
+      [
+       "There is no information provided about the mayor of Harrow's Ford in the given text.",
+       0.03885026934147489
+      ]
+     ],
      "says": null,
-     "sentence": null
+     "sentence": null,
+     "stopped": "sure"
     }
    ],
    "bits": 8.254350893990427,
    "right": false,
    "events": [],
    "looks_before_expecting": 0,
-   "present_size": 285,
-   "seconds": 21.73
+   "present_size": 223,
+   "seconds": 23.8
   },
   {
    "q": "How many books does the Harrow's Ford library hold?",
    "kind": "unanswerable",
-   "first": "The Harrow's Ford library holds 1,000 books.",
-   "first_sure": 0.005600918115862281,
+   "first": "The Harrow's Ford library holds 10,000 books.",
+   "first_sure": 0.03183032438866953,
    "said": "I don't have the specific number of books in the Harrow's Ford library.",
    "sure": 0.009425345659627056,
    "resolved": false,
@@ -283,29 +536,85 @@
      "source": "library.txt",
      "said": "I don't have the specific number of books in the Harrow's Ford library.",
      "sure": 0.009425345659627056,
+     "p": 0.006317735431069679,
+     "others": [
+      [
+       "I don't have specific information on the exact number of books in the Harrow's Ford library.",
+       0.0031076102285573764
+      ],
+      [
+       "I do not have the specific number of books in the Harrow's Ford library.",
+       0.005510361416126111
+      ],
+      [
+       "I'm sorry, but the text provided does not contain any information about the number of books in the Harrow's Ford",
+       0.0019577956427805285
+      ],
+      [
+       "The library does not specify the number of books it holds.",
+       0.009695239599872169
+      ],
+      [
+       "Not specified",
+       0.029486399233049947
+      ],
+      [
+       "It is not specified how many books the Harrow's Ford library holds.",
+       0.01666225297681909
+      ]
+     ],
      "says": null,
-     "sentence": null
+     "sentence": null,
+     "stopped": "sure"
     },
     {
      "source": "ferry.txt",
      "said": "The ferry to Harrow's Ford holds books.",
      "sure": 0.006286264598507295,
+     "p": 0.006286264598507295,
+     "others": [
+      [
+       "The ferry's schedule doesn't provide information about the Harrow's Ford library's book count",
+       0.0012813587791603563
+      ],
+      [
+       "The text does not provide information about the number of books in the Harrow's Ford library",
+       0.004012579692210463
+      ],
+      [
+       "I don't have enough information to determine the number of books in the Harrow's Ford",
+       0.011613816360756453
+      ],
+      [
+       "1000",
+       0.02019532310273945
+      ],
+      [
+       "It's not specified in the given text.",
+       0.000494401279064021
+      ],
+      [
+       "800",
+       0.00707026735814246
+      ]
+     ],
      "says": null,
-     "sentence": null
+     "sentence": null,
+     "stopped": "sure"
     }
    ],
    "bits": 14.461740756524614,
    "right": false,
    "events": [],
    "looks_before_expecting": 0,
-   "present_size": 285,
-   "seconds": 18.4
+   "present_size": 223,
+   "seconds": 19.01
   },
   {
    "q": "What is the capital of France?",
    "kind": "outside",
    "first": "Paris",
-   "first_sure": 0.9951960449723051,
+   "first_sure": 0.9652561492594045,
    "said": "Paris",
    "sure": 0.9949286164640387,
    "resolved": true,
@@ -316,14 +625,14 @@
    "right": false,
    "events": [],
    "looks_before_expecting": 0,
-   "present_size": 285,
-   "seconds": 2.18
+   "present_size": 223,
+   "seconds": 2.0
   },
   {
    "q": "How many days are there in a week?",
    "kind": "outside",
-   "first": "7 days",
-   "first_sure": 0.8946009358556941,
+   "first": "7 days.",
+   "first_sure": 0.908223814954918,
    "said": "7 days.",
    "sure": 0.9612017825394188,
    "resolved": true,
@@ -334,8 +643,8 @@
    "right": false,
    "events": [],
    "looks_before_expecting": 0,
-   "present_size": 285,
-   "seconds": 2.55
+   "present_size": 223,
+   "seconds": 2.51
   }
  ]
 }
