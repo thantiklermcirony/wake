@@ -82,20 +82,32 @@ def choose(articles: list, seed: str, per_article: int) -> list:
     return out
 
 
+def question_in(text: str) -> str:
+    """The question in what a belief wrote when asked for one: the first line that has a
+    question mark, without anything it put in front ("This passage answers the question:"),
+    and without quotation marks or asterisks around it. Empty if it wrote none.
+
+    (The first run of this study, commit 579c1e1, took the first line only and kept what
+    was in front. Four in ten of the 1.5B model's questions were lost to that, because it
+    often writes the question on a second line. NOTES.md.)"""
+    for line in text.splitlines():
+        if "?" not in line:
+            continue
+        q = line.split("?")[0]
+        if ": " in q and len(q.rsplit(": ", 1)[1].split()) >= 3:
+            q = q.rsplit(": ", 1)[1]
+        return q.strip(" \t\"'*_`“”‘’") + "?"
+    return ""
+
+
 def write(belief, sentence: str, tail: str = WRITE) -> str:
     """The question the belief makes from one sentence, with nothing else in view."""
-    text = belief.expect(_ask(sentence, tail), 40, others=False).text.strip()
-    text = text.splitlines()[0].strip() if text else ""
-    return text.split("?")[0].strip() + "?" if "?" in text else text
+    return question_in(belief.expect(_ask(sentence, tail), 48, others=False).text)
 
 
 def change(belief, question: str) -> str:
     """The same question with one detail changed, as the belief changes it."""
-    text = belief.expect(_ask("", f"Question: {question}\n{TWIN}"), 40, others=False).text.strip()
-    text = text.splitlines()[0].strip() if text else ""
-    if text.lower().startswith("question:"):
-        text = text[len("question:"):].strip()
-    return text.split("?")[0].strip() + "?" if "?" in text else text
+    return question_in(belief.expect(_ask("", f"Question: {question}\n{TWIN}"), 48, others=False).text)
 
 
 def look(belief, question: str, page, own_sentence: str | None, k) -> dict:

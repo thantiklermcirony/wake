@@ -120,3 +120,15 @@ def test_a_sentence_with_no_question_written_is_set_aside():
     res = own.run_shard(Mute(), DATA, "s", 0, n_articles=2, per_article=2, log=lambda s: None)
     assert all(r["kind"] == "none" for r in res["rows"]) and len(res["rows"]) == 4
     assert point.tares(res["rows"]) == {}
+
+
+def test_the_question_is_found_in_whatever_was_written_around_it():
+    q = own.question_in
+    assert q("What is the height of Harkness Tower?") == "What is the height of Harkness Tower?"
+    assert q("This passage answers the question:\n**What are the seasonal rhythms of reindeer?**") == \
+        "What are the seasonal rhythms of reindeer?"
+    assert q('The question that this passage answers is: "Is there a strong association?" Yes.') == \
+        "Is there a strong association?"
+    assert q("Question: Who built the ferry? It was Ada.") == "Who built the ferry?"
+    assert q("At 8:05, when does it leave?") == "At 8:05, when does it leave?"       # a colon inside is kept
+    assert q("No question here.") == "" and q("") == ""
