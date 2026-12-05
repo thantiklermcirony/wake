@@ -367,7 +367,7 @@ The 14 wrong answers, from the rows:
 
 - 6 from two misreadings, each carried and repeated: a page read on its own, a wrong value taken from it, and the check saying yes at 0.994 and 0.975. One was the town register, a list of entries about different places.
 - 3 from a line about another place accepted at 0.971 and 0.977 (two questions).
-- 5 from the model alone being sure of a guess (0.78 to 0.81), four of them after its notes were set aside. Nothing checks what it merely believes.
+- 5 from the model alone being sure of a guess (0.78 to 0.81), three of them after its notes were set aside. Nothing checks what it merely believes.
 
 Beside it, as the rules require: the same model on its own was right on 0 of the 96 facts at first asking. The same model with no present, reading the best page and always answering, was right on 64 of 96 and answered all 16 questions about withdrawn facts. The loop said 91 of 96 right at first meeting with none wrong, and said something about a withdrawn fact 2 times in 32.
 
