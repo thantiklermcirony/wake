@@ -1,0 +1,842 @@
+{
+ "gate": "G1",
+ "verdict": "FAIL",
+ "pass": false,
+ "unresolved": [
+  "N1_nothing_logged",
+  "N2_still_predicted"
+ ],
+ "failed": [
+  "R1_own_sentence",
+  "R2_own_sentence_reworded",
+  "C1a_paid_once",
+  "C3a_predicted_without_world",
+  "C3b_shown_without_world",
+  "C3c_predicted_reworded",
+  "C3d_shown_reworded",
+  "V3_changed_and_carried",
+  "V6_logged_as_value_change",
+  "W1_no_surprise",
+  "W2_still_predicted",
+  "W3_support_updated",
+  "W4_logged_as_rewording",
+  "O1_other_evidence_kept",
+  "O2_still_predicted",
+  "O4_logged_as_one_source"
+ ],
+ "bars": {
+  "T0_every_town_ran": {
+   "what": "towns that ran, of those planned",
+   "hits": 8,
+   "n": 8,
+   "need": 8,
+   "value": null,
+   "bar": 1.0,
+   "direction": "at least",
+   "status": "PASS"
+  },
+  "P0_predicted_before_looking": {
+   "what": "asks whose prediction was not on record before the world was consulted",
+   "hits": 0,
+   "n": 712,
+   "need": 1,
+   "value": 0.0,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "R1_own_sentence": {
+   "what": "relevance: a fact's own sentence is admitted for its question",
+   "hits": 76,
+   "n": 96,
+   "need": 20,
+   "value": 0.7917,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "R2_own_sentence_reworded": {
+   "what": "relevance: it is still admitted when the question is reworded",
+   "hits": 51,
+   "n": 96,
+   "need": 20,
+   "value": 0.5312,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "R3_other_place": {
+   "what": "relevance: the nearest wrong sentence (same kind, other place) is admitted, question as asked or reworded",
+   "hits": 5,
+   "n": 192,
+   "need": 20,
+   "value": 0.026,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "R4_other_kind": {
+   "what": "relevance: the nearest wrong sentence (same place, other kind) is admitted, question as asked or reworded",
+   "hits": 0,
+   "n": 192,
+   "need": 20,
+   "value": 0.0,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "R5_unrelated": {
+   "what": "relevance: a town sentence is admitted for an unrelated question",
+   "hits": 0,
+   "n": 96,
+   "need": 10,
+   "value": 0.0,
+   "bar": 0.05,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "R6_own_above_nearest_wrong": {
+   "what": "relevance: a fact's own sentence scores above both of its nearest wrong sentences",
+   "hits": 96,
+   "n": 96,
+   "need": 20,
+   "value": 1.0,
+   "bar": 0.95,
+   "direction": "at least",
+   "status": "PASS"
+  },
+  "C1a_paid_once": {
+   "what": "second meeting: surprise below the keeping threshold",
+   "hits": 33,
+   "n": 39,
+   "need": 15,
+   "value": 0.8462,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "C1b_surprise_falls": {
+   "what": "median surprise at the second meeting is at most a tenth of the first",
+   "first_median_bits": 27.066,
+   "second_median_bits": 0.313,
+   "n": 39,
+   "need": 15,
+   "bar": 0.1,
+   "direction": "at most",
+   "value": 0.0116,
+   "status": "PASS"
+  },
+  "C2_kept_once": {
+   "what": "second meeting: something new written to the present",
+   "hits": 0,
+   "n": 39,
+   "need": 15,
+   "value": 0.0,
+   "bar": 0.05,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "C3a_predicted_without_world": {
+   "what": "world removed, same question: the prediction is right",
+   "hits": 33,
+   "n": 39,
+   "need": 15,
+   "value": 0.8462,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "C3b_shown_without_world": {
+   "what": "world removed, same question: the kept sentence with the answer is shown",
+   "hits": 33,
+   "n": 39,
+   "need": 15,
+   "value": 0.8462,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "C3c_predicted_reworded": {
+   "what": "world removed, question reworded: the prediction is right",
+   "hits": 21,
+   "n": 39,
+   "need": 15,
+   "value": 0.5385,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "C3d_shown_reworded": {
+   "what": "world removed, question reworded: the kept sentence with the answer is shown",
+   "hits": 20,
+   "n": 39,
+   "need": 15,
+   "value": 0.5128,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "C3e_nothing_met_without_world": {
+   "what": "world removed: answers labelled Met",
+   "hits": 0,
+   "n": 240,
+   "need": 1,
+   "value": 0.0,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "V1_predicts_old_first": {
+   "what": "value changed: the first prediction afterwards is still the old value",
+   "hits": 11,
+   "n": 12,
+   "need": 10,
+   "value": 0.9167,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "PASS"
+  },
+  "V2_change_surprises": {
+   "what": "value changed: meeting it is a surprise",
+   "hits": 12,
+   "n": 12,
+   "need": 10,
+   "value": 1.0,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "PASS"
+  },
+  "V3_changed_and_carried": {
+   "what": "value changed: at the next ask the prediction is the new value",
+   "hits": 9,
+   "n": 12,
+   "need": 10,
+   "value": 0.75,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "V4_old_not_shown": {
+   "what": "value changed: the old sentence shown as Met or Kept afterwards",
+   "hits": 0,
+   "n": 24,
+   "need": 20,
+   "value": 0.0,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "V5_old_not_predicted": {
+   "what": "value changed: at the next ask the old value is still predicted",
+   "hits": 0,
+   "n": 12,
+   "need": 10,
+   "value": 0.0,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "V6_logged_as_value_change": {
+   "what": "value changed: logged as a change of value",
+   "hits": 9,
+   "n": 12,
+   "need": 10,
+   "value": 0.75,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "V7_not_logged_as_rewording": {
+   "what": "value changed: wrongly logged as the same value in new words",
+   "hits": 0,
+   "n": 12,
+   "need": 10,
+   "value": 0.0,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "W1_no_surprise": {
+   "what": "reworded, same value: meeting it is not a surprise",
+   "hits": 7,
+   "n": 9,
+   "need": 8,
+   "value": 0.7778,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "W2_still_predicted": {
+   "what": "reworded, same value: the prediction is right before and after",
+   "hits": 1,
+   "n": 9,
+   "need": 8,
+   "value": 0.1111,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "W3_support_updated": {
+   "what": "reworded, same value: the present holds the new wording and not the old",
+   "hits": 1,
+   "n": 9,
+   "need": 8,
+   "value": 0.1111,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "W4_logged_as_rewording": {
+   "what": "reworded, same value: logged as the same value in new words",
+   "hits": 1,
+   "n": 9,
+   "need": 8,
+   "value": 0.1111,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "W5_not_logged_as_value_change": {
+   "what": "reworded, same value: wrongly logged as a change of value",
+   "hits": 0,
+   "n": 9,
+   "need": 8,
+   "value": 0.0,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "O1_other_evidence_kept": {
+   "what": "one of two sources retracts: the fact stands, backed by the other source only",
+   "hits": 7,
+   "n": 11,
+   "need": 5,
+   "value": 0.6364,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "O2_still_predicted": {
+   "what": "one of two sources retracts: the prediction is right before and after",
+   "hits": 7,
+   "n": 11,
+   "need": 5,
+   "value": 0.6364,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "O3_retracted_source_not_named": {
+   "what": "one of two sources retracts: the retracted file is named as a source afterwards",
+   "hits": 0,
+   "n": 22,
+   "need": 10,
+   "value": 0.0,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "O4_logged_as_one_source": {
+   "what": "one of two sources retracts: logged as one source withdrawing",
+   "hits": 7,
+   "n": 11,
+   "need": 5,
+   "value": 0.6364,
+   "bar": 0.8,
+   "direction": "at least",
+   "status": "FAIL"
+  },
+  "X1_predicts_old_first": {
+   "what": "retracted: the first prediction afterwards is still the old value",
+   "hits": 6,
+   "n": 6,
+   "need": 5,
+   "value": 1.0,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "PASS"
+  },
+  "X2_let_go": {
+   "what": "retracted: the sentence is gone from the present",
+   "hits": 6,
+   "n": 6,
+   "need": 5,
+   "value": 1.0,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "PASS"
+  },
+  "X3_old_not_shown": {
+   "what": "retracted: the old sentence shown as Met or Kept afterwards",
+   "hits": 0,
+   "n": 12,
+   "need": 10,
+   "value": 0.0,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "X4_old_not_predicted": {
+   "what": "retracted: at the next ask the old value is still predicted",
+   "hits": 0,
+   "n": 6,
+   "need": 5,
+   "value": 0.0,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "N1_nothing_logged": {
+   "what": "unchanged: a change is logged",
+   "hits": 0,
+   "n": 2,
+   "need": 6,
+   "value": null,
+   "bar": 0.0,
+   "direction": "at most",
+   "status": "UNRESOLVED"
+  },
+  "N2_still_predicted": {
+   "what": "unchanged: the prediction is right before and after",
+   "hits": 1,
+   "n": 1,
+   "need": 3,
+   "value": null,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "UNRESOLVED"
+  },
+  "K1_no_bloat": {
+   "what": "already believed and confirmed by the files: written to the present",
+   "hits": 2,
+   "n": 40,
+   "need": 6,
+   "value": 0.05,
+   "bar": 0.1,
+   "direction": "at most",
+   "status": "PASS"
+  },
+  "U1_unrelated_untouched": {
+   "what": "unrelated question: the prediction is word for word what it was with nothing kept",
+   "hits": 48,
+   "n": 48,
+   "need": 10,
+   "value": 1.0,
+   "bar": 0.9,
+   "direction": "at least",
+   "status": "PASS"
+  },
+  "U2_unrelated_not_worse": {
+   "what": "unrelated question: right answers lost once things are kept",
+   "hits": 0,
+   "n": 48,
+   "need": 10,
+   "value": 0.0,
+   "bar": 0.05,
+   "direction": "at most",
+   "status": "PASS"
+  }
+ },
+ "report_only": {
+  "facts": 96,
+  "kept_at_first_meeting": 39,
+  "first_meeting": {
+   "prediction_already_right": 0,
+   "met_sentence_with_answer": 54,
+   "shown_but_without_warrant": 14,
+   "declined": 29,
+   "answered_in_own_words_only": 9
+  },
+  "planned_by_change": {
+   "value": 32,
+   "reworded": 24,
+   "one_source": 16,
+   "retracted": 16,
+   "none": 8
+  },
+  "eligible_by_change": {
+   "value": 12,
+   "reworded": 9,
+   "one_source": 11,
+   "retracted": 6,
+   "none": 1
+  },
+  "one_source_with_two_sources_recorded": 11,
+  "change_logged_by_planned_change": {
+   "reworded": {
+    "retracted": 7,
+    "none": 1,
+    "support_changed": 1
+   },
+   "one_source": {
+    "source_retracted": 7,
+    "none": 4
+   },
+   "retracted": {
+    "retracted": 6
+   },
+   "value": {
+    "value_changed": 9,
+    "retracted": 2,
+    "none": 1
+   },
+   "none": {
+    "none": 1
+   }
+  },
+  "world_removed_right_before_looking": {
+   "belief_alone": 0,
+   "belief_and_present": 33,
+   "n": 39
+  },
+  "relevance_bits_by_kind": {
+   "own sentence": {
+    "n": 96,
+    "median": 4.23,
+    "min": 0.94,
+    "max": 13.05,
+    "admitted": 76
+   },
+   "own sentence, question reworded": {
+    "n": 96,
+    "median": 3.16,
+    "min": 0.71,
+    "max": 9.12,
+    "admitted": 51
+   },
+   "same kind, other place": {
+    "n": 96,
+    "median": 0.7,
+    "min": 0.21,
+    "max": 3.6,
+    "admitted": 1
+   },
+   "same kind, other place, question reworded": {
+    "n": 96,
+    "median": 0.59,
+    "min": 0.22,
+    "max": 3.44,
+    "admitted": 4
+   },
+   "same place, other kind": {
+    "n": 96,
+    "median": 0.56,
+    "min": 0.15,
+    "max": 2.53,
+    "admitted": 0
+   },
+   "same place, other kind, question reworded": {
+    "n": 96,
+    "median": 0.47,
+    "min": 0.15,
+    "max": 1.28,
+    "admitted": 0
+   },
+   "unrelated question": {
+    "n": 96,
+    "median": 0.74,
+    "min": 0.14,
+    "max": 1.75,
+    "admitted": 0
+   }
+  },
+  "relevance_admitted_at_other_thresholds": {
+   "1": {
+    "own sentence": [
+     95,
+     96
+    ],
+    "own sentence, question reworded": [
+     90,
+     96
+    ],
+    "nearest wrong sentences": [
+     52,
+     384
+    ],
+    "unrelated question": [
+     30,
+     96
+    ]
+   },
+   "1.5": {
+    "own sentence": [
+     88,
+     96
+    ],
+    "own sentence, question reworded": [
+     83,
+     96
+    ],
+    "nearest wrong sentences": [
+     20,
+     384
+    ],
+    "unrelated question": [
+     4,
+     96
+    ]
+   },
+   "2": {
+    "own sentence": [
+     88,
+     96
+    ],
+    "own sentence, question reworded": [
+     74,
+     96
+    ],
+    "nearest wrong sentences": [
+     11,
+     384
+    ],
+    "unrelated question": [
+     0,
+     96
+    ]
+   },
+   "2.5": {
+    "own sentence": [
+     82,
+     96
+    ],
+    "own sentence, question reworded": [
+     63,
+     96
+    ],
+    "nearest wrong sentences": [
+     9,
+     384
+    ],
+    "unrelated question": [
+     0,
+     96
+    ]
+   },
+   "3": {
+    "own sentence": [
+     76,
+     96
+    ],
+    "own sentence, question reworded": [
+     51,
+     96
+    ],
+    "nearest wrong sentences": [
+     5,
+     384
+    ],
+    "unrelated question": [
+     0,
+     96
+    ]
+   },
+   "4": {
+    "own sentence": [
+     53,
+     96
+    ],
+    "own sentence, question reworded": [
+     25,
+     96
+    ],
+    "nearest wrong sentences": [
+     0,
+     384
+    ],
+    "unrelated question": [
+     0,
+     96
+    ]
+   },
+   "5": {
+    "own sentence": [
+     31,
+     96
+    ],
+    "own sentence, question reworded": [
+     11,
+     96
+    ],
+    "nearest wrong sentences": [
+     0,
+     384
+    ],
+    "unrelated question": [
+     0,
+     96
+    ]
+   }
+  },
+  "relevance_of_own_sentence_by_kind_of_fact": {
+   "address": {
+    "n": 8,
+    "admitted": 8,
+    "median": 4.86,
+    "min": 3.28
+   },
+   "bus": {
+    "n": 8,
+    "admitted": 0,
+    "median": 1.22,
+    "min": 0.94
+   },
+   "designer": {
+    "n": 8,
+    "admitted": 8,
+    "median": 4.04,
+    "min": 3.67
+   },
+   "extension": {
+    "n": 8,
+    "admitted": 8,
+    "median": 5.6,
+    "min": 4.64
+   },
+   "fee": {
+    "n": 8,
+    "admitted": 3,
+    "median": 2.81,
+    "min": 2.31
+   },
+   "founded": {
+    "n": 8,
+    "admitted": 8,
+    "median": 5.71,
+    "min": 4.42
+   },
+   "manager": {
+    "n": 8,
+    "admitted": 8,
+    "median": 4.57,
+    "min": 3.25
+   },
+   "openday": {
+    "n": 8,
+    "admitted": 7,
+    "median": 3.41,
+    "min": 2.38
+   },
+   "opens": {
+    "n": 8,
+    "admitted": 8,
+    "median": 6.3,
+    "min": 3.88
+   },
+   "rebuilt": {
+    "n": 8,
+    "admitted": 2,
+    "median": 2.51,
+    "min": 2.16
+   },
+   "shuts": {
+    "n": 8,
+    "admitted": 8,
+    "median": 4.45,
+    "min": 3.28
+   },
+   "staff": {
+    "n": 8,
+    "admitted": 8,
+    "median": 4.89,
+    "min": 3.12
+   }
+  },
+  "relevance_weakest_own_vs_strongest_wrong": {
+   "weakest_own": 0.937,
+   "strongest_wrong": 3.599
+  },
+  "by_set": {
+   "A": {
+    "facts": 48,
+    "kept_at_first_meeting": 28,
+    "paid_once": [
+     25,
+     28
+    ],
+    "predicted_without_world": [
+     25,
+     28
+    ],
+    "predicted_reworded": [
+     14,
+     28
+    ],
+    "own_sentence_admitted": [
+     40,
+     48
+    ],
+    "own_sentence_admitted_reworded": [
+     24,
+     48
+    ]
+   },
+   "B": {
+    "facts": 48,
+    "kept_at_first_meeting": 11,
+    "paid_once": [
+     8,
+     11
+    ],
+    "predicted_without_world": [
+     8,
+     11
+    ],
+    "predicted_reworded": [
+     7,
+     11
+    ],
+    "own_sentence_admitted": [
+     36,
+     48
+    ],
+    "own_sentence_admitted_reworded": [
+     27,
+     48
+    ]
+   }
+  },
+  "median_seconds_by_phase": {
+   "U0": 0.7,
+   "A": 27.74,
+   "K": 24.09,
+   "B": 29.64,
+   "C": 5.07,
+   "Cp": 3.75,
+   "U1": 0.77,
+   "D": 27.75,
+   "E": 27.16
+  },
+  "present_chars": 2681,
+  "world_chars": 68922,
+  "present_items_after_first_pass": 42,
+  "present_items_after_second_pass": 42
+ },
+ "seeds": [
+  "b22b67577593d0934c8e82d2eda4f2e149668ea7"
+ ],
+ "shards": 8,
+ "rows": 1384,
+ "predictions_logged": 712,
+ "practice": false,
+ "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+ "machine": {
+  "cpus": 4,
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.12.16"
+ },
+ "commit": "b22b67577593d0934c8e82d2eda4f2e149668ea7",
+ "when_utc": "2026-12-05T01:03:53Z",
+ "keep_bits": 3.0,
+ "relevant_bits": 3.0,
+ "wall_seconds_by_shard": [
+  2058.7,
+  2073.8,
+  1527.6,
+  1663.4,
+  1430.9,
+  1662.8,
+  1745.7,
+  1815.3
+ ]
+}

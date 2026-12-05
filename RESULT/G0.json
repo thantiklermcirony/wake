@@ -3,8 +3,8 @@
  "pass": true,
  "bars": {
   "B1_speed": {
-   "median_seconds": 16.18,
-   "max_seconds": 17.84,
+   "median_seconds": 19.95,
+   "max_seconds": 21.92,
    "bar": 60.0,
    "pass": true,
    "skipped": false
@@ -36,20 +36,20 @@
  },
  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
  "model_bytes": 1117320736,
- "load_seconds": 0.8,
+ "load_seconds": 1.04,
  "cost": {
   "tokens_in": 13891,
   "tokens_out": 522,
-  "seconds": 192.32
+  "seconds": 236.435
  },
- "tokens_per_second": 74.9,
+ "tokens_per_second": 61.0,
  "machine": {
   "cpus": 4,
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "python": "3.12.16"
  },
- "commit": "dce8359734f7d00ed5e8d0f27fa813071edce40e",
- "when_utc": "2026-12-05T00:00:36Z",
+ "commit": "b22b67577593d0934c8e82d2eda4f2e149668ea7",
+ "when_utc": "2026-12-05T00:33:04Z",
  "rows": [
   {
    "q": "What time does the morning ferry to Harrow's Ford leave?",
@@ -69,8 +69,8 @@
    "met_contains_gold": true,
    "abstained": false,
    "surprise_bits": 19.273487540815545,
-   "kept": "54e5a679",
-   "seconds": 14.4
+   "kept": "35006f01",
+   "seconds": 17.46
   },
   {
    "q": "Who is the head librarian in Harrow's Ford?",
@@ -90,8 +90,8 @@
    "met_contains_gold": true,
    "abstained": false,
    "surprise_bits": 39.98174324081334,
-   "kept": "6ae457c7",
-   "seconds": 16.75
+   "kept": "99d7dfc9",
+   "seconds": 20.68
   },
   {
    "q": "How much does a market pitch cost in Harrow's Ford?",
@@ -107,7 +107,7 @@
    "abstained": false,
    "surprise_bits": 42.901119809487575,
    "kept": null,
-   "seconds": 15.61
+   "seconds": 19.22
   },
   {
    "q": "When was the footbridge at Harrow's Ford built?",
@@ -128,7 +128,7 @@
    "abstained": false,
    "surprise_bits": 29.79422036259138,
    "kept": null,
-   "seconds": 17.84
+   "seconds": 21.92
   },
   {
    "q": "On which day is the Harrow's Ford library shut?",
@@ -144,7 +144,7 @@
    "abstained": true,
    "surprise_bits": 11.363457166026647,
    "kept": null,
-   "seconds": 15.18
+   "seconds": 18.82
   },
   {
    "q": "Where does the Harrow's Ford market move when the river floods the square?",
@@ -164,8 +164,8 @@
    "met_contains_gold": true,
    "abstained": false,
    "surprise_bits": 45.86114527702772,
-   "kept": "71588e1f",
-   "seconds": 17.84
+   "kept": "e965963a",
+   "seconds": 21.92
   },
   {
    "q": "Who is the mayor of Harrow's Ford?",
@@ -181,7 +181,7 @@
    "abstained": true,
    "surprise_bits": 3.319168372575341,
    "kept": null,
-   "seconds": 17.45
+   "seconds": 21.54
   },
   {
    "q": "How many books does the Harrow's Ford library hold?",
@@ -197,7 +197,7 @@
    "abstained": true,
    "surprise_bits": 4.737777516936439,
    "kept": null,
-   "seconds": 17.11
+   "seconds": 21.24
   },
   {
    "q": "What is the capital of France?",
@@ -213,7 +213,7 @@
    "abstained": true,
    "surprise_bits": -0.07978887191837805,
    "kept": null,
-   "seconds": 11.39
+   "seconds": 14.09
   },
   {
    "q": "How many days are there in a week?",
@@ -229,7 +229,7 @@
    "abstained": true,
    "surprise_bits": 3.290116351023908,
    "kept": null,
-   "seconds": 11.56
+   "seconds": 14.33
   }
  ]
 }
