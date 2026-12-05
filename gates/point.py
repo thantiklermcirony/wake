@@ -398,6 +398,71 @@ def beside(rows: list, loop_rows: list) -> dict:
     return out
 
 
+# ------------------------------------------------- a tare for the loop that points
+SETS = (("yes",), ("yes", "share"), ("yes", "can"), ("yes", "share", "can"))
+
+
+def witnessed(rows: list, pick: str, loop_rows: list | None = None) -> list:
+    """Every page measured, as the loop that points would meet it: the sentence it would pick,
+    what the belief said about that one place, and whether the place is right.
+    `can` (can the page answer the question at all) is not measured here; it is taken from the
+    loop's own rows for the same question and page, where there are any."""
+    cans = {}
+    for l in loop_rows or []:
+        for x in l.get("looked", []):
+            if x.get("can") is not None:
+                cans[(l["id"], x["source"])] = x["can"]
+    out = []
+    for r in rows:
+        for p in r["pages"]:
+            at = _pick(p, pick)
+            if at is None or (pick == "words" and p["shared"][at] == 0):
+                continue                                    # the loop would not ask about this page
+            numbers = {"yes": p["yes"].get(str(at)), "share": p["share"][at],
+                       "can": cans.get((r["id"], p["source"]))}
+            out.append(({k: v for k, v in numbers.items() if v is not None},
+                        right_at(r, p) is not None and at == right_at(r, p), r.get("shard", 0)))
+    return out
+
+
+def tares(rows: list, loop_rows: list | None = None, picks=("words", "point")) -> dict:
+    """For each way of picking, the witnesses to ask and what they are worth (one unit for all of
+    them: gates/weigh.py). The set is chosen by drawing the unit on the even parts and losing
+    the fewest bits on the odd parts and the other way round; fewer witnesses win a tie."""
+    from . import weigh
+    out = {}
+    for pick in picks:
+        seen = witnessed(rows, pick, loop_rows)
+        best = None
+        for keys in SETS:
+            have = [(n, ok, sh) for n, ok, sh in seen if all(k in n for k in keys)]
+            if len(have) < 40 or not any(ok for _, ok, _ in have) or all(ok for _, ok, _ in have):
+                continue
+            lost = []
+            for mine in (0, 1):
+                a = [(n, ok) for n, ok, sh in have if sh % 2 == mine]
+                b = [(n, ok) for n, ok, sh in have if sh % 2 != mine]
+                if not a or not b:
+                    continue
+                lost.append(weigh.lost(b, weigh.fit(a, keys=keys, together=True)))
+            if not lost:
+                continue
+            score = (round(sum(lost) / len(lost), 3), len(keys))
+            if best is None or score < best[0]:
+                best = (score, keys, have)
+        if best is None:
+            continue
+        (lost_bits, _n), keys, have = best
+        prs = [(n, ok) for n, ok, _ in have]
+        tare = weigh.fit(prs, keys=keys, together=True)
+        out[pick] = {"pick": pick, "witnesses": list(keys), "tare": tare,
+                     "bits_lost_a_page_on_the_other_half": lost_bits,
+                     "knowing_only_the_rate": round(weigh.knowing_only_the_rate(prs), 3),
+                     "orders_right_above_wrong": weigh._r(weigh.order(prs, lambda n: weigh.real(n, tare))),
+                     "pages": len(prs), "right": sum(ok for _, ok in prs)}
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -418,7 +483,33 @@ def main(argv=None) -> int:
     t.add_argument("--out", required=True)
     t.add_argument("--loop-rows", default=None,
                    help="rows of gates/docs.py for the same questions, to set the loop beside pointing")
+    w = sub.add_parser("tares", help="weigh the witnesses for the loop that points, from this study's rows")
+    w.add_argument("--rows", required=True)
+    w.add_argument("--loop-rows", default=None)
+    w.add_argument("--tag", required=True)
+    w.add_argument("--out", required=True, help="a file of tares by belief and way of picking; added to")
     args = ap.parse_args(argv)
+
+    if args.cmd == "tares":
+        with open(args.rows, encoding="utf-8") as fh:
+            rows = [json.loads(x) for x in fh if x.strip()]
+        loop_rows = None
+        if args.loop_rows and os.path.exists(args.loop_rows):
+            with open(args.loop_rows, encoding="utf-8") as fh:
+                loop_rows = [json.loads(x) for x in fh if x.strip()]
+        book = {}
+        if os.path.exists(args.out):
+            with open(args.out, encoding="utf-8") as fh:
+                book = json.load(fh)
+        for pick, entry in tares(rows, loop_rows).items():
+            entry["drawn_on"] = os.path.basename(args.rows)
+            book[f"{args.tag}.{pick}"] = entry
+            print(f"{args.tag}.{pick}: ask {entry['witnesses']}, one bit worth {entry['tare']['weights'][0]} "
+                  f"(start {entry['tare']['start']}); loses {entry['bits_lost_a_page_on_the_other_half']} bits a page "
+                  f"on the other half against {entry['knowing_only_the_rate']} knowing only the rate")
+        with open(args.out, "w", encoding="utf-8") as fh:
+            json.dump(book, fh, indent=1)
+        return 0
 
     if args.cmd == "run":
         from wake.belief import LlamaBelief

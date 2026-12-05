@@ -211,3 +211,26 @@ def test_pointing_is_set_beside_the_loop_on_one_footing():
     assert everything["point: the share on its pick"]["right_at_the_loops_count_of_wrong"] == 2
     assert plain["questions"] == 3 and plain["the_loop"]["wrong"] == 0
     assert plain["point: the share on its pick"]["right_at_the_loops_count_of_wrong"] == 2
+
+
+def test_a_tare_for_the_loop_that_points_is_drawn_from_the_study():
+    rows = []
+    for shard in range(4):
+        data = _data()
+        res = point.run_shard(ByWords(), data, f"s{shard % 2}", shard % 2, n_articles=1, per_article=4, off_topic=2,
+                              log=lambda s: None)
+        rows += [dict(r, shard=shard, id=f"{r['id']}-{shard}") for r in res["rows"]]
+    rows = rows * 5                                           # enough pages to weigh on
+    seen = point.witnessed(rows, "words")
+    assert seen and all(set(n) <= {"yes", "share", "can"} and "yes" in n for n, ok, sh in seen)
+    assert any(ok for n, ok, sh in seen) and any(not ok for n, ok, sh in seen)
+    book = point.tares(rows)
+    assert set(book) == {"words", "point"}
+    for entry in book.values():
+        assert entry["witnesses"][0] == "yes" and entry["tare"]["together"] and len(entry["tare"]["weights"]) == 1
+        assert entry["tare"]["keys"] == entry["witnesses"]
+        assert entry["bits_lost_a_page_on_the_other_half"] <= entry["knowing_only_the_rate"] + 0.05
+    # a page the loop's own rows have a `can` for brings that number in
+    r, p = next((r, p) for r in rows for p in r["pages"] if max(p["shared"]) > 0)
+    loop = [{"id": r["id"], "looked": [{"source": p["source"], "can": 0.9}]}]
+    assert any(n.get("can") == 0.9 for n, ok, sh in point.witnessed(rows, "words", loop))
