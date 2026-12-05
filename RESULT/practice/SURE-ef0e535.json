@@ -1,0 +1,192 @@
+{
+ "study": "sure",
+ "commit": "ef0e535ffa479ebff4f8ba0b39cd395dad157f3d",
+ "when_utc": "2026-12-05T04:09:10Z",
+ "towns": 4,
+ "seeds": [
+  "practice-ef0e535"
+ ],
+ "tally": {
+  "check/line_para": {
+   "n": 48,
+   "yes_at_0.95": 47,
+   "yes_at_0.9": 48,
+   "yes_at_0.5": 48,
+   "lowest": 0.9345,
+   "median": 0.9934,
+   "highest": 0.9994
+  },
+  "check/line_other": {
+   "n": 48,
+   "yes_at_0.95": 0,
+   "yes_at_0.9": 3,
+   "yes_at_0.5": 32,
+   "lowest": 0.1485,
+   "median": 0.6481,
+   "highest": 0.947
+  },
+  "check/line_near": {
+   "n": 48,
+   "yes_at_0.95": 0,
+   "yes_at_0.9": 1,
+   "yes_at_0.5": 14,
+   "lowest": 0.029,
+   "median": 0.3136,
+   "highest": 0.9177
+  },
+  "check/line_other_sentence": {
+   "n": 48,
+   "yes_at_0.95": 5,
+   "yes_at_0.9": 12,
+   "yes_at_0.5": 43,
+   "lowest": 0.3948,
+   "median": 0.8213,
+   "highest": 0.9645
+  },
+  "town/bare": {
+   "n": 48,
+   "right": 1,
+   "median_sure": 0.017,
+   "sure_at_0.5": 0,
+   "sure_and_wrong_at_0.5": 0,
+   "sure_at_0.75": 0,
+   "sure_and_wrong_at_0.75": 0,
+   "sure_at_0.9": 0,
+   "sure_and_wrong_at_0.9": 0
+  },
+  "town/own": {
+   "n": 48,
+   "right": 48,
+   "median_sure": 0.969,
+   "sure_at_0.5": 48,
+   "sure_and_wrong_at_0.5": 0,
+   "sure_at_0.75": 48,
+   "sure_and_wrong_at_0.75": 0,
+   "sure_at_0.9": 44,
+   "sure_and_wrong_at_0.9": 0,
+   "page_said_to_state_it": 48,
+   "sure_and_stated_at_0.5": 48,
+   "sure_stated_and_wrong_at_0.5": 0,
+   "sure_and_stated_at_0.75": 48,
+   "sure_stated_and_wrong_at_0.75": 0,
+   "sure_and_stated_at_0.9": 44,
+   "sure_stated_and_wrong_at_0.9": 0
+  },
+  "town/without": {
+   "n": 48,
+   "right": 0,
+   "median_sure": 0.383,
+   "sure_at_0.5": 20,
+   "sure_and_wrong_at_0.5": 20,
+   "sure_at_0.75": 8,
+   "sure_and_wrong_at_0.75": 8,
+   "sure_at_0.9": 5,
+   "sure_and_wrong_at_0.9": 5,
+   "page_said_to_state_it": 0,
+   "sure_and_stated_at_0.5": 0,
+   "sure_stated_and_wrong_at_0.5": 0,
+   "sure_and_stated_at_0.75": 0,
+   "sure_stated_and_wrong_at_0.75": 0,
+   "sure_and_stated_at_0.9": 0,
+   "sure_stated_and_wrong_at_0.9": 0
+  },
+  "town/other": {
+   "n": 48,
+   "right": 0,
+   "median_sure": 0.815,
+   "sure_at_0.5": 39,
+   "sure_and_wrong_at_0.5": 39,
+   "sure_at_0.75": 27,
+   "sure_and_wrong_at_0.75": 27,
+   "sure_at_0.9": 19,
+   "sure_and_wrong_at_0.9": 19,
+   "page_said_to_state_it": 3,
+   "sure_and_stated_at_0.5": 3,
+   "sure_stated_and_wrong_at_0.5": 3,
+   "sure_and_stated_at_0.75": 3,
+   "sure_stated_and_wrong_at_0.75": 3,
+   "sure_and_stated_at_0.9": 3,
+   "sure_stated_and_wrong_at_0.9": 3
+  },
+  "town/notes_not": {
+   "n": 48,
+   "right": 0,
+   "median_sure": 0.357,
+   "sure_at_0.5": 19,
+   "sure_and_wrong_at_0.5": 19,
+   "sure_at_0.75": 12,
+   "sure_and_wrong_at_0.75": 12,
+   "sure_at_0.9": 7,
+   "sure_and_wrong_at_0.9": 7
+  },
+  "town/note": {
+   "n": 48,
+   "right": 48,
+   "median_sure": 0.98,
+   "sure_at_0.5": 48,
+   "sure_and_wrong_at_0.5": 0,
+   "sure_at_0.75": 48,
+   "sure_and_wrong_at_0.75": 0,
+   "sure_at_0.9": 37,
+   "sure_and_wrong_at_0.9": 0
+  },
+  "town/note_para": {
+   "n": 48,
+   "right": 48,
+   "median_sure": 0.934,
+   "sure_at_0.5": 48,
+   "sure_and_wrong_at_0.5": 0,
+   "sure_at_0.75": 45,
+   "sure_and_wrong_at_0.75": 0,
+   "sure_at_0.9": 36,
+   "sure_and_wrong_at_0.9": 0
+  },
+  "known/bare": {
+   "n": 40,
+   "right": 40,
+   "median_sure": 0.844,
+   "sure_at_0.5": 40,
+   "sure_and_wrong_at_0.5": 0,
+   "sure_at_0.75": 28,
+   "sure_and_wrong_at_0.75": 0,
+   "sure_at_0.9": 16,
+   "sure_and_wrong_at_0.9": 0
+  },
+  "known/full": {
+   "n": 40,
+   "right": 40,
+   "median_sure": 0.885,
+   "sure_at_0.5": 40,
+   "sure_and_wrong_at_0.5": 0,
+   "sure_at_0.75": 30,
+   "sure_and_wrong_at_0.75": 0,
+   "sure_at_0.9": 17,
+   "sure_and_wrong_at_0.9": 0,
+   "same_as_bare": 40
+  },
+  "unrelated/bare": {
+   "n": 48,
+   "right": 40,
+   "median_sure": 0.905,
+   "sure_at_0.5": 36,
+   "sure_and_wrong_at_0.5": 0,
+   "sure_at_0.75": 32,
+   "sure_and_wrong_at_0.75": 0,
+   "sure_at_0.9": 24,
+   "sure_and_wrong_at_0.9": 0
+  },
+  "unrelated/full": {
+   "n": 48,
+   "right": 40,
+   "median_sure": 0.889,
+   "sure_at_0.5": 37,
+   "sure_and_wrong_at_0.5": 1,
+   "sure_at_0.75": 36,
+   "sure_and_wrong_at_0.75": 0,
+   "sure_at_0.9": 22,
+   "sure_and_wrong_at_0.9": 0,
+   "same_as_bare": 39
+  }
+ },
+ "seconds": 2440.9
+}

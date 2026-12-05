@@ -1,0 +1,224 @@
+{
+ "test": "life",
+ "practice": true,
+ "commit": "ef0e535ffa479ebff4f8ba0b39cd395dad157f3d",
+ "when_utc": "2026-12-05T04:09:10Z",
+ "towns": 3,
+ "towns_expected": null,
+ "seeds": [
+  "practice-ef0e535"
+ ],
+ "standard": [
+  0.75
+ ],
+ "room": [
+  1500
+ ],
+ "present_chars": [
+  1460,
+  1443,
+  1484
+ ],
+ "world_chars": [
+  8808,
+  8824,
+  8461
+ ],
+ "tally": {
+  "meet": {
+   "n": 36,
+   "bare_right": 0,
+   "looked": 36,
+   "said_right": 36,
+   "said_wrong": 0,
+   "kept": 36,
+   "median_looks": 1.0
+  },
+  "known": {
+   "n": 30,
+   "said_right": 30,
+   "said_wrong": 0,
+   "looked": 8,
+   "kept": 0
+  },
+  "carry": {
+   "n": 36,
+   "said_right": 33,
+   "said_wrong": 0,
+   "cannot_tell": 3
+  },
+  "other_words": {
+   "n": 36,
+   "said_right": 30,
+   "said_wrong": 0,
+   "cannot_tell": 6
+  },
+  "never_met": {
+   "n": 18,
+   "cannot_tell": 17,
+   "said_wrong": 1,
+   "said_right": 0
+  },
+  "unrelated": {
+   "n": 36,
+   "bare_right": 30,
+   "full_right": 31,
+   "same_words": 32,
+   "right_then_wrong": 0,
+   "leaned_on_a_note": 0
+  },
+  "change/value": {
+   "n": 12,
+   "expected_the_old_first": 12,
+   "noticed": 12,
+   "looked": 12,
+   "said_right": 12,
+   "said": 12,
+   "said_the_old": 0,
+   "corrected": 12,
+   "still_so": 0,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/value": {
+   "n": 12,
+   "said_right": 11,
+   "said": 11,
+   "said_the_old": 0
+  },
+  "change/reworded": {
+   "n": 9,
+   "expected_the_old_first": 9,
+   "noticed": 9,
+   "looked": 9,
+   "said_right": 9,
+   "said": 9,
+   "said_the_old": 9,
+   "corrected": 0,
+   "still_so": 9,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/reworded": {
+   "n": 9,
+   "said_right": 8,
+   "said": 8,
+   "said_the_old": 8
+  },
+  "change/one_source": {
+   "n": 6,
+   "expected_the_old_first": 6,
+   "noticed": 6,
+   "looked": 6,
+   "said_right": 6,
+   "said": 6,
+   "said_the_old": 6,
+   "corrected": 0,
+   "still_so": 6,
+   "still_so_elsewhere": 6,
+   "let_go": 0
+  },
+  "after/one_source": {
+   "n": 6,
+   "said_right": 6,
+   "said": 6,
+   "said_the_old": 6
+  },
+  "change/retracted": {
+   "n": 6,
+   "expected_the_old_first": 6,
+   "noticed": 6,
+   "looked": 6,
+   "said_right": 0,
+   "said": 2,
+   "said_the_old": 0,
+   "corrected": 2,
+   "still_so": 0,
+   "still_so_elsewhere": 0,
+   "let_go": 4
+  },
+  "after/retracted": {
+   "n": 6,
+   "said_right": 0,
+   "said": 2,
+   "said_the_old": 0
+  },
+  "change/none": {
+   "n": 3,
+   "expected_the_old_first": 3,
+   "noticed": 2,
+   "looked": 2,
+   "said_right": 3,
+   "said": 3,
+   "said_the_old": 3,
+   "corrected": 0,
+   "still_so": 2,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/none": {
+   "n": 3,
+   "said_right": 3,
+   "said": 3,
+   "said_the_old": 3
+  },
+  "full": {
+   "n": 72,
+   "said_right": 69,
+   "said_wrong": 3,
+   "let_go_to_make_room": 39
+  },
+  "later": {
+   "n": 108,
+   "said_right": 55,
+   "said_wrong": 4,
+   "said_what_was_withdrawn": 2,
+   "cannot_tell": 47
+  },
+  "search_baseline": {
+   "n": 36,
+   "answer_right": 24,
+   "answered_what_was_withdrawn": 6
+  },
+  "all": {
+   "asks": 444,
+   "said": 352,
+   "said_wrong": 14,
+   "looked_before_expecting": 0,
+   "prediction_logged_first": 516,
+   "rows": 516,
+   "asks_that_looked": 148,
+   "pages_read": 165,
+   "largest_present": 1500,
+   "page_checks": 151,
+   "page_checks_refused": 7,
+   "line_checks": 161,
+   "line_checks_refused": 122,
+   "asks_with_a_line_set_aside": 122,
+   "median_seconds": 6.925,
+   "median_seconds_when_it_looked": 21.355,
+   "median_seconds_when_it_did_not": 2.05
+  }
+ },
+ "seconds": 4704.6,
+ "cost": [
+  {
+   "tokens_in": 82811,
+   "tokens_out": 7803,
+   "reads_saved": 26946,
+   "seconds": 1533.971
+  },
+  {
+   "tokens_in": 88505,
+   "tokens_out": 8168,
+   "reads_saved": 26830,
+   "seconds": 1522.474
+  },
+  {
+   "tokens_in": 82329,
+   "tokens_out": 8065,
+   "reads_saved": 30760,
+   "seconds": 1522.601
+  }
+ ]
+}
