@@ -27,7 +27,7 @@ If B1 fails, try a smaller model before anything else. If B2, B3 or B4 fails, th
 
 History: passed, then failed B2 and B3 after two changes, then passed once every read started from an empty memory. See [NOTES.md](NOTES.md).
 
-## G1 Carries — practice runs under way, bars not yet frozen
+## G1 Carries — frozen ([PREREG/G1.md](PREREG/G1.md))
 
 Does what Wake keeps change what it expects, and only as it should?
 
@@ -40,7 +40,7 @@ Rules of scoring:
 - Every bar is counted over a group fixed before the change happens. Carrying and change are counted over the facts the loop kept by itself; relevance over every tested fact.
 - A bar with too few cases to score is UNRESOLVED, and then so is the gate. A failed bar outranks an unresolved one.
 
-Proposed bars:
+Bars (the full table, with the fewest cases each may be scored on, is in the frozen file):
 - **Relevance.** A fact's own sentence is admitted for its question (90%) and for the reworded question (80%). The nearest wrong sentences (same kind of fact at another place, another fact about the same place) are admitted at most 10% of the time, and a town sentence for an unrelated question at most 5%. A fact's own sentence scores above both of its nearest wrong sentences (95%).
 - **Carrying.** Surprise is paid once (below the keeping threshold at the second meeting in 90%, median at most a tenth of the first), nothing is kept twice, and with the files taken away the prediction is right and the kept sentence is shown (90%; 80% when the question is reworded).
 - **New value.** The first prediction afterwards is still the old value (90%), meeting the change is a surprise (90%), the next prediction is the new value (90%, over every eligible changed fact), and the old sentence is never shown again.
@@ -50,7 +50,9 @@ Proposed bars:
 - **Unchanged.** Nothing is logged and the prediction stays right.
 - **Only the difference.** What the model already believed is stored at most 10% of the time, and unrelated questions get word for word the prediction they got with nothing kept (90%).
 
-In the frozen test the seed is the hash of the commit being tested, so the towns do not exist until the bars are fixed. Half of the kinds of fact, of the schoolbook facts and of the unrelated questions are never asked in any practice run.
+The seed is the hash of the commit being tested, so the eight test towns did not exist until the bars were fixed. Half of the kinds of fact, of the schoolbook facts and of the unrelated questions were never asked in any practice run.
+
+It was frozen with a forecast that it would fail: the second practice run showed relevance admitting a fact's own sentence too rarely. The run was made anyway, for the fixed counts it gives on unseen towns. The result is in [STATUS.md](STATUS.md).
 
 Kill: if surprise is not paid once, or a kept fact does not stand without the world, kept things do not act as state in this design. If relevance does not separate a fact's own sentence from its nearest wrong ones, nothing may be recalled into an expectation by this measure.
 

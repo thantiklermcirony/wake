@@ -135,3 +135,40 @@ Changed because of this run (post hoc to it; made before any G1 bar is frozen):
 - **The gate was rebuilt around fixed counts.** Each tested fact is given one of five changes before the run (new value, reworded, one of two sources retracts, retracted, none). Each bar is counted over every eligible fact in its group. Relevance is judged on every tested fact, kept or not, including reworded questions and the two nearest wrong sentences. A bar with too few cases is UNRESOLVED, and then so is the gate. Half of the schoolbook facts and unrelated questions are now held back for the test, as half of the kinds of fact already were. Putting facts into the present by hand was removed.
 
 A separate experiment, TAO, was started on a question this run cannot answer: what decides which source to look at and when to stop. It has its own scorer and its own record (`tao/`, `RESULT/TAO/`), and its result is not part of G1.
+
+## 2026-12-05 — G1 practice run 2 (commit dce8359): the wrong things no longer get in; some right ones are now missed
+
+A practice run on a throwaway town (seed `practice-dce8359`, eight facts, one town) with the three measurements kept apart. Not the gate's result. Data: `RESULT/practice/G1-dce8359.json`, `_rows.jsonl`, `_predictions.jsonl`, `_facts.json`. Counts below are from those rows.
+
+What held:
+
+- **The prediction came first.** In all 82 asks the prediction was on record before the world was consulted.
+- **No wrong sentence was admitted.** 0 of 32 for the nearest wrong sentences (the same kind of fact at another place, another fact about the same place, with the question as asked and reworded), and 0 of 24 for town sentences against unrelated questions. By the measure used in run 1 those were 6 of 8, 4 of 8 and 12 of 24.
+- **Unrelated questions were untouched:** 12 of 12 predictions word for word what they were with nothing kept (run 1: 9 of 12), and no right answer lost.
+- **Nothing already believed was stored:** 0 of 10.
+- **Within a question the ranking was right.** For 8 of 8 facts the fact's own sentence scored above both of its nearest wrong sentences.
+- **A changed value was predicted wrongly first, as it should be.** Both kept facts that were given a new value were predicted at the old value at the change-meeting (10:45, 1837), met the change as a surprise (20.4 and 25.9 bits), were logged as a change of value, and were predicted at the new value at the next ask. 2 of 2, on the fixed count.
+- **With the files taken away,** 4 of 4 kept facts were predicted right and shown. From belief alone, 0 of 4.
+
+What failed:
+
+- **Relevance misses right sentences.** A fact's own sentence was admitted at 3 bits for 6 of 8 facts (scores 1.14 to 6.16, median 4.9), and for 4 of 8 when the question was reworded (0.97 to 4.85, median 2.9). Both bus facts scored near 1.2: shown the sentence that answers the question, the model was close to even on declining. The strongest wrong sentence (2.25) scored above the weakest right one (1.14), so no single threshold separates them:
+
+  | Admitted at | Own sentence | Own, question reworded | Nearest wrong | Unrelated |
+  |---|---|---|---|---|
+  | 1 bit | 8 of 8 | 7 of 8 | 4 of 32 | 7 of 24 |
+  | 2 bits | 6 of 8 | 6 of 8 | 2 of 32 | 0 of 24 |
+  | 2.5 bits | 6 of 8 | 6 of 8 | 0 of 32 | 0 of 24 |
+  | 3 bits (used) | 6 of 8 | 4 of 8 | 0 of 32 | 0 of 24 |
+  | 4 bits | 6 of 8 | 2 of 8 | 0 of 32 | 0 of 24 |
+
+- **That cut what was kept.** Six answers showed the right sentence at the first meeting. Two of them (the bus facts) had no warrant and were not kept. Two more facts were answered with the bare name ("Sylvie Esterhazy [1]"), which quotes no sentence. So 4 of 8 were kept by the loop.
+- **It cut carrying under rewording:** 2 of 4 kept facts were predicted right when the question was reworded with the files away.
+- **It broke the reworded-sentence case.** The one kept fact whose sentence was reworded was predicted right (45 people) and met without surprise (2.8 bits). The new wording scored 2.1 bits for relevance, so it had no warrant, the old support was gone, and the item was dropped and logged as retracted. The next prediction was the bare guess.
+- **Surprise still leaks wording.** One second meeting scored 3.7 bits because the prediction said "11:55 AM" and the file "11:55". 3 of 4 were below the threshold.
+- **Two groups had nobody eligible:** one-of-two-sources (that fact was answered with a bare name and never kept) and retracted (a bus fact, not kept).
+- After a retraction with nothing in its place, a sentence about another place's telephone extension was shown as Met for the bus question. Warrant marked it as not answering the question (0.4 bits) and it was not kept. The label alone would have passed it.
+
+The reading: relevance now rests on one decision, decline or quote, which is about one token of evidence. Within a question it ranks correctly. As a yes-or-no gate it is too coarse, and warrant and recall both inherit that.
+
+Not changed before the frozen run: the threshold stays at 3 bits. Moving it to 2.5 because eight facts suggest it would be fitting the bar to the sample. The frozen run reports what every threshold from 1 to 5 bits would have admitted, from the same measurements.

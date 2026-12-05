@@ -246,7 +246,9 @@ jobs:
   g1-judge:
     name: G1 verdict
     needs: [g0, g1]
-    if: always() && needs.g1.result == 'success' && needs.g0.result == 'success'
+    if: >
+      always() && needs.g0.result == 'success' &&
+      (needs.g1.result == 'success' || needs.g1.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -263,7 +265,7 @@ jobs:
       - name: Judge against the frozen bars
         id: judge
         continue-on-error: true
-        run: python -m gates.g1_carries judge --shards out --out RESULT/G1.json
+        run: python -m gates.g1_carries judge --shards out --out RESULT/G1.json --towns 8
       - name: Hand the result on
         uses: actions/upload-artifact@v4
         with:

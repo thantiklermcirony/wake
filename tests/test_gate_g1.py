@@ -147,6 +147,13 @@ def test_too_few_cases_is_unresolved_not_passed():
     assert never_quotes["bars"]["R1_own_sentence"]["status"] == PASS   # still measurable
 
 
+def test_a_missing_town_is_unresolved_not_passed():
+    shards = run()
+    assert judge(shards, towns_expected=4)["verdict"] == PASS
+    short = judge(shards, towns_expected=5)
+    assert short["verdict"] == UNRESOLVED and short["unresolved"] == ["T0_every_town_ran"]
+
+
 def test_a_failed_bar_outranks_an_unresolved_one():
     result = judge(run(towns=1, admits_everything=True))
     assert result["unresolved"] and result["failed"] and result["verdict"] == FAIL

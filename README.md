@@ -2,8 +2,8 @@
 
 **A small local AI that expects first, lets the world answer, and keeps only the difference.**
 
-> **Status: early. The loop runs and is tested (gate G0). Nothing about its quality is proven yet.**
-> What has and has not been shown is in [STATUS.md](STATUS.md), a table written by the test machines.
+> **Status: early. The loop runs and is tested (gate G0). Whether what it keeps changes what it expects, and only as it should, is gate G1; see [STATUS.md](STATUS.md) for its verdict. Nothing about its quality on real documents is proven.**
+> What has and has not been shown is in [STATUS.md](STATUS.md), written by the test machines.
 > The plan and its pass/fail bars are in [GATES.md](GATES.md). What failed along the way is in [NOTES.md](NOTES.md).
 
 ## The idea

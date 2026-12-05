@@ -286,7 +286,7 @@ def _median(values):
     return round(statistics.median(values), 3) if values else None
 
 
-def judge(shards: list) -> dict:
+def judge(shards: list, towns_expected: int | None = None) -> dict:
     rows = [dict(r, shard=s["meta"]["shard"]) for s in shards for r in s["rows"]]
     facts = {(s["meta"]["shard"], f["id"]): f for s in shards for f in s["facts"]}
 
@@ -297,6 +297,14 @@ def judge(shards: list) -> dict:
     asked = [r for r in rows if r["phase"] != "R"]
     kept = [k for k, f in facts.items() if f["natural"]]          # kept by the loop itself
     bars = {}
+
+    # ---- every town that was planned has to be there
+    if towns_expected is not None:
+        bars["T0_every_town_ran"] = {
+            "what": "towns that ran, of those planned", "hits": len(shards),
+            "n": towns_expected, "need": towns_expected, "value": None,
+            "bar": 1.0, "direction": "at least",
+            "status": PASS if len(shards) >= towns_expected else UNRESOLVED}
 
     # ---- every prediction was on record before the world was consulted
     late = sum(1 for r in asked if not r["prediction_logged_first"]
@@ -512,6 +520,26 @@ def judge(shards: list) -> dict:
         spread[kind] = {"n": len(vals), "median": round(statistics.median(vals), 2),
                         "min": round(min(vals), 2), "max": round(max(vals), 2),
                         "admitted": sum(1 for r in got if r["admitted"])}
+    # what other admission thresholds would have done, from the same measurements
+    groups = {"own sentence": ["own sentence"],
+              "own sentence, question reworded": ["own sentence, question reworded"],
+              "nearest wrong sentences": ["same kind, other place", "same place, other kind",
+                                          "same kind, other place, question reworded",
+                                          "same place, other kind, question reworded"],
+              "unrelated question": ["unrelated question"]}
+    at_threshold = {}
+    for t in (1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0):
+        at_threshold[f"{t:g}"] = {
+            name: [sum(1 for k in kinds for r in rel.get(k, []) if r["relevance_bits"] >= t),
+                   sum(len(rel.get(k, [])) for k in kinds)]
+            for name, kinds in groups.items()}
+    own_by_attr = {}
+    for r in rel.get("own sentence", []):
+        attr = facts[(r["shard"], r["fact"])]["attr"]
+        own_by_attr.setdefault(attr, []).append(r["relevance_bits"])
+    own_by_attr = {a: {"n": len(v), "admitted": sum(1 for x in v if x >= KEEP_BITS),
+                       "median": round(statistics.median(v), 2), "min": round(min(v), 2)}
+                   for a, v in sorted(own_by_attr.items())}
     by_set = {}
     for s in sorted({f["set"] for f in facts.values()}):
         every = {k for k in facts if facts[k]["set"] == s}
@@ -548,6 +576,8 @@ def judge(shards: list) -> dict:
             "belief_and_present": _count(kept, C, lambda r: r["pred_gold"])[0],
             "n": len(kept)},
         "relevance_bits_by_kind": spread,
+        "relevance_admitted_at_other_thresholds": at_threshold,
+        "relevance_of_own_sentence_by_kind_of_fact": own_by_attr,
         "relevance_weakest_own_vs_strongest_wrong": {
             "weakest_own": min(own.values()) if own else None,
             "strongest_wrong": max(wrong.values()) if wrong else None},
@@ -621,6 +651,8 @@ def main(argv=None) -> int:
     j.add_argument("--out", required=True)
     j.add_argument("--practice", action="store_true",
                    help="a practice run: judged for information, never the gate's result")
+    j.add_argument("--towns", type=int, default=None,
+                   help="how many towns were planned; fewer present makes the gate UNRESOLVED")
     args = ap.parse_args(argv)
 
     if args.cmd == "run":
@@ -653,7 +685,7 @@ def main(argv=None) -> int:
     for p in paths:
         with open(p, encoding="utf-8") as f:
             shards.append(json.load(f))
-    result = judge(shards)
+    result = judge(shards, args.towns)
     meta = shards[0]["meta"]
     result.update(practice=bool(args.practice), model=meta.get("model", ""),
                   machine=meta.get("machine", {}), commit=meta.get("commit", ""),
