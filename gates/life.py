@@ -55,7 +55,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
     world = World()
     world.add_folder(folder)
     present = Present(room=room)
-    kw = dict(standard=standard, ask_knows=True, **(wake_kwargs or {}))
+    kw = dict(standard=standard, **(wake_kwargs or {}))
     here, away = Wake(belief, world, present, **kw), Wake(belief, None, present, **kw)
     rows, t0, clock = [], time.time(), [1_000_000.0]
 
@@ -119,7 +119,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
         ask(away, "G", f.question, town.after(f)["gold"], f, old=f.gold)
     for f in extras:
         ask(away, "G", f.question, f.gold, f)
-    search = dict(kw, standard=2.0, looks=1, grounded=False, ask_knows=False)
+    search = dict(kw, standard=2.0, looks=1, grounded=False, believe=False)
     for f in plan:
         ask(Wake(belief, world, Present(), **search), "S", f.question, town.after(f)["gold"],
             f, old=f.gold)

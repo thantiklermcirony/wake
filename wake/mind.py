@@ -16,25 +16,28 @@ are not the same thing:
     sure      the share of what it might say that says the same thing
     bits      how much a look changed its mind about what it ended up saying
     grounds   whether what it is speaking from is about what was asked:
-              a line of its present, or a page it read
+              a line of its present, or the sentence it read it in
 
 Being sure is not grounds. A small model holding "who manages the boathouse"
 will answer "who manages the theatre" with the same name, and be sure. And
 holding a full present makes it less sure of things it knows that have
 nothing to do with it. So the present speaks only through a line that is
 about the question. If no line is, the mind answers from belief alone, as
-if it held nothing. A page is read on its own, with nothing else in view,
-and checked the same way before the answer is called read.
+if it held nothing. A page is read on its own, with nothing else in view.
+The sentence the answer was read in is then found by code, and the check
+is put to that sentence alone before the answer is called read. And what it
+says from belief alone it must also say it knows for a fact.
 """
 from __future__ import annotations
 
 import math
+import re
 import time
 from dataclasses import dataclass, field
 
 from .belief import Belief
 from .present import Present
-from .same import same_for
+from .same import key, same_for, value
 from .world import World
 
 SELF = "You are a careful assistant."
@@ -44,6 +47,22 @@ TAIL = "Give your best answer in as few words as possible, with no sentence arou
 CHECK = ("Does what you have just read state that answer to that question? "
          "Answer Yes or No.")
 KNOW = "Is that answer something you know for a fact, and not a guess? Answer Yes or No."
+
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+
+
+def sentence_of(question: str, answer: str, text: str) -> str | None:
+    """The sentence of a page an answer was read in: the one holding the most
+    of what the answer adds to the question, and then the most of the question."""
+    want, asked = value(answer, question), key(question)
+    best, rank = None, (0, 0)
+    for sentence in _SENTENCE_END.split(text):
+        words = key(sentence)
+        r = (len(want & words), len(asked & words))
+        if r[0] and r > rank:
+            best, rank = sentence.strip(), r
+    return best
+
 
 KEPT = "kept"              # a look taught it something; it is in the present now
 EXPECTED = "expected"      # a look taught it nothing new
@@ -61,6 +80,7 @@ class Answer:
     standard: float = 0.0
     grounds: str = "none"           # "belief", "present", "read" or "none"
     source: str | None = None       # where it read it, when it did
+    sentence: str | None = None     # the sentence it read it in, copied from the page
     first: str = ""                 # what it expected before anything else happened
     first_sure: float = 0.0
     looks_before_expecting: int = 0     # must be 0: the expectation did not look
@@ -81,7 +101,7 @@ class Wake:
     def __init__(self, belief: Belief, world: World | None = None,
                  present: Present | None = None, standard: float = 0.75, looks: int = 2,
                  keep_bits: float = 3.0, grounded: bool = True, says: float = 0.97,
-                 knows: float | None = None, ask_knows: bool = False, words: int = 24):
+                 knows: float | None = 0.8, believe: bool = True, words: int = 24):
         self.belief = belief
         self.world = world              # None: there is nothing to look at
         self.present = present if present is not None else Present()
@@ -90,8 +110,8 @@ class Wake:
         self.keep_bits = keep_bits      # a look must change its mind this much to be kept
         self.grounded = grounded        # check that what it speaks from is about the question
         self.says = says                # how firmly that check must say yes
-        self.knows = knows              # if set: what it merely believes must pass this too
-        self.ask_knows = ask_knows or knows is not None
+        self.knows = knows              # what it merely believes: it must say it knows it, this firmly
+        self.believe = believe          # False: it never says a thing from belief alone
         self.words = words
 
     # ------------------------------------------------------- what it sees
@@ -176,9 +196,10 @@ class Wake:
         res.in_doubt = doubt
 
         # what I merely believe has no line and no page behind it
-        if lean is None and self.ask_knows and said.sure >= standard:
+        believed = self.believe
+        if lean is None and believed and self.knows is not None and said.sure >= standard:
             res.knows = self.belief.yes(self.know(question, said.text))
-        believed = self.knows is None or res.knows is None or res.knows >= self.knows
+            believed = res.knows >= self.knows
         enough = said.sure >= standard and (lean is not None or believed)
 
         # 3. sure enough? If not, look where I expect the answer: one page at
@@ -193,18 +214,24 @@ class Wake:
                 pages.append(page)
                 read = self.belief.expect(seen, self.words)
                 look = {"source": page.source, "said": read.text, "sure": read.sure,
-                        "says": None}
+                        "says": None, "sentence": None}
                 res.looked.append(look)
                 if surest is None or read.sure > surest.sure:
                     surest = read
                 if read.sure < standard:
                     continue
+                # the sentence it read that in, found by code; the check is put
+                # to that sentence alone, because a page can state the same
+                # thing about something else
+                look["sentence"] = sentence_of(question, read.text, page.text)
                 if self.grounded:
                     look["says"] = self.belief.yes(self.check(
-                        question, read.text, f"[{page.source}] {page.text}"))
+                        question, read.text,
+                        f"[{page.source}] {look['sentence'] or page.text}"))
                     if look["says"] < self.says:
                         continue
                 settled, said = page, read
+                res.sentence = look["sentence"]
                 break
             if settled is None and surest is not None:
                 said = surest                           # its best guess from what it read

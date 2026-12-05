@@ -28,7 +28,9 @@ def test_it_says_what_it_read_where_and_what_it_expected_first():
                events=[{"type": KEPT, "bits": 19.9}], seconds=4.2)
     out = cli.render(r)
     assert out.startswith("8:05   (sure: 96%)")
-    assert "Read in ferry.txt. Before looking I expected: 9:00 (20% sure)." in out
+    assert "Read in ferry.txt." in out and "Before looking I expected: 9:00 (20% sure)." in out
+    r.sentence = "The ferry leaves at 8:05 each morning."
+    assert 'Read in ferry.txt: "The ferry leaves at 8:05 each morning."' in cli.render(r)
     assert "Kept. It changed my mind by 19.9 bits." in out
 
 

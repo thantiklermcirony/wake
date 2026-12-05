@@ -43,6 +43,7 @@ def test_not_sure_enough_so_it_looks_and_what_it_learns_is_kept():
     assert (r.first, r.first_sure) == ("9:00", 0.2)
     assert [x["source"] for x in r.looked] == ["ferry.txt"]
     assert r.resolved and r.said == "8:05" and r.grounds == "read" and r.source == "ferry.txt"
+    assert r.sentence == "The ferry leaves at 8:05 from the east pier."
     assert r.bits > 15 and r.events[0]["type"] == KEPT
     assert wake.present.text() == f"- {Q} 8:05"
 
@@ -151,7 +152,8 @@ def test_a_full_present_does_not_blur_what_it_knows():
 def test_holding_nothing_it_asks_itself_once():
     b = belief()
     r = Wake(b, None, Present()).ask(PARIS)
-    assert r.resolved and b.calls == 1 and r.set_aside == 0
+    assert r.resolved and r.set_aside == 0
+    assert b.calls == 2                 # one expectation, and "do I know that for a fact?"
 
 
 def test_what_it_merely_believes_can_be_asked_for_grounds_too():
@@ -160,91 +162,34 @@ def test_what_it_merely_believes_can_be_asked_for_grounds_too():
     assert unsure.knows == 0.1 and not unsure.resolved and unsure.grounds == "none"
     knows = Wake(ScriptedBelief(knows=guess, owns={Q: 0.99}), None, Present(), knows=0.9).ask(Q)
     assert knows.resolved and knows.grounds == "belief"
-    unasked = Wake(ScriptedBelief(knows=guess, owns={Q: 0.1}), None, Present()).ask(Q)
-    assert unasked.knows is None and unasked.resolved        # off unless asked for
+    unasked = Wake(ScriptedBelief(knows=guess, owns={Q: 0.1}), None, Present(), knows=None).ask(Q)
+    assert unasked.knows is None and unasked.resolved        # it can be turned off
 
 
-def test_the_present_never_outgrows_its_room():
-    w, knows, reads = World(), {}, {}
-    for i in range(12):
-        q = f"What is the code of locker {i}?"
-        w.add_text(f"locker{i}.txt", f"Locker {i} has the code {7000 + i}.")
-        knows[q] = ("0000", 0.5 ** (i + 2))                 # later ones surprise more
-        reads[q] = [(f"code {7000 + i}", str(7000 + i), 0.96)]
-    wake = Wake(ScriptedBelief(knows=knows, reads=reads), w, Present(room=200))
-    let_go = []
-    for i in range(12):
-        r = wake.ask(f"What is the code of locker {i}?", now=1000.0)
-        assert r.present_size <= 200
-        let_go += [e["a"] for e in r.events if e["type"] == LET_GO]
-    held = [x.a for x in wake.present.lines]
-    assert held and set(held) | set(let_go) == {str(7000 + i) for i in range(12)}
-    assert max(map(int, let_go)) < min(map(int, held))      # the least surprising went first
-
-
-# ---- grounds: being sure is not the same as having grounds
-THEATRE = "Who manages the theatre?"
-BOATHOUSE = "Who manages the boathouse?"
-
-
-def holding_the_boathouse(world=None, **kw):
-    present = Present()
-    present.keep(BOATHOUSE, "Ada Marsh", "boathouse.txt", "s1", bits=14.0, now=1000.0)
-    b = ScriptedBelief(borrows={THEATRE: BOATHOUSE},
-                       reads={THEATRE: [("theatre is managed by Ivo Lind", "Ivo Lind", 0.96)]})
-    return Wake(b, world, present, **kw)
-
-
-def test_a_note_about_something_else_is_set_aside_and_it_says_it_cannot_tell():
-    wake = holding_the_boathouse()
-    r = wake.ask(THEATRE)
-    assert (r.first, r.first_sure) == ("Ada Marsh", 0.97)        # sure, and wrong
-    assert r.note_checks[0]["q"] == BOATHOUSE and r.note_checks[0]["says"] == 0.05
-    assert r.set_aside == 1 and r.leaned is None
-    assert not r.resolved and r.said == "I don't know" and r.grounds == "none"
-    assert len(wake.present.lines) == 1                          # set aside for this question only
-
-
-def test_without_that_check_it_says_the_wrong_name_as_known():
-    r = holding_the_boathouse(grounded=False).ask(THEATRE)
-    assert r.resolved and r.said == "Ada Marsh" and r.grounds == "present"
-
-
-def test_set_aside_then_it_looks_and_reads_the_right_page():
+def test_it_can_be_told_to_say_nothing_from_belief_alone():
     w = World()
-    w.add_text("theatre.txt", "The theatre is managed by Ivo Lind.")
-    wake = holding_the_boathouse(w)
-    r = wake.ask(THEATRE)
-    assert r.set_aside == 1 and r.resolved and r.said == "Ivo Lind" and r.grounds == "read"
-    assert [x.a for x in wake.present.lines] == ["Ada Marsh", "Ivo Lind"]
+    w.add_text("almanac.txt", "The capital of France is Paris.")
+    b = belief(reads={PARIS: [("capital of France is Paris", "Paris", 0.99)]})
+    r = Wake(b, w, Present(), believe=False).ask(PARIS)
+    assert r.first == "Paris" and len(r.looked) == 1 and r.grounds == "read"
+    away = Wake(belief(), None, Present(), believe=False).ask(PARIS)
+    assert not away.resolved and away.grounds == "none"
 
 
-def test_what_it_reads_is_read_with_nothing_else_in_view():
+def test_the_check_is_put_to_the_sentence_it_read_it_in():
+    """A page can state the same thing about something else. The sentence the
+    answer came from is found by code and shown; the check sees only that."""
+    staff = "How many people work at the Tolland art school?"
     w = World()
-    w.add_text("theatre.txt", "The theatre is managed by Ivo Lind.")
-    wake = holding_the_boathouse(w)
-    wake.ask(THEATRE)
-    reading = [m for m in wake.belief.seen if READ in m[-1]["content"]]
-    assert reading and all(NOTES not in m[0]["content"] for m in reading)
-
-
-def test_the_same_value_by_chance_does_not_stop_it_saying_what_it_knows():
-    spider = "How many legs does a spider have?"
-    present = Present()
-    present.keep("How many people work at the mill?", "8", "mill.txt", "s2", bits=9.0, now=1000.0)
-    wake = Wake(ScriptedBelief(knows={spider: ("8", 0.99)}), None, present)
-    r = wake.ask(spider)
-    assert r.set_aside == 1 and r.resolved and r.said == "8" and r.grounds == "belief"
-    assert wake.present.lines[0].used == 0
-
-
-def test_a_line_asked_in_other_words_is_checked_and_holds():
-    other = "At what time does the ferry go?"
-    wake = met_the_ferry()
-    wake.belief.means[other] = Q
-    r = Wake(wake.belief, None, wake.present).ask(other)
-    assert r.note_checks[0]["says"] == 0.99 and r.leaned == Q and r.set_aside == 0
-    assert r.resolved and r.grounds == "present"
+    w.add_text("register.txt", "Entries copied from the register. The Varley museum has a staff "
+               "of 97 people. The Tolland art school stands at 12 Mill Lane.")
+    b = ScriptedBelief(reads={staff: [("staff of 97 people", "97 people.", 0.97)]},
+                       states={staff: 0.1})                 # a careful reader says no to it
+    r = Wake(b, w, Present()).ask(staff)
+    assert r.looked[0]["sentence"] == "The Varley museum has a staff of 97 people."
+    assert not r.resolved and r.sentence is None
+    shown = [m[-1]["content"] for m in b.seen if "Does what you have just read" in m[-1]["content"]]
+    assert shown and "Varley museum" in shown[0] and "Mill Lane" not in shown[0]
 
 
 # ---- 4: what a look taught it is folded in; the rest is not

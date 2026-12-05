@@ -40,8 +40,9 @@ def render(r) -> str:
     if r.resolved:
         out.append(f"{r.said}   (sure: {pct(r.sure)})")
         if r.grounds == "read":
-            out.append(f"Read in {r.source}. "
-                       f"Before looking I expected: {r.first} ({pct(r.first_sure)} sure).")
+            out.append(f'Read in {r.source}: "{r.sentence}"' if r.sentence
+                       else f"Read in {r.source}.")
+            out.append(f"Before looking I expected: {r.first} ({pct(r.first_sure)} sure).")
         elif r.grounds == "present":
             out.append("From what I hold. Nothing was read.")
         else:
@@ -75,6 +76,8 @@ def main(argv=None) -> int:
     q.add_argument("--sure", type=float, default=None,
                    help="how sure it must be before it says so, 0 to 1 (default 0.75)")
     q.add_argument("--looks", type=int, default=None, help="pages it may read (default 2)")
+    q.add_argument("--only-files", action="store_true",
+                   help="say nothing from belief alone: only what it holds or reads")
     q.add_argument("--model", default=os.environ.get("WAKE_MODEL"))
     q.add_argument("--ctx", type=int, default=4096)
     q.add_argument("--json", action="store_true", help="print the full result as JSON")
@@ -124,7 +127,7 @@ def main(argv=None) -> int:
         from .belief import LlamaBelief
         belief = LlamaBelief(args.model, n_ctx=args.ctx)
         world = World.load(world_path)
-        wake = Wake(belief, world, Present(present_path))
+        wake = Wake(belief, world, Present(present_path), believe=not args.only_files)
         before = dict(world.stamps)
         result = wake.ask(args.question, standard=args.sure, looks=args.looks)
         if world.stamps != before:

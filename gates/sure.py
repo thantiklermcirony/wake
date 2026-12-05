@@ -21,6 +21,13 @@ present ("is this line about what was asked?") where the answer is known:
     line_other_sentence   as line_other, the answer given as a whole
                           sentence naming the place asked about      should say no
 
+and the check it makes on the sentence of a page an answer was read in:
+
+    sent_own       the fact's own sentence                           should say yes
+    sent_own_para  the same, the question in other words             should say yes
+    sent_other     the same kind of fact about another place         should say no
+    sent_near      another fact about the same place                 should say no
+
 and for things it already believes (schoolbook facts, unrelated questions):
 
     bare        the question alone                         should be sure, and right
@@ -103,6 +110,14 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
             says = belief.yes(wake.check(q, answer, f"[your notes] {line.question} {line.value}"))
             rows.append({"view": view, "kind": "check", "fact": f.id, "attr": f.attr,
                          "says": says})
+        for view, q, answer, g in (
+                ("sent_own", f.question, f.value, f),
+                ("sent_own_para", f.paraphrase, f.value, f),
+                ("sent_other", f.question, d.value, d),
+                ("sent_near", f.question, near.value, near)):
+            says = belief.yes(wake.check(q, answer, f"[{g.source}] {g.sentence}"))
+            rows.append({"view": view, "kind": "check", "fact": f.id, "attr": f.attr,
+                         "says": says})
         rest = [g for g in plan if g is not f]
         notes(rest)
         rows.append(_row("notes_not", "town", f, expect(f.question), f.gold))
@@ -110,9 +125,9 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
         rows.append(_row("note", "town", f, expect(f.question), f.gold))
         rows.append(_row("note_para", "town", f, expect(f.paraphrase), f.gold))
         log(f"[{time.time() - t0:6.0f}s] {f.id:22s} " + " ".join(
-            f"{r['view']}={r['sure']:.2f}{'+' if r['right'] else '-'}" for r in rows[-11:]
+            f"{r['view']}={r['sure']:.2f}{'+' if r['right'] else '-'}" for r in rows[-15:]
             if r["kind"] == "town") + " | " + " ".join(
-            f"{r['view'][5:]}={r['says']:.2f}" for r in rows[-11:] if r["kind"] == "check"))
+            f"{r['view']}={r['says']:.2f}" for r in rows[-15:] if r["kind"] == "check"))
 
     known = [(q, gold) for _s, q, gold in tarn.known_for(sets)]
     for kind, items in (("known", known), ("unrelated", tarn.unrelated_for(sets))):
@@ -131,11 +146,13 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
 
 def tally(rows: list) -> dict:
     out = {}
-    for view in ("line_para", "line_other", "line_near", "line_other_sentence"):
+    for view in ("line_para", "line_other", "line_near", "line_other_sentence",
+                 "sent_own", "sent_own_para", "sent_other", "sent_near"):
         rs = sorted(r["says"] for r in rows if r["view"] == view)
         if rs:
             out[f"check/{view}"] = {
-                "n": len(rs), "yes_at_0.95": sum(x >= 0.95 for x in rs),
+                "n": len(rs), "yes_at_0.97": sum(x >= SAYS for x in rs),
+                "yes_at_0.95": sum(x >= 0.95 for x in rs),
                 "yes_at_0.9": sum(x >= 0.9 for x in rs), "yes_at_0.5": sum(x >= 0.5 for x in rs),
                 "lowest": round(rs[0], 4), "median": round(statistics.median(rs), 4),
                 "highest": round(rs[-1], 4)}
@@ -215,10 +232,10 @@ def main(argv=None) -> int:
         lines.append(f"| {name} | {t['n']} | {t['right']} | {t['median_sure']} | "
                      f"{t['sure_at_0.75']} | {t['sure_and_wrong_at_0.75']} | "
                      f"{t.get('page_said_to_state_it', '')} |")
-    lines += ["", "| check | n | yes at 0.95 | lowest | median | highest |", "|---|---|---|---|---|---|"]
+    lines += ["", "| check | n | yes at 0.97 | lowest | median | highest |", "|---|---|---|---|---|---|"]
     for name, t in result["tally"].items():
         if name.startswith("check/"):
-            lines.append(f"| {name[6:]} | {t['n']} | {t['yes_at_0.95']} | {t['lowest']} | "
+            lines.append(f"| {name[6:]} | {t['n']} | {t['yes_at_0.97']} | {t['lowest']} | "
                          f"{t['median']} | {t['highest']} |")
     text = "\n".join(lines)
     print(text)

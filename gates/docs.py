@@ -1,0 +1,210 @@
+"""Documents it was not built for (practice, not a gate).
+
+SQuAD 2.0 (Rajpurkar, Jia and Liang 2018; CC BY-SA 4.0): paragraphs from
+Wikipedia with questions people wrote about them. Half of the questions used
+here cannot be answered from the paragraphs. They were written to look as if
+they could, with something in the paragraph that looks like an answer.
+
+For each question the loop gets every paragraph of a few articles as its
+world, an empty present, and the instruction to say nothing from belief
+alone (the model has read Wikipedia; the question is what these pages say).
+Beside it, the same model reads the best page and always answers.
+
+    python -m gates.docs fetch --dir squad
+    python -m gates.docs run --model M --data squad/dev-v2.0.json --seed S --shard 0 --out out/docs_0.json
+    python -m gates.docs tally --shards out --out RESULT/practice/DOCS-<commit>.json
+
+The file is fetched when the test runs and is not kept in this repository.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import hashlib
+import json
+import os
+import re
+import statistics
+import sys
+import time
+import urllib.request
+
+from wake import Wake, World, Present
+
+URLS = ("https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json",
+        "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/master/dataset/dev-v2.0.json")
+
+
+def _h(*key) -> int:
+    return int(hashlib.sha256("|".join(map(str, key)).encode()).hexdigest(), 16)
+
+
+def norm(text: str) -> str:
+    """Lower case, no punctuation, no articles: the usual way SQuAD answers are compared."""
+    text = re.sub(r"[^\w\s]", " ", (text or "").lower())
+    return " ".join(w for w in text.split() if w not in ("a", "an", "the"))
+
+
+def right(said: str, golds: list) -> bool:
+    """Does what it said contain one of the accepted answers, or sit inside one, as whole words?"""
+    s = norm(said)
+    if not s:
+        return False
+    return any(g and (f" {g} " in f" {s} " or f" {s} " in f" {g} ") for g in map(norm, golds))
+
+
+def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: int = 16):
+    """A few articles, and for each the same number of questions that can and cannot be answered."""
+    articles = sorted(data["data"], key=lambda a: _h(seed, shard, a["title"]))[:n_articles]
+    questions = []
+    for a in articles:
+        pool = [(i, qa) for i, p in enumerate(a["paragraphs"]) for qa in p["qas"]]
+        for impossible in (False, True):
+            some = sorted((x for x in pool if bool(x[1].get("is_impossible")) == impossible),
+                          key=lambda x: _h(seed, x[1]["id"]))[:per_article // 2]
+            for i, qa in some:
+                questions.append({
+                    "id": qa["id"], "title": a["title"], "source": f"{a['title']}#{i}",
+                    "q": qa["question"], "impossible": impossible,
+                    "golds": [x["text"] for x in qa.get("answers", [])],
+                    "plausible": [x["text"] for x in qa.get("plausible_answers", [])]})
+    return articles, sorted(questions, key=lambda q: _h(seed, "order", q["id"]))
+
+
+def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
+              per_article: int = 16, log=print, wake_kwargs: dict | None = None) -> dict:
+    articles, questions = sample(data, seed, shard, n_articles, per_article)
+    world = World()
+    for a in articles:
+        for i, p in enumerate(a["paragraphs"]):
+            world.add_text(f"{a['title']}#{i}", p["context"])
+    kw = dict(believe=False, **(wake_kwargs or {}))
+    rows, t0 = [], time.time()
+    for q in questions:
+        r = Wake(belief, world, Present(), **kw).ask(q["q"])
+        b = Wake(belief, world, Present(), standard=2.0, looks=1, grounded=False,
+                 believe=False).ask(q["q"])
+        read = [x["source"] for x in r.looked]
+        row = {"id": q["id"], "q": q["q"], "impossible": q["impossible"], "golds": q["golds"][:3],
+               "first": r.first, "first_sure": r.first_sure, "said": r.said, "sure": r.sure,
+               "resolved": r.resolved, "source": r.source, "sentence": r.sentence,
+               "looked": r.looked, "right": right(r.said, q["golds"]),
+               "took_the_lookalike": right(r.said, q["plausible"]),
+               "best_page_is_its_paragraph": bool(read) and read[0] == q["source"],
+               "its_paragraph_was_read": q["source"] in read,
+               "baseline_said": b.said, "baseline_right": right(b.said, q["golds"]),
+               "seconds": round(r.seconds, 2)}
+        rows.append(row)
+        mark = "no answer" if q["impossible"] else ("+" if row["right"] else "-")
+        log(f"[{time.time() - t0:6.0f}s] {'said' if r.resolved else 'cant'} {r.sure:.2f} {mark:9s} "
+            f"looks={len(r.looked)} {r.said[:40]!r} | always: {b.said[:30]!r} :: {q['q'][:70]}")
+    return {"seed": seed, "shard": shard, "articles": [a["title"] for a in articles],
+            "pages": len(world.passages), "rows": rows, "cost": belief.cost(),
+            "seconds": round(time.time() - t0, 1)}
+
+
+def tally(rows: list) -> dict:
+    can = [r for r in rows if not r["impossible"]]
+    cannot = [r for r in rows if r["impossible"]]
+    said = [r for r in rows if r["resolved"]]
+    wrong = [r for r in said if r["impossible"] or not r["right"]]
+    found = [r for r in can if r["its_paragraph_was_read"]]
+    n = lambda rs, test: sum(1 for r in rs if test(r))                      # noqa: E731
+    return {
+        "can_be_answered": {
+            "n": len(can), "said_right": n(can, lambda r: r["resolved"] and r["right"]),
+            "said_wrong": n(can, lambda r: r["resolved"] and not r["right"]),
+            "cannot_tell": n(can, lambda r: not r["resolved"]),
+            "best_page_is_its_paragraph": n(can, lambda r: r["best_page_is_its_paragraph"]),
+            "its_paragraph_was_read": len(found),
+            "said_right_when_it_was_read": n(found, lambda r: r["resolved"] and r["right"]),
+            "best_guess_right_but_not_said": n(can, lambda r: not r["resolved"] and r["right"])},
+        "cannot_be_answered": {
+            "n": len(cannot), "cannot_tell": n(cannot, lambda r: not r["resolved"]),
+            "said_something": n(cannot, lambda r: r["resolved"]),
+            "said_the_lookalike": n(cannot, lambda r: r["resolved"] and r["took_the_lookalike"])},
+        "all": {"questions": len(rows), "said": len(said), "said_wrong": len(wrong),
+                "median_seconds": statistics.median([r["seconds"] for r in rows]) if rows else None,
+                "pages_read": sum(len(r["looked"]) for r in rows)},
+        "always_answering": {
+            "can_be_answered_right": n(can, lambda r: r["baseline_right"]), "of": len(can),
+            "answered_what_cannot_be": len(cannot)},
+    }
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    f = sub.add_parser("fetch")
+    f.add_argument("--dir", default="squad")
+    r = sub.add_parser("run")
+    r.add_argument("--model", required=True)
+    r.add_argument("--data", required=True)
+    r.add_argument("--seed", required=True)
+    r.add_argument("--shard", type=int, default=0)
+    r.add_argument("--articles", type=int, default=5)
+    r.add_argument("--per-article", type=int, default=16)
+    r.add_argument("--out", required=True)
+    t = sub.add_parser("tally")
+    t.add_argument("--shards", required=True)
+    t.add_argument("--out", required=True)
+    args = ap.parse_args(argv)
+
+    if args.cmd == "fetch":
+        os.makedirs(args.dir, exist_ok=True)
+        path = os.path.join(args.dir, "dev-v2.0.json")
+        for url in URLS:
+            try:
+                with urllib.request.urlopen(url, timeout=120) as resp:
+                    blob = resp.read()
+                json.loads(blob)["data"][0]["paragraphs"][0]["qas"]
+            except Exception as e:                                # try the next place
+                print(f"could not use {url}: {e}")
+                continue
+            with open(path, "wb") as out:
+                out.write(blob)
+            print(f"fetched {len(blob)} bytes from {url}\nsha256 {hashlib.sha256(blob).hexdigest()}")
+            return 0
+        return 1
+
+    if args.cmd == "run":
+        from wake.belief import LlamaBelief
+        with open(args.data, "rb") as fh:
+            blob = fh.read()
+        res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
+                        args.articles, args.per_article, log=lambda s: print(s, flush=True))
+        res["data_sha256"] = hashlib.sha256(blob).hexdigest()
+        os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+        with open(args.out, "w", encoding="utf-8") as fh:
+            json.dump(res, fh, ensure_ascii=False)
+        return 0
+
+    shards = [json.load(open(p, encoding="utf-8"))
+              for p in sorted(glob.glob(os.path.join(args.shards, "docs_*.json")))]
+    rows = [dict(row, shard=s["shard"]) for s in shards for row in s["rows"]]
+    result = {"study": "docs", "data": "SQuAD 2.0 dev set (CC BY-SA 4.0)",
+              "data_sha256": sorted({s.get("data_sha256", "") for s in shards}),
+              "commit": os.environ.get("GITHUB_SHA", ""),
+              "when_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "towns": len(shards), "articles": [s["articles"] for s in shards],
+              "pages": [s["pages"] for s in shards], "tally": tally(rows),
+              "seconds": sum(s["seconds"] for s in shards)}
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as fh:
+        json.dump(result, fh, indent=1, ensure_ascii=False)
+    with open(args.out.replace(".json", "_rows.jsonl"), "w", encoding="utf-8") as fh:
+        for row in rows:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    lines = ["## Documents it was not built for (practice)", "", "| part | counts |", "|---|---|"]
+    for name, part in result["tally"].items():
+        lines.append(f"| {name} | " + ", ".join(f"{k} {v}" for k, v in part.items()) + " |")
+    text = "\n".join(lines)
+    print(text)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

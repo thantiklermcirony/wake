@@ -1,0 +1,51 @@
+"""The documents practice: its sampling and counting, on a made-up file of the same shape."""
+from gates import docs
+from wake.testing import ScriptedBelief
+
+DATA = {"version": "v2.0", "data": [
+    {"title": "Harrow", "paragraphs": [
+        {"context": "Harrow's Ford is a river town. The ferry leaves at 8:05 each morning.",
+         "qas": [{"id": "a1", "question": "When does the ferry leave?", "is_impossible": False,
+                  "answers": [{"text": "8:05"}, {"text": "at 8:05 each morning"}]},
+                 {"id": "a2", "question": "When does the ferry return?", "is_impossible": True,
+                  "answers": [], "plausible_answers": [{"text": "8:05"}]}]},
+        {"context": "The mill closed in 1987 and is now a library.",
+         "qas": [{"id": "a3", "question": "When did the mill close?", "is_impossible": False,
+                  "answers": [{"text": "1987"}]},
+                 {"id": "a4", "question": "When did the library close?", "is_impossible": True,
+                  "answers": [], "plausible_answers": [{"text": "1987"}]}]}]}]}
+
+
+def test_answers_are_compared_as_whole_words():
+    assert docs.right("At 8:05.", ["8:05"]) and docs.right("8:05", ["at 8:05 each morning"])
+    assert docs.right("The Normans", ["Normans"]) and not docs.right("10", ["1066"])
+    assert not docs.right("", ["anything"]) and not docs.right("the", ["the Normans"])
+
+
+def test_the_sample_is_balanced_and_the_same_every_time():
+    _a, qs = docs.sample(DATA, "s", 0, n_articles=1, per_article=4)
+    assert sorted(q["id"] for q in qs) == ["a1", "a2", "a3", "a4"]
+    assert sum(q["impossible"] for q in qs) == 2
+    assert [q["id"] for q in docs.sample(DATA, "s", 0, 1, 4)[1]] == [q["id"] for q in qs]
+
+
+def test_a_careful_reader_answers_what_is_there_and_not_the_lookalike():
+    reads = {"When does the ferry leave?": [("leaves at 8:05", "8:05", 0.96)],
+             "When did the mill close?": [("closed in 1987", "1987", 0.96)],
+             # the lookalikes: it would take them, and its check says no
+             "When does the ferry return?": [("leaves at 8:05", "8:05", 0.9)],
+             "When did the library close?": [("closed in 1987", "1987", 0.9)]}
+    states = {"When does the ferry return?": 0.1, "When did the library close?": 0.1}
+    res = docs.run_shard(ScriptedBelief(reads=reads, states=states), DATA, "s", 0, 1, 4,
+                         log=lambda s: None)
+    t = docs.tally(res["rows"])
+    assert t["can_be_answered"]["said_right"] == 2 and t["can_be_answered"]["said_wrong"] == 0
+    assert t["cannot_be_answered"] == {"n": 2, "cannot_tell": 2, "said_something": 0,
+                                       "said_the_lookalike": 0}
+    assert t["always_answering"] == {"can_be_answered_right": 2, "of": 2,
+                                     "answered_what_cannot_be": 2}
+    assert all(r["sentence"] for r in res["rows"] if r["resolved"])
+    careless = docs.run_shard(ScriptedBelief(reads=reads), DATA, "s", 0, 1, 4,
+                              log=lambda s: None, wake_kwargs={"grounded": False})
+    c = docs.tally(careless["rows"])["cannot_be_answered"]
+    assert c["said_something"] == 2 and c["said_the_lookalike"] == 2

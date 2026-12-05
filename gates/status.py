@@ -73,7 +73,9 @@ def main() -> int:
         out += _table(life["tally"]) + [""]
     if not shown:
         out += ["A life in Tarn (the frozen test): not yet run.", ""]
-    for title, pattern in (("Practice: a life in Tarn", "RESULT/practice/LIFE-*.json"),
+    for title, pattern in (("Practice: documents it was not built for (SQuAD 2.0)",
+                            "RESULT/practice/DOCS-*.json"),
+                           ("Practice: a life in Tarn", "RESULT/practice/LIFE-*.json"),
                            ("Practice: how sure is it, where the right reading is known?",
                             "RESULT/practice/SURE-*.json")):
         d = _latest(pattern)
