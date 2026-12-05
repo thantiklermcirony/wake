@@ -1,0 +1,132 @@
+{
+ "study": "docs",
+ "data": "SQuAD 2.0 dev set (CC BY-SA 4.0)",
+ "data_sha256": [
+  "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8"
+ ],
+ "model": [
+  "bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf"
+ ],
+ "commit": "d0b19e589d3f65b80543af05069ae131c97f48c7",
+ "when_utc": "2026-12-05T14:32:27Z",
+ "towns": 4,
+ "articles": [
+  [
+   "1973_oil_crisis",
+   "Ctenophora",
+   "Steam_engine",
+   "Southern_California",
+   "Prime_number"
+  ],
+  [
+   "Amazon_rainforest",
+   "Force",
+   "Jacksonville,_Florida",
+   "Harvard_University",
+   "Islamism"
+  ],
+  [
+   "Oxygen",
+   "Civil_disobedience",
+   "Scottish_Parliament",
+   "University_of_Chicago",
+   "Normans"
+  ],
+  [
+   "Sky_(United_Kingdom)",
+   "Geology",
+   "Warsaw",
+   "Black_Death",
+   "Economic_inequality"
+  ]
+ ],
+ "pages": [
+  187,
+  173,
+  200,
+  181
+ ],
+ "tally": {
+  "can_be_answered": {
+   "n": 80,
+   "said_right": 48,
+   "said_wrong": 2,
+   "cannot_tell": 30,
+   "best_page_is_its_paragraph": 68,
+   "its_paragraph_was_read": 72,
+   "said_right_when_it_was_read": 46,
+   "best_guess_right_but_not_said": 15
+  },
+  "cannot_be_answered": {
+   "n": 80,
+   "cannot_tell": 75,
+   "said_something": 5,
+   "said_the_lookalike": 5
+  },
+  "all": {
+   "questions": 160,
+   "distinct_questions": 160,
+   "said": 55,
+   "said_wrong": 7,
+   "median_seconds": 58.51,
+   "pages_read": 267
+  },
+  "always_answering": {
+   "can_be_answered_right": 62,
+   "of": 80,
+   "answered_what_cannot_be": 80
+  },
+  "by_the_loops_own_rule": {
+   "said_right": 49,
+   "said_wrong_of_what_can_be_answered": 1,
+   "said_wrong": 6
+  },
+  "where_it_stopped": {
+   "can_be_answered": {
+    "said": 50,
+    "sure": 25,
+    "can": 1,
+    "says": 2,
+    "together": 2,
+    "no_page": 0
+   },
+   "can_be_answered_and_a_look_read_it_right": {
+    "said": 49,
+    "sure": 13,
+    "can": 1,
+    "says": 2,
+    "together": 2,
+    "no_page": 0
+   },
+   "cannot_be_answered": {
+    "said": 5,
+    "sure": 56,
+    "can": 11,
+    "says": 3,
+    "together": 5,
+    "no_page": 0
+   }
+  },
+  "other_lines": {
+   "sure 0.3, says 0.9, together 0.8": "74 said, 59 right, 15 wrong",
+   "sure 0.3, says 0.9, together 0.9": "73 said, 58 right, 15 wrong",
+   "sure 0.3, says 0.9, together 0.95": "70 said, 57 right, 13 wrong",
+   "sure 0.3, says 0.97, together 0.8": "73 said, 59 right, 14 wrong",
+   "sure 0.3, says 0.97, together 0.9": "72 said, 58 right, 14 wrong",
+   "sure 0.3, says 0.97, together 0.95": "70 said, 57 right, 13 wrong",
+   "sure 0.5, says 0.9, together 0.8": "67 said, 57 right, 10 wrong",
+   "sure 0.5, says 0.9, together 0.9": "66 said, 56 right, 10 wrong",
+   "sure 0.5, says 0.9, together 0.95": "65 said, 55 right, 10 wrong",
+   "sure 0.5, says 0.97, together 0.8": "67 said, 57 right, 10 wrong",
+   "sure 0.5, says 0.97, together 0.9": "66 said, 56 right, 10 wrong",
+   "sure 0.5, says 0.97, together 0.95": "65 said, 55 right, 10 wrong",
+   "sure 0.75, says 0.9, together 0.8": "56 said, 50 right, 6 wrong",
+   "sure 0.75, says 0.9, together 0.9": "55 said, 49 right, 6 wrong",
+   "sure 0.75, says 0.9, together 0.95": "54 said, 48 right, 6 wrong",
+   "sure 0.75, says 0.97, together 0.8": "56 said, 50 right, 6 wrong",
+   "sure 0.75, says 0.97, together 0.9": "55 said, 49 right, 6 wrong",
+   "sure 0.75, says 0.97, together 0.95": "54 said, 48 right, 6 wrong"
+  }
+ },
+ "seconds": 13258.9
+}
