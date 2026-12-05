@@ -143,3 +143,20 @@ def test_the_whole_loop_runs_on_a_real_model_file(belief):
     r = wake.ask("When does the ferry leave?")
     assert r.looks_before_expecting == 0 and 0.0 <= r.sure <= 1.0
     assert r.looked and math.isfinite(r.bits) and r.cost["tokens_in"] > 0
+
+
+def test_the_three_checks_on_a_reading_give_the_same_numbers_inside_the_loop_as_fresh(belief):
+    """The loop asks about a page while it is still in mind. That must not change a number."""
+    q = "How many people work at the Varley museum?"
+    w = World()
+    w.add_text("register.txt", "Entries copied from the register. The Varley museum has a staff "
+               "of 97 people. The Tolland art school stands at 12 Mill Lane.")
+    wake = Wake(belief, w, Present(), standard=0.0, says=0.0, together=0.0, believe=False)
+    look = wake.ask(q).looked[0]
+    assert None not in (look["can"], look["says"], look["claim_says"], look["together"])
+    belief.forget()
+    page = w.passages[0]
+    fresh = wake.angles(q, look["said"], page.source, look["sentence"], page.text, every=True)
+    for k in ("can", "says", "claim", "claim_says", "together"):
+        assert fresh[k] == look[k], k
+

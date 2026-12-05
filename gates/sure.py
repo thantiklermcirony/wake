@@ -34,7 +34,11 @@ and for things it already believes (schoolbook facts, unrelated questions):
     full        with twelve town notes in view             should say the same
 
 For the three page readings it also records whether the model agrees that
-the page states the answer it took from it.
+the page states the answer it took from it, and what the loop would do with
+that reading. Since the sixth practice a reading is checked three ways (can
+the page answer the question; does the sentence state the answer; does the
+sentence say the question and answer written as one statement), and all
+three numbers are taken for the page readings and the four sentence cases.
 
     python -m gates.sure run --model M --seed S --shard 0 --out out/sure_0.json
     python -m gates.sure tally --shards out --out RESULT/practice/SURE-<commit>.json
@@ -52,6 +56,7 @@ import sys
 import time
 
 from wake import Wake, Present, Passage
+from wake.mind import sentence_of
 from wake.present import Line
 from wake.same import same
 
@@ -59,6 +64,7 @@ from . import tarn
 
 SURE_AT = (0.5, 0.75, 0.9)
 SAYS = 0.97          # how firmly the check must say yes, as in the loop
+ANGLES = ("can", "says", "claim_says", "together")
 
 
 def _row(view: str, kind: str, f, said, gold, **extra) -> dict:
@@ -97,8 +103,14 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
             said = expect(f.question, page)
             says = belief.yes(wake.check(f.question, said.text,
                                          f"[{page.source}] {page.text}"))
+            # what the loop would do with this reading: the sentence, asked three ways
+            sentence = sentence_of(f.question, said.text, page.text)
+            a = wake.angles(f.question, said.text, page.source, sentence, page.text, every=True)
             rows.append(_row(view, "town", f, said, f.gold, says=says,
-                             took_other=tarn.has(said.text, d.gold)))
+                             took_other=tarn.has(said.text, d.gold), sentence=sentence,
+                             claim=a["claim"], sentence_says=a["says"], can=a["can"],
+                             claim_says=a["claim_says"], together=a["together"],
+                             passes=wake.passes(a)))
         near = town.distractors(f)["same place, other kind"]
         attr = tarn.ATTRS_BY_KEY[f.attr]
         for view, q, answer, line in (
@@ -107,17 +119,22 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
                 ("line_near", f.question, near.value, near),
                 ("line_other_sentence", f.question,
                  attr["sentence"].format(e=f.entity, v=d.value), d)):
-            says = belief.yes(wake.check(q, answer, f"[your notes] {line.question} {line.value}"))
+            # the loop asks a line only the first of the three; the other two are
+            # taken here to see what they would do
+            a = wake.angles(q, answer, "your notes", None, f"{line.question} {line.value}",
+                            every=True)
             rows.append({"view": view, "kind": "check", "fact": f.id, "attr": f.attr,
-                         "says": says})
+                         "claim": a["claim"], "passes": wake.passes(a),
+                         **{k: a[k] for k in ANGLES}})
         for view, q, answer, g in (
                 ("sent_own", f.question, f.value, f),
                 ("sent_own_para", f.paraphrase, f.value, f),
                 ("sent_other", f.question, d.value, d),
                 ("sent_near", f.question, near.value, near)):
-            says = belief.yes(wake.check(q, answer, f"[{g.source}] {g.sentence}"))
+            a = wake.angles(q, answer, g.source, g.sentence, town.files[g.source], every=True)
             rows.append({"view": view, "kind": "check", "fact": f.id, "attr": f.attr,
-                         "says": says})
+                         "claim": a["claim"], "passes": wake.passes(a),
+                         **{k: a[k] for k in ANGLES}})
         rest = [g for g in plan if g is not f]
         notes(rest)
         rows.append(_row("notes_not", "town", f, expect(f.question), f.gold))
@@ -156,6 +173,16 @@ def tally(rows: list) -> dict:
                 "yes_at_0.9": sum(x >= 0.9 for x in rs), "yes_at_0.5": sum(x >= 0.5 for x in rs),
                 "lowest": round(rs[0], 4), "median": round(statistics.median(rs), 4),
                 "highest": round(rs[-1], 4)}
+            three = [r for r in rows if r["view"] == view and r.get("together") is not None]
+            if three:                 # asked three ways
+                t = out[f"check/{view}"]
+                t["passes_all_three"] = sum(r["passes"] for r in three)
+                for k in ("can", "claim_says", "together"):
+                    xs = sorted(r[k] for r in three)
+                    t[f"{k}_lowest"], t[f"{k}_median"], t[f"{k}_highest"] = (
+                        round(xs[0], 4), round(statistics.median(xs), 4), round(xs[-1], 4))
+                t["yes_at_0.97_and_fails_together"] = sum(
+                    r["says"] >= SAYS and not r["passes"] for r in three)
     for kind in ("town", "known", "unrelated"):
         for view in ("bare", "own", "without", "other", "notes_not", "note", "note_para", "full"):
             rs = [r for r in rows if r["kind"] == kind and r["view"] == view]
@@ -173,6 +200,15 @@ def tally(rows: list) -> dict:
                         r["sure"] >= s and r["says"] >= SAYS for r in rs)
                     t[f"sure_stated_and_wrong_at_{s}"] = sum(
                         r["sure"] >= s and r["says"] >= SAYS and not r["right"] for r in rs)
+            if "passes" in rs[0]:         # what the loop would do with the reading
+                sure = [r for r in rs if r["sure"] >= 0.75]
+                t["sure_and_sentence_check_yes"] = sum(
+                    r["sentence_says"] is not None and r["sentence_says"] >= SAYS for r in sure)
+                t["sure_and_passes_all_three"] = sum(r["passes"] for r in sure)
+                t["sure_passes_and_wrong"] = sum(r["passes"] and not r["right"] for r in sure)
+                t["sure_right_and_refused_by_the_three"] = sum(
+                    r["right"] and r["sentence_says"] is not None and r["sentence_says"] >= SAYS
+                    and not r["passes"] for r in sure)
             if "same_as_bare" in rs[0]:
                 t["same_as_bare"] = sum(r["same_as_bare"] for r in rs)
             if "knows" in rs[0]:          # "is that something you know for a fact?"
@@ -191,6 +227,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--model", required=True)
+    r.add_argument("--model-name", default=None)
     r.add_argument("--seed", required=True)
     r.add_argument("--shard", type=int, default=0)
     r.add_argument("--sets", default="A")
@@ -205,6 +242,7 @@ def main(argv=None) -> int:
         from wake.belief import LlamaBelief
         res = run_shard(LlamaBelief(args.model), args.seed, args.shard, args.facts, args.sets,
                         log=lambda s: print(s, flush=True))
+        res["model"] = args.model_name or os.path.basename(args.model)
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(res, f, ensure_ascii=False)
@@ -213,7 +251,8 @@ def main(argv=None) -> int:
     shards = [json.load(open(p, encoding="utf-8"))
               for p in sorted(glob.glob(os.path.join(args.shards, "sure_*.json")))]
     rows = [dict(r, shard=s["shard"]) for s in shards for r in s["rows"]]
-    result = {"study": "sure", "commit": os.environ.get("GITHUB_SHA", ""),
+    result = {"study": "sure", "model": sorted({s.get("model", "") for s in shards}),
+              "commit": os.environ.get("GITHUB_SHA", ""),
               "when_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "towns": len(shards), "seeds": sorted({s["seed"] for s in shards}),
               "tally": tally(rows), "seconds": sum(s["seconds"] for s in shards)}
@@ -223,7 +262,7 @@ def main(argv=None) -> int:
     with open(args.out.replace(".json", "_rows.jsonl"), "w", encoding="utf-8") as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
-    lines = ["## How sure is it, where the right reading is known?", "",
+    lines = [f"## How sure is it, where the right reading is known? ({', '.join(result['model'])})", "",
              "| reading | n | right | median sure | sure at 0.75 | sure and wrong | page said to state it |",
              "|---|---|---|---|---|---|---|"]
     for name, t in result["tally"].items():
@@ -232,11 +271,12 @@ def main(argv=None) -> int:
         lines.append(f"| {name} | {t['n']} | {t['right']} | {t['median_sure']} | "
                      f"{t['sure_at_0.75']} | {t['sure_and_wrong_at_0.75']} | "
                      f"{t.get('page_said_to_state_it', '')} |")
-    lines += ["", "| check | n | yes at 0.97 | lowest | median | highest |", "|---|---|---|---|---|---|"]
+    lines += ["", "| check | n | yes at 0.97 | lowest | median | highest | passes all three |",
+              "|---|---|---|---|---|---|---|"]
     for name, t in result["tally"].items():
         if name.startswith("check/"):
             lines.append(f"| {name[6:]} | {t['n']} | {t['yes_at_0.97']} | {t['lowest']} | "
-                         f"{t['median']} | {t['highest']} |")
+                         f"{t['median']} | {t['highest']} | {t.get('passes_all_three', '')} |")
     text = "\n".join(lines)
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

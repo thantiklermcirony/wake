@@ -19,6 +19,13 @@ what its script says about that:
     owns    {question: probability}  how likely it is to say it knows its
             own answer for a fact (default: 0.99 for what is in `knows`,
             0.05 for anything else)
+    claims  {question: probability}  how likely it is to agree that what it
+            read says the question and answer written as one statement
+            (default: as `states`)
+    cans    {question: probability}  how likely it is to say the question can
+            be answered from a page (default: 0.99 for a page it would itself
+            take an answer from or a note for the same question, 0.05 for
+            anything else)
 
 A note in its present that answers the question (in either wording) is said
 back with probability `p_note`. Anything else gets `guess`.
@@ -29,7 +36,7 @@ from __future__ import annotations
 import math
 
 from .belief import Belief, Said
-from .mind import NOTES, READ, KNOW
+from .mind import NOTES, READ, KNOW, CLAIM, CAN
 from .same import same
 
 
@@ -57,11 +64,13 @@ class ScriptedBelief(Belief):
     def __init__(self, knows: dict | None = None, reads: dict | None = None,
                  states: dict | None = None, means: dict | None = None,
                  borrows: dict | None = None, blurred: dict | None = None,
-                 owns: dict | None = None,
+                 owns: dict | None = None, claims: dict | None = None,
+                 cans: dict | None = None,
                  p_note: float = 0.97, guess: tuple = ("I don't know", 0.2)):
         self.knows, self.reads = knows or {}, reads or {}
         self.states, self.means, self.borrows = states or {}, means or {}, borrows or {}
         self.blurred, self.owns = blurred or {}, owns or {}
+        self.claims, self.cans = claims or {}, cans or {}
         self.p_note, self.guess = p_note, guess
         self.seen: list = []
         self.calls = 0
@@ -82,6 +91,10 @@ class ScriptedBelief(Belief):
     def expect(self, messages: list, max_tokens: int = 24, others: bool = True) -> Said:
         self.seen.append(messages)
         self.calls += 1
+        if CLAIM in messages[-1]["content"]:              # the question and answer as one statement
+            v = parse(messages)
+            text = f"{v['question']} {v['answer']}"
+            return Said(text=text, tokens=text.split())
         text, p = self._would_say(messages)
         return Said(text=text, tokens=text.split(), logprob=math.log(p), p=p)
 
@@ -95,19 +108,37 @@ class ScriptedBelief(Belief):
         self.seen.append(messages)
         self.calls += 1
         v = parse(messages)
-        q = self.means.get(v["question"], v["question"])
-        if KNOW in messages[-1]["content"]:
+        content = messages[-1]["content"]
+        q, answer = self.means.get(v["question"], v["question"]), v["answer"]
+        if KNOW in content:
             return self.owns.get(q, 0.99 if q in self.knows else 0.05)
+        if CAN in content:                                # no answer is shown
+            if q in self.cans:
+                return self.cans[q]
+            for page in v["pages"]:
+                noted = page.split("?", 1)[0].strip() + "?" if "?" in page else None
+                if noted is not None and self.means.get(noted, noted) == q:
+                    return 0.99                           # a note for the same question
+                if any(text in page for text, _said, _p in self.reads.get(q, [])):
+                    return 0.99
+            return 0.05
+        if "Statement: " in content:                      # the statement it wrote itself
+            stated = content.split("Statement: ", 1)[1].splitlines()[0]
+            asked, _, answer = stated.partition("?")
+            q = self.means.get(asked.strip() + "?", asked.strip() + "?")
+            answer = answer.strip()
+            if q in self.claims:
+                return self.claims[q]
         if q in self.states:
             return self.states[q]
         for page in v["pages"]:
-            if "?" in page:                           # a line of its own notes
-                noted, answer = page.split("?", 1)
+            if "?" in page:                               # a line of its own notes
+                noted, said = page.split("?", 1)
                 noted = noted.strip() + "?"
-                if self.means.get(noted, noted) == q and same(answer, v["answer"] or ""):
+                if self.means.get(noted, noted) == q and same(said, answer or ""):
                     return 0.99
-            for text, answer, _p in self.reads.get(q, []):
-                if text in page and same(answer, v["answer"] or ""):
+            for text, said, _p in self.reads.get(q, []):
+                if text in page and same(said, answer or ""):
                     return 0.99
         return 0.05
 

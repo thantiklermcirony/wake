@@ -73,7 +73,9 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
             "looks_before_expecting": r.looks_before_expecting,
             "leaned": r.leaned, "set_aside": r.set_aside, "note_checks": r.note_checks,
             "knows": r.knows,
-            "in_doubt": r.in_doubt, "looked": r.looked, "said": r.said, "sure": r.sure,
+            "in_doubt": r.in_doubt, "looked": r.looked,
+            "read_right": [tarn.has(x["said"], gold) if gold else None for x in r.looked],
+            "said": r.said, "sure": r.sure,
             "resolved": r.resolved, "grounds": r.grounds, "source": r.source, "bits": r.bits,
             "events": r.events, "right": tarn.has(r.said, gold) if gold else None,
             "says_old": tarn.has(r.said, old) if old else None,
@@ -137,6 +139,14 @@ def _n(rows, test=lambda r: True) -> int:
 def _has(r, kind, **match) -> bool:
     return any(e["type"] == kind and all(e.get(k) == v for k, v in match.items())
                for e in r["events"])
+
+
+def _refused(look: dict) -> str | None:
+    """Which check refused a reading it was sure of, if one did. (Rows from before
+    the sixth practice have only the sentence check.)"""
+    if "stopped" in look:
+        return look["stopped"] if look["stopped"] in ("can", "says", "together") else None
+    return "says" if look["says"] is not None and look["says"] < SAYS else None
 
 
 def said_right(r) -> bool:
@@ -225,9 +235,15 @@ def tally(rows: list) -> dict:
         "asks_that_looked": len(read),
         "pages_read": sum(len(r["looked"]) for r in loop),
         "largest_present": max((r["present_size"] for r in loop), default=0),
-        "page_checks": sum(1 for r in read for x in r["looked"] if x["says"] is not None),
-        "page_checks_refused": sum(1 for r in read for x in r["looked"]
-                                   if x["says"] is not None and x["says"] < SAYS),
+        "page_checks": sum(1 for r in read for x in r["looked"]
+                           if x["says"] is not None or x.get("can") is not None),
+        "page_checks_refused": sum(1 for r in read for x in r["looked"] if _refused(x)),
+        # a reading is asked three ways: which one refused it, and was the reading right?
+        "refused_at": {k: sum(1 for r in read for x in r["looked"] if _refused(x) == k)
+                       for k in ("can", "says", "together")},
+        "right_readings_refused_at": {
+            k: sum(1 for r in read for x, ok in zip(r["looked"], r.get("read_right") or [])
+                   if ok and _refused(x) == k) for k in ("can", "says", "together")},
         "line_checks": sum(len(r["note_checks"]) for r in loop),
         "line_checks_refused": sum(1 for r in loop for c in r["note_checks"]
                                    if c["says"] < SAYS),

@@ -150,7 +150,7 @@ jobs:
   # finding faults and setting bars before anything is frozen. Its numbers are
   # never a gate's result.
   sure:
-    name: practice, how sure (town ${{ matrix.shard }})
+    name: practice, how sure (${{ matrix.belief.tag }}, town ${{ matrix.shard }})
     needs: [unit, machinery]
     if: >
       github.event_name != 'pull_request' &&
@@ -159,8 +159,11 @@ jobs:
       fail-fast: false
       matrix:
         shard: [0, 1, 2, 3]
+        belief:
+          - {tag: qwen-1.5b, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", pattern: "q4_k_m"}
+          - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m"}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -176,19 +179,20 @@ jobs:
         uses: actions/cache@v4
         with:
           path: models
-          key: model-${{ env.MODEL_REPO }}-${{ env.MODEL_PATTERN }}
+          key: model-${{ matrix.belief.repo }}-${{ matrix.belief.pattern }}
       - name: Fetch the model
         id: model
-        run: python -m gates.fetch_model --repo "$MODEL_REPO" --pattern "$MODEL_PATTERN" --dir models
+        run: python -m gates.fetch_model --repo "${{ matrix.belief.repo }}" --pattern "${{ matrix.belief.pattern }}" --dir models
       - name: Take the measurement where the right reading is known
         run: >
           python -m gates.sure run
           --model "${{ steps.model.outputs.path }}"
+          --model-name "${{ steps.model.outputs.name }}"
           --seed "practice-${GITHUB_SHA::7}" --shard ${{ matrix.shard }} --sets A
-          --out out/sure_${{ matrix.shard }}.json
+          --out out/${{ matrix.belief.tag }}/sure_${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:
-          name: sure-shard-${{ matrix.shard }}
+          name: sure-${{ matrix.belief.tag }}-shard-${{ matrix.shard }}
           path: out/
 
   life-practice:
@@ -247,8 +251,8 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
         belief:
-          - {tag: qwen-1.5b, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", pattern: "q4_k_m"}
-          - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m"}
+          - {tag: qwen-1.5b, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", pattern: "q4_k_m", per: 16}
+          - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m", per: 12}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -278,7 +282,7 @@ jobs:
           --model "${{ steps.model.outputs.path }}"
           --model-name "${{ steps.model.outputs.name }}"
           --data squad/dev-v2.0.json
-          --seed "practice-${GITHUB_SHA::7}" --shard ${{ matrix.shard }}
+          --seed "practice-${GITHUB_SHA::7}" --shard ${{ matrix.shard }} --per-article ${{ matrix.belief.per }}
           --out out/${{ matrix.belief.tag }}/docs_${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:
@@ -299,7 +303,7 @@ jobs:
         shard: [0, 1, 2, 3]
         belief:
           - {tag: qwen-1.5b, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", pattern: "q4_k_m", per: 16}
-          - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m", per: 8}
+          - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m", per: 12}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -355,7 +359,7 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          pattern: sure-shard-*
+          pattern: sure-*-shard-*
           path: out
           merge-multiple: true
       - uses: actions/download-artifact@v4
@@ -380,11 +384,11 @@ jobs:
         run: |
           mkdir -p RESULT/practice
           ls out
-          if ls out/sure_*.json >/dev/null 2>&1; then
-            python -m gates.sure tally --shards out --out "RESULT/practice/SURE-${GITHUB_SHA::7}.json"
-          fi
           for d in out/*/; do
             tag=$(basename "$d")
+            if ls "$d"sure_*.json >/dev/null 2>&1; then
+              python -m gates.sure tally --shards "$d" --out "RESULT/practice/SURE-${GITHUB_SHA::7}-$tag.json"
+            fi
             if ls "$d"docs_*.json >/dev/null 2>&1; then
               python -m gates.docs tally --shards "$d" --out "RESULT/practice/DOCS-${GITHUB_SHA::7}-$tag.json"
             fi

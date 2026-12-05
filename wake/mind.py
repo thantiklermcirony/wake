@@ -24,9 +24,9 @@ holding a full present makes it less sure of things it knows that have
 nothing to do with it. So the present speaks only through a line that is
 about the question. If no line is, the mind answers from belief alone, as
 if it held nothing. A page is read on its own, with nothing else in view.
-The sentence the answer was read in is then found by code, and the check
-is put to that sentence alone before the answer is called read. And what it
-says from belief alone it must also say it knows for a fact.
+The sentence the answer was read in is then found by code and checked
+three ways before the answer is called read. And what it says from belief
+alone it must also say it knows for a fact.
 """
 from __future__ import annotations
 
@@ -47,6 +47,9 @@ TAIL = "Give your best answer in as few words as possible, with no sentence arou
 CHECK = ("Does what you have just read state that answer to that question? "
          "Answer Yes or No.")
 KNOW = "Is that answer something you know for a fact, and not a guess? Answer Yes or No."
+CLAIM = "Write the question and its answer as one plain statement."
+SAYS = "Does what you have just read say that? Answer Yes or No."
+CAN = "Can this question be answered from what you have just read? Answer Yes or No."
 
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
@@ -101,7 +104,8 @@ class Wake:
     def __init__(self, belief: Belief, world: World | None = None,
                  present: Present | None = None, standard: float = 0.75, looks: int = 2,
                  keep_bits: float = 3.0, grounded: bool = True, says: float = 0.97,
-                 knows: float | None = 0.8, believe: bool = True, words: int = 24):
+                 knows: float | None = 0.8, believe: bool = True,
+                 together: float | None = 0.9, words: int = 24):
         self.belief = belief
         self.world = world              # None: there is nothing to look at
         self.present = present if present is not None else Present()
@@ -112,6 +116,7 @@ class Wake:
         self.says = says                # how firmly that check must say yes
         self.knows = knows              # what it merely believes: it must say it knows it, this firmly
         self.believe = believe          # False: it never says a thing from belief alone
+        self.together = together        # a reading is checked three ways; together they must reach this
         self.words = words
 
     # ------------------------------------------------------- what it sees
@@ -143,6 +148,67 @@ class Wake:
         """Speaking from belief alone: does it say it knows this?"""
         return [{"role": "system", "content": SELF},
                 {"role": "user", "content": f"Question: {question}\nAnswer: {answer}\n{KNOW}"}]
+
+    @staticmethod
+    def _under(shown: str, tail: str) -> list:
+        """Something read at the top (kept in mind) and a question under it."""
+        shown = f"{READ}\n{shown}\n\n" if shown else ""
+        return [{"role": "system", "content": SELF},
+                {"role": "user", "content": shown + tail, "keep": len(shown)}]
+
+    def angles(self, question: str, answer: str, source: str, sentence: str | None,
+               page: str, every: bool = False) -> dict:
+        """Three ways of asking whether something read gives this answer to this question.
+
+        On real text one yes-or-no is right about all but one part of a
+        question, so the same thing is asked three ways:
+
+            can         can the question be answered from the page at all?
+            says        does the sentence state this answer to this question?
+            claim_says  the question and answer written as one plain statement
+                        (`claim`): does the sentence say that?
+
+        `together` is the mean of the three. Unless `every`, it stops as soon
+        as the reading cannot pass, and what was not asked is left as None.
+        """
+        out = {"can": None, "says": None, "claim": None, "claim_says": None, "together": None}
+        shown = f"[{source}] {sentence or page}"
+        three = self.together is not None
+        if three:                       # first, while the page is still in mind
+            out["can"] = self.belief.yes(
+                self._under(f"[{source}] {page}", f"Question: {question}\n{CAN}"))
+            if not every and out["can"] < 3 * self.together - 2:
+                return out
+        out["says"] = self.belief.yes(self.check(question, answer, shown))
+        if not three or (not every and out["says"] < self.says):
+            return out
+        qa = f"Question: {question}\nAnswer: {answer}\n"
+        out["claim"] = self.belief.expect(self._under("", qa + CLAIM), 48, others=False).text
+        out["claim_says"] = self.belief.yes(
+            self._under(shown, f"Statement: {out['claim']}\n{SAYS}"))
+        out["together"] = (out["can"] + out["says"] + out["claim_says"]) / 3
+        return out
+
+    def passes(self, angles: dict) -> bool:
+        """The sentence check must be a firm yes, and the three together near one."""
+        if angles["says"] is None or angles["says"] < self.says:
+            return False
+        return self.together is None or (
+            angles["together"] is not None and angles["together"] >= self.together)
+
+    def _read_right(self, question: str, read, page, look: dict) -> bool:
+        """Has it grounds for what it took from this page? The sentence the
+        answer came from is found by code, because a page can state the same
+        thing about something else."""
+        look["sentence"] = sentence_of(question, read.text, page.text)
+        if not self.grounded:
+            return True
+        look.update(self.angles(question, read.text, page.source, look["sentence"], page.text))
+        if self.passes(look):
+            return True
+        look["stopped"] = ("can" if look["says"] is None else
+                           "says" if look["says"] < self.says else "together")
+        return False
 
     def _about(self, question: str, said, line, res: Answer) -> bool:
         """Is the line it is speaking from about the question?"""
@@ -214,22 +280,16 @@ class Wake:
                 pages.append(page)
                 read = self.belief.expect(seen, self.words)
                 look = {"source": page.source, "said": read.text, "sure": read.sure,
-                        "says": None, "sentence": None}
+                        "p": read.p, "others": [[t, p] for t, p in read.others],
+                        "says": None, "sentence": None, "stopped": None}
                 res.looked.append(look)
                 if surest is None or read.sure > surest.sure:
                     surest = read
                 if read.sure < standard:
+                    look["stopped"] = "sure"
                     continue
-                # the sentence it read that in, found by code; the check is put
-                # to that sentence alone, because a page can state the same
-                # thing about something else
-                look["sentence"] = sentence_of(question, read.text, page.text)
-                if self.grounded:
-                    look["says"] = self.belief.yes(self.check(
-                        question, read.text,
-                        f"[{page.source}] {look['sentence'] or page.text}"))
-                    if look["says"] < self.says:
-                        continue
+                if not self._read_right(question, read, page, look):
+                    continue
                 settled, said = page, read
                 res.sentence = look["sentence"]
                 break

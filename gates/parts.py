@@ -123,6 +123,15 @@ def tally(rows: list) -> dict:
                      "should_say_no": len(no)}}
     for m in MEASURES:
         out[m] = separation([r[m] for r in yes], [r[m] for r in no])
+    three = lambda r: (r["whole_sentence"] + r["claim_sentence"] + r["can"]) / 3     # noqa: E731
+    out["three_together"] = separation([three(r) for r in yes], [three(r) for r in no])
+    # the two rules the loop has used, on these cases: how many right ones each keeps
+    # and how many lookalikes each lets in
+    for name, rule in (("rule_one_check", lambda r: r["whole_sentence"] >= 0.97),
+                       ("rule_three_ways", lambda r: r["whole_sentence"] >= 0.97 and three(r) >= 0.9)):
+        out[name] = {"keeps": sum(map(rule, yes)), "of": len(yes),
+                     "lets_in": sum(map(rule, no)), "of_lookalikes": len(no)}
+    out["cases"]["distinct_questions"] = len({r["id"] for r in rows})
     return out
 
 

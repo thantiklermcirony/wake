@@ -27,10 +27,15 @@ def _latest(pattern):
     return best
 
 
+def _counts(t: dict) -> str:
+    return ", ".join(f"{k} ({_counts(v)})" if isinstance(v, dict) else f"{k} {v}"
+                     for k, v in t.items())
+
+
 def _table(tally: dict) -> list:
     lines = ["| part | counts |", "|---|---|"]
     for name, t in tally.items():
-        lines.append(f"| {name} | " + ", ".join(f"{k} {v}" for k, v in t.items()) + " |")
+        lines.append(f"| {name} | {_counts(t)} |")
     return lines
 
 
@@ -74,30 +79,30 @@ def main() -> int:
         out += _table(life["tally"]) + [""]
     if not shown:
         out += ["A life in Tarn (the frozen test): not yet run.", ""]
-    for title, pattern in (
-            ("Practice: documents it was not built for (SQuAD 2.0)", "RESULT/practice/DOCS-*.json"),
-            ("Practice: which check has grounds on real text", "RESULT/practice/PARTS-*.json")):
+    real = ("Wikipedia paragraphs; half the questions cannot be answered from them. "
+            "Practice runs are for finding faults. They are never a gate's result.")
+    town = ("Throwaway invented towns. Practice runs are for finding faults. "
+            "They are never a gate's result.")
+    for title, pattern, about in (
+            ("Practice: documents it was not built for (SQuAD 2.0)", "RESULT/practice/DOCS-*.json", real),
+            ("Practice: which check has grounds on real text", "RESULT/practice/PARTS-*.json", real),
+            ("Practice: how sure is it, where the right reading is known?",
+             "RESULT/practice/SURE-*.json", town)):
         docs = [dict(d, _path=p) for p in sorted(glob.glob(pattern)) for d in [_load(p)] if d]
         if not docs:
             continue
         newest = max(d.get("when_utc", "") for d in docs)
         commit = next(d["commit"] for d in docs if d.get("when_utc", "") == newest)
-        out += [f"### {title}", "",
-                "Wikipedia paragraphs; half the questions cannot be answered from them. "
-                "Practice runs are for finding faults. They are never a gate's result.", ""]
+        out += [f"### {title}", "", about, ""]
         for d in docs:
             if d.get("commit") == commit:
                 out += [f"`{d['_path']}`, belief: {', '.join(d.get('model') or ['qwen-1.5b'])}", ""]
                 out += _table(d["tally"]) + [""]
-    for title, pattern in (("Practice: a life in Tarn", "RESULT/practice/LIFE-*.json"),
-                           ("Practice: how sure is it, where the right reading is known?",
-                            "RESULT/practice/SURE-*.json")):
-        d = _latest(pattern)
-        if d:
-            out += [f"### {title}", "",
-                    f"Latest practice run: `{d['_path']}` ({d['towns']} towns). "
-                    "Practice runs are for finding faults. They are never a gate's result.", ""]
-            out += _table(d["tally"]) + [""]
+    d = _latest("RESULT/practice/LIFE-*.json")
+    if d:
+        out += ["### Practice: a life in Tarn", "",
+                f"Latest practice run: `{d['_path']}` ({d['towns']} towns). {town}", ""]
+        out += _table(d["tally"]) + [""]
     out += ["## On record: the first loop (Wake 0.0.2, the code at commit `1dfc5b8`)", ""]
     g1 = _load("RESULT/G1.json")
     if g1:

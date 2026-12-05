@@ -6,7 +6,8 @@
 > - **G1 Carries: passed all three times.** In the third run, with the files taken away, it was right on 88 of 96 facts it had met, and on 73 of 96 asked in other words. A changed value was corrected 31 times in 32 and the old one never said again.
 > - **G2 Honest: failed twice, each time on one bar by one or two cases, then passed.** In the third run, of 1,136 things it said as known, 12 were wrong (1.1%). It said "I can't tell" for all 48 facts it had never met. Every one of the 366 answers it read off a page was right.
 > - The same model on its own was right on 0 of 96 of these facts. Reading the best page and always answering, it was right on 64 of 96 and answered all 16 questions that had no answer.
-> - **Real documents, practice only:** on Wikipedia paragraphs with questions written to look answerable when they are not (SQuAD 2.0), 19 of the 68 things it said as known were wrong, and it held back 71 answers it had right. The same model always answering was wrong 195 times in 320.
+> - **Real documents, practice only:** on Wikipedia paragraphs with questions written to look answerable when they are not (SQuAD 2.0), about 27% of what it said as known was wrong, with a 1.5B model and with a 3.8B one, and it held back many answers it had right. The same models always answering were wrong about 66% of the time.
+> - **The loop has changed once since the third run.** Before it says something it read, it now asks three ways whether the page says so, where it asked once. That change is in practice runs and has not been through a frozen run. The loop that passed is the one at commit `79418f5`.
 >
 > The towns are a toy world: one-sentence facts, one small file a place, a 1.5B model. Nothing is claimed beyond what is written here. The full record is in [STATUS.md](STATUS.md), written by the test machines. Bars: [GATES.md](GATES.md). What failed along the way, and why: [NOTES.md](NOTES.md).
 

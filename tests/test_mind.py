@@ -192,6 +192,61 @@ def test_the_check_is_put_to_the_sentence_it_read_it_in():
     assert shown and "Varley museum" in shown[0] and "Mill Lane" not in shown[0]
 
 
+def _staff():
+    staff = "How many people work at the Varley museum?"
+    w = World()
+    w.add_text("register.txt", "Entries copied from the register. The Varley museum has a staff "
+               "of 97 people. The Tolland art school stands at 12 Mill Lane.")
+    return staff, w, {staff: [("staff of 97 people", "97 people.", 0.97)]}
+
+
+def test_what_it_read_is_asked_three_ways_before_it_is_said():
+    """Can the page answer the question; does the sentence state the answer;
+    does the sentence say the question and answer written as one statement."""
+    staff, w, reads = _staff()
+    b = ScriptedBelief(reads=reads)
+    r = Wake(b, w, Present()).ask(staff)
+    look = r.looked[0]
+    assert r.resolved and r.grounds == "read"
+    assert look["can"] == look["says"] == look["claim_says"] == 0.99 and look["together"] >= 0.9
+    assert look["claim"] == f"{staff} 97 people."
+    asked = [m[-1]["content"] for m in b.seen]
+    can = [c for c in asked if "Can this question be answered" in c]
+    stated = [c for c in asked if "Statement: " in c]
+    assert len(can) == 1 and "Mill Lane" in can[0] and "Answer: " not in can[0]     # the whole page, no answer
+    assert len(stated) == 1 and "Varley museum has a staff" in stated[0] and "Mill Lane" not in stated[0]
+
+
+def test_one_firm_yes_is_not_enough():
+    staff, w, reads = _staff()
+    doubts = Wake(ScriptedBelief(reads=reads, claims={staff: 0.5}), w, Present()).ask(staff)
+    look = doubts.looked[0]
+    assert look["says"] == 0.99 and look["claim_says"] == 0.5 and look["together"] < 0.9
+    assert not doubts.resolved and doubts.grounds == "none"
+    cannot = ScriptedBelief(reads=reads, cans={staff: 0.3})
+    r = Wake(cannot, w, Present()).ask(staff)
+    assert not r.resolved and r.looked[0]["can"] == 0.3
+    assert r.looked[0]["says"] is None          # it could not pass, so nothing more was asked
+    assert not any("Statement: " in m[-1]["content"] for m in cannot.seen)
+
+
+def test_asking_three_ways_can_be_turned_off():
+    staff, w, reads = _staff()
+    b = ScriptedBelief(reads=reads, claims={staff: 0.1}, cans={staff: 0.1})
+    r = Wake(b, w, Present(), together=None).ask(staff)
+    assert r.resolved and r.looked[0]["says"] == 0.99 and r.looked[0]["can"] is None
+
+
+def test_the_three_ways_can_be_measured_without_a_verdict():
+    staff, w, reads = _staff()
+    wake = Wake(ScriptedBelief(reads=reads, cans={staff: 0.3}), w, Present())
+    page = w.passages[0]
+    a = wake.angles(staff, "97 people.", page.source, "The Varley museum has a staff of 97 people.",
+                    page.text, every=True)
+    assert a["can"] == 0.3 and a["says"] == 0.99 and a["claim_says"] == 0.99
+    assert abs(a["together"] - (0.3 + 0.99 + 0.99) / 3) < 1e-9 and not wake.passes(a)
+
+
 # ---- 4: what a look taught it is folded in; the rest is not
 def test_meeting_what_it_expected_keeps_nothing():
     b = belief(knows={PARIS: ("Paris", 0.6)},

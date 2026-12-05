@@ -596,3 +596,52 @@ Its two instruments behave differently from the small model's. It is sure about 
 What this settles: the bluntness on real text is not mostly the size of the model, and not something a rule on words can fix. In the towns, having grounds meant one thing: is this about the place I asked about? A real question has several parts (who, did what, when, under what condition), and a lookalike is right about all but one. One yes-or-no put to the whole sentence says yes.
 
 Next for real documents: put the check to the question part by part, and measure candidate checks where the right reading is known before any of them goes in the loop, the way the towns were measured. SQuAD says which questions cannot be answered, so that study needs no new data.
+
+## 2026-12-05 (later): fifth practice (commit 7d6bd11): five ways of checking, measured on real text
+
+Forecast: [PREREG/PRACTICE-5.md](PREREG/PRACTICE-5.md). Data: `RESULT/practice/PARTS-7d6bd11-qwen-1.5b*` and `PARTS-7d6bd11-phi-3.5-mini*`. Nothing was in the loop. Each check was put to SQuAD 2.0 cases where the right reading is known: a question that can be answered, with its accepted answer and the sentence it sits in (should say yes), and a question that cannot, with the lookalike its writer had in mind (should say no).
+
+**A miscount first.** The four parts of the sample each drew their own articles, and some drew the same ones, so a quarter of the questions were in the sample twice. The study had 240 different questions for the small model and 120 for the larger, not the 320 and 160 I planned and reported in the tables written by the machines. Both earlier practices on real documents had the same fault (256 and 240 different questions, not 320). No conclusion changes: the shares move by a point or two. The numbers below count each question once. From the next run each part takes the next few articles of one order, and no question can repeat.
+
+"Order right" is the chance that a case that should get a yes scores above one that should not. 0.5 is a coin.
+
+| check | small model (119 yes, 119 no) | I forecast | larger model (59 yes, 59 no) | I forecast |
+|---|---|---|---|---|
+| whole, sentence in view (the loop's check) | 0.90 | 0.70 | 0.93 | 0.75 |
+| whole, paragraph in view | 0.86 | | 0.86 | |
+| gap, sentence | 0.23 | 0.70 | 0.76 | 0.80 |
+| gap, paragraph | 0.26 | | 0.63 | |
+| claim, sentence | 0.92 | 0.75 | 0.94 | 0.85 |
+| claim, paragraph | 0.89 | | 0.94 | |
+| back | 0.71 | 0.65 | 0.76 | 0.75 |
+| can (paragraph, no answer shown) | 0.88 | 0.65 | 0.90 | 0.80 |
+| whole, claim and can together (their mean) | 0.954 | | 0.955 | |
+
+Lookalikes let in when the line is put where 80% of the right ones pass: whole 18 of 119, claim 15, can 26, the three together 8 (small model); 6, 4, 8 and 3 of 59 (larger).
+
+Against the forecast:
+
+- "No single check reaches 0.90 with the small model": wrong. Two do.
+- "The best still lets in a quarter of the lookalikes": wrong. 13%, and 7% for the three together.
+- "The whole paragraph helps as much as it hurts": wrong the other way. The sentence alone is better for the small model on both checks that were taken both ways.
+- "Two together do better than either": right.
+- I thought "gap" (does the question assume anything the text does not say?) would be among the best, because a model that leans to Yes would fail safe. With the small model it is far worse than a coin: it answers Yes to mean "yes, it fits". Asking a small model a question where Yes means no does not work.
+
+**Why did the loop's check look useless in the last practice and decent here?** Two reasons. In the loop the check only ever sees readings the model is already sure of, and those are the lookalikes it fell for itself, a harder set than lookalikes in general. And the line: the larger model says yes at 0.97 or more to all 59 right cases and to 16 of the 59 lookalikes. It separates them (0.93), but far above 0.97. A line set on one model in the towns is not the right line for another model on other text.
+
+**The best single check is "claim":** write the question and its answer as one plain statement, then ask whether the text says that. And three ways of asking are better than any one, for both models.
+
+On these cases, counting each question once:
+
+| rule | small: right ones kept | small: lookalikes let in | larger: kept | larger: let in |
+|---|---|---|---|---|
+| the loop's (whole on the sentence at 0.97 or more) | 90 of 119 | 13 of 119 | 59 of 59 | 16 of 59 |
+| that, and the three together at 0.90 or more | 79 | 4 | 56 | 6 |
+
+The second rule was chosen on these same cases, so these are its best numbers, not what to expect.
+
+**What still gets through all three**, read by hand (ten cases): a negation ("rainfall was lower" taken for "what was higher?"); a century ("early 11th century" taken for "the 1100s", by both models); a sentence that says only "they", so the check cannot see that the question names someone else; a question that takes something for granted that the text does not say ("before Kublai destroyed it", "the least commonly ascribed attributes"); an answer of the wrong kind ("How did the Tran dynasty rule?", "Annam"), where the statement the model wrote dropped the "how"; and two where the "lookalike" is, read plainly, a right answer. Most of these are the model misreading. Asking the same model again in other words does not fix a misreading it makes every time.
+
+**Found while reading the rows of the last practice: the scorer calls right answers wrong.** Of the 5 different answers the small model gave to answerable questions that were scored wrong, 3 were right ("200-300 receptors" against "around 200–300", "O(n^2)" against "O(n2)", "Immunodeficiency occurs" against "Immunodeficiencies"). Of the larger model's 10, 4 were right. The scorer compares normalised strings, as is usual for this data, and it is unforgiving about a dash or word order. It errs against the loop, never for it, so the shares reported so far are a little too high (about 27% wrong, not 29 to 31%, by the loop's own rule of sameness). From the next run both counts are reported.
+
+**Where the answers it had right were lost** (last practice as it ran, repeats included; small model, 160 answerable): 54 said right and 6 wrong. 37 where no look read it right. 34 where it read it right and was not sure enough. 29 where it read it right, was sure, and the check refused. For the larger model: 84 and 13 said, then 31, 32, and none refused by the check. And for questions that cannot be answered, it was being unsure, not the check, that kept it quiet: 111 of 160 and 132 of 160 never got sure enough.

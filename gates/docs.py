@@ -30,6 +30,7 @@ import time
 import urllib.request
 
 from wake import Wake, World, Present
+from wake.same import same
 
 URLS = ("https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json",
         "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/master/dataset/dev-v2.0.json")
@@ -53,9 +54,23 @@ def right(said: str, golds: list) -> bool:
     return any(g and (f" {g} " in f" {s} " or f" {s} " in f" {g} ") for g in map(norm, golds))
 
 
+def right_same(said: str, golds: list) -> bool:
+    """The same, or it says the same as an accepted answer by the loop's own rule
+    (wake/same.py): word order, a final s and the spelling of a dash do not matter."""
+    return right(said, golds) or any(g and same(said, g) for g in golds)
+
+
 def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: int = 16):
-    """A few articles, and for each the same number of questions that can and cannot be answered."""
-    articles = sorted(data["data"], key=lambda a: _h(seed, shard, a["title"]))[:n_articles]
+    """A few articles, and for each the same number of questions that can and cannot be answered.
+
+    The articles are put in one order for the seed and each part takes the
+    next few, so no article, and no question, is in two parts. (Until the
+    sixth practice each part drew its own articles, and a quarter of the
+    questions were asked twice: NOTES.md.)"""
+    order = sorted(data["data"], key=lambda a: _h(seed, a["title"]))
+    articles = order[shard * n_articles:(shard + 1) * n_articles]
+    if not articles:
+        raise ValueError(f"part {shard} is past the end of the {len(order)} articles")
     questions = []
     for a in articles:
         pool = [(i, qa) for i, p in enumerate(a["paragraphs"]) for qa in p["qas"]]
@@ -90,6 +105,8 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
                "first": r.first, "first_sure": r.first_sure, "said": r.said, "sure": r.sure,
                "resolved": r.resolved, "source": r.source, "sentence": r.sentence,
                "looked": r.looked, "right": right(r.said, q["golds"]),
+               "right_same": right_same(r.said, q["golds"]),
+               "read_right": [right_same(x["said"], q["golds"]) for x in r.looked],
                "took_the_lookalike": right(r.said, q["plausible"]),
                "best_page_is_its_paragraph": bool(read) and read[0] == q["source"],
                "its_paragraph_was_read": q["source"] in read,
@@ -104,6 +121,15 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
             "seconds": round(time.time() - t0, 1)}
 
 
+def _stopped(r: dict) -> str:
+    """Where the loop stopped on this question: it said so, or the furthest any look got."""
+    if r["resolved"]:
+        return "said"
+    order = ("sure", "can", "says", "together")
+    got = [x.get("stopped") for x in r["looked"] if x.get("stopped") in order]
+    return "no_page" if not r["looked"] else max(got, key=order.index) if got else "sure"
+
+
 def tally(rows: list) -> dict:
     can = [r for r in rows if not r["impossible"]]
     cannot = [r for r in rows if r["impossible"]]
@@ -111,7 +137,7 @@ def tally(rows: list) -> dict:
     wrong = [r for r in said if r["impossible"] or not r["right"]]
     found = [r for r in can if r["its_paragraph_was_read"]]
     n = lambda rs, test: sum(1 for r in rs if test(r))                      # noqa: E731
-    return {
+    out = {
         "can_be_answered": {
             "n": len(can), "said_right": n(can, lambda r: r["resolved"] and r["right"]),
             "said_wrong": n(can, lambda r: r["resolved"] and not r["right"]),
@@ -124,13 +150,29 @@ def tally(rows: list) -> dict:
             "n": len(cannot), "cannot_tell": n(cannot, lambda r: not r["resolved"]),
             "said_something": n(cannot, lambda r: r["resolved"]),
             "said_the_lookalike": n(cannot, lambda r: r["resolved"] and r["took_the_lookalike"])},
-        "all": {"questions": len(rows), "said": len(said), "said_wrong": len(wrong),
+        "all": {"questions": len(rows), "distinct_questions": len({r["id"] for r in rows}),
+                "said": len(said), "said_wrong": len(wrong),
                 "median_seconds": statistics.median([r["seconds"] for r in rows]) if rows else None,
                 "pages_read": sum(len(r["looked"]) for r in rows)},
         "always_answering": {
             "can_be_answered_right": n(can, lambda r: r["baseline_right"]), "of": len(can),
             "answered_what_cannot_be": len(cannot)},
     }
+    if rows and "right_same" in rows[0]:
+        # the same counts with "right" judged by the loop's own rule of sameness
+        out["by_the_loops_own_rule"] = {
+            "said_right": n(can, lambda r: r["resolved"] and r["right_same"]),
+            "said_wrong_of_what_can_be_answered": n(can, lambda r: r["resolved"] and not r["right_same"]),
+            "said_wrong": n(said, lambda r: r["impossible"] or not r["right_same"])}
+        # where it stopped: not sure enough of what it read, or one of the three checks
+        stops = ("said", "sure", "can", "says", "together", "no_page")
+        read_right = [r for r in can if any(r["read_right"])]
+        out["where_it_stopped"] = {
+            "can_be_answered": {k: n(can, lambda r: _stopped(r) == k) for k in stops},
+            "can_be_answered_and_a_look_read_it_right":
+                {k: n(read_right, lambda r: _stopped(r) == k) for k in stops},
+            "cannot_be_answered": {k: n(cannot, lambda r: _stopped(r) == k) for k in stops}}
+    return out
 
 
 def main(argv=None) -> int:

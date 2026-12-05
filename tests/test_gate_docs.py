@@ -29,6 +29,43 @@ def test_the_sample_is_balanced_and_the_same_every_time():
     assert [q["id"] for q in docs.sample(DATA, "s", 0, 1, 4)[1]] == [q["id"] for q in qs]
 
 
+def test_no_article_is_in_two_parts():
+    import copy
+    import pytest
+    two = {"data": DATA["data"] + [dict(copy.deepcopy(DATA["data"][0]), title="Tolland")]}
+    first, _ = docs.sample(two, "s", 0, n_articles=1, per_article=4)
+    second, _ = docs.sample(two, "s", 1, n_articles=1, per_article=4)
+    assert {a["title"] for a in first} | {a["title"] for a in second} == {"Harrow", "Tolland"}
+    with pytest.raises(ValueError):
+        docs.sample(two, "s", 2, n_articles=1, per_article=4)
+
+
+def test_right_by_the_loops_own_rule_forgives_spelling_and_order_only():
+    assert not docs.right("200-300 receptors", ["around 200–300"])
+    assert docs.right_same("200-300 receptors", ["around 200–300"])
+    assert docs.right_same("Mulberry tree bark", ["bark of mulberry trees"])
+    assert docs.right_same("O(n^2)", ["O(n2)"])
+    assert not docs.right_same("1487", ["1530"])
+    assert not docs.right_same("Connected graph.", ["arbitrary graph"])
+
+
+def test_the_count_says_where_it_stopped():
+    reads = {"When does the ferry leave?": [("leaves at 8:05", "8:05", 0.96)],
+             "When did the mill close?": [("closed in 1987", "1987", 0.5)],       # not sure enough
+             "When does the ferry return?": [("leaves at 8:05", "8:05", 0.9)],    # says no
+             "When did the library close?": [("closed in 1987", "1987", 0.9)]}    # cannot be answered
+    b = ScriptedBelief(reads=reads, states={"When does the ferry return?": 0.1},
+                       cans={"When did the library close?": 0.2})
+    t = docs.tally(docs.run_shard(b, DATA, "s", 0, 1, 4, log=lambda s: None)["rows"])
+    w = t["where_it_stopped"]
+    assert w["can_be_answered"]["said"] == 1 and w["can_be_answered"]["sure"] == 1
+    assert w["can_be_answered_and_a_look_read_it_right"]["sure"] == 1
+    assert w["cannot_be_answered"]["says"] == 1 and w["cannot_be_answered"]["can"] == 1
+    assert t["by_the_loops_own_rule"] == {"said_right": 1, "said_wrong_of_what_can_be_answered": 0,
+                                          "said_wrong": 0}
+    assert t["all"]["distinct_questions"] == 4
+
+
 def test_a_careful_reader_answers_what_is_there_and_not_the_lookalike():
     reads = {"When does the ferry leave?": [("leaves at 8:05", "8:05", 0.96)],
              "When did the mill close?": [("closed in 1987", "1987", 0.96)],
@@ -60,5 +97,7 @@ def test_the_study_of_checks_runs_and_scores_separation():
     assert len(res["rows"]) == 4 and all(r["sentence"] for r in res["rows"])
     assert {r["should_say_yes"] for r in res["rows"]} == {True, False}
     t = parts.tally(res["rows"])
-    assert t["cases"] == {"n": 4, "sentence_found": 4, "should_say_yes": 2, "should_say_no": 2}
+    assert t["cases"] == {"n": 4, "sentence_found": 4, "should_say_yes": 2, "should_say_no": 2,
+                          "distinct_questions": 4}
     assert set(parts.MEASURES) <= set(t)
+    assert t["rule_three_ways"]["of"] == 2 and t["rule_three_ways"]["of_lookalikes"] == 2
