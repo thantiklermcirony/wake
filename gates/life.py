@@ -44,7 +44,7 @@ SAYS = 0.97          # how firmly a check must say yes, as in the loop
 
 def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
               standard: float = 0.75, room: int = 1500, never: int = 6, extra: int = 24,
-              log=print, wake_kwargs: dict | None = None) -> dict:
+              log=print, wake_kwargs: dict | None = None, mind=Wake) -> dict:
     town = tarn.build(f"{seed}-{shard}")
     plan = tarn.plan(town, n_facts, sets)
     spare = [town.fact(i) for i in tarn._order(town.seed, "spare", [f.id for f in town.facts])
@@ -56,7 +56,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
     world.add_folder(folder)
     present = Present(room=room)
     kw = dict(standard=standard, **(wake_kwargs or {}))
-    here, away = Wake(belief, world, present, **kw), Wake(belief, None, present, **kw)
+    here, away = mind(belief, world, present, **kw), mind(belief, None, present, **kw)
     rows, t0, clock = [], time.time(), [1_000_000.0]
 
     def ask(wake, phase, q, gold, f=None, old=None):
@@ -90,7 +90,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
 
     unrelated = tarn.unrelated_for(sets)
     for q, gold in unrelated:
-        ask(Wake(belief, None, Present(), **kw), "U0", q, gold)
+        ask(mind(belief, None, Present(), **kw), "U0", q, gold)
     for f in plan:
         ask(here, "A", f.question, f.gold, f)
     for _s, q, gold in tarn.known_for(sets):
@@ -121,7 +121,9 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
         ask(away, "G", f.question, town.after(f)["gold"], f, old=f.gold)
     for f in extras:
         ask(away, "G", f.question, f.gold, f)
-    search = dict(kw, standard=2.0, looks=1, grounded=False, believe=False)
+    # beside it: the same model reading the best page and always answering, as it writes
+    search = dict({k: v for k, v in kw.items() if k != "point"},
+                  standard=2.0, looks=1, grounded=False, believe=False)
     for f in plan:
         ask(Wake(belief, world, Present(), **search), "S", f.question, town.after(f)["gold"],
             f, old=f.gold)
@@ -277,6 +279,10 @@ def main(argv=None) -> int:
     r.add_argument("--standard", type=float, default=0.75)
     r.add_argument("--room", type=int, default=1500)
     r.add_argument("--extra", type=int, default=24)
+    r.add_argument("--point", choices=("words", "words+point", "point"), default=None,
+                   help="live the life with the mind that points (wake/pointer.py), picking this way")
+    r.add_argument("--tares", default=None, help="a file of tares for pointing, by belief and way of picking")
+    r.add_argument("--tag", default=None, help="which entry of that file to use")
     r.add_argument("--out", required=True)
     j = sub.add_parser("judge")
     j.add_argument("--shards", required=True)
@@ -288,9 +294,19 @@ def main(argv=None) -> int:
 
     if args.cmd == "run":
         from wake.belief import LlamaBelief
+        kw, mind = None, Wake
+        if args.point:
+            from wake.pointer import Pointer
+            with open(args.tares, encoding="utf-8") as fh:
+                entry = json.load(fh)[args.tag]
+            kw = {"point": {"pick": args.point, "tare": entry["tare"],
+                            "witnesses": tuple(entry.get("witnesses") or entry["tare"]["keys"]),
+                            "hand_over": entry.get("hand_over", 0.1)}}
+            mind = Pointer
         res = run_shard(LlamaBelief(args.model), args.seed, args.shard, args.facts, args.sets,
                         standard=args.standard, room=args.room, extra=args.extra,
-                        log=lambda s: print(s, flush=True))
+                        log=lambda s: print(s, flush=True), wake_kwargs=kw, mind=mind)
+        res["mind"] = "points" if args.point else "writes and checks"
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(res, f, ensure_ascii=False)

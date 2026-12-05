@@ -287,17 +287,25 @@ class Wake:
         if not sents:
             return out
         names = tuple(cfg.get("witnesses", ("yes", "can")))
-        chosen = None
-        if cfg.get("pick", "words") == "point" or "share" in names:
+        pick, chosen = cfg.get("pick", "words"), None
+        if pick == "point" or "share" in names:
             chosen = shares(self.belief, question, sents)
             out["none"] = chosen["none"]
-        if cfg.get("pick", "words") == "point":
+        if pick == "point":
             at = max(range(len(sents)), key=lambda i: chosen["share"][i])
         else:
+            # likeness narrows: the sentences with the most of the question's words
             words = shared(question, sents)
-            at = max(range(len(sents)), key=lambda i: (words[i], -i))
-            if words[at] == 0:
+            top = max(words)
+            if top == 0:
                 return out                              # nothing here has a word of the question
+            tied = [i for i, n in enumerate(words) if n == top]
+            out["tied"] = len(tied)
+            at = tied[0]
+            if len(tied) > 1 and pick == "words+point":
+                # and where words cannot tell them apart, the belief chooses among those
+                among = chosen or shares(self.belief, question, [sents[i] for i in tied])
+                at = max(tied, key=lambda i: among["share"][i if chosen else tied.index(i)])
         out["at"], out["sentence"] = at, sents[at]
         for name in names:
             if name == "yes":

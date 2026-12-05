@@ -123,3 +123,188 @@ def test_the_standard_asked_is_the_chance_it_needs():
 def test_without_the_setting_nothing_changes():
     r = Wake(belief(), world(), Present()).ask(Q)
     assert r.resolved and r.said == "8:05" and "pointed" not in r.looked[0] and r.closest is None
+
+
+# ------------------------------------------------------------ the mind that points
+from wake import Pointer                                             # noqa: E402
+from wake.mind import STILL_SO, CHANGED, LET_GO                      # noqa: E402
+
+OTHER = "What time is the ferry's departure?"
+WHERE = "Who is the mayor?"
+
+
+def mind(b, w=None, present=None, **kw):
+    point = {"tare": TARE}
+    point.update(kw)
+    return Pointer(b, w if w is not None else world(), present if present is not None else Present(), point=point)
+
+
+def away(m):
+    """The same mind with its files away."""
+    return Pointer(m.belief, None, m.present, point=m.point)
+
+
+def test_the_mind_that_points_needs_a_tare():
+    import pytest
+    with pytest.raises(ValueError):
+        Pointer(belief(), world(), Present(), point={"pick": "words"})
+
+
+def test_it_keeps_the_worlds_own_sentence_and_nothing_in_its_own_words():
+    m = mind(belief())
+    first = m.ask(Q, now=1000.0)
+    assert first.resolved and first.grounds == "read" and first.said == "8:05" and first.sentence == SENTENCE
+    line = m.present.lines[0]
+    assert (line.q, line.a, line.sentence) == ("", "", SENTENCE) and line.chance > 0.75 and line.seen == 1
+    assert m.present.text() == f"- {SENTENCE}" and m.present.size() == len(SENTENCE) + 2
+    assert [e["type"] for e in first.events] == [KEPT] and first.events[0]["sentence"] == SENTENCE
+
+
+def test_with_the_files_away_it_reads_the_statement_it_holds_as_it_would_a_page():
+    b = belief()
+    m = mind(b)
+    m.ask(Q, now=1000.0)
+    asked = len(b.seen)
+    again = away(m).ask(Q, now=2000.0)
+    assert again.resolved and again.grounds == "present" and again.said == "8:05" and again.looked == []
+    assert again.first == "8:05" and again.sentence == SENTENCE and again.leaned == SENTENCE
+    assert again.note_checks[0]["passes"] and again.note_checks[0]["in_view"] == 1
+    # all the model saw was that one sentence: asked whether it answers, then read for the words
+    shown = [x[-1]["content"] for x in b.seen[asked:]]
+    assert len(shown) >= 2 and all(SENTENCE in c and "Ada Marsh" not in c for c in shown)
+    assert m.present.lines[0].used == 1
+
+
+def test_another_wording_is_settled_at_the_statement_it_holds():
+    b = belief(means={OTHER: Q})
+    m = mind(b)
+    m.ask(Q, now=1000.0)
+    r = away(m).ask(OTHER, now=2000.0)
+    assert r.resolved and r.grounds == "present" and r.said == "8:05" and r.leaned == SENTENCE
+    asked = [x[-1]["content"] for x in b.seen if ANSWERS in x[-1]["content"] and OTHER in x[-1]["content"]]
+    assert asked and all(SENTENCE in a for a in asked)
+
+
+def test_a_statement_it_holds_that_does_not_answer_the_question_is_set_aside():
+    b = belief(knows={Q: ("9:00", 0.2), "Who captains the ferry?": ("Tom Reed", 0.2)})
+    m = mind(b)
+    m.ask(Q, now=1000.0)
+    r = away(m).ask("Who captains the ferry?", now=2000.0)
+    assert not r.resolved and r.leaned is None and r.set_aside == 1
+    assert r.note_checks and not r.note_checks[0]["passes"]
+    assert r.first == "Tom Reed"                               # what it expects from belief alone, unsure
+
+
+def test_a_question_that_shares_no_word_with_what_it_holds_brings_nothing_to_mind():
+    paris = "What is the capital of France?"
+    b = belief(knows={Q: ("9:00", 0.2), paris: ("Paris", 0.99)})
+    m = mind(b)
+    m.ask(Q, now=1000.0)
+    r = m.ask(paris, now=2000.0)
+    assert r.resolved and r.grounds == "belief" and r.said == "Paris" and r.looked == []
+    assert r.note_checks == [] and r.set_aside == 0
+    shown = [x for x in b.seen if paris in x[-1]["content"]]
+    assert shown and all(SENTENCE not in x[-1]["content"] for x in shown)   # the model was never shown it
+
+
+def test_where_words_cannot_tell_sentences_apart_the_belief_chooses_among_them():
+    tied = "The ferry leaves from the east pier. The ferry leaves at 8:05 each morning. The mayor is Ada Marsh."
+    assert shared(Q, sentences(tied)) == [2, 2, 0]
+    first = Pointer(belief(), world(tied), Present(), point={"pick": "words", "tare": TARE}).ask(Q)
+    assert not first.resolved and first.looked[0]["pointed"]["at"] == 0      # words alone take the first
+    b = belief()
+    r = mind(b, world(tied)).ask(Q)
+    found = r.looked[0]["pointed"]
+    assert r.resolved and r.said == "8:05" and found["at"] == 1 and found["tied"] == 2
+    chose = [x[-1]["content"] for x in b.seen if POINT in x[-1]["content"]]
+    assert len(chose) == 1 and "Ada Marsh" not in chose[0]                   # only the two were in view
+
+
+def test_what_it_holds_about_one_thing_is_told_apart_the_same_way():
+    leaves, mayor = "The ferry leaves at 8:05 each morning.", "The ferry was built by the mayor Ada Marsh."
+    who = "Who built the ferry?"
+    b = belief(reads={Q: [("leaves at 8:05", "8:05", 0.96)], who: [("built by the mayor", "Ada Marsh", 0.96)]},
+               knows={Q: ("9:00", 0.2), who: ("nobody", 0.2)})
+    m = mind(b, world(f"{leaves} {mayor}"))
+    assert m.ask(Q, now=1000.0).said == "8:05" and m.ask(who, now=1100.0).said == "Ada Marsh"
+    assert [x.sentence for x in m.present.lines] == [leaves, mayor]
+    about = "What about the ferry?"                                         # one shared word with each
+    r = away(m).ask(about, now=2000.0)
+    assert r.note_checks[0]["in_view"] == 2 and r.note_checks[0]["tied"] == 2 and not r.resolved
+    r = away(m).ask(who, now=3000.0)
+    assert r.resolved and r.grounds == "present" and r.said == "Ada Marsh" and r.leaned == mayor
+
+
+def test_when_the_file_changes_and_the_sentence_is_still_there_it_is_still_so_by_the_words():
+    b = belief()
+    w = world()
+    m = mind(b, w)
+    m.ask(Q, now=1000.0)
+    w.add_text("harrow.txt", PAGE + " The quay was rebuilt in 1990.")       # the file changed; the sentence did not
+    r = m.ask(Q, now=2000.0)
+    assert r.in_doubt and r.resolved and r.said == "8:05" and r.grounds == "read"
+    assert [e["type"] for e in r.events] == [STILL_SO] and r.looked[0]["pointed"]["still_there"]
+    assert m.present.lines[0].seen == 2 and len(m.present.lines) == 1       # met again
+    asked = [x[-1]["content"] for x in b.seen if "The quay was rebuilt" in x[-1]["content"]]
+    assert asked == []                                          # the changed page was never put to the model
+
+
+def test_when_the_world_says_otherwise_the_statement_is_replaced():
+    b = belief(reads={Q: [("leaves at 8:05", "8:05", 0.96), ("leaves at 9:40", "9:40", 0.96)]})
+    w = world()
+    m = mind(b, w)
+    m.ask(Q, now=1000.0)
+    w.add_text("harrow.txt", PAGE.replace("8:05", "9:40"))
+    r = m.ask(Q, now=2000.0)
+    assert r.first == "8:05" and r.in_doubt and r.resolved and r.said == "9:40"
+    assert [e["type"] for e in r.events] == [CHANGED] and r.events[0]["was"] == "8:05"
+    line = m.present.lines[0]
+    assert line.sentence == SENTENCE.replace("8:05", "9:40") and line.seen == 1 and len(m.present.lines) == 1
+    assert away(m).ask(Q, now=3000.0).said == "9:40"
+
+
+def test_when_the_world_puts_it_in_other_words_it_holds_the_new_words():
+    new = "Each morning at 8:05 the ferry leaves."
+    b = belief(reads={Q: [("leaves at 8:05", "8:05", 0.96), ("8:05 the ferry leaves", "8:05", 0.96)]})
+    w = world()
+    m = mind(b, w)
+    m.ask(Q, now=1000.0)
+    w.add_text("harrow.txt", PAGE.replace(SENTENCE, new))
+    r = m.ask(Q, now=2000.0)
+    assert r.in_doubt and r.resolved and r.said == "8:05" and [e["type"] for e in r.events] == [STILL_SO]
+    assert [x.sentence for x in m.present.lines] == [new] and m.present.lines[0].seen == 2
+
+
+def test_when_the_world_no_longer_says_it_the_statement_is_let_go():
+    b = belief()
+    w = world()
+    m = mind(b, w)
+    m.ask(Q, now=1000.0)
+    w.add_text("harrow.txt", "Harrow's Ford is a river town. The mayor is Ada Marsh.")
+    r = m.ask(Q, now=2000.0)
+    assert r.in_doubt and not r.resolved and [e["type"] for e in r.events] == [LET_GO]
+    assert m.present.lines == []
+
+
+def test_a_sentence_that_answers_two_questions_is_held_once_and_met_twice():
+    where = "Where does the ferry leave from?"
+    one = "The ferry leaves at 8:05 from the east pier."
+    b = belief(reads={Q: [("leaves at 8:05", "8:05", 0.96)], where: [("leaves at 8:05", "the east pier", 0.96)]},
+               knows={Q: ("9:00", 0.2), where: ("the quay", 0.2)})
+    m = mind(b, world(f"{one} The mayor is Ada Marsh."))
+    assert m.ask(Q, now=1000.0).said == "8:05"
+    r = away(m).ask(where, now=2000.0)
+    assert r.resolved and r.grounds == "present" and r.said == "the east pier"   # its own words, same sentence
+    assert [x.sentence for x in m.present.lines] == [one]
+
+
+def test_the_present_is_a_page_in_the_worlds_words_and_stays_in_its_room():
+    p = Present(room=60)
+    a = p.hold("The ferry leaves at 8:05 each morning.", "harrow.txt", "s1", bits=9.0, now=1000.0, chance=0.9)
+    assert p.hold("The ferry leaves at 8:05 each morning.", "ferry.txt", "s2", bits=2.0, now=1500.0, chance=0.8) is a
+    assert a.seen == 2 and set(a.where) == {"harrow.txt", "ferry.txt"} and a.bits == 9.0 and a.chance == 0.9
+    p.hold("The mayor is Ada Marsh.", "harrow.txt", "s1", bits=3.0, now=2000.0, chance=0.9)
+    assert [n for n, _ in p.cued("When does the ferry leave?")] == [2]
+    assert p.cued("What is the capital of France?") == []
+    gone = p.fit(now=2000.0)
+    assert [x.sentence for x in gone] == ["The mayor is Ada Marsh."] and p.size() <= 60

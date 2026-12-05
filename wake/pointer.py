@@ -1,0 +1,239 @@
+"""The mind that points.
+
+The loop in wake/mind.py lets the model write an answer and then checks what
+it wrote. This one takes the answer to be written already: on a page, or in
+something it kept. So it has one act, for what it holds and for what it
+reads alike:
+
+    of these few statements, which answers the question, or none?
+
+    1. I hold statements: sentences as the world put them, where I read
+       them, how sure I was of each, and how many times I have met it.
+       Nothing I hold is in my own words.
+    2. I want to know something. The statements I hold that share words with
+       the question come to mind. If one of them answers it, I say what it
+       says. If none does, I say what I expect from belief alone.
+    3. If I am not sure enough, I look: one page at a time, pointing at the
+       sentence the answer is in, until I am sure of a place or the looks
+       run out. If I am still not sure, I hand over the nearest place.
+    4. The sentence a look taught me I keep, as it stands. When I hold too
+       much, I let go of what I would miss least.
+
+Likeness is only the cue: it brings a few statements into view, never more
+than nine. Where the words cannot tell them apart the belief chooses among
+them. Whether the one chosen is the answer is settled at the statement, by
+asking the belief about that one place and weighing what it says with the
+belief's own tare (wake/odds.py). The words of an answer are read off one
+sentence with nothing else in view, after the place is settled, so nothing
+can be made up and two places cannot be mixed.
+
+Remembering and reading are the same act here. The present is a short page
+in the world's own words, and it is read the way any page is.
+
+When the file a statement came from has changed, the mind looks again, and
+if the same sentence is still there it is still so, by the words alone.
+
+Nothing here is in a frozen run. The loop that passed the frozen test is
+wake/mind.py.
+"""
+from __future__ import annotations
+
+import math
+import time
+
+from .mind import (ANSWERS, CAN, CHANGED, EXPECTED, KEPT, LET_GO, MOST, STILL_SO,
+                   Answer, Wake, sentences, shares)
+from .odds import chance, real
+from .same import same_for
+from .world import Passage
+
+
+class Pointer(Wake):
+    def __init__(self, belief, world=None, present=None, point: dict | None = None, **kw):
+        if not point or not point.get("tare"):
+            raise ValueError("the mind that points needs a tare for its belief (gates/weigh.py)")
+        point = dict(point)
+        point.setdefault("pick", "words+point")
+        point.setdefault("witnesses", tuple(point["tare"]["keys"]))
+        super().__init__(belief, world, present, point=point, **kw)
+
+    # ------------------------------------------------- what it holds
+    def _weigh(self, question: str, sentence: str, source: str, share: float | None) -> tuple:
+        """What the belief says about one statement it holds, and the chance that makes."""
+        out = {}
+        for name in self.point["tare"]["keys"]:
+            if name == "yes":
+                out["yes"] = self.belief.yes(self._under(sentence, f"Question: {question}\n{ANSWERS}"))
+            elif name == "can":
+                out["can"] = self.belief.yes(self._under(f"[{source}] {sentence}",
+                                                         f"Question: {question}\n{CAN}"))
+            elif name == "share":
+                out["share"] = share if share is not None else 0.5
+        return out, chance(real(out, self.point["tare"]))
+
+    def _recall(self, question: str, standard: float, res: Answer) -> tuple:
+        """Does a statement it holds answer the question? Returns (line, what it says, chance)."""
+        cued = self.present.cued(question, MOST)
+        if not cued:                                # nothing it holds is like the question:
+            return None, None, 0.0                  # nothing comes to mind, and the model is not asked
+        held = [x for _, x in cued]
+        tied = [i for i, (n, _) in enumerate(cued) if n == cued[0][0]]
+        at, share, pick = 0, None, self.point["pick"]
+        if pick == "point" or "share" in self.point["tare"]["keys"]:
+            chosen = shares(self.belief, question, [x.sentence for x in held])
+            if pick == "point" or (pick == "words+point" and len(tied) > 1):
+                at = max(range(len(held)) if pick == "point" else tied,
+                         key=lambda i: chosen["share"][i])
+            share = chosen["share"][at]
+        elif pick == "words+point" and len(tied) > 1:
+            # the words cannot tell these apart: the belief chooses among them
+            among = shares(self.belief, question, [held[i].sentence for i in tied])
+            at = tied[max(range(len(tied)), key=lambda i: among["share"][i])]
+        line = held[at]
+        source = next(iter(line.where), "notes")
+        numbers, sure = self._weigh(question, line.sentence, source, share)
+        res.note_checks.append({"sentence": line.sentence, "in_view": len(held), "tied": len(tied),
+                                **numbers, "chance": sure, "passes": sure >= standard})
+        if sure < standard:
+            return None, None, sure
+        # the words for this question, read off the one statement
+        read = self.belief.expect(self.view(question, Passage("held", source, line.sentence)),
+                                  self.words)
+        return line, read, sure
+
+    # ------------------------------------------------------------ the loop
+    def ask(self, question: str, standard: float | None = None, looks: int | None = None,
+            now: float | None = None, on_expect=None) -> Answer:
+        t0 = time.time()
+        now = t0 if now is None else now
+        standard = self.standard if standard is None else standard
+        looks = self.looks if looks is None else looks
+        world, present = self.world, self.present
+        res = Answer(question=question, standard=standard)
+        touched = world.touched if world is not None else 0
+
+        # 2. what I expect. Nothing is looked at.
+        lean, said, sure = self._recall(question, standard, res)
+        stood = self.view(question, alone=True)
+        if lean is None:
+            res.set_aside = 1 if res.note_checks else 0
+            said = self.belief.expect(stood, self.words)
+            sure = said.sure
+        res.first, res.first_sure = said.text, sure
+        res.leaned = lean.sentence if lean is not None else None
+        res.looks_before_expecting = (world.touched if world is not None else 0) - touched
+        if on_expect is not None:
+            on_expect(res)
+
+        # a glance: has anywhere I read this changed since?
+        if world is not None:
+            world.refresh()
+        doubt = bool(lean is not None and world is not None and not self._stands(lean))
+        res.in_doubt = doubt
+
+        if lean is not None:
+            enough = True                           # a statement I hold answers it
+        else:                                       # what I merely believe has nothing behind it
+            believed = self.believe and said.sure >= standard
+            if believed and self.knows is not None:
+                res.knows = self.belief.yes(self.know(question, said.text))
+                believed = res.knows >= self.knows
+            enough = believed
+
+        # 3. sure enough? If not, look: one page at a time, pointing.
+        before, pages, settled, found, nearest = said, [], None, None, None
+        if world is not None and looks > 0 and (doubt or not enough):
+            for page in world.pages(question, first=list(lean.where) if doubt else (), most=looks):
+                if not self.belief.fits(self.view(question, page), self.words + 16):
+                    continue
+                pages.append(page)
+                if doubt and lean.sentence in sentences(page.text):
+                    # the very sentence is still there: still so, by the words alone
+                    found = {"n": None, "at": None, "sentence": lean.sentence, "witnesses": {},
+                             "bits": None, "chance": sure, "still_there": True}
+                    res.looked.append({"source": page.source, "said": said.text, "sure": sure,
+                                       "p": 1.0, "others": [], "says": None,
+                                       "sentence": lean.sentence, "stopped": None, "pointed": found})
+                    settled = page
+                    break
+                at = self._point(question, page)
+                look = {"source": page.source, "said": "", "sure": 0.0, "p": 0.0, "others": [],
+                        "says": None, "sentence": at["sentence"], "stopped": None, "pointed": at}
+                res.looked.append(look)
+                if at["at"] is not None and (nearest is None or at["chance"] > nearest[0]["chance"]):
+                    nearest = (at, page)
+                if at["at"] is None or at["chance"] < standard:
+                    look["stopped"] = "point"
+                    continue
+                read = self.belief.expect(
+                    self.view(question, Passage(page.id, page.source, at["sentence"])), self.words)
+                look.update(said=read.text, sure=read.sure, p=read.p,
+                            others=[[t, p] for t, p in read.others])
+                settled, said, found = page, read, at
+                break
+            if settled is None and nearest is not None and \
+                    nearest[0]["chance"] >= self.point.get("hand_over", 0.1):
+                res.closest = {"source": nearest[1].source, "sentence": nearest[0]["sentence"],
+                               "chance": nearest[0]["chance"]}
+        if pages or doubt:
+            res.resolved = settled is not None
+            res.grounds = "read" if res.resolved else "none"
+            res.source = settled.source if settled is not None else None
+            res.sentence = found["sentence"] if found is not None else None
+            sure = found["chance"] if found is not None else sure
+        else:
+            res.resolved = enough
+            res.grounds = ("present" if lean is not None else "belief") if enough else "none"
+            res.sentence = lean.sentence if lean is not None and enough else None
+        res.said, res.sure = said.text, sure
+
+        # 4. fold in what the look taught me.
+        if pages:
+            # how much of what I expected before looking already said this?
+            prior = sum(p for text, p in [(before.text, before.p)] + list(before.others)
+                        if same_for(question, text, said.text))
+            if said.tokens and lean is None:
+                prior = max(prior, math.exp(self.belief.score(stood, said.tokens)))
+            res.bits = math.log2(max(said.sure, 1e-12) / max(prior, 1e-12))
+        if res.resolved and settled is not None:
+            src, stamp = settled.source, world.stamp(settled.source)
+            if lean is not None and same_for(question, said.text, before.text):
+                # the world still says it, here or in other words: the statement is as it stands now
+                moved = src not in lean.where
+                lean.where = {s: v for s, v in lean.where.items() if world.stamp(s) == v}
+                lean.where[src] = stamp
+                lean.met = lean.last = now
+                lean.seen += 1
+                lean.sentence, lean.chance = found["sentence"], max(lean.chance, found["chance"])
+                res.events.append({"type": STILL_SO, "q": question, "a": said.text, "source": src,
+                                   "sentence": lean.sentence, "was_in_doubt": doubt, "moved": moved})
+            elif doubt:
+                was, old = before.text, lean.sentence
+                lean.where, lean.bits = {src: stamp}, max(res.bits, 0.0)
+                lean.sentence, lean.chance, lean.seen = found["sentence"], found["chance"], 1
+                lean.met = lean.last = now
+                res.events.append({"type": CHANGED, "q": question, "was": was, "a": said.text,
+                                   "source": src, "sentence": lean.sentence, "was_sentence": old})
+            elif res.bits >= self.keep_bits:
+                line = present.hold(found["sentence"], src, stamp, res.bits, now, found["chance"])
+                res.events.append({"type": KEPT, "q": question, "a": said.text, "source": src,
+                                   "sentence": line.sentence, "bits": res.bits})
+            else:
+                res.events.append({"type": EXPECTED, "source": src})
+        elif doubt:
+            present.let_go(lean)
+            res.events.append({"type": LET_GO, "q": question, "a": before.text,
+                               "sentence": lean.sentence,
+                               "why": "where it was read has changed and it could not be met again"})
+        elif lean is not None and res.resolved:
+            lean.used += 1
+            lean.last = now
+        for line in present.fit(now):
+            res.events.append({"type": LET_GO, "q": "", "a": "", "sentence": line.sentence,
+                               "why": "to make room"})
+        present.save()
+
+        res.present_size = present.size()
+        res.seconds = time.time() - t0
+        res.cost = self.belief.cost()
+        return res

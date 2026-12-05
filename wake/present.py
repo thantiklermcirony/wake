@@ -5,6 +5,11 @@ it had and the answer it ended on. All of it is in view when the mind forms
 its first expectation; nothing in it is searched for. It speaks only through
 a line that is about the question. It has a fixed size. When it is full,
 what would be missed least is let go. The world still has it, one look away.
+
+The mind that points (wake/pointer.py) keeps something smaller: the world's
+own sentence, as it read it, and nothing of its own wording. A question
+brings a few of those to mind by the words they share (`cued`), and whether
+one of them answers it is settled at the statement.
 """
 from __future__ import annotations
 
@@ -18,6 +23,12 @@ from .same import key, value
 DAY = 86400.0
 
 
+def _cue(text: str) -> set:
+    """The words of a text as a cue: its carrying words, with a possessive ending dropped
+    ("the ferry's departure" brings to mind what is held about the ferry)."""
+    return {w[:-2] if w.endswith(("'s", "\u2019s")) else w for w in key(text)}
+
+
 @dataclass
 class Line:
     q: str                      # what I wanted to know
@@ -27,9 +38,13 @@ class Line:
     met: float = 0.0            # when I last met it in the world
     last: float = 0.0           # when I last met it or answered from it
     used: int = 0               # how many times I have answered from it
+    sentence: str = ""          # the world's own words, where I read them (the mind that points keeps
+                                # only this: no question, no answer of its own wording)
+    chance: float = 0.0         # how sure I was of the place when I read it
+    seen: int = 1               # how many times I have met it in the world
 
     def text(self) -> str:
-        return f"- {self.q} {self.a}"
+        return f"- {self.q} {self.a}" if self.q else f"- {self.sentence}"
 
 
 class Present:
@@ -51,7 +66,21 @@ class Present:
         return "\n".join(x.text() for x in self.lines)
 
     def size(self) -> int:
+        """How much it holds, in characters, as the mind reads it."""
         return len(self.text())
+
+    def cued(self, question: str, most: int = 9) -> list:
+        """What a question brings to mind: the few statements it holds that share most words
+        with the question, the more recent first among equals. Likeness is only the cue.
+        Whether one of them answers the question is settled afterwards, at the statement.
+        Returns (words shared, line) pairs, most alike first."""
+        want, ranked = _cue(question), []
+        for x in self.lines:
+            n = len(want & _cue(x.sentence)) if x.sentence else 0
+            if n:
+                ranked.append((n, x.last, x))
+        ranked.sort(key=lambda t: t[:2], reverse=True)
+        return [(n, x) for n, _, x in ranked[:most]]
 
     def leaned(self, question: str, said: str, skip=()):
         """The line the mind was speaking from when it said `said`, if any: a
@@ -83,6 +112,23 @@ class Present:
                 x.a, x.where, x.bits, x.met, x.last = a, where, bits, now, now
                 return x
         line = Line(q=q, a=a, where=where, bits=bits, met=now, last=now)
+        self.lines.append(line)
+        return line
+
+    def hold(self, sentence: str, source: str | None, stamp, bits: float,
+             now: float | None = None, chance: float = 0.0) -> Line:
+        """Keep a statement as the world put it. Held already, it has been met again."""
+        now = time.time() if now is None else now
+        for x in self.lines:
+            if not x.q and x.sentence == sentence:
+                if source:
+                    x.where[source] = stamp
+                x.bits, x.chance = max(x.bits, bits), max(x.chance, chance)
+                x.met = x.last = now
+                x.seen += 1
+                return x
+        line = Line(q="", a="", where={source: stamp} if source else {}, bits=bits, met=now,
+                    last=now, sentence=sentence, chance=chance)
         self.lines.append(line)
         return line
 

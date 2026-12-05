@@ -194,10 +194,17 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
 # ----------------------------------------------------------------- counting
 def _pick(page: dict, how: str):
     """The sentence an instrument points at: point's largest share, asked's fewest bits,
-    or (words) the most of the question's words, the earlier sentence where two tie."""
+    or (words) the most of the question's words, the earlier sentence where two tie; or
+    (words+point) the most of its words, and point's largest share among those that tie."""
     if how == "words":
         xs = page["shared"]
         return max(range(len(xs)), key=lambda i: (xs[i], -i)) if xs else None
+    if how == "words+point":
+        xs = page["shared"]
+        if not xs:
+            return None
+        tied = [i for i, n in enumerate(xs) if n == max(xs)]
+        return max(tied, key=lambda i: (page["share"][i], -i))
     xs = page["share"] if how == "point" else page["asked"]
     if not xs:
         return None
@@ -416,8 +423,11 @@ def witnessed(rows: list, pick: str, loop_rows: list | None = None) -> list:
     for r in rows:
         for p in r["pages"]:
             at = _pick(p, pick)
-            if at is None or (pick == "words" and p["shared"][at] == 0):
+            if at is None or (pick.startswith("words") and p["shared"][at] == 0):
                 continue                                    # the loop would not ask about this page
+            # yes was asked at four sentences a page (point's, asked's and words' picks and the
+            # answer's own). A pick that is none of those was not measured and is not right:
+            # it is kept here without a yes, and counted (`not_measured`) where a tare is drawn.
             numbers = {"yes": p["yes"].get(str(at)), "share": p["share"][at],
                        "can": cans.get((r["id"], p["source"]))}
             out.append(({k: v for k, v in numbers.items() if v is not None},
@@ -456,6 +466,7 @@ def tares(rows: list, loop_rows: list | None = None, picks=("words", "point")) -
         prs = [(n, ok) for n, ok, _ in have]
         tare = weigh.fit(prs, keys=keys, together=True)
         out[pick] = {"pick": pick, "witnesses": list(keys), "tare": tare,
+                     "not_measured": sum(1 for n, _, _ in seen if "yes" not in n),
                      "bits_lost_a_page_on_the_other_half": lost_bits,
                      "knowing_only_the_rate": round(weigh.knowing_only_the_rate(prs), 3),
                      "orders_right_above_wrong": weigh._r(weigh.order(prs, lambda n: weigh.real(n, tare))),

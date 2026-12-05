@@ -123,3 +123,32 @@ def test_the_study_of_how_sure_takes_the_three_checks_where_the_reading_is_known
     b = t["belief/three_ways"]
     assert b["should_say_no"] == 12 and b["should_say_yes"] == 22 and b["sure_guesses_about_the_town"] == 0
     assert t["check/stmt_line_para_own"]["found_its_line"] == 12
+
+
+def test_the_mind_that_points_lives_the_same_life_holding_only_the_worlds_sentences():
+    from wake import Pointer
+    tare = {"keys": ["yes", "can"], "together": True, "weights": [0.3], "start": -1.0}
+    res = life.run_shard(reader(), "t", 0, log=lambda s: None, mind=Pointer,
+                         wake_kwargs={"point": {"tare": tare}})
+    t = life.tally([dict(r, standard=res["standard"]) for r in res["rows"]])
+    assert t["meet"]["said_right"] == 12 and t["meet"]["kept"] == 12 and t["meet"]["said_wrong"] == 0
+    assert t["known"] == {"n": 10, "said_right": 10, "said_wrong": 0, "looked": 0, "kept": 0}
+    assert t["hold"] == {"n": 12, "said_right": 12, "said_wrong": 0, "looked": 0}
+    assert t["carry"]["said_right"] == 12 and t["other_words"]["said_right"] == 12
+    assert t["never_met"] == {"n": 6, "cannot_tell": 6, "said_wrong": 0, "said_right": 0}
+    v, w, o, x = (t[f"change/{k}"] for k in ("value", "reworded", "one_source", "retracted"))
+    assert v["expected_the_old_first"] == v["noticed"] == v["corrected"] == v["said_right"] == 4
+    assert v["said_the_old"] == 0 and w["still_so"] == 3 and w["said_right"] == 3 and w["corrected"] == 0
+    assert o["still_so_elsewhere"] == 2 and o["said_right"] == 2
+    assert x["expected_the_old_first"] == 2 and x["let_go"] == 2 and x["said"] == 0
+    assert t["after/value"] == {"n": 4, "said_right": 4, "said": 4, "said_the_old": 0}
+    assert t["after/retracted"] == {"n": 2, "said_right": 0, "said": 0, "said_the_old": 0}
+    assert t["after/reworded"]["said_right"] == 3 and t["after/one_source"]["said_right"] == 2
+    a = t["all"]
+    assert a["said_wrong"] == 0 and a["looked_before_expecting"] == 0
+    assert a["prediction_logged_first"] == a["rows"] == len(res["rows"])
+    assert a["largest_present"] <= 1500 and t["later"]["said_wrong"] == 0
+    # everything it holds is a sentence of the town's own pages, word for word
+    said = {s for f in tarn.build("t-0").facts for s in (f.sentence, f.new_sentence, f.reworded)}
+    held = [row[2:] for row in res["present"].splitlines()]
+    assert len(held) > 12 and all(h in said for h in held)

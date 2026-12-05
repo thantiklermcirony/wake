@@ -13,3 +13,4 @@ from .belief import Belief, Said  # noqa: F401
 from .world import World, Passage  # noqa: F401
 from .present import Present, Line  # noqa: F401
 from .mind import Wake, Answer  # noqa: F401
+from .pointer import Pointer  # noqa: F401

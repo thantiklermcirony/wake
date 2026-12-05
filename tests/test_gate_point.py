@@ -234,3 +234,11 @@ def test_a_tare_for_the_loop_that_points_is_drawn_from_the_study():
     r, p = next((r, p) for r in rows for p in r["pages"] if max(p["shared"]) > 0)
     loop = [{"id": r["id"], "looked": [{"source": p["source"], "can": 0.9}]}]
     assert any(n.get("can") == 0.9 for n, ok, sh in point.witnessed(rows, "words", loop))
+
+
+def test_words_narrow_and_the_belief_chooses_among_what_they_cannot_tell_apart():
+    page = {"shared": [2, 2, 1, 0], "share": [0.1, 0.6, 0.9, 0.0], "asked": [5.0, 4.0, 3.0, 9.0]}
+    assert point._pick(page, "words") == 0 and point._pick(page, "point") == 2
+    assert point._pick(page, "words+point") == 1          # of the two with most words, the larger share
+    assert point._pick({"shared": [0, 3, 1], "share": [0.9, 0.05, 0.05], "asked": [1, 1, 1]}, "words+point") == 1
+    assert point._pick({"shared": [], "share": [], "asked": []}, "words+point") is None

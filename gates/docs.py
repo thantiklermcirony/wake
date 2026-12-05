@@ -385,7 +385,7 @@ def main(argv=None) -> int:
                    help="use only this half of the articles (a fixed split by title)")
     r.add_argument("--measure-all", action="store_true",
                    help="take all three checks for every look (for study; the loop does the same)")
-    r.add_argument("--point", choices=("words", "point"), default=None,
+    r.add_argument("--point", choices=("words", "words+point", "point"), default=None,
                    help="read a page by pointing at a sentence, picked by shared words or by the belief")
     r.add_argument("--witnesses", default="yes,can", help="what is asked about the place pointed at")
     r.add_argument("--tares", default=None, help="a file of tares for pointing, by belief")
