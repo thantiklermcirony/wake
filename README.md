@@ -114,7 +114,7 @@ RESULT/    what the machines found (practice runs and TAO kept apart from gate r
 
 ## Origin
 
-Wake comes out of the bounded-observer research programme: an observer is the present compression of its own history. It expects first, the world answers, and it lives on the difference. See [LAW.md](LAW.md).
+Wake comes out of the bounded-observer research programme: an observer is the present compression of its own history. It expects first, the world answers, and it lives on the difference. See [LAW.md](LAW.md) for what the loop does, and [OBSERVER.md](OBSERVER.md) for why it has to and where it goes next, with each claim marked as seen, forecast or untested.
 
 ## Licence
 
