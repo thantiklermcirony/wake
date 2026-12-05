@@ -1,10 +1,10 @@
 """The present: the small part of its history the mind still holds.
 
 Every line is something the mind found out, in its own words: the question
-it had and the answer it ended on. All of it is in view every time the mind
-expects anything; nothing in it is searched for. It has a fixed size. When
-it is full, what would be missed least is let go. The world still has it,
-one look away.
+it had and the answer it ended on. All of it is in view when the mind forms
+its first expectation; nothing in it is searched for. It speaks only through
+a line that is about the question. It has a fixed size. When it is full,
+what would be missed least is let go. The world still has it, one look away.
 """
 from __future__ import annotations
 

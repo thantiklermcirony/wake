@@ -85,3 +85,21 @@ def test_the_frozen_bars_pass_a_perfect_reader_and_fail_a_careless_one():
     assert bad["gates"]["G1 Carries"]["verdict"] == "PASS" and bad["verdict"] == "FAIL"
     t["all"]["largest_present"] = 1501
     assert judge(t, 4, 4, room=1500)["gates"]["G1 Carries"]["verdict"] == "FAIL"
+
+
+def test_the_second_form_counts_unrelated_questions_on_what_it_vouched_for():
+    from gates.life_bars2 import judge, BARS
+    names = [bar[0][:2] for bar in BARS["G2 Honest"]]
+    assert names == ["H1", "H2", "H3", "H4", "H5", "H6", "H7"]
+    rows = []
+    for shard in range(4):
+        res = life.run_shard(reader("t", shard), "t", shard, log=lambda s: None)
+        rows += [dict(r, standard=0.75, shard=shard) for r in res["rows"]]
+    t = life.tally(rows)
+    u = t["unrelated"]
+    assert u["said_right_before"] == u["still_says_it"] == u["n"] and u["said_wrong_now"] == 0
+    assert judge(t, 4, 4, room=1500)["verdict"] == "PASS"
+    t["unrelated"]["right_then_wrong"] = 30            # the old count no longer decides
+    assert judge(t, 4, 4, room=1500)["verdict"] == "PASS"
+    t["unrelated"]["still_says_it"] = int(0.8 * u["said_right_before"])
+    assert judge(t, 4, 4, room=1500)["gates"]["G2 Honest"]["verdict"] == "FAIL"

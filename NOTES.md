@@ -389,3 +389,38 @@ Next, in this order:
 The other seven were real: a designer's name garbled by the names it was holding (three towns), "Red" becoming "Grey" (three towns), and "December 25." becoming "8 December" beside an open day it held.
 
 Changed for the next run ([PREREG/PRACTICE-3.md](PREREG/PRACTICE-3.md)): the present speaks only through a line that is about the question, otherwise the mind answers from belief alone; it holds two things in mind at once, so a look no longer pushes its present out; and it is asked, for the record only, whether it knows what it says from belief alone.
+
+## 2026-12-05 (later): third practice (commit 824c950), and the second frozen form
+
+Forecast first: [PREREG/PRACTICE-3.md](PREREG/PRACTICE-3.md). Data: `RESULT/practice/SURE-824c950*` and `RESULT/practice/LIFE-824c950*`. New towns.
+
+**The blur is gone.** Of 24 unrelated questions it said rightly with nothing held, it still said all 24 with its present full, in the same words (forecast: all bar at most one). In the first frozen run that count was 109 of 128.
+
+A life in 3 towns (36 tested facts, 480 asks):
+
+| | third practice | forecast |
+|---|---|---|
+| wrong, of everything it said as known | 7 of 372 (1.9%) | about 2%, at most 4% |
+| first meeting: right / wrong | 35 / 1 | 33 or more / at most 1 |
+| never met: could not tell | 17 of 18 | 16 or more |
+| carried / in other words | 34 / 28 of 36 | 32 or more / 28 or more |
+| new value corrected | 12 of 12 | 11 or more |
+| still so | 14 of 15 | 14 or more |
+| withdrawn: said something | 0 of 6 | at most 1 |
+| seconds when it looked / did not | 12.9 / 2.0 | 12 or less / 2.5 or less |
+
+Every forecast held but one: a look took 12.9 s, not 12. Most of that is reading its present again after it has kept a new line.
+
+G0 passed with two memories on the real model: forced scoring exact to 0.0, nothing moved when read afresh.
+
+The 7 wrong answers:
+
+- 3 from one misreading at the **third** page read. Its own page gave the right time but at 0.69, under the standard. The second page had nothing. The third was another place's page; it took that place's time, was sure (0.82), and the check said yes at 0.992. The wrong line was then repeated twice.
+- 3 were "9:00 AM", the model alone sure of a guess at 0.77 to 0.78.
+- 1 was a line about another place accepted at 0.973.
+
+**Two looks, not three.** Counting every reading that settled a question in the second and third practice and the first frozen run: the first page read was right 614 times in 614. The second was right 30 times, wrong once, and three times said something about a withdrawn fact. The third was right 0 times and wrong twice. The third look has only ever cost time and made errors. I also tried two rules that would stop it reading pages that are not about the question, using the search scores alone: "skip a page that scores under half the best" still lets through one in ten pages about another place of the same kind, and "the page must contain the rarest word of the question" shuts out the right page 47 times in 528. Neither is in.
+
+**Does it know what it knows?** Asked "is that something you know for a fact?", it said yes at 0.9 or more for 36 of 40 schoolbook answers, 28 of 48 unrelated answers, and 17 of 48 guesses at invented facts (forecast: about two thirds and about a fifth). So on its own it does not separate knowing from guessing. But on the answers that matter, the ones it was sure of from belief alone, the three wrong ones scored 0.74 to 0.78 and 63 of the 69 right ones scored 0.89 or more. Three cases cannot set a threshold. It stays out of the loop and is recorded in every row, so the evidence builds.
+
+Frozen next: [PREREG/LIFE-2.md](PREREG/LIFE-2.md). Both gates again, on new towns, because the loop changed. H6 is replaced by two bars counted on what it vouched for.

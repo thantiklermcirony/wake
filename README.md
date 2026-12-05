@@ -17,11 +17,11 @@ Wake puts the model in a loop with something outside it. Three parts, all on you
 
 - **Belief**: an open-weight model file. Used as it is, never retrained.
 - **World**: the folders you point it at.
-- **Present**: the small part of its history it still holds, in its own words. All of it is in view every time. It is one plain file you can read, edit and move.
+- **Present**: the small part of its history it still holds, in its own words. It speaks only through a line that is about the question. It is one plain file you can read, edit and move.
 
 The loop is four lines, written from the inside:
 
-1. I hold a small present, in my own words. All of it is in view, always.
+1. I hold a small present, in my own words.
 2. I want to know something. I say what I expect, and I know how sure I am.
 3. If I am sure enough for the question, I say so. If not, I look where I expect the answer, and stop when I am sure enough, or say I can't tell.
 4. What a look taught me I fold into my present. When it is full, I let go of what I would miss least.

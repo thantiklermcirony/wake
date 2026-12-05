@@ -49,9 +49,19 @@ def main() -> int:
                 f"keeps its rules {b['B4_keeps_its_rules']['pass']}.", ""]
     else:
         out += ["G0 Runs: not yet run on the rebuilt loop.", ""]
-    life = _load("RESULT/LIFE.json")
-    if life:
-        out += [f"**A life in Tarn (frozen test): {life.get('verdict')}** "
+    shown = False
+    for title, path in (("second frozen run", "RESULT/LIFE-2.json"),
+                        ("first frozen run", "RESULT/LIFE.json")):
+        life = _load(path)
+        if not life:
+            continue
+        if shown:                      # an earlier run: the verdicts only
+            gates = "; ".join(f"{g} {v['verdict']}" for g, v in (life.get("gates") or {}).items())
+            out += [f"A life in Tarn, {title} (commit {life['commit'][:7]}): "
+                    f"**{life.get('verdict')}** ({gates}). Record: `{path}`.", ""]
+            continue
+        shown = True
+        out += [f"**A life in Tarn, {title}: {life.get('verdict')}** "
                 f"(commit {life['commit'][:7]}, {life['towns']} towns).", ""]
         for gate, g in (life.get("gates") or {}).items():
             out += [f"**{gate}: {g['verdict']}**", "", "| bar | result | needs | verdict |",
@@ -61,7 +71,7 @@ def main() -> int:
                            f"{bar['verdict']} |")
             out.append("")
         out += _table(life["tally"]) + [""]
-    else:
+    if not shown:
         out += ["A life in Tarn (the frozen test): not yet run.", ""]
     for title, pattern in (("Practice: a life in Tarn", "RESULT/practice/LIFE-*.json"),
                            ("Practice: how sure is it, where the right reading is known?",

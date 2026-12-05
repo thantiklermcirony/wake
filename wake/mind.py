@@ -79,7 +79,7 @@ class Answer:
 
 class Wake:
     def __init__(self, belief: Belief, world: World | None = None,
-                 present: Present | None = None, standard: float = 0.75, looks: int = 3,
+                 present: Present | None = None, standard: float = 0.75, looks: int = 2,
                  keep_bits: float = 3.0, grounded: bool = True, says: float = 0.97,
                  knows: float | None = None, ask_knows: bool = False, words: int = 24):
         self.belief = belief

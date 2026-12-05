@@ -8,7 +8,7 @@ A mind cannot hold its whole history. What it holds is its present: a small acco
 
 From there the loop is four lines.
 
-1. **I hold a small present, in my own words. All of it is in view, always.**
+1. **I hold a small present, in my own words.**
 2. **I want to know something. I say what I expect, and I know how sure I am.**
 3. **If I am sure enough for the question, I say so. If not, I look where I expect the answer, and stop when I am sure enough, or say I can't tell.**
 4. **What a look taught me I fold into my present. When it is full, I let go of what I would miss least.**
@@ -23,17 +23,17 @@ Three things, all in the model's own probabilities, and they are not the same th
 
 **Bits.** When it has looked, Wake asks how much of its first expectation already said what it ended up saying, and how sure it is of that now. The difference, in bits, is how much the look changed its mind. Something it already expected costs nothing and is not kept. Something that changed its mind by 3 bits or more is kept.
 
-**Grounds.** Being sure is not the same as having grounds. A small model holding "who manages the boathouse" will answer "who manages the theatre" with the same name, and be sure. So before the mind leans on a line of its present, it checks that the line is about what was asked; if it is not, it sets its notes aside and says what it would say on its own. And before it calls an answer read, it checks that the page states that answer to that question. A page is read, and checked, on its own, with nothing else in view, so that what it reads is not coloured by what it holds or by the page before.
+**Grounds.** Being sure is not the same as having grounds. A small model holding "who manages the boathouse" will answer "who manages the theatre" with the same name, and be sure. And a full present makes it less sure of things it knows that have nothing to do with it. So the present speaks only through a line that is about the question: the mind forms its first expectation with everything it holds in view, sees which line it is speaking from, and checks that the line is about what was asked. If no line is, it answers from belief alone, as if it held nothing. And before it calls an answer read, it checks that the page states that answer to that question. A page is read, and checked, on its own, so that what it reads is not coloured by what it holds or by the page before.
 
 ## What the question fixes
 
-How sure is sure enough is not a property of the loop. It comes with the question. The same answer can be good enough for one purpose and not for another, and the mind should look in one case and not in the other. Wake takes the standard as a number with each question (0.75 unless told otherwise) and a limit on how many pages it may read (3, one at a time).
+How sure is sure enough is not a property of the loop. It comes with the question. The same answer can be good enough for one purpose and not for another, and the mind should look in one case and not in the other. Wake takes the standard as a number with each question (0.75 unless told otherwise) and a limit on how many pages it may read (2, one at a time; in the three runs before this was set, the first page read was right 614 times in 614 when it settled a question, the second 30 in 34, and a third 0 in 2).
 
 The separate TAO experiment ([tao/](tao/)) showed why this has to come first. With every world counted exactly, looking wherever is most surprising found 27.5% of what could be found. Picking at random found 28.7%. What you want to know, and how sure you need to be, is what decides where to look and when to stop. Surprise is what is left afterwards.
 
 ## The present
 
-Each line of the present is a question the mind had and the answer it ended on, with where it read it. The whole present is read by the model before every question. It has a fixed size. When a new line does not fit, the line that would be missed least goes: the one that changed its mind least, fading while it is unused.
+Each line of the present is a question the mind had and the answer it ended on, with where it read it. The whole present is in view when the mind forms its first expectation. It has a fixed size. When a new line does not fit, the line that would be missed least goes: the one that changed its mind least, fading while it is unused.
 
 A line stands for as long as somewhere it was read still stands unchanged. Wake notices when a file has changed without reading it. If the mind then leans on a line whose source has changed, it must look again before it can be sure. Three things can happen: the world still says so (the line stays), the world says otherwise (the line is corrected), or the world no longer says it (the line is let go, and the mind says it can't tell).
 

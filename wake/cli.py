@@ -74,7 +74,7 @@ def main(argv=None) -> int:
     q.add_argument("question")
     q.add_argument("--sure", type=float, default=None,
                    help="how sure it must be before it says so, 0 to 1 (default 0.75)")
-    q.add_argument("--looks", type=int, default=None, help="pages it may read (default 3)")
+    q.add_argument("--looks", type=int, default=None, help="pages it may read (default 2)")
     q.add_argument("--model", default=os.environ.get("WAKE_MODEL"))
     q.add_argument("--ctx", type=int, default=4096)
     q.add_argument("--json", action="store_true", help="print the full result as JSON")

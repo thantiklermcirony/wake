@@ -40,6 +40,8 @@ Kill: if the model's own sureness does not separate what it knows from what it g
 
 History: frozen run at commit d56e299 (96 facts in eight towns, 1,744 asks). **G1 Carries PASSED**, all eleven bars: carried 89 of 96, in other words 74 of 96, a new value corrected 28 of 32 and the old one said 0 times in 64, nothing over its room. **G2 Honest FAILED** on one bar of eight: with the present full, the best guess on unrelated questions went from right to wrong 11 times in 192 (bar 5%). The other seven passed: 14 wrong of 1,153 things said as known (1.2%), "can't tell" for 46 of 48 facts never met, 91 of 96 right at first meeting. The failed bar counted guesses it did not vouch for; that was a fault in the bar, the verdict stands, and what it found underneath is real: a full present cost it 19 of 128 things it knew. See [NOTES.md](NOTES.md).
 
+Second form, frozen ([PREREG/LIFE-2.md](PREREG/LIFE-2.md)): the loop was changed because of what the failed bar found (the present now speaks only through a line that is about the question), so both gates are run again on new towns. Every bar is the first form's except H6, which is replaced by two counted on what the loop said as known: it still says what it knew (at least 90%), and it says nothing wrong about unrelated things (at most 2%).
+
 ## Later gates — proposed, not frozen
 
 - **G3 A life from surprises.** Long histories from outside this project (LongMemEval): a bounded present against keeping everything.
