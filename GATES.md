@@ -46,6 +46,10 @@ History, second form: frozen run at commit d7586ac (eight new towns, 1,744 asks)
 
 Third run, frozen ([PREREG/LIFE-3.md](PREREG/LIFE-3.md)): the bars are the second form's, unchanged. The loop now puts its check to the sentence an answer was read in, and must say it knows what it says from belief alone.
 
+History, third run: commit 79418f5, eight new towns, the second form's bars unchanged. **G1 Carries PASSED** (third time) and **G2 Honest PASSED** (first time): 12 wrong of 1,136 things said as known (1.1%), "can't tell" for 48 of 48 facts never met, something said about a withdrawn fact in 2 of 32 counts, and every one of the 366 answers it read off a page was right. Two of three frozen runs failed G2 by one or two cases, so this pass is thin. See [NOTES.md](NOTES.md).
+
+Both gates say something about invented towns only. The first practice on real documents (SQuAD 2.0, in [NOTES.md](NOTES.md)) shows the same loop saying 19 wrong things in 68 and holding back most of what it had right.
+
 ## Later gates — proposed, not frozen
 
 - **G3 A life from surprises.** Long histories from outside this project (LongMemEval): a bounded present against keeping everything.

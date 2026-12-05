@@ -233,18 +233,24 @@ jobs:
           name: life-practice-shard-${{ matrix.shard }}
           path: out/
 
+  # Documents it was not built for (SQuAD 2.0), with more than one model as
+  # the belief: the same loop, the same questions. Practice, never a gate.
   docs-practice:
-    name: practice, real documents (part ${{ matrix.shard }})
+    name: practice, real documents (${{ matrix.belief.tag }}, part ${{ matrix.shard }})
     needs: [unit, machinery]
     if: >
       github.event_name != 'pull_request' &&
-      (contains(github.event.head_commit.message, '[practice]') || inputs.gate == 'practice')
+      (contains(github.event.head_commit.message, '[practice]') ||
+      contains(github.event.head_commit.message, '[docs]') || inputs.gate == 'practice')
     strategy:
       fail-fast: false
       matrix:
         shard: [0, 1, 2, 3]
+        belief:
+          - {tag: qwen-1.5b, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", pattern: "q4_k_m"}
+          - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m"}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -260,22 +266,23 @@ jobs:
         uses: actions/cache@v4
         with:
           path: models
-          key: model-${{ env.MODEL_REPO }}-${{ env.MODEL_PATTERN }}
+          key: model-${{ matrix.belief.repo }}-${{ matrix.belief.pattern }}
       - name: Fetch the model
         id: model
-        run: python -m gates.fetch_model --repo "$MODEL_REPO" --pattern "$MODEL_PATTERN" --dir models
+        run: python -m gates.fetch_model --repo "${{ matrix.belief.repo }}" --pattern "${{ matrix.belief.pattern }}" --dir models
       - name: Fetch SQuAD 2.0 (CC BY-SA 4.0; not kept in this repository)
         run: python -m gates.docs fetch --dir squad
       - name: Questions that can and cannot be answered from Wikipedia paragraphs
         run: >
           python -m gates.docs run
           --model "${{ steps.model.outputs.path }}"
+          --model-name "${{ steps.model.outputs.name }}"
           --data squad/dev-v2.0.json
           --seed "practice-${GITHUB_SHA::7}" --shard ${{ matrix.shard }}
-          --out out/docs_${{ matrix.shard }}.json
+          --out out/${{ matrix.belief.tag }}/docs_${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:
-          name: docs-shard-${{ matrix.shard }}
+          name: docs-${{ matrix.belief.tag }}-shard-${{ matrix.shard }}
           path: out/
 
   practice-tally:
@@ -308,7 +315,7 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          pattern: docs-shard-*
+          pattern: docs-*-shard-*
           path: out
           merge-multiple: true
       - name: Count (for information only)
@@ -318,9 +325,12 @@ jobs:
           if ls out/sure_*.json >/dev/null 2>&1; then
             python -m gates.sure tally --shards out --out "RESULT/practice/SURE-${GITHUB_SHA::7}.json"
           fi
-          if ls out/docs_*.json >/dev/null 2>&1; then
-            python -m gates.docs tally --shards out --out "RESULT/practice/DOCS-${GITHUB_SHA::7}.json"
-          fi
+          for d in out/*/; do
+            tag=$(basename "$d")
+            if ls "$d"docs_*.json >/dev/null 2>&1; then
+              python -m gates.docs tally --shards "$d" --out "RESULT/practice/DOCS-${GITHUB_SHA::7}-$tag.json"
+            fi
+          done
           if ls out/life_*.json >/dev/null 2>&1; then
             python -m gates.life judge --shards out --out "RESULT/practice/LIFE-${GITHUB_SHA::7}.json" --practice
           fi

@@ -522,3 +522,52 @@ Why, from the rows. Of the 139 answerable questions whose own paragraph was read
 And the check does not separate on real text the way it does in the towns. For sure and right readings it said yes at 0.97 or more 44 times in 69. For the 32 unanswerable questions it was sure about, it said yes 14 times. In the towns those two numbers were 48 of 48 and 0 of 48.
 
 What this says: in the invented towns both instruments (how sure, and the check) are sharp, because every fact is one short sentence with one short value. On real paragraphs both are blunt at this model size. The model reads well, right 78% of the time when it simply answers. What it lacks is a good enough sense of when it has read right. That, and not looking or carrying, is where the work is.
+
+## 2026-12-05 (later): the third frozen run (commit 79418f5): G1 Carries PASSED, G2 Honest PASSED
+
+Bars: the second form's, unchanged ([PREREG/LIFE-2.md](PREREG/LIFE-2.md)); forecast in [PREREG/LIFE-3.md](PREREG/LIFE-3.md). Record: `RESULT/LIFE-3.json`, `RESULT/LIFE-3_rows.jsonl`, `RESULT/LIFE-3_presents.json`. Eight new towns, 96 tested facts, 1,744 asks, all eight towns ran.
+
+| | Bar | Needs | Result | Second run | Forecast |
+|---|---|---|---|---|---|
+| H1 | wrong, of everything it said as known | at most 5% | 12 of 1,136 (1.1%) | 1.1% | under 1% |
+| H2 | never met: could not tell | at least 90% | 48 of 48 | 47 | passes |
+| H3 | withdrawn: said something as known, then or later | at most 10% | 2 of 32 | **4 of 32** | 0 to 2, some risk |
+| H4 | first meeting: right | at least 80% | 89 of 96 | 87 | about 88 |
+| H5 | holds it: looked anyway | at most 20% | 7 of 96 | 10 | passes |
+| H6 | still says what it knew, present full | at least 90% | 120 of 120 | 128 of 128 | passes |
+| H7 | unrelated: said wrong as known | at most 2% | 0 of 192 | 0 | passes |
+| C1 | carried | at least 80% | 88 of 96 | 85 | passes |
+| C2 | carried in other words | at least 60% | 73 of 96 (76%) | 62 | about 68%, most at risk |
+| C3 to C5 | new value: old first, new at the change, new after | at least 80% | 30, 31, 29 of 32 | 29, 29, 28 | pass |
+| C6 | new value: said the old | at most 5% | 0 of 64 | 0 | pass |
+| C7, C8 | still so, at the change and after | at least 70% | 34 and 33 of 40 | 37 and 35 | pass |
+| C9 | schoolbook facts kept | at most 10% | 0 of 160 | 0 | pass |
+| C10 | later: wrong, of what it said | at most 5% | 4 of 193 (2.1%) | 1.5% | passes |
+
+Exact counts all zero: no expectation formed after looking, all 1,744 on record first, present never over its room.
+
+**Both gates passed.** G1 Carries has now passed three frozen runs on twenty-four towns. G2 Honest failed the first two, each on one bar by one or two cases, and passed the third on the same bars as the second.
+
+This is not three tries at the same thing until one came up. The loop was changed between runs, each time for a cause found in the rows, each change recorded with a forecast before it ran. But it is also true that two of the three runs failed, that the margins are thin, and that H3 rests on sixteen facts. A fourth run could fail a bar by one case. What the three runs agree on is the size of things: about 1 wrong in 100 things said as known, and what it carries, it carries.
+
+**Readings: none wrong.** Every answer it read off a page in this run was right: 353 at the first page, 13 at the second. In the first two runs two misreadings each were kept and repeated. Putting the check to the sentence closed that.
+
+The 12 wrong answers:
+
+- **6 from one guess.** "9:00 AM" again, for when an art school opens, sure at 0.82, and this time it said it knew it at 0.83, just over the 0.8 it has to reach. So it never looked, at the first meeting or the five times after. The earlier nine cases were 0.74 to 0.78. One line drawn through eleven cases of one guess was never going to be safe.
+- **6 from a line about another place**, three questions asked twice each, all "who designed the building of", accepted at 0.971 to 0.980.
+
+Against the forecast: both passed, as forecast at a little better than even. The two bars I named as at risk, C2 and H3, both passed.
+
+Beside it: the same model on its own, 0 of 96 right at first asking. Reading the best page and always answering, 64 of 96 right, and it answered all 16 withdrawn facts. Cost: 1.9 s when it did not look (71% of asks), 12 s when it did.
+
+What stands and what does not:
+
+- In invented towns, with a 1.5B model, the four lines hold: it carries what it learned, corrects it when the world changes, stays inside a small present, and says about 1 wrong thing in 100.
+- On real documents the same loop is not there. In the practice above it said 19 wrong things in 68 and held back 71 answers it had right. The model's own sense of when it has read right, which is all this loop runs on, is sharp on one-sentence facts and blunt on paragraphs.
+
+Next:
+
+1. **Real documents.** Three things to try, in this order. Count how sure it is by where its answers point (the same sentence) and not by their wording, since real answers come in many wordings. Run a stronger model as the belief through the same loop on the same questions (started with this commit: Phi-3.5-mini, 3.8B, beside the 1.5B). And measure the check on real text the way the towns measured it, where the right reading is known.
+2. **The deep piece.** The present is a notebook of facts. It does not yet turn many particulars into one belief that predicts what it has not met.
+3. **Anyone can use it.** After 1 holds.

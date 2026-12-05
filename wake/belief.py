@@ -298,11 +298,7 @@ class LlamaBelief(Belief):
 
     def yes(self, messages: list) -> float:
         if self._yes_no is None:
-            y, n = self._tok("Yes", False), self._tok("No", False)
-            start = 0
-            while start < min(len(y), len(n)) - 1 and y[start] == n[start]:
-                start += 1
-            self._yes_no = (y[:start], y[start], n[start])
+            self._yes_no = self._find_yes_no()
         start, y, n = self._yes_no
         prompt, cuts = self.prompt_tokens(messages)
         logits = self._read(prompt, cuts)
@@ -311,6 +307,29 @@ class LlamaBelief(Belief):
         logp = _log_softmax(logits)
         py, pn = math.exp(float(logp[y])), math.exp(float(logp[n]))
         return py / (py + pn) if py + pn > 0 else 0.5
+
+    def _find_yes_no(self) -> tuple:
+        """The tokens this model opens a reply with for Yes and for No.
+
+        Tokenisers differ on whether a word at the start of a reply carries a
+        leading space. Where there is a choice, the model is asked one plain
+        yes-or-no question and the spelling it gives more weight to is used.
+        """
+        first = lambda words: list(dict.fromkeys(self._tok(w, False)[0] for w in words))  # noqa: E731
+        ys, ns = first(("Yes", " Yes")), first(("No", " No"))
+        ys, ns = [t for t in ys if t not in ns], [t for t in ns if t not in ys]
+        if ys and ns:
+            if len(ys) > 1 or len(ns) > 1:
+                prompt, cuts = self.prompt_tokens([{"role": "user", "content":
+                                                    "Does a week have seven days? Answer Yes or No."}])
+                logp = _log_softmax(self._read(prompt, cuts))
+                ys, ns = [max(ys, key=lambda t: logp[t])], [max(ns, key=lambda t: logp[t])]
+            return ([], ys[0], ns[0])
+        y, n = self._tok("Yes", False), self._tok("No", False)     # both open alike: step past that
+        start = 0
+        while start < min(len(y), len(n)) - 1 and y[start] == n[start]:
+            start += 1
+        return (y[:start], y[start], n[start])
 
     def cost(self) -> dict:
         return {"tokens_in": self.tokens_in, "tokens_out": self.tokens_out,

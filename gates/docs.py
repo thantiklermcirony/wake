@@ -139,6 +139,7 @@ def main(argv=None) -> int:
     f.add_argument("--dir", default="squad")
     r = sub.add_parser("run")
     r.add_argument("--model", required=True)
+    r.add_argument("--model-name", default=None)
     r.add_argument("--data", required=True)
     r.add_argument("--seed", required=True)
     r.add_argument("--shard", type=int, default=0)
@@ -174,6 +175,7 @@ def main(argv=None) -> int:
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
                         args.articles, args.per_article, log=lambda s: print(s, flush=True))
         res["data_sha256"] = hashlib.sha256(blob).hexdigest()
+        res["model"] = args.model_name or os.path.basename(args.model)
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as fh:
             json.dump(res, fh, ensure_ascii=False)
@@ -184,6 +186,7 @@ def main(argv=None) -> int:
     rows = [dict(row, shard=s["shard"]) for s in shards for row in s["rows"]]
     result = {"study": "docs", "data": "SQuAD 2.0 dev set (CC BY-SA 4.0)",
               "data_sha256": sorted({s.get("data_sha256", "") for s in shards}),
+              "model": sorted({s.get("model", "") for s in shards}),
               "commit": os.environ.get("GITHUB_SHA", ""),
               "when_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "towns": len(shards), "articles": [s["articles"] for s in shards],
