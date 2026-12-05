@@ -240,6 +240,8 @@ jobs:
 
   # Documents it was not built for (SQuAD 2.0), with more than one model as
   # the belief: the same loop, the same questions. Practice, never a gate.
+  # Articles of the training set this project has not seen, the practice half
+  # only. The other half is kept for frozen runs.
   docs-practice:
     name: practice, real documents (${{ matrix.belief.tag }}, part ${{ matrix.shard }})
     needs: [unit, machinery]
@@ -275,14 +277,14 @@ jobs:
       - name: Fetch the model
         id: model
         run: python -m gates.fetch_model --repo "${{ matrix.belief.repo }}" --pattern "${{ matrix.belief.pattern }}" --dir models
-      - name: Fetch SQuAD 2.0 (CC BY-SA 4.0; not kept in this repository)
-        run: python -m gates.docs fetch --dir squad
+      - name: Fetch SQuAD 2.0, the training articles (CC BY-SA 4.0; not kept in this repository)
+        run: python -m gates.docs fetch --dir squad --which train
       - name: Questions that can and cannot be answered from Wikipedia paragraphs
         run: >
           python -m gates.docs run
           --model "${{ steps.model.outputs.path }}"
           --model-name "${{ steps.model.outputs.name }}"
-          --data squad/dev-v2.0.json
+          --data squad/train-v2.0.json --half practice
           --seed "practice-${GITHUB_SHA::7}" --shard ${{ matrix.shard }} --per-article ${{ matrix.belief.per }}
           --off-topic ${{ matrix.belief.plain }} --measure-all
           --out out/${{ matrix.belief.tag }}/docs_${{ matrix.shard }}.json

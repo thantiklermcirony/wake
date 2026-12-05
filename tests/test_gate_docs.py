@@ -89,6 +89,37 @@ def test_a_run_that_took_every_number_can_be_replayed_with_other_lines():
     assert not docs.measured(plain) and "other_lines" not in docs.tally(plain)
 
 
+def test_one_half_of_the_articles_is_kept_unseen_for_frozen_runs():
+    import copy
+    many = {"data": []}
+    for i in range(12):
+        a = copy.deepcopy(DATA["data"][0])
+        a["title"] = f"Town{i}"
+        for qa in (q for p in a["paragraphs"] for q in p["qas"]):
+            qa["id"] += f"-{i}"
+        many["data"].append(a)
+    thin = copy.deepcopy(DATA["data"][0])                 # an article with no question that cannot be answered
+    thin["title"] = "Thin"
+    for p in thin["paragraphs"]:
+        p["qas"] = [qa for qa in p["qas"] if not qa["is_impossible"]]
+    many["data"].append(thin)
+    halves = {h: {a["title"] for i in range(12) for a in _or_none(docs.sample, many, "s", i, 1, 4, 0, h)}
+              for h in ("practice", "frozen")}
+    assert halves["practice"] and halves["frozen"] and not halves["practice"] & halves["frozen"]
+    assert halves["practice"] | halves["frozen"] == {f"Town{i}" for i in range(12)}     # never the thin one
+    assert all(docs.half_of(t) == h for h, ts in halves.items() for t in ts)
+    # the split does not depend on the seed
+    again = {a["title"] for i in range(12) for a in _or_none(docs.sample, many, "other", i, 1, 4, 0, "practice")}
+    assert again == halves["practice"]
+
+
+def _or_none(sample, *args):
+    try:
+        return sample(*args)[0]
+    except ValueError:                                    # past the end of that half
+        return []
+
+
 def test_plain_questions_about_other_articles_are_counted_apart():
     import copy
     two = {"data": DATA["data"] + [dict(copy.deepcopy(DATA["data"][0]), title="Tolland")]}

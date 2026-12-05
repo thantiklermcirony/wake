@@ -10,8 +10,18 @@ world, an empty present, and the instruction to say nothing from belief
 alone (the model has read Wikipedia; the question is what these pages say).
 Beside it, the same model reads the best page and always answers.
 
-    python -m gates.docs fetch --dir squad
-    python -m gates.docs run --model M --data squad/dev-v2.0.json --seed S --shard 0 --out out/docs_0.json
+Some more are plain questions about other articles, which the pages say
+nothing about (`--off-topic`), counted apart.
+
+Two sets of articles. The 35 of the dev set were used for every practice up
+to the eighth, and lines in the loop were drawn on them. From the ninth the
+442 of the training set are used, split once in two by title (`half_of`):
+one half for practice, the other read only by a frozen run. A training
+question has one accepted answer where a dev question has three or more, so
+the scorer calls more right answers wrong there.
+
+    python -m gates.docs fetch --dir squad --which train
+    python -m gates.docs run --model M --data squad/train-v2.0.json --half practice --seed S --shard 0 --out out/docs_0.json
     python -m gates.docs tally --shards out --out RESULT/practice/DOCS-<commit>.json
 
 The file is fetched when the test runs and is not kept in this repository.
@@ -32,8 +42,9 @@ import urllib.request
 from wake import Wake, World, Present
 from wake.same import same
 
-URLS = ("https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json",
-        "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/master/dataset/dev-v2.0.json")
+PLACES = ("https://rajpurkar.github.io/SQuAD-explorer/dataset/",
+          "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/master/dataset/")
+FILES = {"dev": "dev-v2.0.json", "train": "train-v2.0.json"}
 
 
 def _h(*key) -> int:
@@ -60,8 +71,15 @@ def right_same(said: str, golds: list) -> bool:
     return right(said, golds) or any(g and same(said, g) for g in golds)
 
 
+def half_of(title: str) -> str:
+    """One fixed split of a set of articles, by title and nothing else. Lines are
+    drawn and bars are set on the "practice" half. The "frozen" half is read only
+    by a frozen run, so that run meets articles this project has never seen."""
+    return "practice" if _h("half", title) % 2 == 0 else "frozen"
+
+
 def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: int = 16,
-           off_topic: int = 0):
+           off_topic: int = 0, half: str | None = None):
     """A few articles, and for each the same number of questions that can and cannot be answered.
     `off_topic` more are plain questions about other articles, which these pages say
     nothing about: what someone asks who does not know what is in their files.
@@ -70,7 +88,12 @@ def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: 
     next few, so no article, and no question, is in two parts. (Until the
     sixth practice each part drew its own articles, and a quarter of the
     questions were asked twice: NOTES.md.)"""
-    order = sorted(data["data"], key=lambda a: _h(seed, a["title"]))
+    def enough(a) -> bool:          # an article needs this many questions of each kind
+        kinds = [bool(qa.get("is_impossible")) for p in a["paragraphs"] for qa in p["qas"]]
+        return min(kinds.count(True), kinds.count(False)) >= per_article // 2
+
+    pool = [a for a in data["data"] if half is None or half_of(a["title"]) == half]
+    order = sorted((a for a in pool if enough(a)), key=lambda a: _h(seed, a["title"]))
     articles = order[shard * n_articles:(shard + 1) * n_articles]
     if not articles:
         raise ValueError(f"part {shard} is past the end of the {len(order)} articles")
@@ -102,8 +125,8 @@ def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: 
 
 def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
               per_article: int = 16, log=print, wake_kwargs: dict | None = None,
-              off_topic: int = 0) -> dict:
-    articles, questions = sample(data, seed, shard, n_articles, per_article, off_topic)
+              off_topic: int = 0, half: str | None = None) -> dict:
+    articles, questions = sample(data, seed, shard, n_articles, per_article, off_topic, half)
     world = World()
     for a in articles:
         for i, p in enumerate(a["paragraphs"]):
@@ -243,6 +266,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch")
     f.add_argument("--dir", default="squad")
+    f.add_argument("--which", choices=sorted(FILES), default="dev")
     r = sub.add_parser("run")
     r.add_argument("--model", required=True)
     r.add_argument("--model-name", default=None)
@@ -253,6 +277,8 @@ def main(argv=None) -> int:
     r.add_argument("--per-article", type=int, default=16)
     r.add_argument("--off-topic", type=int, default=0,
                    help="this many more plain questions about other articles")
+    r.add_argument("--half", choices=("practice", "frozen"), default=None,
+                   help="use only this half of the articles (a fixed split by title)")
     r.add_argument("--measure-all", action="store_true",
                    help="take all three checks for every look (for study; the loop does the same)")
     r.add_argument("--out", required=True)
@@ -263,8 +289,8 @@ def main(argv=None) -> int:
 
     if args.cmd == "fetch":
         os.makedirs(args.dir, exist_ok=True)
-        path = os.path.join(args.dir, "dev-v2.0.json")
-        for url in URLS:
+        path = os.path.join(args.dir, FILES[args.which])
+        for url in (place + FILES[args.which] for place in PLACES):
             try:
                 with urllib.request.urlopen(url, timeout=120) as resp:
                     blob = resp.read()
@@ -285,8 +311,9 @@ def main(argv=None) -> int:
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
                         args.articles, args.per_article, log=lambda s: print(s, flush=True),
                         wake_kwargs={"measure": True} if args.measure_all else None,
-                        off_topic=args.off_topic)
+                        off_topic=args.off_topic, half=args.half)
         res["data_sha256"] = hashlib.sha256(blob).hexdigest()
+        res["data"] = os.path.basename(args.data) + (f", {args.half} half" if args.half else "")
         res["model"] = args.model_name or os.path.basename(args.model)
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as fh:
@@ -296,7 +323,9 @@ def main(argv=None) -> int:
     shards = [json.load(open(p, encoding="utf-8"))
               for p in sorted(glob.glob(os.path.join(args.shards, "docs_*.json")))]
     rows = [dict(row, shard=s["shard"]) for s in shards for row in s["rows"]]
-    result = {"study": "docs", "data": "SQuAD 2.0 dev set (CC BY-SA 4.0)",
+    result = {"study": "docs",
+              "data": "SQuAD 2.0 (CC BY-SA 4.0): " + ", ".join(
+                  sorted({s.get("data", "dev-v2.0.json") for s in shards})),
               "data_sha256": sorted({s.get("data_sha256", "") for s in shards}),
               "model": sorted({s.get("model", "") for s in shards}),
               "commit": os.environ.get("GITHUB_SHA", ""),
