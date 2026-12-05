@@ -109,6 +109,14 @@ def test_pointing_gives_a_share_to_each_sentence_and_to_none():
     assert len(many["share"]) == 13 and max(range(13), key=lambda i: many["share"][i]) == 11
 
 
+def test_words_alone_pick_a_sentence_with_no_model():
+    sents = ["Harrow's Ford is a river town.", "The ferry leaves at 8:05 each morning.", "The ferry is red."]
+    assert point.shared("When does the ferry leave each morning?", sents) == [0, 4, 1]
+    assert point._pick({"shared": [0, 4, 1]}, "words") == 1
+    assert point._pick({"shared": [2, 2, 1]}, "words") == 0            # the earlier sentence where two tie
+    assert point._pick({"shared": []}, "words") is None
+
+
 def test_the_question_asked_costs_fewer_bits_after_its_own_sentence():
     b = ByWords()
     tokens = b.words("When does the ferry leave each morning?")
@@ -143,6 +151,9 @@ def test_a_part_is_measured_and_counted():
     mine = t["on_its_own_page_can_be_answered"]
     assert mine["n"] == 4 and mine["point_picks_the_answers_sentence"] == 4 == mine["asked_picks_the_answers_sentence"]
     assert mine["both_pick_it"] == 4 and mine["both_pick_the_same_wrong_one"] == 0
+    assert mine["words_pick_the_answers_sentence"] == 4
+    assert all(len(p["shared"]) == p["n"] for r in rows for p in r["pages"])
+    assert t["through_the_loops_looks"]["yes, at the sentence sharing most words (picked by code)"]
     # the stand-in goes by words, so a trick that shares most of the page's words takes it in
     assert t["says_none_where_none_is_right"]["off_topic"].startswith("4 of ")
     assert t["orders_right_above_wrong"]["point: the share on its pick"] > 0.5
@@ -155,7 +166,7 @@ def test_a_part_is_measured_and_counted():
 def test_what_would_be_said_goes_through_the_loops_looks_in_order():
     page = lambda look, own, at, share, none: {"look": look, "own": own, "at": at, "share": share,     # noqa: E731
                                                "none": none, "asked": [9.0] * len(share), "n": len(share),
-                                               "yes": {}, "page_bits": 5.0}
+                                               "yes": {}, "page_bits": 5.0, "shared": [1] * len(share)}
     rows = [{"kind": "can", "nothing": 20.0, "pages": [page(1, True, 1, [0.1, 0.8], 0.1), page(0, False, None, [0.3, 0.2], 0.5)]},
             {"kind": "can", "nothing": 20.0, "pages": [page(0, True, 0, [0.2, 0.7], 0.1)]},          # points at the wrong one
             {"kind": "trick", "nothing": 20.0, "pages": [page(0, True, 1, [0.1, 0.8], 0.1)]},        # takes the lookalike
@@ -172,7 +183,7 @@ def test_what_would_be_said_goes_through_the_loops_looks_in_order():
 def test_pointing_is_set_beside_the_loop_on_one_footing():
     page = lambda look, own, at, share, none: {"look": look, "own": own, "at": at, "share": share,     # noqa: E731
                                                "none": none, "asked": [9.0] * len(share), "n": len(share),
-                                               "yes": {}, "page_bits": 5.0}
+                                               "yes": {}, "page_bits": 5.0, "shared": [1] * len(share)}
     rows = [{"id": "q1", "kind": "can", "nothing": 20.0, "answer_sentence": "The ferry leaves at 8:05.",
              "pages": [page(0, True, 0, [0.9, 0.05], 0.05)]},
             {"id": "q2", "kind": "can", "nothing": 20.0, "answer_sentence": "The mill closed in 1987.",

@@ -94,3 +94,16 @@ One more number, got by joining the two sets of rows look by look: point's share
 
 - Pointing under 0.6 times the loop for qwen-1.5b on plain questions, or the 1.5B model picking the answer's sentence under half the time on its own page: a model this small cannot choose among numbered sentences, and the loop keeps writing and checking.
 - The meter picking the sentence less often than pointing for every belief and ordering pages under 0.72: dropped.
+
+## Added about 20:55 UTC the same day, still before any result of this study or of the tenth practice
+
+Counted with no model at all, on the ninth practice's 160 questions that can be answered: the sentence of the question's page that shares the most words with the question is the answer's sentence 118 times (74%). Picking at random would be right 23% of the time. Through the loop's own two looks it is 107. The loop said 54 of those questions, 49 of them from the answer's sentence.
+
+So the bound does most of the choosing before any model is used. What words cannot do is know when no sentence is it: a trick question shares the page's words, and that is the one thing a model is needed for.
+
+I had not counted this when I wrote the ranges above, and the lower ends of two of them (58% for point with the 1.5B model, 62% for asked) are below what words alone do. They stay as written. The study now also records the pick by words. Added to the forecast:
+
+- Words alone pick the answer's sentence for 66 to 80% of the new questions (the same count for every belief, since no model is used).
+- For qwen-1.5b, point picks it more often than words do. I am about 3 to 2 on this. If it does not, then with a model this small the choosing is better done by code, and the model is asked one thing only: does the chosen sentence answer the question.
+- For qwen-3b, phi-3.5-mini and qwen-7b, point picks it more often than words do, by 5 points or more.
+- Yes, put to the sentence that words pick, through the loop's looks on plain questions (1.5B): 0.7 to 1.5 times the loop's right answers at the loop's count of wrong.

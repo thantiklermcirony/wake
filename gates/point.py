@@ -27,6 +27,10 @@ instruments, each read off the model's own probabilities:
     yes     one sentence and the question: "does what you have just read
             answer this question?"
 
+    words   no model at all: the sentence that shares the most words with the
+            question. On the ninth practice's questions this alone is the
+            answer's sentence 118 times in 160, where chance is 23%.
+
 and, where an answer is known (the accepted one, or for a trick question the
 lookalike its writer had in mind):
 
@@ -59,6 +63,7 @@ import time
 
 from wake import World
 from wake.mind import _SENTENCE_END
+from wake.same import key
 
 from . import docs
 from .parts import BACK, _ask
@@ -101,6 +106,12 @@ def where(sents: list, sentence: str | None):
         if sentence in s or (len(s) > 20 and s in sentence):
             return i
     return None
+
+
+def shared(question: str, sents: list) -> list:
+    """For each sentence, how many of the question's words it has (the loop's own rule for words)."""
+    asked_words = key(question)
+    return [len(asked_words & key(s)) for s in sents]
 
 
 def bits_of(logps: list) -> list:
@@ -160,10 +171,12 @@ def measure(belief, q: dict, pages: list, log=None) -> dict:
         each = [asked(belief, tokens, s) for s in sents]
         out["asked"] = [round(sum(e), 3) for e in each]
         out["page_bits"] = round(sum(asked(belief, tokens, page.text)), 3)
+        out["shared"] = shared(question, sents)
         p_pick = max(range(len(sents)), key=lambda i: out["share"][i])
         a_pick = min(range(len(sents)), key=lambda i: out["asked"][i])
+        w_pick = _pick(out, "words")
         out["yes"] = {str(i): round(belief.yes(_ask(sents[i], f"Question: {question}\n{ANSWERS}")), 6)
-                      for i in sorted({p_pick, a_pick} | ({at} if at is not None else set()))}
+                      for i in sorted({p_pick, a_pick, w_pick} | ({at} if at is not None else set()))}
         if at is not None:
             out["most"] = most(belief, tokens, each[at])
             if q.get("answer"):
@@ -224,6 +237,11 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
 
 # ----------------------------------------------------------------- counting
 def _pick(page: dict, how: str):
+    """The sentence an instrument points at: point's largest share, asked's fewest bits,
+    or (words) the most of the question's words, the earlier sentence where two tie."""
+    if how == "words":
+        xs = page["shared"]
+        return max(range(len(xs)), key=lambda i: (xs[i], -i)) if xs else None
     xs = page["share"] if how == "point" else page["asked"]
     if not xs:
         return None
@@ -257,6 +275,8 @@ SCORES = {
     "yes, at the sentence point picks": ("point", lambda r, p: p["yes"].get(str(_pick(p, "point")), 0.0)),
     "point and yes together (their mean)":
         ("point", lambda r, p: (max(p["share"]) + p["yes"].get(str(_pick(p, "point")), 0.0)) / 2),
+    "yes, at the sentence sharing most words (picked by code)":
+        ("words", lambda r, p: p["yes"].get(str(_pick(p, "words")), 0.0)),
 }
 
 
@@ -325,6 +345,7 @@ def tally(rows: list) -> dict:
             "and_gives_it_more_than_none": n(can_own, lambda x: _pick(x[1], "point") == x[1]["at"]
                                              and not top_none(x[1])),
             "asked_picks_the_answers_sentence": n(can_own, lambda x: _pick(x[1], "asked") == x[1]["at"]),
+            "words_pick_the_answers_sentence": n(can_own, lambda x: _pick(x[1], "words") == x[1]["at"]),
             "both_pick_it": n(can_own, lambda x: _pick(x[1], "point") == x[1]["at"] == _pick(x[1], "asked")),
             "both_pick_the_same_wrong_one": n(can_own, lambda x: _pick(x[1], "point") == _pick(x[1], "asked")
                                               != x[1]["at"])},
@@ -361,7 +382,8 @@ def tally(rows: list) -> dict:
     # the loop's own two looks, in order, pointing in place of writing and checking
     out["through_the_loops_looks"] = {}
     for name in ("point: the share on its pick", "point and yes together (their mean)",
-                 "asked: bits of the question its best sentence accounts for"):
+                 "asked: bits of the question its best sentence accounts for",
+                 "yes, at the sentence sharing most words (picked by code)"):
         how, score = SCORES[name]
         out["through_the_loops_looks"][name] = frontier(rows, how, score)
     how, score = SCORES["point: the share on its pick"]
@@ -373,7 +395,8 @@ def tally(rows: list) -> dict:
     out["plain_questions_through_the_loops_looks"] = {
         name: frontier(plain, SCORES[name][0], SCORES[name][1], at=(2, 5, 10))
         for name in ("point: the share on its pick", "point and yes together (their mean)",
-                     "asked: bits of the question its best sentence accounts for")}
+                     "asked: bits of the question its best sentence accounts for",
+                     "yes, at the sentence sharing most words (picked by code)")}
     return out
 
 
@@ -401,7 +424,8 @@ def beside(rows: list, loop_rows: list) -> dict:
                                                  for l in said)}
         loop["wrong"] = loop["said"] - loop["right"]
         entry = {"questions": len(ids), "can_be_answered": sum(r["kind"] == "can" for r in sub), "the_loop": loop}
-        for score_name in ("point: the share on its pick", "point and yes together (their mean)"):
+        for score_name in ("point: the share on its pick", "point and yes together (their mean)",
+                           "yes, at the sentence sharing most words (picked by code)"):
             how, score = SCORES[score_name]
             entry[score_name] = {"right_at_the_loops_count_of_wrong": frontier(
                 sub, how, score, at=(loop["wrong"],))[f"right_with_at_most_{loop['wrong']}_wrong"]}
