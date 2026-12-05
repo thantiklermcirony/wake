@@ -66,6 +66,7 @@ def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: 
                 questions.append({
                     "id": qa["id"], "title": a["title"], "source": f"{a['title']}#{i}",
                     "q": qa["question"], "impossible": impossible,
+                    "context": a["paragraphs"][i]["context"],
                     "golds": [x["text"] for x in qa.get("answers", [])],
                     "plausible": [x["text"] for x in qa.get("plausible_answers", [])]})
     return articles, sorted(questions, key=lambda q: _h(seed, "order", q["id"]))

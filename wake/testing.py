@@ -79,7 +79,7 @@ class ScriptedBelief(Belief):
             return self.blurred[q]
         return self.knows.get(q, self.guess)
 
-    def expect(self, messages: list, max_tokens: int = 24) -> Said:
+    def expect(self, messages: list, max_tokens: int = 24, others: bool = True) -> Said:
         self.seen.append(messages)
         self.calls += 1
         text, p = self._would_say(messages)

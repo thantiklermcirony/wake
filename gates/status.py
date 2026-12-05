@@ -74,12 +74,15 @@ def main() -> int:
         out += _table(life["tally"]) + [""]
     if not shown:
         out += ["A life in Tarn (the frozen test): not yet run.", ""]
-    docs = [dict(d, _path=p) for p in sorted(glob.glob("RESULT/practice/DOCS-*.json"))
-            for d in [_load(p)] if d]
-    if docs:
-        newest = max(d.get("commit", "") and d.get("when_utc", "") for d in docs)
+    for title, pattern in (
+            ("Practice: documents it was not built for (SQuAD 2.0)", "RESULT/practice/DOCS-*.json"),
+            ("Practice: which check has grounds on real text", "RESULT/practice/PARTS-*.json")):
+        docs = [dict(d, _path=p) for p in sorted(glob.glob(pattern)) for d in [_load(p)] if d]
+        if not docs:
+            continue
+        newest = max(d.get("when_utc", "") for d in docs)
         commit = next(d["commit"] for d in docs if d.get("when_utc", "") == newest)
-        out += ["### Practice: documents it was not built for (SQuAD 2.0)", "",
+        out += [f"### {title}", "",
                 "Wikipedia paragraphs; half the questions cannot be answered from them. "
                 "Practice runs are for finding faults. They are never a gate's result.", ""]
         for d in docs:

@@ -42,7 +42,9 @@ class Said:
 class Belief:
     """Interface. `messages` is a list of {"role": ..., "content": ...}."""
 
-    def expect(self, messages: list, max_tokens: int = 24) -> Said:
+    def expect(self, messages: list, max_tokens: int = 24, others: bool = True) -> Said:
+        """What it would say. With others=False only the words are wanted,
+        and the other things it might have said are not followed."""
         raise NotImplementedError
 
     def score(self, messages: list, tokens: list) -> float:
@@ -260,15 +262,15 @@ class LlamaBelief(Belief):
         return out, lp, 0.0, forks
 
     # ---------------------------------------------------------- interface
-    def expect(self, messages: list, max_tokens: int = 24) -> Said:
+    def expect(self, messages: list, max_tokens: int = 24, others: bool = True) -> Said:
         prompt, cuts = self.prompt_tokens(messages)
         base = len(prompt)
         budget = max(min(max_tokens, self.n_ctx - base - 2), 0)
         if not budget:
             return Said(text="")
         path, lp, lp_stop, forks = self._follow(self._read(prompt, cuts), budget)
-        others, self.forks = [], []
-        forks = sorted(forks, key=lambda f: -f[2])[:self.MOST]
+        follow, others, self.forks = others, [], []
+        forks = sorted(forks, key=lambda f: -f[2])[:self.MOST] if follow else []
         # Deepest fork first: following one writes over everything after its
         # own fork, and the shallower ones need only what comes before theirs.
         for depth, alt, lp0 in sorted(forks, key=lambda f: -f[0]):

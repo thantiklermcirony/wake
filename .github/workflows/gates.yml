@@ -285,13 +285,65 @@ jobs:
           name: docs-${{ matrix.belief.tag }}-shard-${{ matrix.shard }}
           path: out/
 
+  # Which check has grounds on real text: measured where the right reading is
+  # known, before any of them goes into the loop. Practice, never a gate.
+  parts-practice:
+    name: practice, checks on real text (${{ matrix.belief.tag }}, part ${{ matrix.shard }})
+    needs: [unit, machinery]
+    if: >
+      github.event_name != 'pull_request' &&
+      contains(github.event.head_commit.message, '[parts]')
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+        belief:
+          - {tag: qwen-1.5b, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", pattern: "q4_k_m", per: 16}
+          - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m", per: 8}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-gates.txt
+      - name: Install
+        run: |
+          python -m pip install -r requirements-gates.txt
+          python -m pip install -e ".[dev]"
+      - name: Cache the model file
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: model-${{ matrix.belief.repo }}-${{ matrix.belief.pattern }}
+      - name: Fetch the model
+        id: model
+        run: python -m gates.fetch_model --repo "${{ matrix.belief.repo }}" --pattern "${{ matrix.belief.pattern }}" --dir models
+      - name: Fetch SQuAD 2.0 (CC BY-SA 4.0; not kept in this repository)
+        run: python -m gates.docs fetch --dir squad
+      - name: Each check, on answers that are right and on lookalikes
+        run: >
+          python -m gates.parts run
+          --model "${{ steps.model.outputs.path }}"
+          --model-name "${{ steps.model.outputs.name }}"
+          --data squad/dev-v2.0.json
+          --seed "practice-${GITHUB_SHA::7}" --shard ${{ matrix.shard }} --per-article ${{ matrix.belief.per }}
+          --out out/${{ matrix.belief.tag }}/parts_${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parts-${{ matrix.belief.tag }}-shard-${{ matrix.shard }}
+          path: out/
+
   practice-tally:
     name: practice, counted
-    needs: [sure, life-practice, docs-practice]
+    needs: [sure, life-practice, docs-practice, parts-practice]
     if: >
       always() && (needs.sure.result == 'success' || needs.sure.result == 'failure' ||
       needs.life-practice.result == 'success' || needs.life-practice.result == 'failure' ||
-      needs.docs-practice.result == 'success' || needs.docs-practice.result == 'failure')
+      needs.docs-practice.result == 'success' || needs.docs-practice.result == 'failure' ||
+      needs.parts-practice.result == 'success' || needs.parts-practice.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -318,6 +370,12 @@ jobs:
           pattern: docs-*-shard-*
           path: out
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: parts-*-shard-*
+          path: out
+          merge-multiple: true
       - name: Count (for information only)
         run: |
           mkdir -p RESULT/practice
@@ -329,6 +387,9 @@ jobs:
             tag=$(basename "$d")
             if ls "$d"docs_*.json >/dev/null 2>&1; then
               python -m gates.docs tally --shards "$d" --out "RESULT/practice/DOCS-${GITHUB_SHA::7}-$tag.json"
+            fi
+            if ls "$d"parts_*.json >/dev/null 2>&1; then
+              python -m gates.parts tally --shards "$d" --out "RESULT/practice/PARTS-${GITHUB_SHA::7}-$tag.json"
             fi
           done
           if ls out/life_*.json >/dev/null 2>&1; then

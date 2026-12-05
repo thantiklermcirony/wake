@@ -49,3 +49,16 @@ def test_a_careful_reader_answers_what_is_there_and_not_the_lookalike():
                               log=lambda s: None, wake_kwargs={"grounded": False})
     c = docs.tally(careless["rows"])["cannot_be_answered"]
     assert c["said_something"] == 2 and c["said_the_lookalike"] == 2
+
+
+def test_the_study_of_checks_runs_and_scores_separation():
+    from gates import parts
+    assert parts.separation([0.9, 0.8, 0.7], [0.1, 0.2])["order_right"] == 1.0
+    mixed = parts.separation([0.9, 0.2], [0.8, 0.1])
+    assert mixed["order_right"] == 0.75 and mixed["at_best_line_yes_kept"] >= 1
+    res = parts.run_shard(ScriptedBelief(), DATA, "s", 0, 1, 4, log=lambda s: None)
+    assert len(res["rows"]) == 4 and all(r["sentence"] for r in res["rows"])
+    assert {r["should_say_yes"] for r in res["rows"]} == {True, False}
+    t = parts.tally(res["rows"])
+    assert t["cases"] == {"n": 4, "sentence_found": 4, "should_say_yes": 2, "should_say_no": 2}
+    assert set(parts.MEASURES) <= set(t)
