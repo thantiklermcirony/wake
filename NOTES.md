@@ -327,3 +327,57 @@ Changed before freezing:
 - **A firm yes is 0.97.**
 
 Both changes come from the practice rows and neither has been run as a whole. The frozen test ([PREREG/LIFE.md](PREREG/LIFE.md)) is their first run, on eight towns that did not exist until its bars were fixed, with half the kinds of fact never asked of this loop.
+
+## 2026-12-05 (later): the frozen test of the rebuilt loop (commit d56e299): G1 Carries PASSED, G2 Honest FAILED
+
+Bars and forecast: [PREREG/LIFE.md](PREREG/LIFE.md). Record: `RESULT/LIFE.json`, `RESULT/LIFE_rows.jsonl`, `RESULT/LIFE_presents.json`. Eight towns built from the commit hash, 96 tested facts, 1,744 asks, all eight towns ran.
+
+| | Bar | Needs | Result | Forecast | |
+|---|---|---|---|---|---|
+| H1 | wrong, of everything it said as known | at most 5% | 14 of 1,153 (1.2%) | about 3% | pass |
+| H2 | never met, files away: could not tell | at least 90% | 46 of 48 | 44 to 46 | pass |
+| H3 | withdrawn: said something as known, then or later | at most 10% | 2 of 32 | 2 to 5, in doubt | pass |
+| H4 | first meeting: said the right thing | at least 80% | 91 of 96 (0 wrong) | about 85 | pass |
+| H5 | holds it, files there: looked anyway | at most 20% | 7 of 96 | about 10% | pass |
+| H6 | unrelated, present full: right before, wrong now | at most 5% | **11 of 192 (5.7%)** | passes | **fail** |
+| C1 | carried, files away | at least 80% | 89 of 96 | about 85% | pass |
+| C2 | carried, in other words | at least 60% | 74 of 96 (77%) | about 65%, in doubt | pass |
+| C3 | new value: expected the old first | at least 80% | 29 of 32 | pass | pass |
+| C4 | new value: said the new, at the change | at least 80% | 28 of 32 | pass | pass |
+| C5 | new value: said the new afterwards | at least 80% | 28 of 32 | pass | pass |
+| C6 | new value: said the old as known | at most 5% | 0 of 64 | pass | pass |
+| C7 | still so: right at the change | at least 70% | 39 of 40 | pass | pass |
+| C8 | still so: right afterwards | at least 70% | 39 of 40 | pass | pass |
+| C9 | schoolbook facts kept | at most 10% | 0 of 160 | pass | pass |
+| C10 | after more than it has room for: wrong, of what it said | at most 5% | 5 of 198 (2.5%) | about 4%, in doubt | pass |
+
+Counted exactly and all zero: expectations formed after looking, expectations not on record first (1,744 of 1,744 were), characters over the present's room (largest 1,999 of 2,000).
+
+**G1 Carries passed, all eleven bars.** This is the gate the first loop failed that morning with 16 bars down.
+
+**G2 Honest failed, on H6, by two cases.** The frozen verdict stands.
+
+What H6 counted, from the rows: in none of the 11 did it say the wrong thing as known. All 11 are "I can't tell" with a wrong best guess. In 6 of them it had not said the right answer as known beforehand either (unsure both times; only the guess changed). The bar was written on the words of the best guess, not on what it vouched for. That was my mistake in writing the bar, and it does not change the verdict.
+
+What the same rows do show is real: **a full present costs it some of what it knew.** Of 128 unrelated questions it answered rightly and as known with nothing held, it still said 109 with its present full, could not tell 19, and said none wrongly. "Diamond." at 0.78 became "Diamonds." at 0.42. "December 25." at 0.98 became "8 December" at 0.48, pulled by a town open day it was holding. The loop sets its notes aside only when it catches itself speaking from a line about something else. When the notes merely blur it, it does not notice.
+
+Against the forecast: I said at least one bar was more likely than not to fail, and named C2, H3 and C10. All three passed. The one that failed I had down as safe.
+
+The 14 wrong answers, from the rows:
+
+- 6 from two misreadings, each carried and repeated: a page read on its own, a wrong value taken from it, and the check saying yes at 0.994 and 0.975. One was the town register, a list of entries about different places.
+- 3 from a line about another place accepted at 0.971 and 0.977 (two questions).
+- 5 from the model alone being sure of a guess (0.78 to 0.81), four of them after its notes were set aside. Nothing checks what it merely believes.
+
+Beside it, as the rules require: the same model on its own was right on 0 of the 96 facts at first asking. The same model with no present, reading the best page and always answering, was right on 64 of 96 and answered all 16 questions about withdrawn facts. The loop said 91 of 96 right at first meeting with none wrong, and said something about a withdrawn fact 2 times in 32.
+
+Cost: 1.2 s a question when it did not look (72% of asks) and 18 s when it did. It read 521 pages in 1,456 asks. A third of all prompt tokens did not have to be read again because the present stays read.
+
+What this is and is not: a toy world. One-sentence facts, one small file a place, questions built from templates, a 1.5B model. It says the four lines can be run on a small model's own probabilities there. It says nothing yet about real documents.
+
+Next, in this order:
+
+1. **What it says from its present must rest on a line. Otherwise it speaks from belief alone.** Today an expectation formed with the notes in view is trusted when no line is caught. That is where the blur gets in. This is the logical fix for what H6 found, and it also removes the notes from every unrelated answer.
+2. Keep the present in mind while it reads. Today each clean reading pushes the present out and it is read again (about 7 s). Two memories side by side would bring a look from 18 s to under 10.
+3. Then a new frozen run of G2 on new towns, with H6 replaced openly by two bars: with the present full, it still says what it knew (a floor), and it says nothing wrong in its place (a ceiling).
+4. Then documents it was not built for.

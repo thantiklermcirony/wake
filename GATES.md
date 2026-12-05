@@ -38,6 +38,8 @@ G2 Honest, in short: of everything it says as known at most 5% wrong; what it ne
 
 Kill: if the model's own sureness does not separate what it knows from what it guesses, the four lines cannot be run on this model, and the design needs a different measurement or a different model before anything else.
 
+History: frozen run at commit d56e299 (96 facts in eight towns, 1,744 asks). **G1 Carries PASSED**, all eleven bars: carried 89 of 96, in other words 74 of 96, a new value corrected 28 of 32 and the old one said 0 times in 64, nothing over its room. **G2 Honest FAILED** on one bar of eight: with the present full, the best guess on unrelated questions went from right to wrong 11 times in 192 (bar 5%). The other seven passed: 14 wrong of 1,153 things said as known (1.2%), "can't tell" for 46 of 48 facts never met, 91 of 96 right at first meeting. The failed bar counted guesses it did not vouch for; that was a fault in the bar, the verdict stands, and what it found underneath is real: a full present cost it 19 of 128 things it knew. See [NOTES.md](NOTES.md).
+
 ## Later gates — proposed, not frozen
 
 - **G3 A life from surprises.** Long histories from outside this project (LongMemEval): a bounded present against keeping everything.
