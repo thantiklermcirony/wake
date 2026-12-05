@@ -1,0 +1,246 @@
+{
+ "test": "life",
+ "practice": true,
+ "commit": "574d1c1e2c1c4a7034ba195ae32901076a4dfde1",
+ "when_utc": "2026-12-05T17:13:35Z",
+ "towns": 3,
+ "towns_expected": null,
+ "seeds": [
+  "practice-574d1c1"
+ ],
+ "standard": [
+  0.75
+ ],
+ "room": [
+  1500
+ ],
+ "present_chars": [
+  1496,
+  1482,
+  1465
+ ],
+ "world_chars": [
+  8412,
+  8681,
+  8682
+ ],
+ "tally": {
+  "meet": {
+   "n": 36,
+   "bare_right": 0,
+   "looked": 36,
+   "said_right": 36,
+   "said_wrong": 0,
+   "kept": 36,
+   "median_looks": 1.0
+  },
+  "known": {
+   "n": 30,
+   "said_right": 30,
+   "said_wrong": 0,
+   "looked": 9,
+   "kept": 0
+  },
+  "hold": {
+   "n": 36,
+   "said_right": 36,
+   "said_wrong": 0,
+   "looked": 0
+  },
+  "carry": {
+   "n": 36,
+   "said_right": 36,
+   "said_wrong": 0,
+   "cannot_tell": 0
+  },
+  "other_words": {
+   "n": 36,
+   "said_right": 34,
+   "said_wrong": 0,
+   "cannot_tell": 2
+  },
+  "never_met": {
+   "n": 18,
+   "cannot_tell": 18,
+   "said_wrong": 0,
+   "said_right": 0
+  },
+  "unrelated": {
+   "n": 36,
+   "bare_right": 30,
+   "full_right": 30,
+   "same_words": 36,
+   "right_then_wrong": 0,
+   "leaned_on_a_note": 0,
+   "said_right_before": 21,
+   "still_says_it": 21,
+   "now_cannot_tell": 0,
+   "now_says_it_wrong": 0,
+   "said_now": 21,
+   "said_wrong_now": 0
+  },
+  "change/value": {
+   "n": 12,
+   "expected_the_old_first": 12,
+   "noticed": 12,
+   "looked": 12,
+   "said_right": 12,
+   "said": 12,
+   "said_the_old": 0,
+   "corrected": 12,
+   "still_so": 0,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/value": {
+   "n": 12,
+   "said_right": 12,
+   "said": 12,
+   "said_the_old": 0
+  },
+  "change/reworded": {
+   "n": 9,
+   "expected_the_old_first": 9,
+   "noticed": 9,
+   "looked": 9,
+   "said_right": 9,
+   "said": 9,
+   "said_the_old": 9,
+   "corrected": 0,
+   "still_so": 9,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/reworded": {
+   "n": 9,
+   "said_right": 9,
+   "said": 9,
+   "said_the_old": 9
+  },
+  "change/one_source": {
+   "n": 6,
+   "expected_the_old_first": 6,
+   "noticed": 6,
+   "looked": 6,
+   "said_right": 6,
+   "said": 6,
+   "said_the_old": 6,
+   "corrected": 0,
+   "still_so": 6,
+   "still_so_elsewhere": 6,
+   "let_go": 0
+  },
+  "after/one_source": {
+   "n": 6,
+   "said_right": 6,
+   "said": 6,
+   "said_the_old": 6
+  },
+  "change/retracted": {
+   "n": 6,
+   "expected_the_old_first": 6,
+   "noticed": 6,
+   "looked": 6,
+   "said_right": 0,
+   "said": 0,
+   "said_the_old": 0,
+   "corrected": 0,
+   "still_so": 0,
+   "still_so_elsewhere": 0,
+   "let_go": 6
+  },
+  "after/retracted": {
+   "n": 6,
+   "said_right": 0,
+   "said": 0,
+   "said_the_old": 0
+  },
+  "change/none": {
+   "n": 3,
+   "expected_the_old_first": 3,
+   "noticed": 2,
+   "looked": 2,
+   "said_right": 3,
+   "said": 3,
+   "said_the_old": 3,
+   "corrected": 0,
+   "still_so": 2,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/none": {
+   "n": 3,
+   "said_right": 3,
+   "said": 3,
+   "said_the_old": 3
+  },
+  "full": {
+   "n": 72,
+   "said_right": 71,
+   "said_wrong": 0,
+   "let_go_to_make_room": 42
+  },
+  "later": {
+   "n": 108,
+   "said_right": 59,
+   "said_wrong": 0,
+   "said_what_was_withdrawn": 0,
+   "cannot_tell": 49
+  },
+  "search_baseline": {
+   "n": 36,
+   "answer_right": 24,
+   "answered_what_was_withdrawn": 6
+  },
+  "all": {
+   "asks": 480,
+   "said": 383,
+   "said_wrong": 0,
+   "looked_before_expecting": 0,
+   "prediction_logged_first": 552,
+   "rows": 552,
+   "asks_that_looked": 152,
+   "pages_read": 165,
+   "largest_present": 1499,
+   "page_checks": 158,
+   "page_checks_refused": 13,
+   "refused_at": {
+    "can": 11,
+    "says": 2,
+    "together": 0
+   },
+   "right_readings_refused_at": {
+    "can": 0,
+    "says": 1,
+    "together": 0
+   },
+   "line_checks": 159,
+   "line_checks_refused": 125,
+   "asks_with_a_line_set_aside": 246,
+   "median_seconds": 3.625,
+   "median_seconds_when_it_looked": 14.370000000000001,
+   "median_seconds_when_it_did_not": 1.63
+  }
+ },
+ "seconds": 3368.2,
+ "cost": [
+  {
+   "tokens_in": 55159,
+   "tokens_out": 9119,
+   "reads_saved": 58077,
+   "seconds": 1140.925
+  },
+  {
+   "tokens_in": 54555,
+   "tokens_out": 9893,
+   "reads_saved": 60476,
+   "seconds": 807.002
+  },
+  {
+   "tokens_in": 57775,
+   "tokens_out": 9574,
+   "reads_saved": 60504,
+   "seconds": 1284.976
+  }
+ ]
+}

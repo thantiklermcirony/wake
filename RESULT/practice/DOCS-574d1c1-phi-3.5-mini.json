@@ -1,0 +1,147 @@
+{
+ "study": "docs",
+ "data": "SQuAD 2.0 dev set (CC BY-SA 4.0)",
+ "data_sha256": [
+  "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8"
+ ],
+ "model": [
+  "bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf"
+ ],
+ "commit": "574d1c1e2c1c4a7034ba195ae32901076a4dfde1",
+ "when_utc": "2026-12-05T17:13:34Z",
+ "towns": 4,
+ "articles": [
+  [
+   "Immune_system",
+   "Warsaw",
+   "Economic_inequality",
+   "Pharmacy",
+   "Normans"
+  ],
+  [
+   "Southern_California",
+   "University_of_Chicago",
+   "Oxygen",
+   "Black_Death",
+   "Construction"
+  ],
+  [
+   "Harvard_University",
+   "Rhine",
+   "Geology",
+   "Civil_disobedience",
+   "Islamism"
+  ],
+  [
+   "European_Union_law",
+   "French_and_Indian_War",
+   "Jacksonville,_Florida",
+   "Huguenot",
+   "Force"
+  ]
+ ],
+ "pages": [
+  227,
+  174,
+  176,
+  260
+ ],
+ "tally": {
+  "can_be_answered": {
+   "n": 80,
+   "said_right": 41,
+   "said_wrong": 8,
+   "cannot_tell": 31,
+   "best_page_is_its_paragraph": 66,
+   "its_paragraph_was_read": 74,
+   "said_right_when_it_was_read": 41,
+   "best_guess_right_but_not_said": 20
+  },
+  "cannot_be_answered": {
+   "n": 80,
+   "cannot_tell": 70,
+   "said_something": 10,
+   "said_the_lookalike": 6
+  },
+  "all": {
+   "questions": 160,
+   "distinct_questions": 160,
+   "said": 59,
+   "said_wrong": 18,
+   "median_seconds": 62.915000000000006,
+   "pages_read": 269
+  },
+  "always_answering": {
+   "can_be_answered_right": 55,
+   "of": 80,
+   "answered_what_cannot_be": 80
+  },
+  "by_the_loops_own_rule": {
+   "said_right": 47,
+   "said_wrong_of_what_can_be_answered": 2,
+   "said_wrong": 12
+  },
+  "where_it_stopped": {
+   "can_be_answered": {
+    "said": 49,
+    "sure": 21,
+    "can": 4,
+    "says": 1,
+    "together": 5,
+    "no_page": 0
+   },
+   "can_be_answered_and_a_look_read_it_right": {
+    "said": 47,
+    "sure": 14,
+    "can": 4,
+    "says": 1,
+    "together": 5,
+    "no_page": 0
+   },
+   "cannot_be_answered": {
+    "said": 10,
+    "sure": 52,
+    "can": 13,
+    "says": 1,
+    "together": 4,
+    "no_page": 0
+   }
+  },
+  "other_lines": {
+   "sure 0.3, says 0.9, together 0.8": "73 said, 57 right, 16 wrong",
+   "sure 0.3, says 0.9, together 0.9": "71 said, 55 right, 16 wrong",
+   "sure 0.3, says 0.9, together 0.95": "70 said, 54 right, 16 wrong",
+   "sure 0.3, says 0.97, together 0.8": "73 said, 57 right, 16 wrong",
+   "sure 0.3, says 0.97, together 0.9": "71 said, 55 right, 16 wrong",
+   "sure 0.3, says 0.97, together 0.95": "70 said, 54 right, 16 wrong",
+   "sure 0.5, says 0.9, together 0.8": "64 said, 51 right, 13 wrong",
+   "sure 0.5, says 0.9, together 0.9": "62 said, 49 right, 13 wrong",
+   "sure 0.5, says 0.9, together 0.95": "61 said, 48 right, 13 wrong",
+   "sure 0.5, says 0.97, together 0.8": "64 said, 51 right, 13 wrong",
+   "sure 0.5, says 0.97, together 0.9": "62 said, 49 right, 13 wrong",
+   "sure 0.5, says 0.97, together 0.95": "61 said, 48 right, 13 wrong",
+   "sure 0.6, says 0.9, together 0.8": "61 said, 49 right, 12 wrong",
+   "sure 0.6, says 0.9, together 0.9": "59 said, 47 right, 12 wrong",
+   "sure 0.6, says 0.9, together 0.95": "58 said, 46 right, 12 wrong",
+   "sure 0.6, says 0.97, together 0.8": "61 said, 49 right, 12 wrong",
+   "sure 0.6, says 0.97, together 0.9": "59 said, 47 right, 12 wrong",
+   "sure 0.6, says 0.97, together 0.95": "58 said, 46 right, 12 wrong",
+   "sure 0.75, says 0.9, together 0.8": "49 said, 38 right, 11 wrong",
+   "sure 0.75, says 0.9, together 0.9": "47 said, 36 right, 11 wrong",
+   "sure 0.75, says 0.9, together 0.95": "47 said, 36 right, 11 wrong",
+   "sure 0.75, says 0.97, together 0.8": "49 said, 38 right, 11 wrong",
+   "sure 0.75, says 0.97, together 0.9": "47 said, 36 right, 11 wrong",
+   "sure 0.75, says 0.97, together 0.95": "47 said, 36 right, 11 wrong"
+  },
+  "plain_questions": {
+   "off_topic": 40,
+   "off_topic_cannot_tell": 38,
+   "off_topic_said_something": 2,
+   "questions": 120,
+   "said": 51,
+   "said_wrong": 4,
+   "always_answering_wrong": 65
+  }
+ },
+ "seconds": 17988.3
+}
