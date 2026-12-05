@@ -2,9 +2,9 @@
 
 **A small local AI that expects first, lets the world answer, and keeps only the difference.**
 
-> **Status: early. The loop runs and is tested (gate G0). Whether what it keeps changes what it expects, and only as it should, is gate G1; see [STATUS.md](STATUS.md) for its verdict. Nothing about its quality on real documents is proven.**
+> **Status: early. The loop runs and is tested (gate G0). Gate G1 asks whether what it keeps changes what it expects, and only as it should. It failed its first frozen run on 2026-12-05: wrong sentences stay out and unrelated questions are untouched, but the measure that decides what is relevant misses too many right sentences, and recall and warrant depend on it. Nothing about its quality on real documents is proven.**
 > What has and has not been shown is in [STATUS.md](STATUS.md), written by the test machines.
-> The plan and its pass/fail bars are in [GATES.md](GATES.md). What failed along the way is in [NOTES.md](NOTES.md).
+> The plan and its pass/fail bars are in [GATES.md](GATES.md). What failed along the way, and why, is in [NOTES.md](NOTES.md).
 
 ## The idea
 

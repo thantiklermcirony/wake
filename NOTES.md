@@ -172,3 +172,52 @@ What failed:
 The reading: relevance now rests on one decision, decline or quote, which is about one token of evidence. Within a question it ranks correctly. As a yes-or-no gate it is too coarse, and warrant and recall both inherit that.
 
 Not changed before the frozen run: the threshold stays at 3 bits. Moving it to 2.5 because eight facts suggest it would be fitting the bar to the sample. The frozen run reports what every threshold from 1 to 5 bits would have admitted, from the same measurements.
+
+## 2026-12-05 — G1 frozen run (commit b22b675): FAIL, as forecast, and for one more reason than forecast
+
+The confirmatory run: eight towns built from the commit's hash, 96 facts, 712 asks. Record: `RESULT/G1.json`, `G1_rows.jsonl`, `G1_predictions.jsonl`, `G1_facts.json`, `G1_history.jsonl`. Verdict **FAIL**: 16 bars failed, 2 were unresolved, 23 passed. Nothing below was changed after the run.
+
+Passed:
+
+- All eight towns ran. In 712 of 712 asks the prediction was on record before the world was consulted.
+- Wrong sentences were kept out: the same kind of fact at another place was admitted 5 times in 192, another fact about the same place 0 in 192, a town sentence for an unrelated question 0 in 96. A fact's own sentence scored above both of its nearest wrong sentences for 96 of 96 facts.
+- Unrelated questions were untouched (48 of 48, none lost). Things already believed were stored 2 times in 40.
+- Surprise collapsed at the second meeting (median 0.31 bits after 27.1) and nothing was kept twice (0 of 39).
+- A changed value was predicted at the old value first (11 of 12) and met as a surprise (12 of 12). The old sentence was never shown again (0 of 24) and the old value was never predicted at the next ask (0 of 12).
+- Retraction with nothing in its place: 6 of 6 predicted the old value first, 6 of 6 let it go, never shown again.
+- When one of two sources retracted, the retracted file was never named as a source afterwards (0 of 22).
+
+Failed:
+
+- **Relevance admits too few right sentences.** A fact's own sentence: 76 of 96 (bar 90%). With the question reworded: 51 of 96 (bar 80%). Three kinds of fact account for almost all of it: bus (0 of 8, median 1.2 bits), rebuilt (2 of 8) and membership fee (3 of 8). The other nine kinds: 71 of 72.
+- **Carrying, on the 39 facts the loop kept:** second meeting below the threshold 33 of 39; with the files away predicted 33 of 39 and shown 33 of 39; reworded 21 and 20 of 39.
+- **New value carried to the next ask:** 9 of 12 (bar 90%). Logged as a change of value: 9 of 12.
+- **Reworded, same value:** not a surprise 7 of 9; still predicted afterwards 1 of 9; support updated 1 of 9. Seven of the nine were logged as retracted.
+- **One of two sources retracts:** the fact stood on the other source 7 of 11 times.
+
+Unresolved: the two bars on unchanged facts. Only one of the eight unchanged facts had been kept by the loop, and three are needed.
+
+Why, from the rows:
+
+1. **One measurement disagreed with itself.** Six of the 39 kept facts were not recalled for the very question that had kept them. At keeping, relevance was measured with the source line marked "met earlier" and scored 3.1 to 5.2 bits. At recall the same sentence and question were measured with the line marked "kept" and scored 1.9 to 3.0. Across the 39 the two differed by 1.1 bits on average. Those six are all six misses at the second meeting, all six with the files away, the four one-of-two-sources misses and one of the three new-value misses. I did not forecast this: I expected the same-question carrying bars to pass. Relevance has to be a function of the question and the sentence and of nothing else, and as coded it was not.
+2. **Relevance depends heavily on how the sentence is worded.** The reworded sentences scored far lower than the originals for the same question (0.4 to 2.7 bits in seven of nine cases), so they had no warrant, the old support was gone, and the item was dropped. The value had not changed and was still predicted correctly at the change-meeting.
+3. **The answer step still declines or paraphrases.** At the first meeting 54 of 96 answers showed the right sentence, 29 were wrongly declined and 9 were in the model's own words. Of the 54, 14 had no warrant. So 39 were kept. Two of the three new-value misses were this: one declined at 37.7 bits of surprise, one answered with a bare name.
+4. **A wording difference still counts as surprise sometimes.** One schoolbook fact, in both towns that asked it, was stored at 9 bits: "The Pacific Ocean." against the file's "The Pacific is the largest ocean on Earth."
+
+Against the forecast: the failures forecast all happened (R1, R2, C3c, C3d, W2 to W4). Not forecast: C3a and C3b (same-question carrying, cause 1), V6, and the unchanged group being unresolved. In doubt and failed: C1a, V3. In doubt and passed: K1. I forecast about half the facts kept; it was 39 of 96.
+
+What every threshold would have admitted, from the same measurements:
+
+| Admitted at | Own sentence | Own, question reworded | Nearest wrong | Unrelated |
+|---|---|---|---|---|
+| 1 bit | 95 of 96 | 90 of 96 | 52 of 384 | 30 of 96 |
+| 1.5 bits | 88 of 96 | 83 of 96 | 20 of 384 | 4 of 96 |
+| 2 bits | 88 of 96 | 74 of 96 | 11 of 384 | 0 of 96 |
+| 3 bits (frozen) | 76 of 96 | 51 of 96 | 5 of 384 | 0 of 96 |
+| 4 bits | 53 of 96 | 25 of 96 | 0 of 384 | 0 of 96 |
+
+No threshold clears both bars for the right sentences while keeping the wrong ones out. The weakest right sentence scored 0.94 bits and the strongest wrong one 3.60. Within a question the ranking was right 96 times in 96.
+
+What this says: the separation of the three measurements did what it was for. The wrong things stay out, unrelated questions are untouched, the prediction is a real one, and the present follows a changed or retracted record when the sentence in question is recalled. What is not good enough is the relevance instrument itself. It rests on one decision, to quote or to decline, which is about one token of evidence. That makes it coarse, sensitive to the wording of the sentence, and sensitive even to one word in how the source is labelled. Warrant and recall both stand on it, so most of the failed bars are this one fault.
+
+Next, in this order: make relevance a function of the question and the sentence only; then find a relevance measure that uses all the words of the question and not one decision. The gate stays failed until a new frozen run on new towns says otherwise.

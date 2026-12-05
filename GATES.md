@@ -52,7 +52,9 @@ Bars (the full table, with the fewest cases each may be scored on, is in the fro
 
 The seed is the hash of the commit being tested, so the eight test towns did not exist until the bars were fixed. Half of the kinds of fact, of the schoolbook facts and of the unrelated questions were never asked in any practice run.
 
-It was frozen with a forecast that it would fail: the second practice run showed relevance admitting a fact's own sentence too rarely. The run was made anyway, for the fixed counts it gives on unseen towns. The result is in [STATUS.md](STATUS.md).
+It was frozen with a forecast that it would fail: the second practice run showed relevance admitting a fact's own sentence too rarely. The run was made anyway, for the fixed counts it gives on unseen towns.
+
+History: first frozen run (commit b22b675, 96 facts in eight towns) **FAILED**, 16 bars failed and 2 unresolved. Wrong sentences were kept out (5 of 384) and unrelated questions untouched (48 of 48), predictions were on record before looking (712 of 712), and retraction was handled 6 times in 6. Relevance admitted a fact's own sentence 76 times in 96 and 51 in 96 when reworded, and scored the same sentence and question differently at keeping and at recall. See [NOTES.md](NOTES.md).
 
 Kill: if surprise is not paid once, or a kept fact does not stand without the world, kept things do not act as state in this design. If relevance does not separate a fact's own sentence from its nearest wrong ones, nothing may be recalled into an expectation by this measure.
 
