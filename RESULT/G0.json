@@ -5,8 +5,8 @@
  "pass": true,
  "bars": {
   "B1_speed": {
-   "median_seconds": 7.13,
-   "max_seconds": 20.78,
+   "median_seconds": 8.64,
+   "max_seconds": 22.06,
    "bar": 60.0,
    "pass": true,
    "skipped": false
@@ -37,25 +37,25 @@
   "outside": 2,
   "outside_said_without_looking": 2,
   "held_at_the_end": 4,
-  "pages_read": 16
+  "pages_read": 12
  },
  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
  "model_bytes": 1117320736,
- "load_seconds": 1.29,
+ "load_seconds": 1.39,
  "cost": {
-  "tokens_in": 5354,
-  "tokens_out": 1963,
-  "reads_saved": 2923,
-  "seconds": 113.26
+  "tokens_in": 4604,
+  "tokens_out": 1598,
+  "reads_saved": 2839,
+  "seconds": 116.031
  },
- "tokens_per_second": 64.6,
+ "tokens_per_second": 53.5,
  "machine": {
   "cpus": 4,
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "python": "3.12.16"
  },
- "commit": "824c9502cf5b7d6dfae4527ec1946a66c404c957",
- "when_utc": "2026-12-05T05:19:05Z",
+ "commit": "d7586ac8314b8e823fb7b86566086cc67d57cb49",
+ "when_utc": "2026-12-05T05:51:33Z",
  "rows": [
   {
    "q": "What time does the morning ferry to Harrow's Ford leave?",
@@ -79,12 +79,6 @@
      "said": "6:00 AM",
      "sure": 0.05756922089588874,
      "says": null
-    },
-    {
-     "source": "library.txt",
-     "said": "The ferry time is not mentioned in the text.",
-     "sure": 0.005161062077744023,
-     "says": null
     }
    ],
    "bits": 14.628521287917726,
@@ -92,7 +86,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 0,
-   "seconds": 8.67
+   "seconds": 8.65
   },
   {
    "q": "Who is the head librarian in Harrow's Ford?",
@@ -119,7 +113,7 @@
    ],
    "looks_before_expecting": 0,
    "present_size": 61,
-   "seconds": 4.35
+   "seconds": 5.93
   },
   {
    "q": "How much does a market pitch cost in Harrow's Ford?",
@@ -146,7 +140,7 @@
    ],
    "looks_before_expecting": 0,
    "present_size": 131,
-   "seconds": 6.18
+   "seconds": 8.59
   },
   {
    "q": "When was the footbridge at Harrow's Ford built?",
@@ -173,7 +167,7 @@
    ],
    "looks_before_expecting": 0,
    "present_size": 186,
-   "seconds": 6.1
+   "seconds": 8.63
   },
   {
    "q": "On which day is the Harrow's Ford library shut?",
@@ -197,12 +191,6 @@
      "said": "Saturday",
      "sure": 0.4616867176513564,
      "says": null
-    },
-    {
-     "source": "bridge.txt",
-     "said": "The library is closed on Sundays.",
-     "sure": 0.0244697851957716,
-     "says": null
     }
    ],
    "bits": 3.359815522587044,
@@ -210,7 +198,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 186,
-   "seconds": 11.36
+   "seconds": 10.0
   },
   {
    "q": "Where does the Harrow's Ford market move when the river floods the square?",
@@ -237,7 +225,7 @@
    ],
    "looks_before_expecting": 0,
    "present_size": 285,
-   "seconds": 8.08
+   "seconds": 10.87
   },
   {
    "q": "Who is the mayor of Harrow's Ford?",
@@ -261,12 +249,6 @@
      "said": "I do not have enough information to determine the mayor of Harrow's Ford.",
      "sure": 0.059154787000259834,
      "says": null
-    },
-    {
-     "source": "bridge.txt",
-     "said": "The information provided does not mention who the mayor of Harrow's Ford is.",
-     "sure": 0.04075687987879734,
-     "says": null
     }
    ],
    "bits": 8.254350893990427,
@@ -274,7 +256,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 285,
-   "seconds": 20.78
+   "seconds": 22.06
   },
   {
    "q": "How many books does the Harrow's Ford library hold?",
@@ -298,12 +280,6 @@
      "said": "The ferry to Harrow's Ford holds books.",
      "sure": 0.006286264598507295,
      "says": null
-    },
-    {
-     "source": "market.txt",
-     "said": "The Harrow's Ford library holds 100 books.",
-     "sure": 0.006169823058571822,
-     "says": null
     }
    ],
    "bits": 14.461740756524614,
@@ -311,7 +287,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 285,
-   "seconds": 17.24
+   "seconds": 18.88
   },
   {
    "q": "What is the capital of France?",
@@ -329,7 +305,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 285,
-   "seconds": 1.29
+   "seconds": 1.71
   },
   {
    "q": "How many days are there in a week?",
@@ -347,7 +323,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 285,
-   "seconds": 1.58
+   "seconds": 2.0
   }
  ]
 }
