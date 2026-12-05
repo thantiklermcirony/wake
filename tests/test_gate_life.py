@@ -107,7 +107,10 @@ def test_the_second_form_counts_unrelated_questions_on_what_it_vouched_for():
 
 def test_the_study_of_how_sure_takes_the_three_checks_where_the_reading_is_known():
     from gates import sure
-    t = sure.tally(sure.run_shard(reader(), "t", 0, log=lambda s: None)["rows"])
+    plain = sure.tally(sure.run_shard(reader(), "t", 0, log=lambda s: None)["rows"])
+    assert "town/stmt" not in plain and "belief/three_ways" not in plain       # on record; off unless asked for
+    assert plain["check/line_para_own"]["found_and_yes_at_0.97"] == 12
+    t = sure.tally(sure.run_shard(reader(), "t", 0, log=lambda s: None, extras=True)["rows"])
     assert t["check/sent_own"]["passes_all_three"] == t["check/sent_own"]["n"] == 12
     assert t["check/sent_other"]["passes_all_three"] == t["check/sent_near"]["passes_all_three"] == 0
     assert t["check/line_para"]["passes_all_three"] == 12 and t["check/line_other"]["passes_all_three"] == 0

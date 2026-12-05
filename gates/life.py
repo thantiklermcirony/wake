@@ -232,7 +232,8 @@ def tally(rows: list) -> dict:
     read = [r for r in loop if r["looked"]]
     first_sure = []                 # what it would have said with no check that the page states it
     for r in read:
-        hit = next((x for x in r["looked"] if x["sure"] >= r.get("standard", 0.75)), None)
+        hit = next((x for x in r["looked"] if (
+            x["stopped"] != "sure" if "stopped" in x else x["sure"] >= r.get("standard", 0.75))), None)
         if hit is not None:
             first_sure.append((r, hit))
     out["all"] = {

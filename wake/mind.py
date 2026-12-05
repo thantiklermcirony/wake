@@ -106,7 +106,8 @@ class Wake:
                  present: Present | None = None, standard: float = 0.75, looks: int = 2,
                  keep_bits: float = 3.0, grounded: bool = True, says: float = 0.97,
                  knows: float | None = 0.8, believe: bool = True,
-                 together: float | None = 0.9, measure: bool = False, words: int = 24):
+                 together: float | None = 0.9, leeway: float = 0.8, measure: bool = False,
+                 words: int = 24):
         self.belief = belief
         self.world = world              # None: there is nothing to look at
         self.present = present if present is not None else Present()
@@ -118,6 +119,7 @@ class Wake:
         self.knows = knows              # what it merely believes: it must say it knows it, this firmly
         self.believe = believe          # False: it never says a thing from belief alone
         self.together = together        # a reading is checked three ways; together they must reach this
+        self.leeway = leeway            # an answer that has passed the three checks needs this share of the standard
         self.measure = measure          # for study: take every number for every look. It changes nothing it does.
         self.words = words
 
@@ -165,7 +167,7 @@ class Wake:
             others=False).text
 
     def angles(self, question: str, answer: str, source: str, sentence: str | None,
-               page: str, every: bool = False) -> dict:
+               page: str, every: bool = False, firm: bool = True) -> dict:
         """Three ways of asking whether something read gives this answer to this question.
 
         On real text one yes-or-no is right about all but one part of a
@@ -178,6 +180,7 @@ class Wake:
 
         `together` is the mean of the three. Unless `every`, it stops as soon
         as the reading cannot pass, and what was not asked is left as None.
+        `firm`: the second must itself be a firm yes (see `passes`).
         """
         out = {"can": None, "says": None, "claim": None, "claim_says": None, "together": None}
         shown = f"[{source}] {sentence or page}"
@@ -188,17 +191,25 @@ class Wake:
             if not every and out["can"] < 3 * self.together - 2:
                 return out
         out["says"] = self.belief.yes(self.check(question, answer, shown))
-        if not three or (not every and out["says"] < self.says):
+        if not three or (not every and firm and out["says"] < self.says):
             return out
+        if not every and (out["can"] + out["says"] + 1) / 3 < self.together:
+            return out                  # the third could not bring the three up to the line
         out["claim"] = self.stated(question, answer)
         out["claim_says"] = self.belief.yes(
             self._under(shown, f"Statement: {out['claim']}\n{SAYS}"))
         out["together"] = (out["can"] + out["says"] + out["claim_says"]) / 3
         return out
 
-    def passes(self, angles: dict) -> bool:
-        """The sentence check must be a firm yes, and the three together near one."""
-        if angles["says"] is None or angles["says"] < self.says:
+    def passes(self, angles: dict, firm: bool = True) -> bool:
+        """The three together must be near one. For a sentence read off a page
+        the second must also be a firm yes on its own (`firm`): on real text
+        that line halves what gets through for a small model. For a line of
+        the present it is not asked: in two samples of towns it refused right
+        lines and stopped no wrong one that the three together did not stop."""
+        if angles["says"] is None:
+            return False
+        if (firm or self.together is None) and angles["says"] < self.says:
             return False
         return self.together is None or (
             angles["together"] is not None and angles["together"] >= self.together)
@@ -227,10 +238,10 @@ class Wake:
         if line.q == question or not self.grounded:
             return True
         a = self.angles(question, said.text, "your notes", None, f"{line.q} {line.a}",
-                        every=self.measure)
+                        every=self.measure, firm=False)
         res.note_checks.append({"q": line.q, "a": line.a, "said": said.text, **a,
-                                "passes": self.passes(a)})
-        return self.passes(a)
+                                "passes": self.passes(a, firm=False)})
+        return self.passes(a, firm=False)
 
     def _stands(self, line) -> bool:
         """Does anywhere this line was read still stand unchanged? (A place the
@@ -275,12 +286,17 @@ class Wake:
         doubt = bool(lean is not None and world is not None and not self._stands(lean))
         res.in_doubt = doubt
 
+        # How sure it is counts wordings, so it is a floor. An answer that stands
+        # on a line or a sentence asked three ways needs less of it than one that
+        # stands on belief alone.
+        held = round(standard * self.leeway, 6) if self.grounded else standard
+
         # what I merely believe has no line and no page behind it
         believed = self.believe
         if lean is None and believed and self.knows is not None and said.sure >= standard:
             res.knows = self.belief.yes(self.know(question, said.text))
             believed = res.knows >= self.knows
-        enough = said.sure >= standard and (lean is not None or believed)
+        enough = said.sure >= held if lean is not None else (believed and said.sure >= standard)
 
         # 3. sure enough? If not, look where I expect the answer: one page at
         # a time, each read on its own, until one settles it or the looks run out.
@@ -299,7 +315,7 @@ class Wake:
                 res.looked.append(look)
                 if surest is None or read.sure > surest.sure:
                     surest = read
-                if read.sure < standard:
+                if read.sure < held:
                     look["stopped"] = "sure"
                     if self.measure and self.grounded:      # what the checks would have said
                         look["sentence"] = sentence_of(question, read.text, page.text)

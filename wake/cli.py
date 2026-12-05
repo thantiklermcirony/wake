@@ -39,6 +39,8 @@ def render(r) -> str:
     out = []
     if r.resolved:
         out.append(f"{r.said}   (sure: {pct(r.sure)})")
+        if r.sure < r.standard:
+            out.append("Sure of the words less than was asked; what it stands on passed three checks.")
         if r.grounds == "read":
             out.append(f'Read in {r.source}: "{r.sentence}"' if r.sentence
                        else f"Read in {r.source}.")

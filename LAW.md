@@ -29,7 +29,11 @@ Three things, all in the model's own probabilities, and they are not the same th
 - **A sentence it read.** A page is read on its own, with nothing else in view. The sentence the answer came from is then found by code, and the check is put to that sentence alone. That sentence is what the person is shown.
 - **Or its own knowledge.** What it says from belief alone it must also say it knows for a fact. Otherwise a guess it happens to be sure of is never looked up.
 
-The check on a line or a sentence is asked three ways, because on real text one yes-or-no is right about all but one part of a question, and a different one each way it is asked. Can this answer the question at all? Does it state this answer to this question? And, with the question and its answer written as one plain statement: does it say that? The second must be a firm yes and the three together close to one. (Measured before it went in: [NOTES.md](NOTES.md), fifth and sixth practice. In practice runs since the third frozen run; not yet through a frozen one.)
+The check on a line or a sentence is asked three ways, because on real text one yes-or-no is right about all but one part of a question, and a different one each way it is asked. Can this answer the question at all? Does it state this answer to this question? And, with the question and its answer written as one plain statement: does it say that? The three together must be close to one. For a sentence read off a page the second must also be a firm yes by itself.
+
+How sure it is counts wordings: the share of what it might say that says the same thing. That is a floor. So an answer that stands on a line or a sentence that passed the three checks needs four fifths of the sureness the question asks, and an answer from belief alone needs all of it.
+
+(Each of these was measured before it went in: [NOTES.md](NOTES.md), fifth to seventh practice. They are in practice runs since the third frozen run and have not yet been through a frozen one.)
 
 ## What the question fixes
 

@@ -711,3 +711,115 @@ What this practice settles:
 - Asking three ways does what the first sample said, at about the size forecast, for both models, and costs nothing but time in the towns.
 - Real documents with trick questions: about 1 wrong in 6 things said, from 1 in 4. Not 1 in 100, and not reachable by checking harder with the same model.
 - The loop is now too quiet on real text. The next gain there is in how sureness is measured, with the checks standing behind it.
+
+## 2026-12-06: seventh practice (commit d0b19e5): the present
+
+Forecast: [PREREG/PRACTICE-7.md](PREREG/PRACTICE-7.md). Data: `RESULT/practice/AHEAD-d0b19e5-*`, `SURE-d0b19e5-*`, `LIFE-d0b19e5*`, `DOCS-d0b19e5-*`. One change in the loop: a line of the present is asked the same three ways as a sentence before it is spoken from. Everything else here is measurement.
+
+### A line asked three ways
+
+A life in 3 towns: 372 things said as known, none wrong (forecast: at most 3). In other words 29 of 36 (forecast 26 to 30). Carried 35 of 36.
+
+It checked a line 147 times. In 111 of them its first expectation was not right, and every one of the 111 was stopped by "can", the first and cheapest of the three. In 36 it was right: 31 passed, and all 5 that were refused were refused by the old check (0.86 to 0.97). The two new checks refused no right line. In the towns study the same: for the small model 43 of 48 own lines pass with the answer in its own words, all 5 losses at the old check; no wrong line in 144 passes for either model. The larger model's one check let in 2 wrong lines in 144 at 1.00, and neither passed all three.
+
+So the forecast held, and something I did not forecast shows in two separate samples of towns: **for a line, the old check's own line at 0.97 now only costs.**
+
+| small model, lines of the present | sixth practice's towns | this practice's towns |
+|---|---|---|
+| the loop (sentence check 0.97 and the three together 0.90): right kept, wrong let in | 46 of 48, 0 of 144 | 87 of 96, 0 of 144 |
+| the three together 0.90 alone | 47 of 48, 0 | 94 of 96, 0 |
+
+The second column was not looked at when the first suggested this. For sentences read off pages the towns say the same (96 of 96 against 92), but real text says the opposite for the small model (below), so that stays. A line of the present is written by the loop in one regular form whatever the documents are like. The towns are a fair place to set its rule.
+
+### Does what it holds let it expect what it has not met?
+
+Lanes whose places share a value. It holds notes about some places on a lane and is asked about one it has no note for. The number is the share of what it might say that gives the lane's value.
+
+| notes held | fair reasoner | small model | I guessed | larger model | I guessed |
+|---|---|---|---|---|---|
+| none, or only notes about other things | | 0 | 0 | 0 | 0 |
+| 1 place | 0.67 | 0.81 | 0.6 to 0.9 | 0.63 | 0.6 to 0.9 |
+| 2 | 0.75 | 0.80 | 0.85 or more | 0.39 | 0.85 or more |
+| 4 | 0.83 | 0.78 | 0.9 or more | 0.61 | 0.9 or more |
+| 8 | 0.90 | 0.78 | 0.9 or more | 0.73 | 0.9 or more |
+| 8, two of them exceptions | 0.70 | 0.66 | 0.7 to 0.9 | 0.59 | 0.7 to 0.9 |
+| 8, asked about another lane | near 0 | 0.65 | 0.3 to 0.6 | 0.17 | 0.1 to 0.3 |
+
+**The small model copies.** One note makes it as sure as eight, and it gives the lane's value to a place on another lane nearly as readily (57 times in 64; sure of it at 0.75 or more 35 times in 64, each time wrong). It almost never says its notes do not cover the question (6 answers in 384, where the larger model declines 154 times): when it does not give the lane's value it gives some other value from its notes. This is the fault the checks were built for, measured from the other side.
+
+**The larger model mostly does not.** For another lane it says "Not specified in the provided notes" and gives the lane's value 13 times in 64. On the same lane it gets surer from 2 notes to 8, and stays below the fair reasoner. (It is surer after one note than after two. I do not know why.)
+
+So by the rule I wrote before the run, what the small model expects from its present is copying and cannot be leaned on. For the larger one it is closer to reasoning.
+
+**What a look is worth, counted two ways** (64 looks of each kind, each model):
+
+| kept at 3 bits or more | small: against the model alone | small: against what it held | larger: alone | larger: held |
+|---|---|---|---|---|
+| a fact that follows the lane's pattern | 64 | 1 with 4 notes, 2 with 8 | 64 | 11 with 4, 4 with 8 |
+| a fact that breaks it | 64 | 64 | 64 | 64 |
+
+As forecast. Counted against what it holds, a present would keep the exceptions and not the facts its pattern already gives. And the small model's copying does no harm here that I can see: a copied expectation that is wrong is surprised by the look and the fact is kept. The harm of copying is in what it says, and the checks stop that. But a fact that is not kept cannot later be said as known with the files away, only expected, and the loop has no way to say "I expect" yet.
+
+**Four notes as one line that names the four places.** 145 characters where four notes take 242.
+
+| | small | larger |
+|---|---|---|
+| asked about a place the line names: right | 64 of 64 | 63 of 64 |
+| the line passes all three (it would be spoken from) | 32 of 64 | 59 of 64 |
+| asked about a place it does not name: the line passes | 0 of 64 | 0 of 64 |
+
+I feared the checks would pass the merged line for a place it does not name 10 to 30 times. They never did. So one line for four is safe for both models, and usable for the larger. The small model answers from it correctly and then half the time does not accept its own line.
+
+### A fact held as a statement
+
+No gain, and for the small model a loss.
+
+| 48 facts | small: notes | small: statements | larger: notes | larger: statements |
+|---|---|---|---|---|
+| same question: right, and sure | 48, 46 | 48, 31 | 48, 48 | 48, 46 |
+| in other words: right, and sure | 48, 48 | 47, 34 | 48, 48 | 47, 46 |
+| from the value back to the place: right | 42 | 43 | 47 | 48 |
+| its own line passes, answer in its own words | 43 | 38 | 48 | 47 |
+| characters | 53.5 | 49 | 53.5 | 50 |
+
+I forecast statements as good as notes, a few better asked backwards, and a fifth shorter. They are 8% shorter. With a note the answer sits at the end of the line and the model repeats it exactly. With a statement it rewords, and sureness counts wordings. All 8 of the small model's statements about buses kept the question again ("Which bus stop is 456? The bus stop is outside the Tansy museum."). The note stays.
+
+### Belief asked three ways
+
+No sure guess about the town in this sample for either model, so there was nothing to stop. What the numbers show is that **the loop's check on belief is weak, and it is sureness that keeps guesses out.** Asked "do you know that for a fact?" about its own guess at an invented fact, the small model says yes at 0.8 or more 30 times in 48, the larger 18 in 48. None of those guesses was sure enough to be said (highest 0.59 and 0.65). The three together order guesses below real beliefs better than the one check (0.96 against 0.80 for the small model, 0.99 against 0.91), but no single line works for both models: where it stops every guess it also refuses 4 of 60 right beliefs for the small model and 24 of 76 for the larger. Left as it is.
+
+### Real documents, a third sample of articles, with every number taken
+
+| | small | larger |
+|---|---|---|
+| questions | 320 | 160 |
+| wrong, of what it said | 6 of 62 (10%) | 6 of 55 (11%) |
+| said right, of what can be answered | 56 of 160 (35%) | 49 of 80 (61%) |
+| the same rows counted with one check, as the loop was before | 19 wrong of 84 | 16 wrong of 67 |
+
+The wrong share moves a lot from one set of articles to the next (19% and 16% last time). The two samples together: 18 wrong of 125 (14%) for the small model and 18 of 132 (14%) for the larger, against 63% always answering. Of answers to questions that can be answered, 5 of 112 and 6 of 120 are scored wrong. And the data's "cannot be answered" is not always so: both models were marked wrong for "Oxygen" to "What element has an atomic symbol of O?", from "Oxygen is a chemical element with symbol O".
+
+Three ways against one, replayed on rows the rule was not chosen on: 19 wrong to 6 for 9 fewer right answers (small), 16 to 6 for 2 fewer (larger). And the first line still earns its place on real text for the small model: without it, 12 wrong of 79.
+
+**The sureness line.** The same run counted with the line for sureness drawn lower, the checks unchanged:
+
+| sure enough at | small: right, wrong | larger: right, wrong |
+|---|---|---|
+| 0.75 (the loop) | 56, 6 | 49, 6 |
+| 0.6 | 66, 8 | 53, 7 |
+| 0.5 | 72, 9 | 56, 10 |
+| 0.4 | 73, 15 | 58, 12 |
+| 0.3 | 73, 18 | 58, 14 |
+
+Forecast: at 0.5 about 42% of what can be answered, for 2 to 4 points more wrong. It is 45% for 1 point (small). Below 0.5 only wrong answers are added. For the larger model the last step that pays is 0.6. And in the last two frozen runs, when a line had passed its check and it was less than 0.75 sure of its words, what it would have said was right 54 times in 54. Sureness as the loop counts it is a floor (it counts wordings), and where three checks stand behind an answer the floor can be lower. 0.6 is chosen on this sample and has to be shown on another.
+
+### Against the forecast, in short
+
+Held: lines three ways, in the study and in a life; a look counted two ways; the sureness line; no wrong statement or merged line let in. Wrong: how sure either model gets from more notes (both flatter and lower than I guessed); the small model's carrying to another lane (worse than I guessed); the merged line for the small model (32 of 64 where I said 45 to 58); statements (no gain); the merged line for a place it does not name (never, where I feared a quarter).
+
+### What this practice settles
+
+- A line of the present is asked three ways. No wrong line has passed in 288 tries in the study for either model, or in 111 in a life with the small one.
+- With a 1.5B model the present can be an honest notebook and not more: what the model expects from its notes is copying. With a 3.8B model it begins to be more: it tells one lane from another, takes a merged line, and gets surer with more cases.
+- Nothing is gained by holding statements.
+- On real text the loop can say a quarter more of what it reads right for almost no more wrong, by asking less sureness of an answer that has passed three checks.

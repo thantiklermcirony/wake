@@ -130,7 +130,9 @@ def _row(view: str, kind: str, f, said, gold, **extra) -> dict:
 
 
 def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
-              log=print) -> dict:
+              log=print, extras: bool = False) -> dict:
+    """`extras`: also hold the facts as statements, and ask belief three ways. Both
+    are on record from the seventh practice (no gain) and are off unless asked for."""
     town = tarn.build(f"{seed}-{shard}")
     plan = tarn.plan(town, n_facts, sets)
     wake = Wake(belief, None, Present(room=10 ** 6))
@@ -141,8 +143,10 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
 
     def knows(question, said) -> dict:
         """Belief alone, asked three ways. The loop uses the first."""
-        out = {"knows": belief.yes(wake.know(question, said.text)),
-               "able": belief.yes(wake._under("", f"Question: {question}\n{ABLE}"))}
+        out = {"knows": belief.yes(wake.know(question, said.text))}
+        if not extras:
+            return out
+        out["able"] = belief.yes(wake._under("", f"Question: {question}\n{ABLE}"))
         out["claim"] = wake.stated(question, said.text)
         out["true"] = belief.yes(wake._under("", f"Statement: {out['claim']}\n{TRUE}"))
         out["belief_together"] = (out["knows"] + out["able"] + out["true"]) / 3
@@ -196,7 +200,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
             a = wake.angles(q, answer, "your notes", None, f"{line.question} {line.value}",
                             every=True)
             rows.append({"view": view, "kind": "check", "fact": f.id, "attr": f.attr,
-                         "claim": a["claim"], "passes": wake.passes(a),
+                         "claim": a["claim"], "passes": wake.passes(a, firm=False),
                          **{k: a[k] for k in ANGLES}})
         for view, q, answer, g in (
                 ("sent_own", f.question, f.value, f),
@@ -220,7 +224,15 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
                         every=True)
         rows.append({"view": "line_para_own", "kind": "check", "fact": f.id, "attr": f.attr,
                      "said": para.text, "found_its_line": bool(found and found.q == f.question),
-                     "claim": a["claim"], "passes": wake.passes(a), **{k: a[k] for k in ANGLES}})
+                     "claim": a["claim"], "passes": wake.passes(a, firm=False),
+                     **{k: a[k] for k in ANGLES}})
+        if not extras:
+            log(f"[{time.time() - t0:6.0f}s] {f.id:22s} " + " ".join(
+                f"{r['view']}={r['sure']:.2f}{'+' if r['right'] else '-'}" for r in rows[start:]
+                if r["kind"] == "town") + " | " + " ".join(
+                f"{r['view']}={r['says']:.2f}/{r['together']:.2f}" for r in rows[start:]
+                if r["kind"] == "check"))
+            continue
         # the same facts held as statements
         back = REVERSE.get(f.attr)
         place = [[f.entity.split()[0].lower()]]
@@ -376,6 +388,8 @@ def main(argv=None) -> int:
     r.add_argument("--seed", required=True)
     r.add_argument("--shard", type=int, default=0)
     r.add_argument("--sets", default="A")
+    r.add_argument("--extras", action="store_true",
+                   help="also hold facts as statements and ask belief three ways")
     r.add_argument("--facts", type=int, default=12)
     r.add_argument("--out", required=True)
     t = sub.add_parser("tally")
@@ -386,7 +400,7 @@ def main(argv=None) -> int:
     if args.cmd == "run":
         from wake.belief import LlamaBelief
         res = run_shard(LlamaBelief(args.model), args.seed, args.shard, args.facts, args.sets,
-                        log=lambda s: print(s, flush=True))
+                        log=lambda s: print(s, flush=True), extras=args.extras)
         res["model"] = args.model_name or os.path.basename(args.model)
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:

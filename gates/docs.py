@@ -60,8 +60,11 @@ def right_same(said: str, golds: list) -> bool:
     return right(said, golds) or any(g and same(said, g) for g in golds)
 
 
-def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: int = 16):
+def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: int = 16,
+           off_topic: int = 0):
     """A few articles, and for each the same number of questions that can and cannot be answered.
+    `off_topic` more are plain questions about other articles, which these pages say
+    nothing about: what someone asks who does not know what is in their files.
 
     The articles are put in one order for the seed and each part takes the
     next few, so no article, and no question, is in two parts. (Until the
@@ -84,12 +87,23 @@ def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: 
                     "context": a["paragraphs"][i]["context"],
                     "golds": [x["text"] for x in qa.get("answers", [])],
                     "plausible": [x["text"] for x in qa.get("plausible_answers", [])]})
+    if off_topic:
+        mine = {a["title"] for a in articles}
+        pool = [(a, qa) for a in order if a["title"] not in mine
+                for p in a["paragraphs"] for qa in p["qas"]
+                if not qa.get("is_impossible") and qa.get("answers")]
+        for a, qa in sorted(pool, key=lambda x: _h(seed, "off", shard, x[1]["id"]))[:off_topic]:
+            questions.append({
+                "id": qa["id"], "title": a["title"], "source": None, "q": qa["question"],
+                "impossible": True, "off_topic": True, "context": "",
+                "golds": [x["text"] for x in qa["answers"]], "plausible": []})
     return articles, sorted(questions, key=lambda q: _h(seed, "order", q["id"]))
 
 
 def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
-              per_article: int = 16, log=print, wake_kwargs: dict | None = None) -> dict:
-    articles, questions = sample(data, seed, shard, n_articles, per_article)
+              per_article: int = 16, log=print, wake_kwargs: dict | None = None,
+              off_topic: int = 0) -> dict:
+    articles, questions = sample(data, seed, shard, n_articles, per_article, off_topic)
     world = World()
     for a in articles:
         for i, p in enumerate(a["paragraphs"]):
@@ -101,7 +115,8 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
         b = Wake(belief, world, Present(), standard=2.0, looks=1, grounded=False,
                  believe=False).ask(q["q"])
         read = [x["source"] for x in r.looked]
-        row = {"id": q["id"], "q": q["q"], "impossible": q["impossible"], "golds": q["golds"][:3],
+        row = {"id": q["id"], "q": q["q"], "impossible": q["impossible"],
+               "off_topic": bool(q.get("off_topic")), "golds": q["golds"][:3],
                "first": r.first, "first_sure": r.first_sure, "said": r.said, "sure": r.sure,
                "resolved": r.resolved, "source": r.source, "sentence": r.sentence,
                "looked": r.looked, "right": right(r.said, q["golds"]),
@@ -113,7 +128,8 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
                "baseline_said": b.said, "baseline_right": right(b.said, q["golds"]),
                "seconds": round(r.seconds, 2)}
         rows.append(row)
-        mark = "no answer" if q["impossible"] else ("+" if row["right"] else "-")
+        mark = ("off topic" if q.get("off_topic") else "no answer" if q["impossible"]
+                else ("+" if row["right"] else "-"))
         log(f"[{time.time() - t0:6.0f}s] {'said' if r.resolved else 'cant'} {r.sure:.2f} {mark:9s} "
             f"looks={len(r.looked)} {r.said[:40]!r} | always: {b.said[:30]!r} :: {q['q'][:70]}")
     return {"seed": seed, "shard": shard, "articles": [a["title"] for a in articles],
@@ -155,6 +171,23 @@ def measured(rows: list) -> bool:
 
 
 def tally(rows: list) -> dict:
+    off = [r for r in rows if r.get("off_topic")]
+    rows = [r for r in rows if not r.get("off_topic")]      # every count below is as before
+    out = _tally(rows)
+    if off:
+        # plain questions: what can be answered, and what these pages say nothing about
+        can = [r for r in rows if not r["impossible"]]
+        said = [r for r in can + off if r["resolved"]]
+        out["plain_questions"] = {
+            "off_topic": len(off), "off_topic_cannot_tell": sum(not r["resolved"] for r in off),
+            "off_topic_said_something": sum(r["resolved"] for r in off),
+            "questions": len(can) + len(off), "said": len(said),
+            "said_wrong": sum(1 for r in said if r.get("off_topic") or not r["right_same"]),
+            "always_answering_wrong": sum(not r["baseline_right"] for r in can) + len(off)}
+    return out
+
+
+def _tally(rows: list) -> dict:
     can = [r for r in rows if not r["impossible"]]
     cannot = [r for r in rows if r["impossible"]]
     said = [r for r in rows if r["resolved"]]
@@ -201,7 +234,7 @@ def tally(rows: list) -> dict:
         out["other_lines"] = {
             f"sure {s}, says {a}, together {t}": "{said} said, {said_right} right, {said_wrong} wrong".format(
                 **replay(rows, s, a, t))
-            for s in (0.3, 0.5, 0.75) for a in (0.9, 0.97) for t in (0.8, 0.9, 0.95)}
+            for s in (0.3, 0.5, 0.6, 0.75) for a in (0.9, 0.97) for t in (0.8, 0.9, 0.95)}
     return out
 
 
@@ -218,6 +251,8 @@ def main(argv=None) -> int:
     r.add_argument("--shard", type=int, default=0)
     r.add_argument("--articles", type=int, default=5)
     r.add_argument("--per-article", type=int, default=16)
+    r.add_argument("--off-topic", type=int, default=0,
+                   help="this many more plain questions about other articles")
     r.add_argument("--measure-all", action="store_true",
                    help="take all three checks for every look (for study; the loop does the same)")
     r.add_argument("--out", required=True)
@@ -249,7 +284,8 @@ def main(argv=None) -> int:
             blob = fh.read()
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
                         args.articles, args.per_article, log=lambda s: print(s, flush=True),
-                        wake_kwargs={"measure": True} if args.measure_all else None)
+                        wake_kwargs={"measure": True} if args.measure_all else None,
+                        off_topic=args.off_topic)
         res["data_sha256"] = hashlib.sha256(blob).hexdigest()
         res["model"] = args.model_name or os.path.basename(args.model)
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)

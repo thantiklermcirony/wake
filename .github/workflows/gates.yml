@@ -252,8 +252,8 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
         belief:
-          - {tag: qwen-1.5b, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", pattern: "q4_k_m", per: 16}
-          - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m", per: 8}
+          - {tag: qwen-1.5b, repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF", pattern: "q4_k_m", per: 16, plain: 20}
+          - {tag: phi-3.5-mini, repo: "bartowski/Phi-3.5-mini-instruct-GGUF", pattern: "q4_k_m", per: 8, plain: 10}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -284,7 +284,7 @@ jobs:
           --model-name "${{ steps.model.outputs.name }}"
           --data squad/dev-v2.0.json
           --seed "practice-${GITHUB_SHA::7}" --shard ${{ matrix.shard }} --per-article ${{ matrix.belief.per }}
-          --measure-all
+          --off-topic ${{ matrix.belief.plain }} --measure-all
           --out out/${{ matrix.belief.tag }}/docs_${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:

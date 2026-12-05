@@ -151,6 +151,41 @@ def test_a_line_of_the_present_is_asked_three_ways_too():
         assert r.resolved is held_up and r.set_aside == (0 if held_up else 1)
 
 
+def test_a_line_needs_the_three_together_and_not_a_firm_yes_on_one():
+    """In the towns the old check's own line at 0.97 refused right lines and stopped
+    no wrong one that the three together did not. A sentence off a page still needs it."""
+    other = "When does the first ferry go?"
+    wake = met_the_ferry()
+    wake.belief.means[other] = Q                    # it reads this as the question its note answers
+    wake.belief.states[Q] = 0.93                    # and hesitates a little on two of the three
+    r = Wake(wake.belief, None, wake.present).ask(other)
+    check = r.note_checks[0]
+    assert check["says"] == 0.93 and check["together"] >= 0.9 and check["passes"]
+    assert r.resolved and r.grounds == "present" and r.said == "8:05"
+    # the same hesitation about a sentence it has just read is not enough
+    staff, w, reads = _staff()
+    read = Wake(ScriptedBelief(reads=reads, states={staff: 0.93}), w, Present()).ask(staff)
+    assert not read.resolved and read.looked[0]["stopped"] == "says"
+
+
+def test_an_answer_that_passed_three_checks_needs_less_sureness_of_its_words():
+    """Sureness counts wordings, so it is a floor. With a line or a sentence asked
+    three ways behind an answer, four fifths of the standard is enough."""
+    staff, w, _ = _staff()
+    fairly = {staff: [("staff of 97 people", "97 people.", 0.65)]}
+    r = Wake(ScriptedBelief(reads=fairly), w, Present()).ask(staff)
+    assert r.resolved and r.grounds == "read" and (r.sure, r.standard) == (0.65, 0.75)
+    barely = {staff: [("staff of 97 people", "97 people.", 0.55)]}
+    assert not Wake(ScriptedBelief(reads=barely), w, Present()).ask(staff).resolved
+    # the old line, when asked for
+    assert not Wake(ScriptedBelief(reads=fairly), w, Present(), leeway=1.0).ask(staff).resolved
+    # a stricter question is stricter about what it reads too
+    assert not Wake(ScriptedBelief(reads=fairly), w, Present()).ask(staff, standard=0.9).resolved
+    # and belief alone gets none of this
+    alone = Wake(ScriptedBelief(knows={staff: ("97 people.", 0.65)}), None, Present()).ask(staff)
+    assert not alone.resolved and alone.knows is None
+
+
 def test_a_full_present_does_not_blur_what_it_knows():
     """Holding notes about other things makes a small model less sure of what it
     knows. If no line it holds is about the question, it answers from belief alone."""

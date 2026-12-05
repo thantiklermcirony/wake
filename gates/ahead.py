@@ -171,7 +171,7 @@ def run_shard(belief, seed: str, shard: int, n_lanes: int = 4, log=print) -> dic
                 a = wake.angles(q, said.text, "your notes", None, f"{merged.q} {merged.a}",
                                 every=True)
                 row.update(says=a["says"], can=a["can"], claim_says=a["claim_says"],
-                           together=a["together"], passes=wake.passes(a))
+                           together=a["together"], passes=wake.passes(a, firm=False))
             rows.append(row)
         # the look: the place's own page, read on its own, as the loop reads
         for outcome, value, value_gold in (("follows", v, gold),

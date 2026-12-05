@@ -77,14 +77,36 @@ def test_a_run_that_took_every_number_can_be_replayed_with_other_lines():
                           wake_kwargs={"measure": True})["rows"]
     assert docs.measured(rows)
     t = docs.tally(rows)
-    same = docs.replay(rows)                          # the loop's own lines: what it did
-    assert (same["said"], same["said_wrong"]) == (t["all"]["said"], t["by_the_loops_own_rule"]["said_wrong"]) == (1, 0)
+    same = docs.replay(rows, standard=0.6)            # the loop's own lines: what it did
+    assert (same["said"], same["said_wrong"]) == (t["all"]["said"], t["by_the_loops_own_rule"]["said_wrong"]) == (2, 1)
+    higher = docs.replay(rows)                        # as sure as it must be of belief alone
+    assert (higher["said"], higher["said_wrong"]) == (1, 0)
     lower = docs.replay(rows, standard=0.5)           # less sure is enough: one more right answer
     assert (lower["said"], lower["said_right"], lower["said_wrong"]) == (3, 2, 1)
     loose = docs.replay(rows, standard=0.5, says=0.9, together=0.8)      # and the lookalike gets in
     assert loose["said_to_what_cannot_be_answered"] == 2 and "other_lines" in t
     plain = docs.run_shard(ScriptedBelief(reads=reads), DATA, "s", 0, 1, 4, log=lambda s: None)["rows"]
     assert not docs.measured(plain) and "other_lines" not in docs.tally(plain)
+
+
+def test_plain_questions_about_other_articles_are_counted_apart():
+    import copy
+    two = {"data": DATA["data"] + [dict(copy.deepcopy(DATA["data"][0]), title="Tolland")]}
+    for qa in (q for p in two["data"][1]["paragraphs"] for q in p["qas"]):
+        qa["id"] += "-t"
+        qa["question"] = qa["question"].replace("ferry", "tram").replace("mill", "quarry")
+    reads = {"When does the ferry leave?": [("leaves at 8:05", "8:05", 0.96)],
+             "When did the mill close?": [("closed in 1987", "1987", 0.96)]}
+    shard = next(i for i in (0, 1) if docs.sample(two, "s", i, 1, 4)[0][0]["title"] == "Harrow")
+    res = docs.run_shard(ScriptedBelief(reads=reads), two, "s", shard, 1, 4, log=lambda s: None,
+                         off_topic=2)
+    off = [r for r in res["rows"] if r["off_topic"]]
+    assert len(off) == 2 and all("tram" in r["q"] or "quarry" in r["q"] for r in off)
+    t = docs.tally(res["rows"])
+    assert t["all"]["questions"] == 4                          # the usual counts leave them out
+    assert t["plain_questions"] == {"off_topic": 2, "off_topic_cannot_tell": 2,
+                                    "off_topic_said_something": 0, "questions": 4, "said": 2,
+                                    "said_wrong": 0, "always_answering_wrong": 2}
 
 
 def test_a_careful_reader_answers_what_is_there_and_not_the_lookalike():
