@@ -823,3 +823,50 @@ Held: lines three ways, in the study and in a life; a look counted two ways; the
 - With a 1.5B model the present can be an honest notebook and not more: what the model expects from its notes is copying. With a 3.8B model it begins to be more: it tells one lane from another, takes a merged line, and gets surer with more cases.
 - Nothing is gained by holding statements.
 - On real text the loop can say a quarter more of what it reads right for almost no more wrong, by asking less sureness of an answer that has passed three checks.
+
+## 2026-12-06 (later): eighth practice (commit 574d1c1): two lines drawn where the measurements put them
+
+Forecast: [PREREG/PRACTICE-8.md](PREREG/PRACTICE-8.md). Data: `RESULT/practice/LIFE-574d1c1*`, `SURE-574d1c1-*`, `DOCS-574d1c1-*`. Two changes in the loop: a line of the present needs the three checks together at 0.90 and no longer 0.97 on the second alone; and an answer that stands on a line or sentence that passed the checks needs four fifths of the sureness the question asks (0.6 for 0.75).
+
+**A life (3 towns).**
+
+| | forecast | found | last practice |
+|---|---|---|---|
+| wrong, of what it said as known | 0 to 2 of about 385 | 0 of 383 | 0 of 372 |
+| in other words | 31 to 34 of 36 | 34 | 29 |
+| carried | 35 or 36 | 36 | 35 |
+| first meeting | 36 | 36 | 36 |
+| a withdrawn fact said | 0 or 1 of 6 | 0 | 0 |
+
+It checked a line 159 times. All 124 where its first expectation was not right were refused, by "can". Of the 35 where it was right, 34 passed, 3 of them with the second check under 0.97 (the ones the old rule lost). Nine answers were said at a sureness between 0.62 and 0.75, and all nine were right. Five readings fell in that band: one right and accepted, four not right and all refused. Of 158 readings it was sure enough of, 146 were right (145 accepted, one refused at 0.970) and 12 were not (none accepted).
+
+**Towns study.** Its own line with the answer in its own words: 46 of 48 for the small model (forecast 45 to 47; 43 before), 48 of 48 for the larger. A wrong line: 0 of 144 for both, as forecast. That is three samples of towns without one.
+
+**Real documents, a fourth set of articles.** "Right" by the loop's own rule of sameness.
+
+| | small: forecast | found | larger: forecast | found |
+|---|---|---|---|---|
+| said right, of what can be answered | 38 to 44% | 69 of 160 (43%) | 60 to 68% | 47 of 80 (59%) |
+| wrong, of what it said | 10 to 18% | 13 of 82 (16%) | 11 to 17% | 12 of 59 (20%) |
+| the same rows at 0.75: right, wrong | | 54, 12 | | 36, 11 |
+| what the lower line added | at least 6 right for at most 3 wrong | 15 right, 1 wrong | at least 2 for at most 2 | 11 right, 1 wrong |
+
+The lower line holds on articles it was not chosen on, and by more than I forecast. Below 0.6 it stops paying again (at 0.5: 4 more right for 3 more wrong, and 2 for 1). The larger model missed both my ranges by a point or three: this set of articles was harder for it (at the old line it would have had 45% right and 23% wrong, where the last set gave 61% and 11%).
+
+Over the three sets with three checks: 31 wrong of 207 for the small model (15%) and 30 of 191 for the larger (16%). Always answering: 63% and 64%.
+
+**Plain questions.** New in this run: 80 questions about other articles for the small model and 40 for the larger, which the pages say nothing about.
+
+| | small | larger |
+|---|---|---|
+| said something to an off-topic question | 0 of 80 (forecast: at most 2) | 2 of 40 (forecast: at most 1) |
+| wrong, of what it said to plain questions | 1 of 70 (forecast: at most 6%) | 4 of 51 (8%) |
+| the same model always answering | 124 wrong of 240 | 65 of 120 |
+
+The small model's one "wrong" answer is right: "No, the school was not officially associated with any denomination" against "It was never affiliated with any particular denomination". The larger model's four are two off-topic questions it found a likely-looking sentence for (asked what plant cells call molecules from pathogens, it gave "reactive oxygen species" from the article on oxygen), and two of its own (a Dutch name where the question asked for its translation). The forecast for the larger model was missed on both lines, on small counts.
+
+So nearly everything it gets wrong on real documents is a trick question: 12 of the small model's 13 in this run. Over the three sets, 6 of its 182 answers to questions that can be answered were scored wrong (3%), and 8 of 169 for the larger (5%). And some of the "tricks" it fell for read as plain questions with plain answers ("What is attracted to the poles of a powerful magnet?" "Liquid oxygen").
+
+**What this practice settles.** Both changes hold in both worlds. By the rule written before the run, the loop as it now stands goes to a fourth frozen run in the towns with the bars unchanged, and real documents get their first frozen bars, with plain questions and trick questions counted apart. Neither has been started.
+
+The loop now differs from the one that passed the third frozen run in four measured ways: a sentence is asked three ways; a line is asked three ways; a line needs the three together and not a firm yes on one; a checked answer needs four fifths of the sureness asked.
