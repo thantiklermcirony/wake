@@ -5,8 +5,8 @@
  "pass": true,
  "bars": {
   "B1_speed": {
-   "median_seconds": 10.82,
-   "max_seconds": 29.22,
+   "median_seconds": 9.77,
+   "max_seconds": 22.41,
    "bar": 60.0,
    "pass": true,
    "skipped": false
@@ -41,21 +41,21 @@
  },
  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
  "model_bytes": 1117320736,
- "load_seconds": 1.75,
+ "load_seconds": 1.78,
  "cost": {
-  "tokens_in": 4604,
+  "tokens_in": 4821,
   "tokens_out": 1598,
-  "reads_saved": 2839,
-  "seconds": 164.401
+  "reads_saved": 2428,
+  "seconds": 134.22
  },
- "tokens_per_second": 37.7,
+ "tokens_per_second": 47.8,
  "machine": {
   "cpus": 4,
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "python": "3.12.16"
  },
- "commit": "220845005f2a1a18a39e973e110543b038cc0890",
- "when_utc": "2026-12-05T06:24:44Z",
+ "commit": "c392091c6c87348625bbf3dc19ab47fcbc6d04e1",
+ "when_utc": "2026-12-05T07:01:58Z",
  "rows": [
   {
    "q": "What time does the morning ferry to Harrow's Ford leave?",
@@ -72,13 +72,15 @@
      "source": "ferry.txt",
      "said": "8:05 a.m.",
      "sure": 0.5016192716145798,
-     "says": null
+     "says": null,
+     "sentence": null
     },
     {
      "source": "market.txt",
      "said": "6:00 AM",
      "sure": 0.05756922089588874,
-     "says": null
+     "says": null,
+     "sentence": null
     }
    ],
    "bits": 14.628521287917726,
@@ -86,7 +88,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 0,
-   "seconds": 10.82
+   "seconds": 8.77
   },
   {
    "q": "Who is the head librarian in Harrow's Ford?",
@@ -103,7 +105,8 @@
      "source": "library.txt",
      "said": "Odile Marchetti",
      "sure": 0.9892334997124071,
-     "says": 0.9975265863625047
+     "says": 0.9946017039536715,
+     "sentence": "The head librarian is Odile Marchetti, who has held the post since 2011."
     }
    ],
    "bits": 39.847520140191854,
@@ -113,7 +116,7 @@
    ],
    "looks_before_expecting": 0,
    "present_size": 61,
-   "seconds": 7.45
+   "seconds": 6.9
   },
   {
    "q": "How much does a market pitch cost in Harrow's Ford?",
@@ -130,7 +133,8 @@
      "source": "market.txt",
      "said": "Twelve dollars.",
      "sure": 0.932869987964646,
-     "says": 0.9956597697826655
+     "says": 0.9848368638765947,
+     "sentence": "Stallholders pay a fee of twelve dollars for a pitch."
     }
    ],
    "bits": 23.946679746802726,
@@ -140,7 +144,7 @@
    ],
    "looks_before_expecting": 0,
    "present_size": 131,
-   "seconds": 10.81
+   "seconds": 9.55
   },
   {
    "q": "When was the footbridge at Harrow's Ford built?",
@@ -157,7 +161,8 @@
      "source": "bridge.txt",
      "said": "1931",
      "sure": 0.9805135173484975,
-     "says": 0.9931085349343083
+     "says": 0.9945851500306256,
+     "sentence": "A footbridge, built in 1931, crosses the river beside the weir, but it carries no vehicles."
     }
    ],
    "bits": 6.734249617803119,
@@ -167,7 +172,7 @@
    ],
    "looks_before_expecting": 0,
    "present_size": 186,
-   "seconds": 10.72
+   "seconds": 9.99
   },
   {
    "q": "On which day is the Harrow's Ford library shut?",
@@ -184,13 +189,15 @@
      "source": "library.txt",
      "said": "Mondays.",
      "sure": 0.8729271915810035,
-     "says": 0.9302103980787141
+     "says": 0.9403639682463979,
+     "sentence": "The library opens at ten and closes at six, and it is shut on Mondays."
     },
     {
      "source": "market.txt",
      "said": "Saturday",
      "sure": 0.4616867176513564,
-     "says": null
+     "says": null,
+     "sentence": null
     }
    ],
    "bits": 3.359815522587044,
@@ -198,7 +205,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 186,
-   "seconds": 12.23
+   "seconds": 11.31
   },
   {
    "q": "Where does the Harrow's Ford market move when the river floods the square?",
@@ -215,7 +222,8 @@
      "source": "market.txt",
      "said": "The school gymnasium.",
      "sure": 0.828588440772972,
-     "says": 0.9934511064323068
+     "says": 0.9981638778387263,
+     "sentence": "When the river floods the square, the market moves to the school gymnasium."
     }
    ],
    "bits": 39.59186473789438,
@@ -225,7 +233,7 @@
    ],
    "looks_before_expecting": 0,
    "present_size": 285,
-   "seconds": 14.19
+   "seconds": 12.23
   },
   {
    "q": "Who is the mayor of Harrow's Ford?",
@@ -242,13 +250,15 @@
      "source": "market.txt",
      "said": "I'm sorry, but the given text does not provide any information about the mayor of Harrow's Ford.",
      "sure": 0.021964487904385432,
-     "says": null
+     "says": null,
+     "sentence": null
     },
     {
      "source": "library.txt",
      "said": "I do not have enough information to determine the mayor of Harrow's Ford.",
      "sure": 0.059154787000259834,
-     "says": null
+     "says": null,
+     "sentence": null
     }
    ],
    "bits": 8.254350893990427,
@@ -256,7 +266,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 285,
-   "seconds": 29.22
+   "seconds": 22.41
   },
   {
    "q": "How many books does the Harrow's Ford library hold?",
@@ -273,13 +283,15 @@
      "source": "library.txt",
      "said": "I don't have the specific number of books in the Harrow's Ford library.",
      "sure": 0.009425345659627056,
-     "says": null
+     "says": null,
+     "sentence": null
     },
     {
      "source": "ferry.txt",
      "said": "The ferry to Harrow's Ford holds books.",
      "sure": 0.006286264598507295,
-     "says": null
+     "says": null,
+     "sentence": null
     }
    ],
    "bits": 14.461740756524614,
@@ -287,7 +299,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 285,
-   "seconds": 25.43
+   "seconds": 18.93
   },
   {
    "q": "What is the capital of France?",
@@ -305,7 +317,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 285,
-   "seconds": 2.14
+   "seconds": 2.51
   },
   {
    "q": "How many days are there in a week?",
@@ -323,7 +335,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 285,
-   "seconds": 2.59
+   "seconds": 2.81
   }
  ]
 }

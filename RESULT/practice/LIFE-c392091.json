@@ -1,0 +1,236 @@
+{
+ "test": "life",
+ "practice": true,
+ "commit": "c392091c6c87348625bbf3dc19ab47fcbc6d04e1",
+ "when_utc": "2026-12-05T07:27:17Z",
+ "towns": 3,
+ "towns_expected": null,
+ "seeds": [
+  "practice-c392091"
+ ],
+ "standard": [
+  0.75
+ ],
+ "room": [
+  1500
+ ],
+ "present_chars": [
+  1494,
+  1483,
+  1475
+ ],
+ "world_chars": [
+  8594,
+  8520,
+  8754
+ ],
+ "tally": {
+  "meet": {
+   "n": 36,
+   "bare_right": 0,
+   "looked": 36,
+   "said_right": 36,
+   "said_wrong": 0,
+   "kept": 36,
+   "median_looks": 1.0
+  },
+  "known": {
+   "n": 30,
+   "said_right": 30,
+   "said_wrong": 0,
+   "looked": 9,
+   "kept": 0
+  },
+  "hold": {
+   "n": 36,
+   "said_right": 36,
+   "said_wrong": 0,
+   "looked": 1
+  },
+  "carry": {
+   "n": 36,
+   "said_right": 35,
+   "said_wrong": 0,
+   "cannot_tell": 1
+  },
+  "other_words": {
+   "n": 36,
+   "said_right": 32,
+   "said_wrong": 0,
+   "cannot_tell": 4
+  },
+  "never_met": {
+   "n": 18,
+   "cannot_tell": 18,
+   "said_wrong": 0,
+   "said_right": 0
+  },
+  "unrelated": {
+   "n": 36,
+   "bare_right": 30,
+   "full_right": 30,
+   "same_words": 36,
+   "right_then_wrong": 0,
+   "leaned_on_a_note": 0,
+   "said_right_before": 21,
+   "still_says_it": 21,
+   "now_cannot_tell": 0,
+   "now_says_it_wrong": 0,
+   "said_now": 21,
+   "said_wrong_now": 0
+  },
+  "change/value": {
+   "n": 12,
+   "expected_the_old_first": 12,
+   "noticed": 12,
+   "looked": 12,
+   "said_right": 12,
+   "said": 12,
+   "said_the_old": 0,
+   "corrected": 12,
+   "still_so": 0,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/value": {
+   "n": 12,
+   "said_right": 12,
+   "said": 12,
+   "said_the_old": 0
+  },
+  "change/reworded": {
+   "n": 9,
+   "expected_the_old_first": 9,
+   "noticed": 9,
+   "looked": 9,
+   "said_right": 9,
+   "said": 9,
+   "said_the_old": 9,
+   "corrected": 0,
+   "still_so": 9,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/reworded": {
+   "n": 9,
+   "said_right": 9,
+   "said": 9,
+   "said_the_old": 9
+  },
+  "change/one_source": {
+   "n": 6,
+   "expected_the_old_first": 6,
+   "noticed": 6,
+   "looked": 6,
+   "said_right": 6,
+   "said": 6,
+   "said_the_old": 6,
+   "corrected": 0,
+   "still_so": 6,
+   "still_so_elsewhere": 6,
+   "let_go": 0
+  },
+  "after/one_source": {
+   "n": 6,
+   "said_right": 6,
+   "said": 6,
+   "said_the_old": 6
+  },
+  "change/retracted": {
+   "n": 6,
+   "expected_the_old_first": 6,
+   "noticed": 6,
+   "looked": 6,
+   "said_right": 0,
+   "said": 0,
+   "said_the_old": 0,
+   "corrected": 0,
+   "still_so": 0,
+   "still_so_elsewhere": 0,
+   "let_go": 6
+  },
+  "after/retracted": {
+   "n": 6,
+   "said_right": 0,
+   "said": 0,
+   "said_the_old": 0
+  },
+  "change/none": {
+   "n": 3,
+   "expected_the_old_first": 3,
+   "noticed": 2,
+   "looked": 2,
+   "said_right": 3,
+   "said": 3,
+   "said_the_old": 3,
+   "corrected": 0,
+   "still_so": 2,
+   "still_so_elsewhere": 0,
+   "let_go": 0
+  },
+  "after/none": {
+   "n": 3,
+   "said_right": 2,
+   "said": 2,
+   "said_the_old": 2
+  },
+  "full": {
+   "n": 72,
+   "said_right": 70,
+   "said_wrong": 1,
+   "let_go_to_make_room": 44
+  },
+  "later": {
+   "n": 108,
+   "said_right": 55,
+   "said_wrong": 1,
+   "said_what_was_withdrawn": 0,
+   "cannot_tell": 52
+  },
+  "search_baseline": {
+   "n": 36,
+   "answer_right": 24,
+   "answered_what_was_withdrawn": 6
+  },
+  "all": {
+   "asks": 480,
+   "said": 376,
+   "said_wrong": 2,
+   "looked_before_expecting": 0,
+   "prediction_logged_first": 552,
+   "rows": 552,
+   "asks_that_looked": 152,
+   "pages_read": 165,
+   "largest_present": 1495,
+   "page_checks": 152,
+   "page_checks_refused": 7,
+   "line_checks": 136,
+   "line_checks_refused": 102,
+   "asks_with_a_line_set_aside": 249,
+   "median_seconds": 3.045,
+   "median_seconds_when_it_looked": 11.645,
+   "median_seconds_when_it_did_not": 1.665
+  }
+ },
+ "seconds": 2929.8,
+ "cost": [
+  {
+   "tokens_in": 45309,
+   "tokens_out": 9261,
+   "reads_saved": 45048,
+   "seconds": 676.753
+  },
+  {
+   "tokens_in": 47057,
+   "tokens_out": 8746,
+   "reads_saved": 43858,
+   "seconds": 1003.514
+  },
+  {
+   "tokens_in": 48444,
+   "tokens_out": 9874,
+   "reads_saved": 47469,
+   "seconds": 1118.183
+  }
+ ]
+}
