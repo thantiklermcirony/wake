@@ -1,53 +1,51 @@
 # Wake
 
-**A small local AI that expects first, lets the world answer, and keeps only the difference.**
+**A small local AI that expects first, knows how sure it is, looks only when it needs to, and keeps what the look taught it.**
 
-> **Status: early. The loop runs and is tested (gate G0). Gate G1 asks whether what it keeps changes what it expects, and only as it should. It failed its first frozen run on 2026-12-05: wrong sentences stay out and unrelated questions are untouched, but the measure that decides what is relevant misses too many right sentences, and recall and warrant depend on it. Nothing about its quality on real documents is proven.**
-> What has and has not been shown is in [STATUS.md](STATUS.md), written by the test machines.
+> **Status: early, and just rebuilt.** The first loop (Wake 0.0.2) failed its gate on 2026-12-05. It managed the model from outside: it searched its own memory, judged relevance separately and made the model quote. The loop was rebuilt from the inside the same day (Wake 0.1). Nothing is claimed for the rebuilt loop that the test machines have not written into [STATUS.md](STATUS.md).
 > The plan and its pass/fail bars are in [GATES.md](GATES.md). What failed along the way, and why, is in [NOTES.md](NOTES.md).
 
 ## The idea
 
-A language model on its own generates what it expects and nothing answers back, so its expectation goes out as fact. Wake puts the model in a loop with something outside it.
+A language model on its own says what it expects, and nothing answers back, so its expectation goes out as fact. It does not know how sure it is, so it cannot tell when to say so, when to look, and when to say it can't tell.
 
-Three parts, all on your own machine:
+Wake puts the model in a loop with something outside it. Three parts, all on your own machine:
 
 - **Belief**: an open-weight model file. Used as it is, never retrained.
 - **World**: the folders you point it at.
-- **Present**: one plain text file of the surprises it has kept. It is part of what expects next time, not a second place to search. You can read it, edit it and move it.
+- **Present**: the small part of its history it still holds, in its own words. All of it is in view every time. It is one plain file you can read, edit and move.
 
-Seven steps:
+The loop is four lines, written from the inside:
 
-1. **Recall.** Kept sentences are proposed by shared words. Whether one speaks to the question is then measured, not assumed.
-2. **Expect.** It writes its answer before looking, first from the model alone, then with the relevant kept sentences in view. This prediction is on record before any file is read.
-3. **Meet.** The files are read again if they changed, the kept sentences the prediction relied on are put to their sources, and the world is searched using the prediction.
-4. **Measure.** Surprise is how much probability its own prediction loses once the world has spoken, in bits. The model computes this itself. No second model judges it. Because what it kept is already part of the prediction, the same world does not surprise it twice.
-5. **Answer in three labels.** The model points and the record speaks: where the model's answer repeats a source word for word (three or more words in quote marks, or any run of five or more), that part is *Met*, and what you are shown is the complete sentence from the source, copied by code. *Kept* is the same for its present. *Expected* is everything else: the model's own words, unverified. Labels are assigned by string match, never by a model's opinion. Each sentence shown also carries its warrant: which standing sources say it, and whether it answers the question.
-6. **Keep the difference.** Only a large enough surprise, backed by a sentence with warrant, is written to the present. What the record later does to a kept sentence is told apart: a new value replaces it, the same value in new words keeps it, one of two sources retracting leaves it standing on the other, and a retraction lets it go.
-7. **No self-feeding.** Its own unverified words never come back to it as facts.
+1. I hold a small present, in my own words. All of it is in view, always.
+2. I want to know something. I say what I expect, and I know how sure I am.
+3. If I am sure enough for the question, I say so. If not, I look where I expect the answer, and stop when I am sure enough, or say I can't tell.
+4. What a look taught me I fold into my present. When it is full, I let go of what I would miss least.
 
-Three things are measured and kept apart: **surprise** (did the world move the expectation?), **relevance** (does this sentence speak to this question?) and **warrant** (is what is shown backed by a standing source that speaks to it?).
-
-The one-page statement is in [LAW.md](LAW.md).
+How sure is measured from the model's own probabilities: the share of what it might say that says the same thing. How much a look taught it is measured in bits, the same way. No second model judges anything. The one-page statement is in [LAW.md](LAW.md).
 
 ## What an answer looks like
 
-Recorded by the test machines in the G0 run at commit `0731eae` (model: `qwen2.5-1.5b-instruct-q4_k_m.gguf`; the world is the invented town in `gates/data/harrow`):
-
 ```
-$ wake ask "What time does the morning ferry to Harrow's Ford leave?"
-Expected (before looking): The morning ferry to Harrow's Ford departs at 8:00 AM.
+$ wake ask "What time does the morning ferry leave?"
+8:05   (sure: 96%)
+Read in ferry.txt. Before looking I expected: 8:00 (20% sure).
+Kept. It changed my mind by 19.9 bits.
 
-Met: "The ferry to Harrow's Ford leaves the east landing at 8:05 each morning and returns at 5:30 in the evening."  (ferry.txt)
+$ wake ask "What time does the morning ferry leave?"
+8:05   (sure: 97%)
+From what I hold. Nothing was read.
 
-Surprise: +20.5 bits (kept).  13.0s
+$ wake ask "Who owns the ferry?"
+I can't tell.   (best guess: The town, 31% sure; I only say so at 75%)
+Looked in: ferry.txt, market.txt, bridge.txt.
 ```
 
-This is a first meeting, recorded before expectations were shortened to the fact itself. The model guessed 8:00. The record said 8:05. The sentence shown is copied from the file by code, and the 20.5 bits are how far the record moved the model off its guess. In the same run the model wrongly declined two questions the files could answer, and answered two others correctly in its own words, which stay labelled Expected. See [NOTES.md](NOTES.md).
+This shows the form of the output. The numbers in it are made up. Real recorded answers are in `RESULT/G0.json` once the test machines have run the rebuilt loop.
 
 ## Try it
 
-Today this is for people comfortable with Python. One-click installers are gate G6.
+Today this is for people comfortable with Python. One-click installers are a later gate.
 
 ```
 git clone https://github.com/thantiklermcirony/wake
@@ -61,17 +59,18 @@ Download any chat model in GGUF format. The tests use `qwen2.5-1.5b-instruct-q4_
 export WAKE_MODEL=/path/to/model.gguf    # Windows: set WAKE_MODEL=C:\path\to\model.gguf
 wake add ./my-notes                       # a folder of .txt or .md files
 wake ask "a question your notes can answer"
-wake present                              # what it has kept so far
+wake ask "the same question" --sure 0.95  # ask it to be surer before it says so
+wake present                              # what it holds
 ```
 
 State lives in `./.wake`. Nothing leaves your machine.
 
 ## What is and is not claimed
 
-- Every move here has precedents: answering before retrieving, gating memory by surprise, quote-grounded answers, local document chat. Wake's bet is the loop as the whole design, labels checked by string match, and a public pass/fail record.
-- Whether that bet is worth anything is decided by the gates, not by this page. G1 asks whether what it keeps changes what it expects. G2 and G3 ask whether that is any use on real documents. If G2 fails, this is ordinary local document chat and the project stops.
-- *Met* means "this sentence is in that source" and nothing more. A Met sentence can be real and still beside the point; Wake now measures that and says so, but that measurement has not passed a gate. Anything in an *Expected* span can be wrong.
-- Wake has no notion yet of how sure an answer has to be or of how much looking is allowed. The TAO experiment ([tao/](tao/)) is about what should decide that. It does not run the language model, and its results are reported apart from the gates.
+- Every move here has precedents: answering before retrieving, confidence from token probabilities, stopping rules, memory gated by surprise, local document chat. Wake's bet is that the four lines are the whole design, that the model's own probabilities are enough to run them, and that this is shown or refuted in public.
+- Whether a 1.5B model knows how sure it is well enough for this is the first thing tested. If it does not, the loop as built says things it has no grounds for, and that will be in the record.
+- When Wake says it read something in a file, that means the model was sure after reading that page and agreed the page states it. It does not mean the sentence was checked by code. The first loop did check by code, and gave that up with the rest of its machinery; whether that was the right trade is what the gates decide.
+- The TAO experiment ([tao/](tao/)) is about what should decide where to look and when to stop. It does not run the language model, and its results are reported apart from the gates.
 
 ## How it is tested
 
@@ -80,24 +79,25 @@ Every change runs on GitHub's machines:
 - unit tests on Linux, Windows and macOS, with a scripted stand-in for the model;
 - the real llama.cpp path, on a tiny random model built on the spot;
 - gate G0, with a real model;
-- later gates when their bars have been frozen. G1 runs in an invented town built from the hash of the commit under test, so the town cannot have been seen before its bars were fixed.
+- practice runs in throwaway invented towns, to find faults and set bars;
+- the frozen test: a life in eight invented towns built from the hash of the commit under test, so the towns cannot have been seen before the bars were fixed.
 
-Bars are written down in `PREREG/` before a gate first runs. Results go to `RESULT/` and `STATUS.md`, failures included.
+Bars and forecasts are written down in `PREREG/` before a run. Results go to `RESULT/` and `STATUS.md`, failures included.
 
 ## Layout
 
 ```
-wake/      the core: belief, world, present, labels, loop, cli
-gates/     the gates and their data
-tao/       TAO: a separate experiment on which source to look at and when to stop
+wake/      the core: belief, world, present, mind (the loop), cli
+gates/     the tests and their data
+tao/       TAO: a separate experiment on where to look and when to stop
 tests/     unit tests
-PREREG/    bars and forecasts, frozen before each run
+PREREG/    bars and forecasts, written before each run
 RESULT/    what the machines found (practice runs and TAO kept apart from gate results)
 ```
 
 ## Origin
 
-Wake comes out of the bounded-observer research programme: a mind expects first, the world answers, and it lives on the difference. See [LAW.md](LAW.md).
+Wake comes out of the bounded-observer research programme: an observer is the present compression of its own history. It expects first, the world answers, and it lives on the difference. See [LAW.md](LAW.md).
 
 ## Licence
 

@@ -1,10 +1,11 @@
-"""The world: the folders you point Wake at. Plain text, searched by BM25.
+"""The world: the folders you point Wake at. Plain text, in pages.
 
-No embeddings, no second model. Passages are stored word for word so that
-a quote can be checked against them by string match.
+No embeddings and no second model. A look is one page: a passage of a file,
+found by plain word matching (BM25) on the question.
 
-The world is whatever the files say now. When a file changes, its passages
-are read again; a snapshot that has gone stale is not the world.
+The world is whatever the files say now. Every source has a stamp that
+changes when its text changes, so the mind can notice that somewhere it
+once read has changed without reading it again.
 """
 from __future__ import annotations
 
@@ -16,15 +17,17 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, asdict
 
-from .labels import match_key
-
 TEXT_EXTS = (".txt", ".md", ".markdown", ".rst")
 TARGET_WORDS = 120
 MAX_WORDS = 180
 
 
 def words(text: str) -> list:
-    return re.findall(r"\w+", text.lower())
+    """Words for matching. A final s is dropped, so "opens" finds "open"."""
+    out = []
+    for w in re.findall(r"\w+", text.lower()):
+        out.append(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w)
+    return out
 
 
 @dataclass
@@ -73,9 +76,10 @@ class World:
         self.passages: list = []
         self.roots: list = []      # folders this world was built from (absolute paths)
         self.files: dict = {}      # source -> {"root", "mtime", "size", "sha"}
+        self.stamps: dict = {}     # source -> stamp of its text as it stands
+        self.gone: set = set()     # sources that were here and are not any more
         self.touched = 0           # how many times the world has been consulted
         self._index = None
-        self._keys = None
 
     # ------------------------------------------------------------ building
     def add_text(self, source: str, text: str) -> int:
@@ -84,13 +88,24 @@ class World:
         n0 = len(self.passages)
         for i, piece in enumerate(split_passages(text)):
             self.passages.append(Passage(f"{source}#{i}", source, piece))
-        self._index = self._keys = None
+        self.stamps[source] = _sha(text)
+        self.gone.discard(source)
+        self._index = None
         return len(self.passages) - n0
 
     def remove(self, source: str) -> None:
         self.passages = [p for p in self.passages if p.source != source]
         self.files.pop(source, None)
-        self._index = self._keys = None
+        if self.stamps.pop(source, None) is not None:
+            self.gone.add(source)
+        self._index = None
+
+    def stamp(self, source: str):
+        """The stamp of a source as it stands; "" if it was here and is gone;
+        None if the world has never had it (nothing can be said either way)."""
+        if source in self.stamps:
+            return self.stamps[source]
+        return "" if source in self.gone else None
 
     def _scan(self, root: str) -> tuple:
         """Read what is new or changed under `root`. Returns (passages added, sources seen)."""
@@ -150,7 +165,8 @@ class World:
     def save(self, path: str) -> None:
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
-            f.write(json.dumps({"_meta": {"roots": self.roots, "files": self.files}},
+            f.write(json.dumps({"_meta": {"roots": self.roots, "files": self.files,
+                                          "stamps": self.stamps, "gone": sorted(self.gone)}},
                                ensure_ascii=False) + "\n")
             for p in self.passages:
                 f.write(json.dumps(asdict(p), ensure_ascii=False) + "\n")
@@ -167,28 +183,16 @@ class World:
                     if "_meta" in row:
                         w.roots = list(row["_meta"].get("roots", []))
                         w.files = dict(row["_meta"].get("files", {}))
+                        w.stamps = dict(row["_meta"].get("stamps", {}))
+                        w.gone = set(row["_meta"].get("gone", []))
                     else:
                         w.passages.append(Passage(**row))
+        for p in w.passages:                      # saved before stamps were kept
+            if p.source not in w.stamps:
+                meta = w.files.get(p.source)
+                w.stamps[p.source] = meta["sha"] if meta else _sha(
+                    "\n".join(x.text for x in w.passages if x.source == p.source))
         return w
-
-    # ----------------------------------------------------- the record's say
-    def says(self, source: str, sentence: str):
-        """Does `source` still contain `sentence`, word for word?
-
-        True or False when the source is at hand; None when it is not, in
-        which case nothing can be said either way.
-        """
-        self.touched += 1
-        if self._keys is None:
-            keys = defaultdict(list)
-            for p in self.passages:
-                keys[p.source].append(f" {match_key(p.text)} ")
-            self._keys = dict(keys)
-        have = self._keys.get(source)
-        if have is None:
-            return None
-        want = f" {match_key(sentence)} "
-        return any(want in k for k in have)
 
     # ------------------------------------------------------------- search
     def _build(self):
@@ -222,3 +226,16 @@ class World:
                 scores[i] += idf * tf * (self.K1 + 1) / denom
         best = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
         return [(self.passages[i], s) for i, s in best]
+
+    def pages(self, question: str, first=(), most: int = 3) -> list:
+        """Where to look for an answer to `question`, best first.
+
+        Pages of the sources named in `first` come before the rest (that is
+        where the mind met it before). The rest are the pages most about the
+        question.
+        """
+        ranked = [p for p, _ in self.search(question, k=max(most * 4, 12))]
+        out = [p for p in ranked if p.source in first]
+        out += [p for p in self.passages if p.source in first and p not in out]
+        out += [p for p in ranked if p not in out]
+        return out[:most]

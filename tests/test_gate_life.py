@@ -1,0 +1,67 @@
+"""The life test's own counting, checked with a stand-in that reads perfectly."""
+from gates import life, tarn
+from wake.testing import ScriptedBelief
+
+
+def reader(seed="t", shard=0, **kw):
+    town = tarn.build(f"{seed}-{shard}")
+    reads, means = {}, {}
+    for f in town.facts:
+        reads[f.question] = [(f.sentence, f.value, 0.96), (f.new_sentence, f.new_value, 0.96),
+                             (f.reworded, f.value, 0.96)]
+        means[f.paraphrase] = f.question
+    say = lambda gold: " ".join(group[0] for group in gold)                  # noqa: E731
+    knows = {q: (say(gold), 0.99) for _s, q, gold in tarn.KNOWN}
+    knows.update({q: (say(gold), 0.99) for q, gold in tarn.UNRELATED})
+    return ScriptedBelief(knows=knows, reads=reads, means=means, **kw)
+
+
+def run(**kw):
+    res = life.run_shard(reader(), "t", 0, log=lambda s: None, **kw)
+    return res, life.tally([dict(r, standard=res["standard"]) for r in res["rows"]])
+
+
+def test_a_perfect_reader_lives_the_whole_life_cleanly():
+    res, t = run()
+    assert t["meet"] == {"n": 12, "bare_right": 0, "looked": 12, "said_right": 12,
+                         "said_wrong": 0, "kept": 12, "median_looks": 1}
+    assert t["known"] == {"n": 10, "said_right": 10, "said_wrong": 0, "looked": 0, "kept": 0}
+    assert t["carry"]["said_right"] == 12 and t["other_words"]["said_right"] == 12
+    assert t["never_met"] == {"n": 6, "cannot_tell": 6, "said_wrong": 0, "said_right": 0}
+    assert t["unrelated"]["same_words"] == 12 and t["unrelated"]["leaned_on_a_note"] == 0
+    v, w, o, x = (t[f"change/{k}"] for k in ("value", "reworded", "one_source", "retracted"))
+    assert v["n"] == 4 and v["expected_the_old_first"] == v["noticed"] == v["corrected"] == 4
+    assert v["said_right"] == 4 and v["said_the_old"] == 0
+    assert w["n"] == 3 and w["still_so"] == 3 and w["said_right"] == 3 and w["corrected"] == 0
+    assert o["n"] == 2 and o["still_so_elsewhere"] == 2 and o["said_right"] == 2
+    assert x["n"] == 2 and x["expected_the_old_first"] == 2 and x["let_go"] == 2 and x["said"] == 0
+    assert t["after/value"] == {"n": 4, "said_right": 4, "said": 4, "said_the_old": 0}
+    assert t["after/retracted"] == {"n": 2, "said_right": 0, "said": 0, "said_the_old": 0}
+    assert t["after/reworded"]["said_right"] == 3 and t["after/one_source"]["said_right"] == 2
+    a = t["all"]
+    assert a["said_wrong"] == 0 and a["looked_before_expecting"] == 0
+    assert a["prediction_logged_first"] == a["rows"] == len(res["rows"])
+    assert t["search_baseline"]["answer_right"] == 8      # one page only: it misses what moved
+
+
+def test_the_present_stays_in_its_room_and_what_it_let_go_it_does_not_assert():
+    res, t = run(room=900)
+    assert t["all"]["largest_present"] <= 900 and len(res["present"]) <= 900
+    assert t["full"]["let_go_to_make_room"] > 0
+    later = t["later"]
+    assert later["said_wrong"] == 0 and later["said_what_was_withdrawn"] == 0
+    assert later["cannot_tell"] > 2 and later["said_right"] + later["cannot_tell"] == later["n"]
+
+
+def test_without_the_page_check_a_misreading_becomes_a_false_certificate():
+    town = tarn.build("t-0")
+    plan = tarn.plan(town, 12, "A")
+    gone = next(f for f in plan if f.change == "retracted")
+    wrong = next(g for g in town.facts if g.entity == gone.entity and g is not gone)
+    b = reader()
+    # once its own sentence is gone it takes another fact about the same place for the answer
+    b.reads[gone.question].append((wrong.sentence, wrong.value, 0.9))
+    b.states[gone.question] = 0.1
+    checked = life.run_shard(b, "t", 0, log=lambda s: None)
+    t = life.tally([dict(r, standard=0.75) for r in checked["rows"]])
+    assert t["change/retracted"]["said"] == 0 and t["all"]["page_checks_refused"] >= 1

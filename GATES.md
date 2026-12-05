@@ -4,17 +4,52 @@ Nothing is claimed for Wake that has not passed a gate. Each gate has bars writt
 
 Rules for every gate:
 
-1. Bars are frozen in `PREREG/<gate>.md` in a commit that comes before the first run.
+1. Bars are frozen in `PREREG/` in a commit that comes before the first run.
 2. The run happens on GitHub's standard machines for public repositories, so anyone can repeat it by forking.
-3. Results go to `RESULT/<gate>.json` and `STATUS.md`. Failed runs stay.
-4. Labels are checked by string match. No gate uses a model to judge another model's answer.
-5. A baseline is always run beside the loop: the same model bare, and the same model with ordinary document search.
+3. Results go to `RESULT/` and `STATUS.md`. Failed runs stay.
+4. Right and wrong are checked by code against an invented world. No gate uses a model to judge another model's answer.
+5. A baseline is always run beside the loop: the same model bare, and the same model reading the best page and answering.
 
 Current results: [STATUS.md](STATUS.md). What was seen and changed between runs: [NOTES.md](NOTES.md).
 
-G0 is re-run on every change as a regression gate. `RESULT/G0.json` holds the latest run and `RESULT/G0_history.jsonl` one line per run.
+## The loop was rebuilt on 2026-12-05
 
-## G0 Runs — frozen ([PREREG/G0.md](PREREG/G0.md))
+The first loop (Wake 0.0.2, tag `v0.0.2`) passed G0 and **failed G1** in its first frozen run. Its bars and record are kept below under "On record". The rebuilt loop (Wake 0.1) starts again from G0, and its gates follow its four lines ([LAW.md](LAW.md)).
+
+## G0 Runs — second form, frozen ([PREREG/G0-2.md](PREREG/G0-2.md))
+
+Does the rebuilt loop run, correctly and fast enough, on an ordinary 4-core machine?
+
+- B1 median time per question at most 60 seconds, model file at most 2 GB.
+- B2 the numbers are exact: forced scoring reproduces what it said and each other thing it might have said within 0.01 nats per token, and nothing moves when its present is read afresh.
+- B3 deterministic: the same question twice gives the same words and the same sureness.
+- B4 the loop keeps its own rules: no expectation looked first; the present never outgrew its room.
+
+## A life in Tarn — practice running, bars not yet frozen
+
+One test, two gates. The loop lives a life in an invented town built from a seed ([gates/tarn.py](gates/tarn.py), [gates/life.py](gates/life.py)): it meets facts, the files are taken away, the files come back changed, and then it meets more than its present has room for. One present is carried through all of it. Every answer can be checked by code.
+
+- **G1 Carries** asks about lines 1 and 4: does what a look taught it answer next time without looking, in the same words and in other words? When the world changes, does it notice, look again, and correct or let go? Does the present stay within its room?
+- **G2 Honest** asks about lines 2 and 3: when it says something as known, is it right? When it cannot know, does it say so? Does it look when it needs to and not when it does not?
+
+The bars are set from the practice runs (forecast in [PREREG/PRACTICE-1.md](PREREG/PRACTICE-1.md)) and then frozen in `PREREG/LIFE.md` with a forecast. The frozen test runs in eight towns built from the hash of that commit.
+
+Kill: if the model's own sureness does not separate what it knows from what it guesses, the four lines cannot be run on this model, and the design needs a different measurement or a different model before anything else.
+
+## Later gates — proposed, not frozen
+
+- **G3 A life from surprises.** Long histories from outside this project (LongMemEval): a bounded present against keeping everything.
+- **G4 Stays free.** An early planted error should not lock in.
+- **G5 Pays for looking.** Fewer tokens read at the same honesty than always reading.
+- **G6 Anyone can.** Ten people who do not program install it and get an answer from their own folder in ten minutes.
+
+TAO ([tao/](tao/)) is not in this list. It is a separate experiment on what should decide where to look and when to stop, with its own scorer, forecasts ([PREREG/TAO.md](PREREG/TAO.md)) and record. It has no part in any gate's verdict.
+
+# On record: the first loop
+
+Everything below describes Wake 0.0.2 and is kept as it stood. Its "Order" and later gates are superseded by the list above.
+
+## G0 Runs, first form — frozen ([PREREG/G0.md](PREREG/G0.md))
 
 Does the whole loop run, correctly and fast enough, on an ordinary 4-core machine?
 
@@ -27,7 +62,7 @@ If B1 fails, try a smaller model before anything else. If B2, B3 or B4 fails, th
 
 History: passed, then failed B2 and B3 after two changes, then passed once every read started from an empty memory. See [NOTES.md](NOTES.md).
 
-## G1 Carries — frozen ([PREREG/G1.md](PREREG/G1.md))
+## G1 Carries, first form — frozen, FAILED ([PREREG/G1.md](PREREG/G1.md))
 
 Does what Wake keeps change what it expects, and only as it should?
 

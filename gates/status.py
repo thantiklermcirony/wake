@@ -1,136 +1,102 @@
-"""Write STATUS.md from the result files. Run by the test machines, not by hand.
+"""Write STATUS.md from what the test machines put in RESULT/.
 
     python -m gates.status
 """
 from __future__ import annotations
 
+import glob
 import json
 import os
 
-GATES = [
-    ("G0", "Runs", "The whole loop runs, correctly and fast enough, on an ordinary 4-core machine."),
-    ("G1", "Carries", "What it keeps changes what it expects: surprise is paid once, a kept fact stands without the world, and a withdrawn one is let go."),
-    ("G2", "Honest", "Met is far more accurate than Expected, and almost nothing false is labelled Met."),
-    ("G3", "A life from surprises", "Keeping only surprises does nearly as well as keeping everything, on a fifth of the text."),
-    ("G4", "Stays free", "A planted early error survives at most half as often as in the bare model."),
-    ("G5", "Pays for surprise", "At least 30% fewer tokens at the same score."),
-    ("G6", "Anyone can", "Ten non-programmers each get a Met answer from their own folder within ten minutes."),
-]
+
+def _load(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
 
 
-def _detail(key: str, bar: dict) -> str:
-    if "status" in bar:                       # three-valued bars (G1 onwards)
-        mark = {"PASS": "pass", "FAIL": "FAIL", "UNRESOLVED": "unresolved"}[bar["status"]]
-    else:
-        mark = "skipped" if bar.get("skipped") else ("pass" if bar.get("pass") else "FAIL")
-    extra = ""
-    if "median_seconds" in bar:
-        extra = f" ({bar['median_seconds']}s median)"
-    elif "max_gap_nats_per_token" in bar:
-        extra = f" ({bar['max_gap_nats_per_token']:.1e} nats/token)"
-    elif "met_quotes" in bar:
-        extra = f" ({bar['met_quotes']} quotes)"
-    elif "hits" in bar:
-        extra = f" ({bar['hits']} of {bar['n']})"
-    elif "second_median_bits" in bar:
-        extra = f" ({bar['second_median_bits']} bits after {bar['first_median_bits']})"
-    return f"{key}: {mark}{extra}"
+def _latest(pattern):
+    paths = [p for p in glob.glob(pattern) if not p.endswith(("_presents.json",))]
+    best = None
+    for p in paths:
+        d = _load(p)
+        if d and (best is None or d.get("when_utc", "") > best.get("when_utc", "")):
+            best = dict(d, _path=p)
+    return best
 
 
-def _tao() -> str:
-    """TAO is reported in its own section. It is not a gate and has no verdict here."""
-    fx = os.path.join("RESULT", "TAO", "fixture.json")
-    ho = os.path.join("RESULT", "TAO", "heldout.json")
-    if not os.path.exists(fx):
-        return ""
-    with open(fx, encoding="utf-8") as f:
-        fixture = json.load(f)
-    out = ["", "## TAO: which observation to make, and when to stop", "",
-           "A separate experiment with its own scorer. It is not a gate and has no part in any "
-           "gate's verdict. It compares decision rules in a world small enough to work out "
-           "exactly; it does not run the language model.", "",
-           "Eight-world fixture (S, A, B; Y is A when S is 0, B when S is 1): "
-           + ("**shows what it must.**" if fixture["shows_what_it_must"]
-              else "**DOES NOT show what it must: " + "; ".join(fixture["differences"]) + "**"),
-           "", "| Asked | Best achievable | Exact planning | Most about the target first | "
-           "Most surprising first (the current loop) |", "|---|---|---|---|---|"]
-
-    def cell(t):
-        extra = (f", {t['false_certificates'] * 8:.2f} false certificates"
-                 if t["false_certificates"] > 0 else "")
-        return f"{t['valid_coverage'] * 8:.2f} of 8, cost {t['cost']:.2f}{extra}"
-
-    for row in fixture["cases"].values():
-        p = row["policies"]
-        best = row["best_achievable"]
-        out.append(f"| {row['asked']} | {best['valid_coverage'] * 8:g} of 8, cost {best['cost']:g} "
-                   f"| {cell(p['exact planning'])} | {cell(p['most about the target first'])} "
-                   f"| {cell(p['most surprising first (the current loop)'])} |")
-    out += ["", "Each cell is the number of worlds, out of eight, in which the rule gave an answer "
-            "that its own looks supported to the required standard. "
-            f"Commit {str(fixture.get('commit', ''))[:7]}, {fixture.get('when_utc', '')}."]
-    if os.path.exists(ho):
-        with open(ho, encoding="utf-8") as f:
-            h = json.load(f)
-        out += ["", f"Held-out selector trees with unequal costs ({h['questions']} questions on "
-                f"{h['instances']} trees drawn from the hash of commit {str(h.get('commit', ''))[:7]}"
-                + ("; soundness checks clean" if not h["soundness_violations"]
-                   else f"; **{len(h['soundness_violations'])} soundness violations**") + "):", "",
-                "| Rule | Supported answer | Share of best | False certificate | Cost |",
-                "|---|---|---|---|---|"]
-        for name, t in h["all"].items():
-            out.append(f"| {name} | {t['valid_coverage']:.3f} | {t['share_of_best_coverage']:.3f} "
-                       f"| {t['false_certificates']:.3f} | {t['cost']:.2f} |")
-        c = h["standard_changes_first_look"]
-        out += ["", f"The required standard changed what exact planning looked at first in "
-                f"{c['first_look_differs']} of {c['pairs_where_both_look']} cases. Forecasts and "
-                "what would count against them are in `PREREG/TAO.md`."]
-    return "\n".join(out) + "\n"
+def _table(tally: dict) -> list:
+    lines = ["| part | counts |", "|---|---|"]
+    for name, t in tally.items():
+        lines.append(f"| {name} | " + ", ".join(f"{k} {v}" for k, v in t.items()) + " |")
+    return lines
 
 
 def main() -> int:
-    lines = ["# Status", "",
-             "This table is written by the test machines from the files in `RESULT/`. "
-             "Nobody edits it by hand. Bars are frozen in `PREREG/` before a gate first runs, "
-             "and failed runs stay on the record.", "",
-             "| Gate | Question | Verdict | Detail |", "|---|---|---|---|"]
-    notes = []
-    for gid, name, question in GATES:
-        path = os.path.join("RESULT", f"{gid}.json")
-        if not os.path.exists(path):
-            lines.append(f"| {gid} {name} | {question} | not run | |")
-            continue
-        with open(path, encoding="utf-8") as f:
-            r = json.load(f)
-        verdict = f"**{r['verdict']}**" if "verdict" in r else (
-            "**PASS**" if r.get("pass") else "**FAIL**")
-        detail = [_detail(key, bar) for key, bar in (r.get("bars") or {}).items()]
-        tail = f"{r.get('model', '')}, {r.get('machine', {}).get('cpus', '?')} CPUs, " \
-               f"{r.get('when_utc', '')}, commit {str(r.get('commit', ''))[:7]}"
-        lines.append(f"| {gid} {name} | {question} | {verdict} | {'; '.join(detail)}. {tail} |")
-        ro = r.get("report_only")
-        if gid == "G0" and ro:
-            notes.append(
-                f"G0 also reported, without judging it: {ro['answerable_with_correct_met']} of "
-                f"{ro['answerable_total']} answerable questions got a correct Met quote, and "
-                f"{ro['unanswerable_abstained']} of {ro['unanswerable_total']} unanswerable "
-                "questions were declined. Ten questions prove nothing about quality; that is G2.")
-        if gid == "G1" and ro:
-            fm = ro["first_meeting"]
-            notes.append(
-                f"G1 also reported, without judging it: {ro['kept_at_first_meeting']} of "
-                f"{ro['facts']} facts were kept at the first meeting "
-                f"({fm['met_sentence_with_answer']} answers showed the right sentence, "
-                f"{fm['declined']} were wrongly declined, {fm['answered_in_own_words_only']} were "
-                "in the model's own words only). Carrying and change are judged on the facts it "
-                "kept by itself, each kind of change on a count fixed before the change; "
-                "relevance is judged on every tested fact. A bar with too few cases to score is "
-                "unresolved, and so is the gate. The world in G1 is an invented town of simple "
-                "sentences; nothing here says how it does on real documents.")
-    text = ("\n".join(lines) + "\n\n" + "\n\n".join(notes)).rstrip() + "\n" + _tao()
+    out = ["# Status", "",
+           "Written by the test machines. Nothing here is typed by hand.", "",
+           "## The rebuilt loop (Wake 0.1)", ""]
+    g0 = _load("RESULT/G0.json")
+    if g0 and g0.get("form") == 2:
+        b = g0["bars"]
+        out += [f"**G0 Runs: {'PASS' if g0['pass'] else 'FAIL'}** "
+                f"(commit {g0['commit'][:7]}, {g0['model']}). "
+                f"Median {b['B1_speed']['median_seconds']} s per question; numbers exact to "
+                f"{b['B2_numbers_exact']['max_gap_nats_per_token']:.1e} nats per token; "
+                f"deterministic {b['B3_deterministic']['pass']}; "
+                f"keeps its rules {b['B4_keeps_its_rules']['pass']}.", ""]
+    else:
+        out += ["G0 Runs: not yet run on the rebuilt loop.", ""]
+    life = _load("RESULT/LIFE.json")
+    if life:
+        out += [f"**A life in Tarn (frozen test): {life.get('verdict')}** "
+                f"(commit {life['commit'][:7]}, {life['towns']} towns).", ""]
+        for gate, g in (life.get("gates") or {}).items():
+            out += [f"**{gate}: {g['verdict']}**", "", "| bar | result | needs | verdict |",
+                    "|---|---|---|---|"]
+            for name, bar in g["bars"].items():
+                out.append(f"| {name} | {bar['got']} of {bar['of']} | {bar['needs']} | "
+                           f"{bar['verdict']} |")
+            out.append("")
+        out += _table(life["tally"]) + [""]
+    else:
+        out += ["A life in Tarn (the frozen test): not yet run.", ""]
+    for title, pattern in (("Practice: a life in Tarn", "RESULT/practice/LIFE-*.json"),
+                           ("Practice: how sure is it, where the right reading is known?",
+                            "RESULT/practice/SURE-*.json")):
+        d = _latest(pattern)
+        if d:
+            out += [f"### {title}", "",
+                    f"Latest practice run: `{d['_path']}` ({d['towns']} towns). "
+                    "Practice runs are for finding faults. They are never a gate's result.", ""]
+            out += _table(d["tally"]) + [""]
+    out += ["## On record: the first loop (Wake 0.0.2, tag `v0.0.2`)", ""]
+    g1 = _load("RESULT/G1.json")
+    if g1:
+        bars = g1.get("bars", {})
+        count = lambda v: sum(1 for b in bars.values() if b.get("status") == v)   # noqa: E731
+        out += [f"G1 Carries, first frozen run (commit {g1.get('commit', '')[:7]}): "
+                f"**{g1.get('verdict', 'FAIL')}**. {count('FAIL')} bars failed, "
+                f"{count('UNRESOLVED')} unresolved, {count('PASS')} passed. "
+                "The loop was rebuilt after this; see NOTES.md.", ""]
+    hist = "RESULT/G0_history.jsonl"
+    if os.path.exists(hist):
+        with open(hist, encoding="utf-8") as f:
+            runs = [json.loads(x) for x in f if x.strip()]
+        old = [r for r in runs if r.get("form") != 2]
+        out += [f"G0 Runs on the first loop: {sum(bool(r['pass']) for r in old)} of {len(old)} "
+                "runs passed (every run is in `RESULT/G0_history.jsonl`).", ""]
+    tao = _load("RESULT/TAO/heldout.json")
+    if tao:
+        out += ["## TAO (a separate experiment, not a gate)", "",
+                "What should decide where to look and when to stop. Its record is in "
+                "`RESULT/TAO/` and its forecasts in `PREREG/TAO.md`. It has no part in any "
+                "gate's verdict.", ""]
     with open("STATUS.md", "w", encoding="utf-8") as f:
-        f.write(text)
-    print(text)
+        f.write("\n".join(out).rstrip() + "\n")
+    print("\n".join(out))
     return 0
 
 

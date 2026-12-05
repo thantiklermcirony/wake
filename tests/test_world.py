@@ -1,7 +1,10 @@
 import os
 
-from wake.labels import normalize
 from wake.world import World, split_passages
+
+
+def normalize(text):
+    return " ".join(text.split())
 
 TEXT = """Harrow's Ford is a river town of about nine hundred people.
 
@@ -56,21 +59,29 @@ def test_folder_roundtrip(tmp_path):
     assert w2.search("mill library")[0][0].source == "b.md"
 
 
-def test_the_record_can_be_asked_whether_it_still_says_something():
-    w = World()
-    w.add_text("ferry.txt", "The ferry leaves at 7:40 each morning. It does not run on Sundays.")
-    assert w.says("ferry.txt", "the ferry leaves at 7:40 each morning") is True
-    assert w.says("ferry.txt", "The ferry leaves at 8:05 each morning.") is False
-    assert w.says("ferry.txt", "ferry leaves at 7:4") is False        # whole words only
-    assert w.says("other.txt", "anything") is None                    # not at hand: no say
-
-
-def test_adding_the_same_source_again_replaces_it():
+def test_every_source_has_a_stamp_that_changes_when_its_text_does():
     w = World()
     w.add_text("ferry.txt", "The ferry leaves at 7:40 each morning.")
+    first = w.stamp("ferry.txt")
+    w.add_text("ferry.txt", "The ferry leaves at 7:40 each morning.")
+    assert w.stamp("ferry.txt") == first                      # same text, same stamp
     w.add_text("ferry.txt", "The ferry leaves at 8:05 each morning.")
+    assert w.stamp("ferry.txt") not in (first, None, "")
     assert [p.text for p in w.passages] == ["The ferry leaves at 8:05 each morning."]
-    assert w.says("ferry.txt", "The ferry leaves at 7:40 each morning.") is False
+    assert w.stamp("other.txt") is None                       # never had it: no say
+    w.remove("ferry.txt")
+    assert w.stamp("ferry.txt") == ""                         # it was here and is gone
+
+
+def test_where_to_look_puts_the_places_it_read_before_first():
+    w = World()
+    w.add_text("ferry.txt", "The ferry leaves at 7:40 each morning.")
+    w.add_text("paint.txt", "The ferry was painted green in May.")
+    w.add_text("mill.txt", "The mill closed in 1987.")
+    assert [p.source for p in w.pages("When does the ferry leave?", most=2)] == \
+        ["ferry.txt", "paint.txt"]
+    assert [p.source for p in w.pages("When does the ferry leave?", first=["mill.txt"],
+                                      most=2)] == ["mill.txt", "ferry.txt"]
 
 
 def test_a_changed_file_is_read_again(tmp_path):
@@ -86,17 +97,17 @@ def test_a_changed_file_is_read_again(tmp_path):
     a.write_text("The ferry leaves at 8:05 each morning.", encoding="utf-8")   # same length
     os.utime(a, ns=(st.st_atime_ns, st.st_mtime_ns + 2_000_000_000))
     assert w.refresh() == 1
-    assert w.says("a.txt", "The ferry leaves at 8:05 each morning.") is True
-    assert w.says("a.txt", "The ferry leaves at 7:40 each morning.") is False
+    assert w.passages and "8:05" in w.search("ferry")[0][0].text
     b.unlink()
     (d / "c.txt").write_text("A new note about the weir.", encoding="utf-8")
     assert w.refresh() == 2                                           # one gone, one new
-    assert w.says("b.txt", "The mill is now a library.") is None
+    assert w.stamp("b.txt") == ""
     assert w.search("weir")[0][0].source == "c.txt"
     path = os.path.join(tmp_path, "state", "world.jsonl")
     w.save(path)
     w2 = World.load(path)
     assert w2.roots == w.roots and w2.refresh() == 0                  # it remembers where it read
+    assert w2.stamps == w.stamps and w2.stamp("b.txt") == ""
     c = d / "c.txt"
     st = os.stat(c)
     c.write_text("A new note about the lock.", encoding="utf-8")
@@ -110,6 +121,7 @@ def test_a_folder_that_is_away_changes_nothing(tmp_path):
     (d / "a.txt").write_text("The ferry leaves at 7:40 each morning.", encoding="utf-8")
     w = World()
     w.add_folder(str(d))
+    stamp = w.stamp("a.txt")
     (d / "a.txt").unlink()
     d.rmdir()
-    assert w.refresh() == 0 and len(w.passages) == 1
+    assert w.refresh() == 0 and len(w.passages) == 1 and w.stamp("a.txt") == stamp

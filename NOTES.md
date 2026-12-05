@@ -221,3 +221,26 @@ No threshold clears both bars for the right sentences while keeping the wrong on
 What this says: the separation of the three measurements did what it was for. The wrong things stay out, unrelated questions are untouched, the prediction is a real one, and the present follows a changed or retracted record when the sentence in question is recalled. What is not good enough is the relevance instrument itself. It rests on one decision, to quote or to decline, which is about one token of evidence. That makes it coarse, sensitive to the wording of the sentence, and sensitive even to one word in how the source is labelled. Warrant and recall both stand on it, so most of the failed bars are this one fault.
 
 Next, in this order: make relevance a function of the question and the sentence only; then find a relevance measure that uses all the words of the question and not one decision. The gate stays failed until a new frozen run on new towns says otherwise.
+
+## 2026-12-05 (later): the loop was rebuilt from the inside
+
+The "next, in this order" above was not done. A better relevance measure would have been another instrument for managing the model from outside, and the day's own results say the outside parts are what broke.
+
+What the results said, read together:
+
+1. **Surprise cannot steer.** In TAO, with every world counted exactly, looking wherever is most surprising found 27.5% of what could be found; picking at random found 28.7%. What you want to know and how sure you need to be decides where to look and when to stop. The first loop had no notion of either. It looked every time and stopped by rule.
+2. **What rested on the model's own expectation held; what judged it from outside failed.** Predictions before looking 712 of 712, unrelated questions untouched 48 of 48, a changed value expected old first 11 of 12 and surprising 12 of 12. Nearly all 16 failed bars trace to the relevance gate and the quoting step.
+3. **It was a librarian for five sentences a town.** What it kept was 4% of the files, and it searched that by shared words and then measured each hit. A present that small does not need searching. It can be in view whole, every time.
+4. **It kept the world's wording, not its own belief.** A reworded sentence, "11:55 AM" against "11:55", and one label word each broke something. What a mind holds is what it concluded, in its own words.
+
+So the loop was rebuilt as four lines in the first person ([LAW.md](LAW.md)): a small present always in view; an expectation with a measure of how sure it is; say so if sure enough for the question, otherwise look and stop when sure enough or say it can't tell; fold in what the look taught, and let go of what would be missed least when full.
+
+What went: recall by shared words, the relevance measurement, quoting and labels, warrant by string match, supports and their seven reconciliation events. What stayed: the model's own probabilities as the only instrument, the prediction made before anything is looked at, noticing a changed file without reading it. One check was kept in a new form: before an answer is called read, the model is asked whether the page states it.
+
+What is new: how sure it is (the share of what it might say that says the same thing), a standard that comes with the question, a limit on looks, and "I can't tell" as an answer. Surprise is now how much the answer it ended on gained from the look. Before it was how much the first prediction lost. The new one also keeps a right guess it was unsure of.
+
+The cost of this honesty: Wake 0.1 no longer shows a sentence copied from the file by code. "Read in ferry.txt" rests on the model's reading and its own check.
+
+The first loop is tag `v0.0.2`. Its failed G1 stays on record. The rebuilt loop starts again from G0. Its first practice was forecast in [PREREG/PRACTICE-1.md](PREREG/PRACTICE-1.md) before it ran.
+
+Machinery, for the record: every prompt now puts who the model is and what it holds first, and that part is read once and stays read. This was done so that the numbers cannot depend on it: they are computed from the same stored values either way, and the unit tests demand exact equality. Following the other things it might have said is done by winding the model's memory back to the fork. The first version followed the forks in order of weight and got the numbers wrong, because following one fork writes over the path the next one needs. The test that compares each fork against a fresh forced reading caught it. They are now followed deepest first.

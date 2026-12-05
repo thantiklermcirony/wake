@@ -297,6 +297,8 @@ class Fact:
     new_gold: list
     reworded: str            # the same value in other words
     change: str = "none"     # what will happen to it, once it is in a test plan
+    value: str = ""          # the value as the file writes it
+    new_value: str = ""
 
 
 @dataclass
@@ -377,7 +379,7 @@ def build(seed: str, n_entities: int = 10) -> Town:
                 question=attr["question"].format(e=name),
                 paraphrase=attr["paraphrase"].format(e=name),
                 new_sentence=s1, new_gold=g1,
-                reworded=attr["reworded"].format(e=name, v=v0)))
+                reworded=attr["reworded"].format(e=name, v=v0), value=v0, new_value=v1))
         town.files[source] = " ".join(
             [f"The {name} is one of the older institutions of the town of Tarn."]
             + sentences + ["People in Tarn speak well of it."])
