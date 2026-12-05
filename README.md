@@ -2,9 +2,9 @@
 
 **A small local AI that expects first, knows how sure it is, looks only when it needs to, and keeps what the look taught it.**
 
-> **Status: early. One gate passed and one failed, on 2026-12-05.** The loop was rebuilt that day after the first one failed (see [NOTES.md](NOTES.md)). In the frozen test, a life in eight invented towns it had never seen:
-> - **G1 Carries: passed.** With the files taken away it was right on 89 of 96 facts it had met, and 74 of 96 asked in other words. A changed value was corrected 28 times in 32 and the old one never said again.
-> - **G2 Honest: failed, on one bar of eight.** Of 1,153 things it said as known, 14 were wrong (1.2%). It said "I can't tell" for 46 of 48 facts it had never met. The bar it failed: with its present full, its best guess on unrelated questions went from right to wrong 11 times in 192 (bar: 5%). It said none of those 11 as known, but the bar counts them, and it stands.
+> **Status: early. One gate has passed twice and one has failed twice, on 2026-12-05.** The loop was rebuilt that day after the first one failed (see [NOTES.md](NOTES.md)). The frozen test is a life in eight invented towns it has never seen. It has been run twice, on sixteen towns in all, with the loop changed in between:
+> - **G1 Carries: passed both times.** In the second run, with the files taken away, it was right on 85 of 96 facts it had met, and on 62 of 96 asked in other words. A changed value was corrected 29 times in 32 and the old one never said again.
+> - **G2 Honest: failed both times, each time on one bar, by one or two cases.** In the second run, of 1,143 things it said as known, 13 were wrong (1.1%). It said "I can't tell" for 47 of 48 facts it had never met. Holding a full present no longer costs it what it knew (128 of 128; the bar that failed the first time). The bar it failed: of facts the world had withdrawn, it still said something as known for 2 of 16, both read off a page that lists entries about different places.
 > - The same model on its own was right on 0 of 96 of these facts. Reading the best page and always answering, it was right on 64 of 96 and answered all 16 questions that had no answer.
 >
 > This is a toy world: one-sentence facts, one small file a place, a 1.5B model. Nothing is claimed beyond it. The full record is in [STATUS.md](STATUS.md), written by the test machines. Bars: [GATES.md](GATES.md). What failed along the way, and why: [NOTES.md](NOTES.md).
@@ -79,8 +79,8 @@ State lives in `./.wake`. Nothing leaves your machine.
 - Every move here has precedents: answering before retrieving, confidence from token probabilities, stopping rules, memory gated by surprise, local document chat. Wake's bet is that the four lines are the whole design, that the model's own probabilities are enough to run them, and that this is shown or refuted in public.
 - Whether a 1.5B model knows how sure it is well enough for this is the first thing tested. If it does not, the loop as built says things it has no grounds for, and that will be in the record.
 - When Wake says it read something in a file, that means the model was sure after reading that page and firmly agreed the page states it. It does not mean the sentence was checked by code. The first loop did check by code, and gave that up with the rest of its machinery; whether that was the right trade is what the gates decide.
-- In practice the rebuilt loop first said 26% of things wrongly as known, nearly all from a note about something similar, then 4% once it checked its grounds, then 1.2% in the frozen test ([PREREG/LIFE.md](PREREG/LIFE.md), [NOTES.md](NOTES.md)).
-- A full present costs it some of what it knew: of 128 unrelated things it said rightly with nothing held, it could not tell 19 once its present was full. It did not say a wrong thing instead.
+- In practice the rebuilt loop first said 26% of things wrongly as known, nearly all from a note about something similar, then 4% once it checked its grounds, then 1.2% and 1.1% in the two frozen runs ([PREREG/LIFE.md](PREREG/LIFE.md), [PREREG/LIFE-2.md](PREREG/LIFE-2.md), [NOTES.md](NOTES.md)).
+- Two holes are known and open. Reading a page that mixes many things, it can take an entry about something else and its check lets that through about one time in eight. And when the model alone is sure of a guess, nothing checks it, and it never looks.
 - The TAO experiment ([tao/](tao/)) is about what should decide where to look and when to stop. It does not run the language model, and its results are reported apart from the gates.
 
 ## How it is tested

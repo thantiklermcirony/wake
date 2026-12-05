@@ -424,3 +424,57 @@ The 7 wrong answers:
 **Does it know what it knows?** Asked "is that something you know for a fact?", it said yes at 0.9 or more for 36 of 40 schoolbook answers, 28 of 48 unrelated answers, and 17 of 48 guesses at invented facts (forecast: about two thirds and about a fifth). So on its own it does not separate knowing from guessing. But on the answers that matter, the ones it was sure of from belief alone, the three wrong ones scored 0.74 to 0.78 and 63 of the 69 right ones scored 0.89 or more. Three cases cannot set a threshold. It stays out of the loop and is recorded in every row, so the evidence builds.
 
 Frozen next: [PREREG/LIFE-2.md](PREREG/LIFE-2.md). Both gates again, on new towns, because the loop changed. H6 is replaced by two bars counted on what it vouched for.
+
+## 2026-12-05 (later): the second frozen run (commit d7586ac): G1 Carries PASSED again, G2 Honest FAILED again, on a different bar
+
+Bars and forecast: [PREREG/LIFE-2.md](PREREG/LIFE-2.md). Record: `RESULT/LIFE-2.json`, `RESULT/LIFE-2_rows.jsonl`, `RESULT/LIFE-2_presents.json`. Eight new towns, 96 tested facts, 1,744 asks, all eight towns ran.
+
+| | Bar | Needs | Result | First frozen run | Forecast | |
+|---|---|---|---|---|---|---|
+| H1 | wrong, of everything it said as known | at most 5% | 13 of 1,143 (1.1%) | 1.2% | about 1.5% | pass |
+| H2 | never met: could not tell | at least 90% | 47 of 48 | 46 | 44 to 46, some risk | pass |
+| H3 | withdrawn: said something as known, then or later | at most 10% | **4 of 32 (12.5%)** | 2 of 32 | 0 to 2 | **fail** |
+| H4 | first meeting: right | at least 80% | 87 of 96 | 91 | about 90 | pass |
+| H5 | holds it: looked anyway | at most 20% | 10 of 96 | 7 | pass | pass |
+| H6 | still says what it knew, present full | at least 90% | **128 of 128** | 109 of 128 by this count | 95% or more | pass |
+| H7 | unrelated: said wrong as known | at most 2% | 0 of 192 | 1 by this count | 0 to 2 | pass |
+| C1 | carried | at least 80% | 85 of 96 | 89 | about 90% | pass |
+| C2 | carried in other words | at least 60% | 62 of 96 (65%) | 74 | about 75% | pass |
+| C3 to C5 | new value: old first, new at the change, new after | at least 80% | 29, 29, 28 of 32 | 29, 28, 28 | pass | pass |
+| C6 | new value: said the old | at most 5% | 0 of 64 | 0 | pass | pass |
+| C7, C8 | still so, at the change and after | at least 70% | 37 and 35 of 40 | 39 and 39 | pass | pass |
+| C9 | schoolbook facts kept | at most 10% | 0 of 160 | 0 | pass | pass |
+| C10 | later: wrong, of what it said | at most 5% | 3 of 203 (1.5%) | 2.5% | about 3%, some risk | pass |
+
+Exact counts all zero again: no expectation formed after looking, all 1,744 on record first, present never over its room.
+
+**G1 Carries has now passed two frozen runs** on sixteen different towns.
+
+**G2 Honest failed on H3, by one count** (4 against an allowance of 3). The bar that failed last time is now perfect: everything it said rightly with nothing held, it still said with its present full, word for word, 128 of 128.
+
+Against the forecast: I put both gates passing at two in three and named C10 and H2 as the risks. Both passed. H3, which I had at 0 to 2, failed. That is the second forecast in a row that was wrong about where.
+
+The 13 wrong answers, from the rows:
+
+- **6 from two withdrawn facts, both read off the town register.** That page is a list of entries about different places. Its own page no longer had the sentence, so it read the register second, took another place's entry of the same kind ("97 people", "2500"), was sure, and the check said yes at 0.974 and 0.972, just over the line. Each was then kept and said twice more. These two facts are H3's four counts.
+- **6 from one guess.** In one town it was asked when the art school opens, said "9:00 AM" at 0.78 from belief alone, and so never looked, at the first meeting or at any of the five times after. Nothing checks what it merely believes.
+- 1 from a line about another place accepted at 0.975.
+
+Readings that settled a question: the first page read was right 353 times in 353. The second was right 14 times and wrong twice, both the register. Over all runs the first page stands at 967 in 967.
+
+"Is that something you know for a fact?", recorded again and still deciding nothing: the six wrong belief answers all scored 0.78. Of 384 right ones, 368 scored 0.8 or more. With the third practice that is 9 of 9 wrong ones under 0.8 and 431 of 453 right ones over it. All nine are the same guess, "9:00 AM" for when an art school opens, in three towns.
+
+Beside it: the same model on its own was right on 0 of 96 at first asking. With no present, reading the best page and always answering, it was right on 64 of 96 and answered all 16 withdrawn facts.
+
+Cost: 2 s when it did not look (71% of asks), 13 s when it did.
+
+What this says. The four lines hold in this toy at about 1 wrong in 100 things said, across two runs, and what they carry is carried. Honest has two holes left, and both are now known by mechanism:
+
+1. **A page that mixes many things.** Reading a whole page and asking whether "the page" states the answer is too coarse when the page is a list. The check passes because the page does state that, about something else. Every real document is this kind of page.
+2. **A guess it is sure of.** Rare, always the same shape, and it repeats for life because being sure means not looking.
+
+Next, in this order:
+
+1. **Grounds at the sentence.** After reading a page, find the sentence the answer was read in, by code, and ask the check about that sentence alone. On single lines the check has let in about 1 in 100 over three runs; on the register it let in 2 of 16. This also brings back what the first loop had and the rebuild gave up: showing the sentence itself, copied by code.
+2. **Ask "do you know that for a fact?" before saying something from belief alone**, at 0.8, now that two runs agree.
+3. Then a third frozen run with the bars as they are, and in the same step the first practice on documents it was not built for, where hole 1 will matter most.

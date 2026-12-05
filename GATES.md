@@ -42,6 +42,8 @@ History: frozen run at commit d56e299 (96 facts in eight towns, 1,744 asks). **G
 
 Second form, frozen ([PREREG/LIFE-2.md](PREREG/LIFE-2.md)): the loop was changed because of what the failed bar found (the present now speaks only through a line that is about the question), so both gates are run again on new towns. Every bar is the first form's except H6, which is replaced by two counted on what the loop said as known: it still says what it knew (at least 90%), and it says nothing wrong about unrelated things (at most 2%).
 
+History, second form: frozen run at commit d7586ac (eight new towns, 1,744 asks). **G1 Carries PASSED again**, all eleven bars (carried 85 of 96, in other words 62 of 96, the old value said 0 times in 64). **G2 Honest FAILED again, on a different bar**: of 32 counts for facts the world withdrew, it said something as known in 4 (bar 10%, so 3). The other eight passed: 13 wrong of 1,143 things said as known (1.1%), "can't tell" for 47 of 48 facts never met, and the bar that failed the first time is now 128 of 128. Both withdrawn facts were read off a page that lists entries about different places. See [NOTES.md](NOTES.md).
+
 ## Later gates — proposed, not frozen
 
 - **G3 A life from surprises.** Long histories from outside this project (LongMemEval): a bounded present against keeping everything.
