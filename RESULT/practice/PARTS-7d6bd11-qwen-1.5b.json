@@ -1,0 +1,75 @@
+{
+ "study": "parts",
+ "data": "SQuAD 2.0 dev set (CC BY-SA 4.0)",
+ "model": [
+  "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+ ],
+ "commit": "7d6bd119735371008daad3e3b34ada98fbcd632f",
+ "when_utc": "2026-12-05T10:40:45Z",
+ "towns": 4,
+ "tally": {
+  "cases": {
+   "n": 320,
+   "sentence_found": 318,
+   "should_say_yes": 159,
+   "should_say_no": 159
+  },
+  "whole_sentence": {
+   "order_right": 0.903,
+   "best_line": 0.964,
+   "at_best_line_yes_kept": 125,
+   "at_best_line_no_let_in": 17,
+   "no_let_in_when_80%_of_yes_kept": 25
+  },
+  "whole_paragraph": {
+   "order_right": 0.864,
+   "best_line": 0.921,
+   "at_best_line_yes_kept": 149,
+   "at_best_line_no_let_in": 46,
+   "no_let_in_when_80%_of_yes_kept": 38
+  },
+  "gap_sentence": {
+   "order_right": 0.236,
+   "best_line": 0.079,
+   "at_best_line_yes_kept": 159,
+   "at_best_line_no_let_in": 157,
+   "no_let_in_when_80%_of_yes_kept": 150
+  },
+  "gap_paragraph": {
+   "order_right": 0.264,
+   "best_line": 0.069,
+   "at_best_line_yes_kept": 159,
+   "at_best_line_no_let_in": 159,
+   "no_let_in_when_80%_of_yes_kept": 147
+  },
+  "claim_sentence": {
+   "order_right": 0.914,
+   "best_line": 0.655,
+   "at_best_line_yes_kept": 139,
+   "at_best_line_no_let_in": 22,
+   "no_let_in_when_80%_of_yes_kept": 21
+  },
+  "claim_paragraph": {
+   "order_right": 0.897,
+   "best_line": 0.869,
+   "at_best_line_yes_kept": 135,
+   "at_best_line_no_let_in": 26,
+   "no_let_in_when_80%_of_yes_kept": 24
+  },
+  "back": {
+   "order_right": 0.732,
+   "best_line": 0.093,
+   "at_best_line_yes_kept": 68,
+   "at_best_line_no_let_in": 10,
+   "no_let_in_when_80%_of_yes_kept": 83
+  },
+  "can": {
+   "order_right": 0.883,
+   "best_line": 0.863,
+   "at_best_line_yes_kept": 149,
+   "at_best_line_no_let_in": 38,
+   "no_let_in_when_80%_of_yes_kept": 33
+  }
+ },
+ "seconds": 3746.7
+}

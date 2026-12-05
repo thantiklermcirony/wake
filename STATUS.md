@@ -4,7 +4,7 @@ Written by the test machines. Nothing here is typed by hand.
 
 ## The rebuilt loop (Wake 0.1)
 
-**G0 Runs: PASS** (commit f7f5e28, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 6.52 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
+**G0 Runs: PASS** (commit 7d6bd11, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 8.72 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
 **A life in Tarn, third frozen run: PASS** (commit 79418f5, 8 towns).
 
@@ -87,6 +87,38 @@ Wikipedia paragraphs; half the questions cannot be answered from them. Practice 
 | cannot_be_answered | n 160, cannot_tell 144, said_something 16, said_the_lookalike 14 |
 | all | questions 320, said 76, said_wrong 22, median_seconds 10.85, pages_read 572 |
 | always_answering | can_be_answered_right 105, of 160, answered_what_cannot_be 160 |
+
+### Practice: which check has grounds on real text
+
+Wikipedia paragraphs; half the questions cannot be answered from them. Practice runs are for finding faults. They are never a gate's result.
+
+`RESULT/practice/PARTS-7d6bd11-phi-3.5-mini.json`, belief: bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf
+
+| part | counts |
+|---|---|
+| cases | n 160, sentence_found 158, should_say_yes 79, should_say_no 79 |
+| whole_sentence | order_right 0.937, best_line 1.0, at_best_line_yes_kept 79, at_best_line_no_let_in 11, no_let_in_when_80%_of_yes_kept 9 |
+| whole_paragraph | order_right 0.879, best_line 1.0, at_best_line_yes_kept 78, at_best_line_no_let_in 18, no_let_in_when_80%_of_yes_kept 14 |
+| gap_sentence | order_right 0.734, best_line 1.0, at_best_line_yes_kept 41, at_best_line_no_let_in 8, no_let_in_when_80%_of_yes_kept 43 |
+| gap_paragraph | order_right 0.625, best_line 0.999, at_best_line_yes_kept 52, at_best_line_no_let_in 26, no_let_in_when_80%_of_yes_kept 52 |
+| claim_sentence | order_right 0.95, best_line 0.011, at_best_line_yes_kept 77, at_best_line_no_let_in 12, no_let_in_when_80%_of_yes_kept 4 |
+| claim_paragraph | order_right 0.954, best_line 1.0, at_best_line_yes_kept 78, at_best_line_no_let_in 14, no_let_in_when_80%_of_yes_kept 8 |
+| back | order_right 0.786, best_line 0.0, at_best_line_yes_kept 57, at_best_line_no_let_in 18, no_let_in_when_80%_of_yes_kept 30 |
+| can | order_right 0.908, best_line 1.0, at_best_line_yes_kept 78, at_best_line_no_let_in 13, no_let_in_when_80%_of_yes_kept 11 |
+
+`RESULT/practice/PARTS-7d6bd11-qwen-1.5b.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
+
+| part | counts |
+|---|---|
+| cases | n 320, sentence_found 318, should_say_yes 159, should_say_no 159 |
+| whole_sentence | order_right 0.903, best_line 0.964, at_best_line_yes_kept 125, at_best_line_no_let_in 17, no_let_in_when_80%_of_yes_kept 25 |
+| whole_paragraph | order_right 0.864, best_line 0.921, at_best_line_yes_kept 149, at_best_line_no_let_in 46, no_let_in_when_80%_of_yes_kept 38 |
+| gap_sentence | order_right 0.236, best_line 0.079, at_best_line_yes_kept 159, at_best_line_no_let_in 157, no_let_in_when_80%_of_yes_kept 150 |
+| gap_paragraph | order_right 0.264, best_line 0.069, at_best_line_yes_kept 159, at_best_line_no_let_in 159, no_let_in_when_80%_of_yes_kept 147 |
+| claim_sentence | order_right 0.914, best_line 0.655, at_best_line_yes_kept 139, at_best_line_no_let_in 22, no_let_in_when_80%_of_yes_kept 21 |
+| claim_paragraph | order_right 0.897, best_line 0.869, at_best_line_yes_kept 135, at_best_line_no_let_in 26, no_let_in_when_80%_of_yes_kept 24 |
+| back | order_right 0.732, best_line 0.093, at_best_line_yes_kept 68, at_best_line_no_let_in 10, no_let_in_when_80%_of_yes_kept 83 |
+| can | order_right 0.883, best_line 0.863, at_best_line_yes_kept 149, at_best_line_no_let_in 38, no_let_in_when_80%_of_yes_kept 33 |
 
 ### Practice: a life in Tarn
 
