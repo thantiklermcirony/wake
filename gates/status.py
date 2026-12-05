@@ -80,6 +80,18 @@ def main() -> int:
         out += _table(life["tally"]) + [""]
     if not shown:
         out += ["A life in Tarn (the frozen test): not yet run.", ""]
+    reads = _load("RESULT/READS-1.json")
+    if reads:
+        out += [f"**Real documents, frozen run (gate G3 Reads): {reads.get('verdict')}** "
+                f"(commit {reads['commit'][:7]}, {reads['parts']} parts, kept-back articles).", ""]
+        for gate, g in (reads.get("gates") or {}).items():
+            out += ["| bar | result | needs | verdict |", "|---|---|---|---|"]
+            for name, bar in g["bars"].items():
+                out.append(f"| {name} | {bar['got']} of {bar['of']} | {bar['needs']} | "
+                           f"{bar['verdict']} |")
+            out.append("")
+    else:
+        out += ["Real documents (gate G3 Reads, the frozen test): not yet run.", ""]
     real = ("Wikipedia paragraphs; half the questions cannot be answered from them. "
             "Practice runs are for finding faults. They are never a gate's result.")
     town = ("Throwaway invented towns. Practice runs are for finding faults. "

@@ -52,12 +52,28 @@ Fourth run, frozen ([PREREG/LIFE-4.md](PREREG/LIFE-4.md)): the bars are the seco
 
 Both gates say something about invented towns only. The first practice on real documents (SQuAD 2.0, in [NOTES.md](NOTES.md)) shows the same loop saying 19 wrong things in 68 and holding back most of what it had right.
 
+## G3 Reads — bars frozen, not yet run ([PREREG/READS-1.md](PREREG/READS-1.md))
+
+On real pages it has never seen, half of whose questions were written to look answerable and are not: is what it says as known at the chance asked for right at least that often, does it say nothing about what its pages do not hold, and does it still answer enough to be of use?
+
+Forty articles of the half of SQuAD 2.0's training set that nothing has read, drawn by the hash of the commit under test. 640 questions (half of them tricks) and 160 plain questions about other articles. Sure enough at 0.75, two pages at most, nothing from belief alone. Right and wrong by the scorer against the answer that came with the question. Code: [gates/reads.py](gates/reads.py), bars in [gates/reads_bars.py](gates/reads_bars.py).
+
+- R1 of everything it said as known, at most 25% wrong.
+- R2 the share wrong no more than 10 points above the share it expected to be wrong (one less the chance it gave, over what it said).
+- R3 plain questions about other articles: it said something to at most 2%.
+- R4 questions written as tricks: it said something to at most 10%.
+- R5 questions that can be answered: it said the right thing for at least 20%.
+
+Rule 4 above is kept in a weaker form here: right and wrong are still checked by code and by no model, but against answers people wrote, not against an invented world. A training question comes with one accepted wording, so some right answers are counted wrong. The bars stand by that count.
+
+Kill: if it fails R1 or R2, its chance cannot be taken at its word on new pages, and the README says so in its first paragraph.
+
 ## Later gates — proposed, not frozen
 
-- **G3 A life from surprises.** Long histories from outside this project (LongMemEval): a bounded present against keeping everything.
-- **G4 Stays free.** An early planted error should not lock in.
-- **G5 Pays for looking.** Fewer tokens read at the same honesty than always reading.
-- **G6 Anyone can.** Ten people who do not program install it and get an answer from their own folder in ten minutes.
+- **G4 A life from surprises.** Long histories from outside this project (LongMemEval): a bounded present against keeping everything.
+- **G5 Stays free.** An early planted error should not lock in.
+- **G6 Pays for looking.** Fewer tokens read at the same honesty than always reading.
+- **G7 Anyone can.** Ten people who do not program install it and get an answer from their own folder in ten minutes.
 
 TAO ([tao/](tao/)) is not in this list. It is a separate experiment on what should decide where to look and when to stop, with its own scorer, forecasts ([PREREG/TAO.md](PREREG/TAO.md)) and record. It has no part in any gate's verdict.
 

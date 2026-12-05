@@ -876,10 +876,99 @@ jobs:
         if: steps.judge.outcome != 'success'
         run: exit 1
 
+  # The frozen test on real documents (gate G3 Reads). Articles of the half of the
+  # training set that nothing has read, drawn by the hash of the commit being tested,
+  # so they cannot have been seen before the bars in PREREG/READS-1.md were fixed.
+  # The loop put forward is named in that file and set here in READS_ARGS.
+  reads:
+    name: reading, part ${{ matrix.shard }}
+    needs: [unit, machinery]
+    if: >
+      github.event_name != 'pull_request' &&
+      contains(github.event.head_commit.message, '[reads]')
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      READS_ARGS: "--tares gates/units.json --tag qwen-1.5b"
+    steps:
+      - uses: actions/checkout@v4
+      - name: The bars and the unit must be frozen in this commit
+        run: test -f PREREG/READS-1.md && test -f gates/reads_bars.py && test -f gates/units.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-gates.txt
+      - name: Install
+        run: |
+          python -m pip install -r requirements-gates.txt
+          python -m pip install -e ".[dev]"
+      - name: Cache the model file
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: model-${{ env.MODEL_REPO }}-${{ env.MODEL_PATTERN }}
+      - name: Fetch the model
+        id: model
+        run: python -m gates.fetch_model --repo "$MODEL_REPO" --pattern "$MODEL_PATTERN" --dir models
+      - name: Fetch SQuAD 2.0, the training articles (CC BY-SA 4.0; not kept in this repository)
+        run: python -m gates.docs fetch --dir squad --which train
+      - name: Five kept-back articles, read by the loop put forward
+        run: >
+          python -m gates.docs run
+          --model "${{ steps.model.outputs.path }}"
+          --model-name "${{ steps.model.outputs.name }}"
+          --data squad/train-v2.0.json --half frozen
+          --seed "${{ github.sha }}" --shard ${{ matrix.shard }} --per-article 16
+          --off-topic 20 --standard 0.75
+          $READS_ARGS
+          --out out/docs_${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reads-shard-${{ matrix.shard }}
+          path: out/
+
+  reads-judge:
+    name: reading, verdict
+    needs: [reads]
+    if: >
+      always() && (needs.reads.result == 'success' || needs.reads.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reads-shard-*
+          path: out
+          merge-multiple: true
+      - name: Judge against the frozen bars
+        id: judge
+        continue-on-error: true
+        run: python -m gates.reads judge --shards out --parts 8 --out RESULT/READS-1.json
+      - name: Hand the result on
+        uses: actions/upload-artifact@v4
+        with:
+          name: reads-result
+          path: |
+            RESULT/READS-1.json
+            RESULT/READS-1_rows.jsonl
+      - name: The job is red unless the gate passed
+        if: steps.judge.outcome != 'success'
+        run: exit 1
+
   # One job writes everything into the repository, so results never race.
   record:
     name: Write the results into the repository
-    needs: [g0, tao, practice-tally, life-judge]
+    needs: [g0, tao, practice-tally, life-judge, reads-judge]
     if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -912,6 +1001,11 @@ jobs:
         continue-on-error: true
         with:
           name: life-result
+          path: RESULT
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: reads-result
           path: RESULT
       - name: Write the status table
         run: python -m gates.status
