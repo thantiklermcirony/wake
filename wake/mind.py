@@ -37,9 +37,10 @@ import time
 from dataclasses import dataclass, field
 
 from .belief import Belief
+from .odds import chance, real
 from .present import Present
 from .same import key, same_for, value
-from .world import World
+from .world import Passage, World
 
 SELF = "You are a careful assistant."
 NOTES = "These are your own notes of things you have found out:"
@@ -51,8 +52,46 @@ KNOW = "Is that answer something you know for a fact, and not a guess? Answer Ye
 CLAIM = "Write the question and its answer as one plain statement."
 SAYS = "Does what you have just read say that? Answer Yes or No."
 CAN = "Can this question be answered from what you have just read? Answer Yes or No."
+POINT = ("Which numbered sentence answers the question? "
+         "Reply with its number only, or 0 if none of them answers it.")
+ANSWERS = "Does what you have just read answer this question? Answer Yes or No."
+MOST = 9                # sentences numbered at one time, so that each number is one digit
 
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+
+
+def sentences(text: str) -> list:
+    """A page as its sentences. These are the places an answer can be."""
+    return [s.strip() for s in _SENTENCE_END.split(text or "") if s.strip()]
+
+
+def shared(question: str, sents: list) -> list:
+    """For each sentence, how many of the question's words it has. No model is asked."""
+    asked = key(question)
+    return [len(asked & key(s)) for s in sents]
+
+
+def shares(belief: Belief, question: str, sents: list) -> dict:
+    """The chance the belief gives to each sentence, and to none of them, as what answers
+    the question: the sentences numbered, and the first word of its reply read as a number.
+    More than nine sentences are numbered nine at a time."""
+    share, none, mass = [0.0] * len(sents), [], []
+    for a in range(0, len(sents), MOST):
+        window = sents[a:a + MOST]
+        shown = f"{READ}\n" + "\n".join(f"{i + 1}. {x}" for i, x in enumerate(window)) + "\n\n"
+        p = belief.begins([{"role": "system", "content": SELF},
+                           {"role": "user", "content": shown + f"Question: {question}\n{POINT}",
+                            "keep": len(shown)}],
+                          [str(i) for i in range(len(window) + 1)])
+        total = sum(p)
+        mass.append(total)
+        if total <= 0:
+            none.append(1.0)
+            continue
+        none.append(p[0] / total)
+        for i in range(len(window)):
+            share[a + i] = p[i + 1] / total
+    return {"none": min(none) if none else 1.0, "share": share, "mass": min(mass) if mass else 0.0}
 
 
 def sentence_of(question: str, answer: str, text: str) -> str | None:
@@ -94,6 +133,7 @@ class Answer:
     knows: float | None = None      # speaking from belief alone: does it say it knows this?
     in_doubt: bool = False          # the line it spoke from was read somewhere that has changed
     looked: list = field(default_factory=list)    # one entry per page read, in order
+    closest: dict | None = None     # not sure enough to say: the nearest place it found, for the asker to look at
     bits: float | None = None       # how much looking changed its mind; None if it did not look
     events: list = field(default_factory=list)    # what this did to the present
     present_size: int = 0
@@ -107,7 +147,7 @@ class Wake:
                  keep_bits: float = 3.0, grounded: bool = True, says: float = 0.97,
                  knows: float | None = 0.8, believe: bool = True,
                  together: float | None = 0.9, leeway: float = 0.8, measure: bool = False,
-                 words: int = 24):
+                 words: int = 24, point: dict | None = None):
         self.belief = belief
         self.world = world              # None: there is nothing to look at
         self.present = present if present is not None else Present()
@@ -122,6 +162,10 @@ class Wake:
         self.leeway = leeway            # an answer that has passed the three checks needs this share of the standard
         self.measure = measure          # for study: take every number for every look. It changes nothing it does.
         self.words = words
+        # None: a page is read by writing an answer and checking it. Otherwise the answer is taken
+        # to be on the page already, and reading is pointing at the sentence it is in:
+        #   {"pick": "words" or "point", "witnesses": ("yes", "can", "share"), "tare": {...}, "hand_over": 0.1}
+        self.point = point
 
     # ------------------------------------------------------- what it sees
     def view(self, question: str, page=None, alone: bool = False) -> list:
@@ -231,6 +275,45 @@ class Wake:
             "says" if look["says"] < self.says else "together")
         return False
 
+    def _point(self, question: str, page) -> dict:
+        """Reading as pointing. A page of N sentences leaves N + 1 possibilities: the answer is
+        in one of them, or it is not here. A sentence is picked (by the words it shares with the
+        question, or by the belief choosing a number), and the belief is then asked about that
+        one place. What it says is weighed by its tare into a chance that the place is right.
+        Nothing is written, so nothing can be made up."""
+        cfg = self.point
+        sents = sentences(page.text)
+        out = {"n": len(sents), "at": None, "sentence": None, "witnesses": {}, "bits": None, "chance": 0.0}
+        if not sents:
+            return out
+        names = tuple(cfg.get("witnesses", ("yes", "can")))
+        chosen = None
+        if cfg.get("pick", "words") == "point" or "share" in names:
+            chosen = shares(self.belief, question, sents)
+            out["none"] = chosen["none"]
+        if cfg.get("pick", "words") == "point":
+            at = max(range(len(sents)), key=lambda i: chosen["share"][i])
+        else:
+            words = shared(question, sents)
+            at = max(range(len(sents)), key=lambda i: (words[i], -i))
+            if words[at] == 0:
+                return out                              # nothing here has a word of the question
+        out["at"], out["sentence"] = at, sents[at]
+        for name in names:
+            if name == "yes":
+                out["witnesses"]["yes"] = self.belief.yes(self._under(
+                    sents[at], f"Question: {question}\n{ANSWERS}"))
+            elif name == "can":
+                out["witnesses"]["can"] = self.belief.yes(self._under(
+                    f"[{page.source}] {page.text}", f"Question: {question}\n{CAN}"))
+            elif name == "share":
+                out["witnesses"]["share"] = chosen["share"][at]
+        tare = cfg.get("tare")
+        if tare:
+            out["bits"] = real(out["witnesses"], tare)
+            out["chance"] = chance(out["bits"])
+        return out
+
     def _about(self, question: str, said, line, res: Answer) -> bool:
         """Is the line it is speaking from about the question? Asked the same
         three ways as a sentence it read: a line about another place can pass
@@ -300,7 +383,7 @@ class Wake:
 
         # 3. sure enough? If not, look where I expect the answer: one page at
         # a time, each read on its own, until one settles it or the looks run out.
-        before, pages, settled, surest = said, [], None, None
+        before, pages, settled, surest, nearest = said, [], None, None, None
         if world is not None and looks > 0 and (doubt or not enough):
             for page in world.pages(question, first=list(lean.where) if doubt else (),
                                     most=looks):
@@ -308,6 +391,26 @@ class Wake:
                 if not self.belief.fits(seen, self.words + 16):
                     continue
                 pages.append(page)
+                if self.point is not None:
+                    # the answer is on the page already, or it is not here: point, do not write
+                    found = self._point(question, page)
+                    look = {"source": page.source, "said": "", "sure": 0.0, "p": 0.0, "others": [],
+                            "says": None, "sentence": found["sentence"], "stopped": None,
+                            "pointed": found}
+                    res.looked.append(look)
+                    if found["at"] is not None and (nearest is None or found["chance"] > nearest[0]["chance"]):
+                        nearest = (found, page)
+                    if found["at"] is None or found["chance"] < standard:
+                        look["stopped"] = "point"
+                        continue
+                    # sure of the place: the words of the answer are read off that one sentence
+                    read = self.belief.expect(
+                        self.view(question, Passage(page.id, page.source, found["sentence"])), self.words)
+                    look.update(said=read.text, sure=read.sure, p=read.p,
+                                others=[[t, p] for t, p in read.others])
+                    settled, said = page, read
+                    res.sentence = found["sentence"]
+                    break
                 read = self.belief.expect(seen, self.words)
                 look = {"source": page.source, "said": read.text, "sure": read.sure,
                         "p": read.p, "others": [[t, p] for t, p in read.others],
@@ -329,6 +432,11 @@ class Wake:
                 break
             if settled is None and surest is not None:
                 said = surest                           # its best guess from what it read
+            if settled is None and nearest is not None and \
+                    nearest[0]["chance"] >= self.point.get("hand_over", 0.1):
+                # not sure enough to say so itself: the nearest place, for the asker to look at
+                res.closest = {"source": nearest[1].source, "sentence": nearest[0]["sentence"],
+                               "chance": nearest[0]["chance"]}
         if pages or doubt:
             res.resolved = settled is not None
             res.grounds = "read" if res.resolved else "none"

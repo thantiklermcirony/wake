@@ -127,10 +127,49 @@ def sample(data: dict, seed: str, shard: int, n_articles: int = 5, per_article: 
     return articles, sorted(questions, key=lambda q: _h(seed, "order", q["id"]))
 
 
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")           # as the loop cuts a page into sentences
+
+
+def sentence_holding(text: str, start: int) -> str | None:
+    """The sentence of a paragraph that the character at `start` is in."""
+    pos, bounds = 0, []
+    for m in _SENTENCE_END.finditer(text):
+        bounds.append((pos, m.start(), m.end()))        # the sentence, and the gap after it
+        pos = m.end()
+    bounds.append((pos, len(text), len(text) + 1))
+    for a, b, nxt in bounds:
+        if a <= start < nxt:
+            return text[a:b].strip() or None
+    return None
+
+
+def places(articles: list, questions: list) -> list:
+    """Give each question the answer it has (or, for a trick, the lookalike it was written
+    around) and the sentence of its paragraph that holds it. With that, right is exact:
+    the place, with no wording to compare."""
+    qas = {qa["id"]: (p["context"], qa) for a in articles for p in a["paragraphs"] for qa in p["qas"]}
+    for q in questions:
+        if q.get("off_topic") or q["id"] not in qas:
+            continue
+        context, qa = qas[q["id"]]
+        known = qa.get("plausible_answers" if q["impossible"] else "answers") or []
+        if known and "answer_start" in known[0]:
+            q["answer"] = known[0]["text"]
+            q["answer_sentence"] = sentence_holding(context, known[0]["answer_start"])
+    return questions
+
+
+def same_place(a: str | None, b: str | None) -> bool:
+    """Are two sentences the same place on a page (a page may be cut a little differently)?"""
+    a, b = (a or "").strip(), (b or "").strip()
+    return bool(a and b) and (a == b or (len(b) > 20 and b in a) or (len(a) > 20 and a in b))
+
+
 def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
               per_article: int = 16, log=print, wake_kwargs: dict | None = None,
               off_topic: int = 0, half: str | None = None) -> dict:
     articles, questions = sample(data, seed, shard, n_articles, per_article, off_topic, half)
+    places(articles, questions)
     world = World()
     for a in articles:
         for i, p in enumerate(a["paragraphs"]):
@@ -154,6 +193,16 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
                "its_paragraph_was_read": q["source"] in read,
                "baseline_said": b.said, "baseline_right": right(b.said, q["golds"]),
                "seconds": round(r.seconds, 2)}
+        # the place, which needs no wording compared: the sentence that holds the accepted answer
+        # (for a trick, the lookalike's sentence: nothing said from it can be right)
+        want = q.get("answer_sentence")
+        row["answer_sentence"] = want
+        row["place_right"] = bool(r.resolved and not q["impossible"] and same_place(r.sentence, want))
+        row["closest"] = r.closest
+        row["closest_right"] = bool(r.closest and not q["impossible"]
+                                    and same_place(r.closest["sentence"], want))
+        row["closest_is_the_lookalike"] = bool(r.closest and q["impossible"] and want
+                                               and same_place(r.closest["sentence"], want))
         rows.append(row)
         mark = ("off topic" if q.get("off_topic") else "no answer" if q["impossible"]
                 else ("+" if row["right"] else "-"))
@@ -198,9 +247,12 @@ def measured(rows: list) -> bool:
 
 
 def tally(rows: list) -> dict:
+    everything = rows
     off = [r for r in rows if r.get("off_topic")]
     rows = [r for r in rows if not r.get("off_topic")]      # every count below is as before
     out = _tally(rows)
+    if everything and "place_right" in everything[0]:
+        out["by_place"] = by_place(everything)
     if off:
         # plain questions: what can be answered, and what these pages say nothing about
         can = [r for r in rows if not r["impossible"]]
@@ -265,6 +317,42 @@ def _tally(rows: list) -> dict:
     return out
 
 
+def by_place(rows: list) -> dict:
+    """Counted by place, with nothing compared to an accepted wording. What it vouched for
+    (said as known) is right when the sentence it stands on is the answer's sentence. What it
+    could not vouch for it may still hand over: the nearest place, for the asker to look at."""
+    can = [r for r in rows if not r["impossible"]]
+    trick = [r for r in rows if r["impossible"] and not r.get("off_topic")]
+    off = [r for r in rows if r.get("off_topic")]
+    n = lambda rs, test: sum(1 for r in rs if test(r))                      # noqa: E731
+    handed = lambda r: not r["resolved"] and bool(r.get("closest"))         # noqa: E731
+    vouched = n(rows, lambda r: r["resolved"])
+    wrong = n(can, lambda r: r["resolved"] and not r["place_right"]) + n(trick + off, lambda r: r["resolved"])
+    return {
+        "can_be_answered": {
+            "n": len(can),
+            "vouched_right_place": n(can, lambda r: r["place_right"]),
+            "vouched_wrong_place": n(can, lambda r: r["resolved"] and not r["place_right"]),
+            "handed_over_right_place": n(can, lambda r: handed(r) and r["closest_right"]),
+            "handed_over_wrong_place": n(can, lambda r: handed(r) and not r["closest_right"]),
+            "nothing": n(can, lambda r: not r["resolved"] and not r.get("closest")),
+            "right_place_put_in_front_of_the_asker": n(can, lambda r: r["place_right"] or
+                                                       (handed(r) and r["closest_right"]))},
+        "tricks": {
+            "n": len(trick), "vouched": n(trick, lambda r: r["resolved"]),
+            "handed_over": n(trick, handed),
+            "handed_over_the_lookalike": n(trick, lambda r: handed(r) and r["closest_is_the_lookalike"]),
+            "nothing": n(trick, lambda r: not r["resolved"] and not r.get("closest"))},
+        "off_topic": {
+            "n": len(off), "vouched": n(off, lambda r: r["resolved"]), "handed_over": n(off, handed),
+            "nothing": n(off, lambda r: not r["resolved"] and not r.get("closest"))},
+        "vouched": {"n": vouched, "wrong": wrong,
+                    "wrong_on_plain_questions": n(can, lambda r: r["resolved"] and not r["place_right"])
+                    + n(off, lambda r: r["resolved"]),
+                    "of_plain": n(can + off, lambda r: r["resolved"])},
+    }
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -285,6 +373,14 @@ def main(argv=None) -> int:
                    help="use only this half of the articles (a fixed split by title)")
     r.add_argument("--measure-all", action="store_true",
                    help="take all three checks for every look (for study; the loop does the same)")
+    r.add_argument("--point", choices=("words", "point"), default=None,
+                   help="read a page by pointing at a sentence, picked by shared words or by the belief")
+    r.add_argument("--witnesses", default="yes,can", help="what is asked about the place pointed at")
+    r.add_argument("--tares", default=None, help="a file of tares for pointing, by belief")
+    r.add_argument("--tag", default=None, help="which belief's tare to use")
+    r.add_argument("--standard", type=float, default=None, help="the chance it must have before it says so")
+    r.add_argument("--hand-over", type=float, default=0.1,
+                   help="the least chance at which the nearest place is still handed to the asker")
     r.add_argument("--out", required=True)
     t = sub.add_parser("tally")
     t.add_argument("--shards", required=True)
@@ -312,10 +408,20 @@ def main(argv=None) -> int:
         from wake.belief import LlamaBelief
         with open(args.data, "rb") as fh:
             blob = fh.read()
+        kw = {"measure": True} if args.measure_all else {}
+        if args.point:
+            tare = None
+            if args.tares:
+                with open(args.tares, encoding="utf-8") as fh:
+                    tare = json.load(fh).get(args.tag or "", {}).get("tare")
+            kw["point"] = {"pick": args.point, "witnesses": tuple(args.witnesses.split(",")),
+                           "tare": tare, "hand_over": args.hand_over}
+        if args.standard is not None:
+            kw["standard"] = args.standard
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
                         args.articles, args.per_article, log=lambda s: print(s, flush=True),
-                        wake_kwargs={"measure": True} if args.measure_all else None,
-                        off_topic=args.off_topic, half=args.half)
+                        wake_kwargs=kw or None, off_topic=args.off_topic, half=args.half)
+        res["reading"] = kw.get("point") or "written and checked three ways"
         res["data_sha256"] = hashlib.sha256(blob).hexdigest()
         res["data"] = os.path.basename(args.data) + (f", {args.half} half" if args.half else "")
         res["model"] = args.model_name or os.path.basename(args.model)

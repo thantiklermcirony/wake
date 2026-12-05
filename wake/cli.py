@@ -49,6 +49,11 @@ def render(r) -> str:
             out.append("From what I hold. Nothing was read.")
         else:
             out.append("From belief alone. Nothing was read.")
+    elif r.closest:
+        # not sure enough to say so itself: it hands over the place, and the asker is the second view
+        out.append(f"I can't tell.   (I only say so at {pct(r.standard)})")
+        out.append(f'The nearest I found, in {r.closest["source"]}: "{r.closest["sentence"]}"')
+        out.append(f"I put it at {pct(r.closest['chance'])} that this answers it. Look for yourself.")
     else:
         out.append(f"I can't tell.   (best guess: {r.said}, {pct(r.sure)} sure; "
                    f"I only say so at {pct(r.standard)})")

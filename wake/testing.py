@@ -36,7 +36,7 @@ from __future__ import annotations
 import math
 
 from .belief import Belief, Said
-from .mind import NOTES, READ, KNOW, CLAIM, CAN
+from .mind import NOTES, READ, KNOW, CLAIM, CAN, ANSWERS, POINT
 from .same import same
 
 
@@ -49,9 +49,12 @@ def parse(messages: list) -> dict:
                 q, a = row[2:].split("?", 1)
                 notes[q.strip() + "?"] = a.strip()
     pages, question, answer = [], "", None
-    for row in user.splitlines():
+    rows = user.splitlines()
+    for n, row in enumerate(rows):
         if row.startswith("["):
             pages.append(row.split("] ", 1)[1] if "] " in row else row)
+        elif n > 0 and rows[n - 1] == READ and row.strip():
+            pages.append(row)                             # one sentence, shown on its own
         elif row.startswith("Question: "):
             question = row[len("Question: "):]
         elif row.startswith("Answer: "):
@@ -112,7 +115,7 @@ class ScriptedBelief(Belief):
         q, answer = self.means.get(v["question"], v["question"]), v["answer"]
         if KNOW in content:
             return self.owns.get(q, 0.99 if q in self.knows else 0.05)
-        if CAN in content:                                # no answer is shown
+        if CAN in content or ANSWERS in content:          # no answer is shown
             if q in self.cans:
                 return self.cans[q]
             for page in v["pages"]:
@@ -141,6 +144,26 @@ class ScriptedBelief(Belief):
                 if text in page and same(said, answer or ""):
                     return 0.99
         return 0.05
+
+    def begins(self, messages: list, options: list) -> list:
+        """Numbered sentences and a question: nearly all its weight on the sentence it would
+        take an answer from, or on 0 when none of them is one."""
+        self.seen.append(messages)
+        self.calls += 1
+        content = messages[-1]["content"]
+        q = content.split("Question: ", 1)[1].splitlines()[0] if "Question: " in content else ""
+        q = self.means.get(q, q)
+        weight = {}
+        for row in content.splitlines():
+            head, dot, text = row.partition(". ")
+            if dot and head.isdigit():
+                weight[head] = 0.9 if any(t in text for t, _said, _p in self.reads.get(q, [])) else 0.01
+        weight["0"] = 0.02 if any(w > 0.5 for w in weight.values()) else 0.9
+        total = sum(weight.values())
+        return [0.95 * weight.get(o, 0.0) / total for o in options]
+
+    def words(self, text: str) -> list:
+        return text.split()
 
     def cost(self) -> dict:
         return {"calls": self.calls}

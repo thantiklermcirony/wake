@@ -62,37 +62,16 @@ import sys
 import time
 
 from wake import World
-from wake.mind import _SENTENCE_END
-from wake.same import key
+from wake.mind import ANSWERS, MOST, POINT, sentences, shared, shares      # the loop's own words and cuts
 
 from . import docs
+from .docs import sentence_holding
 from .parts import BACK, _ask
 
-POINT = ("Which numbered sentence answers the question? "
-         "Reply with its number only, or 0 if none of them answers it.")
 ASK = "Write one question that this answers."
 ASK_NOTHING = "Write one question."
-ANSWERS = "Does what you have just read answer this question? Answer Yes or No."
 BACK_NOTHING = "is the answer to a question. Write that question."
-MOST = 9            # sentences numbered at one time, so that each number is one digit
 LN2 = math.log(2.0)
-
-
-def sentences(text: str) -> list:
-    return [s.strip() for s in _SENTENCE_END.split(text or "") if s.strip()]
-
-
-def sentence_holding(text: str, start: int) -> str | None:
-    """The sentence of a paragraph that the character at `start` is in."""
-    pos, bounds = 0, []
-    for m in _SENTENCE_END.finditer(text):
-        bounds.append((pos, m.start(), m.end()))        # the sentence, and the gap after it
-        pos = m.end()
-    bounds.append((pos, len(text), len(text) + 1))
-    for a, b, nxt in bounds:
-        if a <= start < nxt:
-            return text[a:b].strip() or None
-    return None
 
 
 def where(sents: list, sentence: str | None):
@@ -108,33 +87,13 @@ def where(sents: list, sentence: str | None):
     return None
 
 
-def shared(question: str, sents: list) -> list:
-    """For each sentence, how many of the question's words it has (the loop's own rule for words)."""
-    asked_words = key(question)
-    return [len(asked_words & key(s)) for s in sents]
-
-
 def bits_of(logps: list) -> list:
     return [-x / LN2 for x in logps]
 
 
 def point(belief, question: str, sents: list) -> dict:
     """The chance it gives to each sentence, and to none, as what answers the question."""
-    share, none, mass = [0.0] * len(sents), [], []
-    for a in range(0, len(sents), MOST):
-        window = sents[a:a + MOST]
-        shown = "\n".join(f"{i + 1}. {s}" for i, s in enumerate(window))
-        p = belief.begins(_ask(shown, f"Question: {question}\n{POINT}"),
-                          [str(i) for i in range(len(window) + 1)])
-        total = sum(p)
-        mass.append(total)
-        if total <= 0:
-            none.append(1.0)
-            continue
-        none.append(p[0] / total)
-        for i in range(len(window)):
-            share[a + i] = p[i + 1] / total
-    return {"none": min(none) if none else 1.0, "share": share, "mass": min(mass) if mass else 0.0}
+    return shares(belief, question, sents)
 
 
 def asked(belief, question_tokens: list, shown: str, tail: str = ASK) -> list:
@@ -199,16 +158,7 @@ def cases(data: dict, seed: str, shard: int, n_articles: int, per_article: int,
     """The questions gates/docs.py would draw, each with its answer (or the lookalike a
     trick question was written around) and the sentence of its paragraph that holds it."""
     articles, questions = docs.sample(data, seed, shard, n_articles, per_article, off_topic, half)
-    qas = {qa["id"]: (p["context"], qa) for a in articles for p in a["paragraphs"] for qa in p["qas"]}
-    for q in questions:
-        if q.get("off_topic") or q["id"] not in qas:
-            continue
-        context, qa = qas[q["id"]]
-        known = qa.get("plausible_answers" if q["impossible"] else "answers") or []
-        if known:
-            q["answer"] = known[0]["text"]
-            q["answer_sentence"] = sentence_holding(context, known[0]["answer_start"])
-    return articles, questions
+    return articles, docs.places(articles, questions)
 
 
 def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,

@@ -37,23 +37,11 @@ import math
 import os
 import sys
 
+from wake.odds import CEILING, bits, chance, real as _real      # the arithmetic itself is the loop's
+
 KEYS = ("sure", "can", "says", "claim_says")
-CEILING = 1e-3          # no share is taken as nearer 0 or 1 than this: about 10 bits
 STANDARDS = (0.67, 0.75, 0.8, 0.9)      # chances of being right that might be asked for
 LN2 = math.log(2.0)
-
-
-def bits(p: float, ceiling: float = CEILING) -> float:
-    """A share as odds, in bits."""
-    p = min(max(float(p), ceiling), 1.0 - ceiling)
-    return math.log2(p / (1.0 - p))
-
-
-def chance(z: float) -> float:
-    """Odds in bits back to a share."""
-    if z < -700:
-        return 0.0
-    return 1.0 / (1.0 + 2.0 ** -z)
 
 
 def load(paths) -> list:
@@ -135,8 +123,7 @@ def _solve(A: list, b: list) -> list:
 
 def real(look: dict, tare: dict) -> float:
     """What this look is worth, in bits that mean what they say: its odds of being right."""
-    x = _x(look, tare["keys"], tare.get("together", False))
-    return sum(a * b for a, b in zip(tare["weights"], x)) + tare["start"]
+    return _real(look, tare)
 
 
 def lost(prs: list, tare: dict) -> float:

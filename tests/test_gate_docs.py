@@ -202,3 +202,63 @@ def test_the_study_of_checks_runs_and_scores_separation():
                           "distinct_questions": 4}
     assert set(parts.MEASURES) <= set(t)
     assert t["rule_three_ways"]["of"] == 2 and t["rule_three_ways"]["of_lookalikes"] == 2
+
+
+def _with_places():
+    ferry = "Harrow's Ford is a river town. The ferry leaves at 8:05 each morning. The mayor is Ada Marsh."
+    mill = "The mill closed in 1987. It is now a library with ten thousand books."
+    at = lambda text, a: [{"text": a, "answer_start": text.index(a)}]                # noqa: E731
+    return {"version": "v2.0", "data": [{"title": "Harrow", "paragraphs": [
+        {"context": ferry, "qas": [
+            {"id": "a1", "question": "When does the ferry leave each morning?", "is_impossible": False,
+             "answers": at(ferry, "8:05")},
+            {"id": "a2", "question": "When does the ferry return each morning?", "is_impossible": True,
+             "answers": [], "plausible_answers": at(ferry, "8:05")}]},
+        {"context": mill, "qas": [
+            {"id": "a3", "question": "When was the mill closed?", "is_impossible": False,
+             "answers": at(mill, "1987")},
+            {"id": "a4", "question": "When was the chapel sold?", "is_impossible": True,
+             "answers": [], "plausible_answers": at(mill, "1987")}]}]}]}
+
+
+def test_the_sentence_an_answer_sits_in_is_known_from_where_it_starts():
+    data = _with_places()
+    articles, qs = docs.sample(data, "s", 0, 1, 4)
+    docs.places(articles, qs)
+    by = {q["id"]: q for q in qs}
+    assert by["a1"]["answer_sentence"] == "The ferry leaves at 8:05 each morning."
+    assert by["a2"]["answer_sentence"] == by["a1"]["answer_sentence"]        # the lookalike's sentence
+    assert by["a3"]["answer_sentence"] == "The mill closed in 1987."
+    assert docs.same_place("The mill closed in 1987.", " The mill closed in 1987. ")
+    assert not docs.same_place("The mill closed in 1987.", None) and not docs.same_place("", "")
+
+
+def test_reading_by_pointing_is_counted_by_place():
+    """It vouches where it is sure of the place, hands over the nearest place where it is not,
+    and a trick it is half taken in by is handed over, not said."""
+    q1, q2, q3 = "When does the ferry leave each morning?", "When does the ferry return each morning?", \
+        "When was the mill closed?"
+    belief = ScriptedBelief(reads={q1: [("leaves at 8:05", "8:05", 0.96)], q3: [("closed in 1987", "1987", 0.96)]},
+                            cans={q2: 0.9})
+    tare = {"keys": ["yes", "can"], "together": True, "weights": [0.3], "start": -1.0}
+    res = docs.run_shard(belief, _with_places(), "s", 0, n_articles=1, per_article=4, log=lambda s: None,
+                         wake_kwargs={"point": {"pick": "words", "witnesses": ("yes", "can"), "tare": tare}})
+    by = {r["id"]: r for r in res["rows"]}
+    assert by["a1"]["resolved"] and by["a1"]["place_right"] and by["a1"]["right_same"]
+    assert by["a3"]["resolved"] and by["a3"]["place_right"]
+    assert not by["a2"]["resolved"] and by["a2"]["closest"] and by["a2"]["closest_is_the_lookalike"]
+    assert not by["a4"]["resolved"] and by["a4"]["closest"] is None
+    t = docs.tally(res["rows"])["by_place"]
+    assert t["can_be_answered"]["vouched_right_place"] == 2 and t["can_be_answered"]["nothing"] == 0
+    assert t["can_be_answered"]["right_place_put_in_front_of_the_asker"] == 2
+    assert t["tricks"] == {"n": 2, "vouched": 0, "handed_over": 1, "handed_over_the_lookalike": 1, "nothing": 1}
+    assert t["vouched"] == {"n": 2, "wrong": 0, "wrong_on_plain_questions": 0, "of_plain": 2}
+
+
+def test_the_loop_that_writes_is_counted_by_place_too():
+    q1 = "When does the ferry leave each morning?"
+    belief = ScriptedBelief(reads={q1: [("leaves at 8:05", "8:05", 0.96)]})
+    res = docs.run_shard(belief, _with_places(), "s", 0, n_articles=1, per_article=4, log=lambda s: None)
+    by = {r["id"]: r for r in res["rows"]}
+    assert by["a1"]["resolved"] and by["a1"]["place_right"] and by["a1"]["closest"] is None
+    assert docs.tally(res["rows"])["by_place"]["can_be_answered"]["vouched_right_place"] == 1
