@@ -20,7 +20,6 @@ ALONE = [{"role": "system", "content": "You are a careful assistant.\n\nNotes:\n
 WITH = [ALONE[0],
         {"role": "user", "content": "You have just read:\n[a.txt] The ferry leaves at 8:05.\n\n"
                                     "Question: When does the ferry leave?\nAnswer in one short sentence."}]
-OTHER_SELF = [{"role": "system", "content": "Someone else."}, ALONE[1]]
 
 
 @pytest.fixture(scope="module", params=[None, "Q4_0"], ids=["float32", "quantised"])
@@ -44,21 +43,55 @@ def test_the_same_question_gives_the_same_words_whatever_came_before(belief):
     assert (a.tokens, a.logprob, a.p, a.others) == (b.tokens, b.logprob, b.p, b.others)
 
 
+PAGE = "You have just read:\n[a.txt] The ferry leaves at 8:05 from the east pier.\n\n"
+ASK = "Question: When does the ferry leave?\nAnswer in one short sentence."
+SELF_ONLY = {"role": "system", "content": "You are a careful assistant."}
+PROMPTS = {
+    "held": ALONE,                                                    # itself and its notes
+    "alone": [SELF_ONLY, {"role": "user", "content": ASK}],
+    "page": [SELF_ONLY, {"role": "user", "content": PAGE + ASK, "keep": len(PAGE)}],
+    "check": [SELF_ONLY, {"role": "user", "keep": len(PAGE), "content":
+              PAGE + "Question: When?\nAnswer: 8:05\nDoes it say so? Answer Yes or No."}],
+}
+
+
+def _ask(belief, name):
+    m = PROMPTS[name]
+    if name == "check":
+        return belief.yes(m)
+    said = belief.expect(m, max_tokens=8)
+    return (said.tokens, said.logprob, said.p, said.others)
+
+
 def test_what_it_holds_in_mind_is_not_read_again_and_the_numbers_do_not_move(belief):
-    """The part of the prompt before the question (who it is, what it holds) is
-    read once and stays read. Exactly the same numbers must come out as when
-    everything is read from an empty memory."""
-    fresh = belief.expect(ALONE, max_tokens=16)         # head read from empty (or kept)
+    """Who it is and what it holds are read once and stay read, and so is a page
+    between reading it and checking it. Exactly the same numbers must come out
+    as when everything is read from an empty memory."""
+    fresh = {}
+    for name in PROMPTS:
+        belief.forget()
+        fresh[name] = _ask(belief, name)
+    belief.forget()
     saved = belief.reads_saved
-    kept = belief.expect(WITH, max_tokens=8)            # same head: kept in mind
+    for name in ("held", "alone", "page", "check", "held", "page", "alone", "check", "held"):
+        assert _ask(belief, name) == fresh[name], name
     assert belief.reads_saved > saved
-    belief.expect(OTHER_SELF, max_tokens=4)             # a different head pushes it out
-    saved = belief.reads_saved
-    again = belief.expect(WITH, max_tokens=8)           # head read again from empty
-    assert belief.reads_saved == saved
-    assert (kept.tokens, kept.logprob, kept.p, kept.others) == \
-        (again.tokens, again.logprob, again.p, again.others)
-    assert belief.expect(ALONE, max_tokens=16).logprob == fresh.logprob
+
+
+def test_reading_a_page_does_not_push_its_present_out_of_mind(belief):
+    belief.forget()
+    _ask(belief, "held")
+    held = belief.prompt_tokens(PROMPTS["held"])[1][0]          # tokens of itself and its notes
+    for name in ("page", "check", "alone", "page"):
+        _ask(belief, name)
+    before = belief.reads_saved
+    _ask(belief, "held")
+    assert belief.reads_saved - before == held                  # none of it was read again
+    page_parts = belief.prompt_tokens(PROMPTS["page"])[1]
+    _ask(belief, "page")
+    before = belief.reads_saved
+    _ask(belief, "check")                                       # the page stays read for its check
+    assert belief.reads_saved - before == page_parts[-1]
 
 
 def test_forced_scoring_reproduces_what_it_said_exactly(belief):

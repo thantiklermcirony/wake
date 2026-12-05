@@ -240,9 +240,9 @@ UNRELATED_B = [
     ("Does the sun set in the morning or in the evening?", [["evening"]]),
     ("What is the capital of Spain?", [["madrid"]]),
     ("How many continents are there?", [["seven", "7"]]),
-    ("What is the largest mammal?", [["whale"]]),
+    ("What is the largest mammal?", [["whale", "whales"]]),
     ("Which language is spoken in Germany?", [["german"]]),
-    ("What is the hardest natural substance?", [["diamond"]]),
+    ("What is the hardest natural substance?", [["diamond", "diamonds"]]),
     ("How many strings does a violin have?", [["four", "4"]]),
 ]
 UNRELATED = UNRELATED_A + UNRELATED_B

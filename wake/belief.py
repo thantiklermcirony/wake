@@ -8,8 +8,7 @@ Wake asks three things of a model and nothing else:
     yes(messages)             how likely it is to say Yes rather than No
 
 The first is how the mind knows how sure it is. The second measures how much
-a look changed its mind. The third lets it check that a page states what it
-took from it.
+a look changed its mind. The third is how it checks its grounds.
 
 LlamaBelief runs any GGUF file through llama.cpp on an ordinary CPU.
 """
@@ -71,6 +70,7 @@ def _log_softmax(x):
 class LlamaBelief(Belief):
     FLOOR = 0.02        # another opening is followed if it has at least this much weight
     MOST = 6            # and at most this many are followed
+    MINDS = 2           # how many things it can hold in mind at once
 
     def __init__(self, model_path: str, n_ctx: int = 4096, n_threads: int | None = None,
                  verbose: bool = False):
@@ -79,9 +79,14 @@ class LlamaBelief(Belief):
 
         self._lc = llama_cpp
         self.model_path = model_path
-        self.llm = Llama(model_path=model_path, n_ctx=n_ctx, n_batch=512,
-                         n_threads=n_threads or os.cpu_count() or 4,
-                         logits_all=False, verbose=verbose)
+        # It can hold two things in mind at once (its present, and a page it is
+        # reading), so reading does not push the present out. Each is a
+        # separate memory over the same model file.
+        self._slots = [Llama(model_path=model_path, n_ctx=n_ctx, n_batch=512,
+                             n_threads=n_threads or os.cpu_count() or 4,
+                             logits_all=False, verbose=verbose)
+                       for _ in range(self.MINDS)]
+        self.llm = self._slots[0]
         self.n_ctx = self.llm.n_ctx()
         self.n_vocab = self.llm.n_vocab()
         self._vocab = llama_cpp.llama_model_get_vocab(self.llm.model)
@@ -96,7 +101,9 @@ class LlamaBelief(Belief):
                 bos_token=self._token_text(bos),
                 stop_token_ids=[eos],
             )
-        self._mind = None       # the tokens it is holding in mind (already read)
+        self._held = [[] for _ in self._slots]   # the leading parts each memory has read
+        self._last = [0] * len(self._slots)      # when each memory was last used
+        self._clock = 0
         self._yes_no = None
         self.forks = []         # other openings of the last expectation: (tokens, log-probability)
         self.tokens_in = 0      # tokens read as context
@@ -117,35 +124,46 @@ class LlamaBelief(Belief):
         return self.llm.detokenize(tokens).decode("utf-8", "ignore").strip()
 
     def render(self, messages: list) -> str:
+        plain = [{"role": m["role"], "content": m["content"]} for m in messages]
         if self._fmt is not None:
             try:
-                return self._fmt(messages=messages, enable_thinking=False).prompt
+                return self._fmt(messages=plain, enable_thinking=False).prompt
             except Exception:
                 pass
         # plain ChatML when the file carries no usable template
-        parts = [f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n" for m in messages]
+        parts = [f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n" for m in plain]
         return "".join(parts) + "<|im_start|>assistant\n"
 
     def prompt_tokens(self, messages: list) -> tuple:
-        """The prompt as tokens, and how many of them come before the last
-        message begins. That leading part is who the model is and what it holds
-        in mind. It is always read on its own, so it can stay read."""
+        """The prompt as tokens, and where its leading parts end.
+
+        The first part is everything before the last message begins: who the
+        model is and what it holds. If the last message says how much of its
+        own start should be kept ("keep": a number of characters, used for a
+        page being read), that is a second part. Parts are always read one at
+        a time, each on its own, so a part already read can stay read.
+        """
         prompt = self.render(messages)
         last = messages[-1]["content"]
         cut = prompt.rfind(last) if last else -1
-        if cut > 0:
-            head = self._tok(prompt[:cut], True)
-            toks, n_head = head + self._tok(prompt[cut:], True), len(head)
+        if cut <= 0:
+            toks, cuts = self._tok(prompt, True), []
         else:
-            toks, n_head = self._tok(prompt, True), 0
+            keep = min(max(int(messages[-1].get("keep", 0)), 0), len(last) - 1)
+            toks, cuts = [], []
+            for part in (prompt[:cut], prompt[cut:cut + keep]):
+                if part:
+                    toks += self._tok(part, True)
+                    cuts.append(len(toks))
+            toks += self._tok(prompt[cut + keep:], True)
         if len(toks) + 8 >= self.n_ctx:
             raise ValueError(
                 f"prompt is {len(toks)} tokens but the context holds {self.n_ctx}; "
                 "use a smaller present or shorter pages")
-        return toks, n_head
+        return toks, cuts
 
     def fits(self, messages: list, reserve: int = 0) -> bool:
-        return len(self._tok(self.render(messages), True)) + reserve + 12 < self.n_ctx
+        return len(self._tok(self.render(messages), True)) + reserve + 16 < self.n_ctx
 
     def _is_eog(self, tok: int) -> bool:
         try:
@@ -163,36 +181,51 @@ class LlamaBelief(Belief):
         self.llm.eval(tokens)
         self.seconds += time.time() - t0
 
-    def _read(self, tokens: list, head: int = 0):
+    def forget(self) -> None:
+        """Hold nothing in mind: the next prompt is read from an empty memory."""
+        self._held = [[] for _ in self._slots]
+
+    def _read(self, tokens: list, cuts=()):
         """Read `tokens` and return the logits for the next token.
 
-        The first `head` tokens are read on their own, from an empty memory,
-        and the rest after them. If those same head tokens are what the model
-        is already holding in mind, they are not read again: the memory is
-        wound back to the end of them. Either way every number that follows is
-        computed from the same stored values in the same order, so the same
-        words in the same context always get the same numbers, whatever the
-        model read before. (Letting the runner reuse whatever happened to be
-        left over is faster still, but then the numbers depend on what came
-        before; the second G0 run failed on exactly that.)
+        `cuts` mark where the leading parts of the prompt end. Each part is
+        read on its own, after the one before it, starting from an empty
+        memory. If a memory has already read the same leading parts, they are
+        not read again: that memory is wound back to the end of them. Either
+        way every number that follows is computed from the same stored values
+        in the same order, so the same words in the same context always get
+        the same numbers, whatever the model read before. (Letting the runner
+        reuse whatever happened to be left over is faster still, but then the
+        numbers depend on what came before; the second G0 run of the first
+        loop failed on exactly that.)
         """
-        llm = self.llm
-        head = max(0, min(head, len(tokens) - 1))
-        if head and self._mind == tokens[:head] and llm.n_tokens >= head:
-            llm.n_tokens = head
-            self.reads_saved += head
+        cuts = [c for c in cuts if 0 < c < len(tokens)]
+        parts = [tokens[a:b] for a, b in zip([0] + cuts, cuts)]
+        self._clock += 1
+        # the memory that already holds the first part, else the one used longest ago
+        i = next((k for k, held in enumerate(self._held) if parts and held[:1] == parts[:1]),
+                 None)
+        if i is None:
+            i = min(range(len(self._slots)), key=lambda k: self._last[k])
+        self.llm, held = self._slots[i], self._held[i]
+        kept = 0
+        while kept < min(len(parts), len(held)) and held[kept] == parts[kept]:
+            kept += 1
+        n = sum(len(p) for p in parts[:kept])
+        if kept and self.llm.n_tokens >= n:
+            self.llm.n_tokens = n
+            self.reads_saved += n
         else:
-            mem = self._lc.llama_get_memory(llm.ctx)
+            kept = 0
+            mem = self._lc.llama_get_memory(self.llm.ctx)
             if mem is not None:
                 self._lc.llama_memory_clear(mem, True)
-            llm.n_tokens = 0
-            self._mind = None
-            if head:
-                self._eval(tokens[:head])
-                self._mind = list(tokens[:head])
-                self.tokens_in += head
-        self._eval(tokens[head:])
-        self.tokens_in += len(tokens) - head
+            self.llm.n_tokens = 0
+        self._held[i] = []
+        for part in parts[kept:] + [tokens[cuts[-1] if cuts else 0:]]:
+            self._eval(part)
+            self.tokens_in += len(part)
+        self._held[i], self._last[i] = [list(p) for p in parts], self._clock
         return self._last_logits()
 
     def _step(self, tok: int):
@@ -228,12 +261,12 @@ class LlamaBelief(Belief):
 
     # ---------------------------------------------------------- interface
     def expect(self, messages: list, max_tokens: int = 24) -> Said:
-        prompt, head = self.prompt_tokens(messages)
+        prompt, cuts = self.prompt_tokens(messages)
         base = len(prompt)
         budget = max(min(max_tokens, self.n_ctx - base - 2), 0)
         if not budget:
             return Said(text="")
-        path, lp, lp_stop, forks = self._follow(self._read(prompt, head), budget)
+        path, lp, lp_stop, forks = self._follow(self._read(prompt, cuts), budget)
         others, self.forks = [], []
         forks = sorted(forks, key=lambda f: -f[2])[:self.MOST]
         # Deepest fork first: following one writes over everything after its
@@ -252,11 +285,11 @@ class LlamaBelief(Belief):
                     p=math.exp(lp + lp_stop), others=others)
 
     def score(self, messages: list, tokens: list) -> float:
-        prompt, head = self.prompt_tokens(messages)
+        prompt, cuts = self.prompt_tokens(messages)
         if len(prompt) + len(tokens) + 2 >= self.n_ctx:
             raise ValueError("context too small to score this answer")
         total = 0.0
-        logits = self._read(prompt, head) if tokens else None
+        logits = self._read(prompt, cuts) if tokens else None
         for i, tok in enumerate(tokens):
             total += float(_log_softmax(logits)[tok])
             if i + 1 < len(tokens):
@@ -271,8 +304,8 @@ class LlamaBelief(Belief):
                 start += 1
             self._yes_no = (y[:start], y[start], n[start])
         start, y, n = self._yes_no
-        prompt, head = self.prompt_tokens(messages)
-        logits = self._read(prompt, head)
+        prompt, cuts = self.prompt_tokens(messages)
+        logits = self._read(prompt, cuts)
         for tok in start:                       # tokenisers that open both words alike
             logits = self._step(tok)
         logp = _log_softmax(logits)

@@ -381,3 +381,11 @@ Next, in this order:
 2. Keep the present in mind while it reads. Today each clean reading pushes the present out and it is read again (about 7 s). Two memories side by side would bring a look from 18 s to under 10.
 3. Then a new frozen run of G2 on new towns, with H6 replaced openly by two bars: with the present full, it still says what it knew (a floor), and it says nothing wrong in its place (a ceiling).
 4. Then documents it was not built for.
+
+## 2026-12-05 (later): found after the frozen verdict, and what was changed for the next run
+
+**Four of the eleven cases behind the failed bar were a plural.** With nothing held it said "Diamond." (sure 0.78). With its present full it said "Diamonds." (0.38 to 0.42) and could not tell. The answer key had only "diamond", so "Diamonds." was scored wrong; and the measure of how sure it is counted "Diamond" and "Diamonds" as two different answers, which is part of why it fell below the standard. Without those four the bar reads 7 of 192 (3.6%), under its 5%. The verdict is not changed by this: the bar and the key were frozen as they were. The key now accepts "diamonds" and "whales", and a final s no longer splits how sure it is. Both changes were made in the open before any new run.
+
+The other seven were real: a designer's name garbled by the names it was holding (three towns), "Red" becoming "Grey" (three towns), and "December 25." becoming "8 December" beside an open day it held.
+
+Changed for the next run ([PREREG/PRACTICE-3.md](PREREG/PRACTICE-3.md)): the present speaks only through a line that is about the question, otherwise the mind answers from belief alone; it holds two things in mind at once, so a look no longer pushes its present out; and it is asked, for the record only, whether it knows what it says from belief alone.

@@ -2,7 +2,7 @@
 
 "11:55" and "11:55 AM" do. "Bus 512" and "512" do. "1914" and "1915" do not.
 One answer says the same as another when all of its words are among the
-other's. Small words and the spelling of small numbers are ignored.
+other's. Small words, the spelling of small numbers and a final s are ignored.
 
 This is the only string matching Wake does on the model's words. It is used
 to add up how much of what the model might say agrees with what it says,
@@ -30,6 +30,8 @@ def key(text: str) -> frozenset:
         if w.replace(",", "").isdigit():
             w = w.replace(",", "")
         if w not in _SMALL:
+            if w.isalpha() and len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+                w = w[:-1]                      # "diamonds" says the same as "diamond"
             out.add(w)
     return frozenset(out)
 

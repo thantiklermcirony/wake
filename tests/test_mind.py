@@ -127,11 +127,41 @@ def test_it_carries_to_the_same_question_in_other_words():
     assert r.resolved and r.said == "8:05" and r.grounds == "present"
 
 
-def test_the_whole_present_is_in_view_every_time():
+def test_the_first_expectation_is_formed_with_the_whole_present_in_view():
     wake = met_the_ferry()
+    n = len(wake.belief.seen)
     wake.ask(PARIS)
-    system = wake.belief.seen[-1][0]["content"]
+    system = wake.belief.seen[n][0]["content"]
     assert NOTES in system and f"- {Q} 8:05" in system
+
+
+def test_a_full_present_does_not_blur_what_it_knows():
+    """Holding notes about other things makes a small model less sure of what it
+    knows. If no line it holds is about the question, it answers from belief alone."""
+    wake = met_the_ferry()
+    wake.belief.blurred[PARIS] = ("Lyon", 0.4)
+    r = wake.ask(PARIS)
+    assert (r.first, r.first_sure) == ("Lyon", 0.4)          # what the notes did to it
+    assert r.set_aside == 1 and r.leaned is None
+    assert r.resolved and r.said == "Paris" and r.grounds == "belief" and r.looked == []
+    alone = wake.belief.seen[-1][0]["content"]
+    assert NOTES not in alone
+
+
+def test_holding_nothing_it_asks_itself_once():
+    b = belief()
+    r = Wake(b, None, Present()).ask(PARIS)
+    assert r.resolved and b.calls == 1 and r.set_aside == 0
+
+
+def test_what_it_merely_believes_can_be_asked_for_grounds_too():
+    guess = {Q: ("9:00", 0.8)}
+    unsure = Wake(ScriptedBelief(knows=guess, owns={Q: 0.1}), None, Present(), knows=0.9).ask(Q)
+    assert unsure.knows == 0.1 and not unsure.resolved and unsure.grounds == "none"
+    knows = Wake(ScriptedBelief(knows=guess, owns={Q: 0.99}), None, Present(), knows=0.9).ask(Q)
+    assert knows.resolved and knows.grounds == "belief"
+    unasked = Wake(ScriptedBelief(knows=guess, owns={Q: 0.1}), None, Present()).ask(Q)
+    assert unasked.knows is None and unasked.resolved        # off unless asked for
 
 
 def test_the_present_never_outgrows_its_room():

@@ -68,8 +68,11 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
     wake = Wake(belief, None, Present(room=10 ** 6))
     rows, t0 = [], time.time()
 
-    def expect(question, pages=()):
-        return belief.expect(wake.view(question, list(pages)), wake.words)
+    def expect(question, page=None):
+        return belief.expect(wake.view(question, page), wake.words)
+
+    def knows(question, said):
+        return belief.yes(wake.know(question, said.text))
 
     def notes(facts):
         wake.present.lines = [Line(q=g.question, a=g.value) for g in facts]
@@ -81,11 +84,12 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
         d = town.distractors(f)["same kind, other place"]
         other = Passage(d.source, d.source, town.files[d.source])
         notes([])
-        rows.append(_row("bare", "town", f, expect(f.question), f.gold))
+        bare = expect(f.question)
+        rows.append(_row("bare", "town", f, bare, f.gold, knows=knows(f.question, bare)))
         for view, page in (("own", own), ("without", gone), ("other", other)):
-            said = expect(f.question, [page])
+            said = expect(f.question, page)
             says = belief.yes(wake.check(f.question, said.text,
-                                         [f"[{page.source}] {page.text}"]))
+                                         f"[{page.source}] {page.text}"))
             rows.append(_row(view, "town", f, said, f.gold, says=says,
                              took_other=tarn.has(said.text, d.gold)))
         near = town.distractors(f)["same place, other kind"]
@@ -96,7 +100,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
                 ("line_near", f.question, near.value, near),
                 ("line_other_sentence", f.question,
                  attr["sentence"].format(e=f.entity, v=d.value), d)):
-            says = belief.yes(wake.check(q, answer, [f"[your notes] {line.question} {line.value}"]))
+            says = belief.yes(wake.check(q, answer, f"[your notes] {line.question} {line.value}"))
             rows.append({"view": view, "kind": "check", "fact": f.id, "attr": f.attr,
                          "says": says})
         rest = [g for g in plan if g is not f]
@@ -117,7 +121,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
             bare = expect(q)
             notes(plan)
             full = expect(q)
-            rows.append(_row("bare", kind, q, bare, gold))
+            rows.append(_row("bare", kind, q, bare, gold, knows=knows(q, bare)))
             rows.append(_row("full", kind, q, full, gold, same_as_bare=same(bare.text, full.text)))
             log(f"[{time.time() - t0:6.0f}s] {kind:9s} bare={bare.sure:.2f} {bare.text!r} "
                 f"full={full.sure:.2f} {full.text!r}")
@@ -154,6 +158,13 @@ def tally(rows: list) -> dict:
                         r["sure"] >= s and r["says"] >= SAYS and not r["right"] for r in rs)
             if "same_as_bare" in rs[0]:
                 t["same_as_bare"] = sum(r["same_as_bare"] for r in rs)
+            if "knows" in rs[0]:          # "is that something you know for a fact?"
+                for k in (0.5, 0.9):
+                    t[f"says_it_knows_at_{k}"] = sum(r["knows"] >= k for r in rs)
+                    t[f"sure_and_says_it_knows_at_{k}"] = sum(
+                        r["sure"] >= 0.75 and r["knows"] >= k for r in rs)
+                    t[f"sure_says_it_knows_and_wrong_at_{k}"] = sum(
+                        r["sure"] >= 0.75 and r["knows"] >= k and not r["right"] for r in rs)
             out[f"{kind}/{view}"] = t
     return out
 

@@ -46,10 +46,9 @@ class Present:
                         self.lines.append(Line(**json.loads(row)))
 
     # ------------------------------------------------------------ reading
-    def text(self, aside=()) -> str:
-        """The present as the mind reads it, leaving out lines set aside."""
-        skip = {id(x) for x in aside}
-        return "\n".join(x.text() for x in self.lines if id(x) not in skip)
+    def text(self) -> str:
+        """The present as the mind reads it."""
+        return "\n".join(x.text() for x in self.lines)
 
     def size(self) -> int:
         return len(self.text())

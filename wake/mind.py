@@ -1,6 +1,6 @@
 """The loop, in the first person.
 
-    1. I hold a small present, in my own words. All of it is in view, always.
+    1. I hold a small present, in my own words.
     2. I want to know something. I say what I expect, and I know how sure I am.
     3. If I am sure enough for the question, I say so. If not, I look where I
        expect the answer, and stop when I am sure enough, or say I can't tell.
@@ -16,14 +16,15 @@ are not the same thing:
     sure      the share of what it might say that says the same thing
     bits      how much a look changed its mind about what it ended up saying
     grounds   whether what it is speaking from is about what was asked:
-              the line of its present it leaned on, or the page it read
+              a line of its present, or a page it read
 
 Being sure is not grounds. A small model holding "who manages the boathouse"
-will answer "who manages the theatre" with the same name, and be sure. So a
-line it leans on is checked against the question. If it is about something
-else, the mind sets its notes aside and asks what it would say on its own.
-And a page is read on its own, with nothing else in view, and checked the
-same way before the answer is called read.
+will answer "who manages the theatre" with the same name, and be sure. And
+holding a full present makes it less sure of things it knows that have
+nothing to do with it. So the present speaks only through a line that is
+about the question. If no line is, the mind answers from belief alone, as
+if it held nothing. A page is read on its own, with nothing else in view,
+and checked the same way before the answer is called read.
 """
 from __future__ import annotations
 
@@ -42,6 +43,7 @@ READ = "You have just read:"
 TAIL = "Give your best answer in as few words as possible, with no sentence around it."
 CHECK = ("Does what you have just read state that answer to that question? "
          "Answer Yes or No.")
+KNOW = "Is that answer something you know for a fact, and not a guess? Answer Yes or No."
 
 KEPT = "kept"              # a look taught it something; it is in the present now
 EXPECTED = "expected"      # a look taught it nothing new
@@ -64,7 +66,8 @@ class Answer:
     looks_before_expecting: int = 0     # must be 0: the expectation did not look
     leaned: str | None = None       # the question of the line it spoke from, if it held up
     note_checks: list = field(default_factory=list)   # lines it checked against the question
-    set_aside: int = 0              # 1 if the line it spoke from was about something else
+    set_aside: int = 0              # 1 if it held notes and none was about the question
+    knows: float | None = None      # speaking from belief alone: does it say it knows this?
     in_doubt: bool = False          # the line it spoke from was read somewhere that has changed
     looked: list = field(default_factory=list)    # one entry per page read, in order
     bits: float | None = None       # how much looking changed its mind; None if it did not look
@@ -78,7 +81,7 @@ class Wake:
     def __init__(self, belief: Belief, world: World | None = None,
                  present: Present | None = None, standard: float = 0.75, looks: int = 3,
                  keep_bits: float = 3.0, grounded: bool = True, says: float = 0.97,
-                 words: int = 24):
+                 knows: float | None = None, ask_knows: bool = False, words: int = 24):
         self.belief = belief
         self.world = world              # None: there is nothing to look at
         self.present = present if present is not None else Present()
@@ -87,38 +90,47 @@ class Wake:
         self.keep_bits = keep_bits      # a look must change its mind this much to be kept
         self.grounded = grounded        # check that what it speaks from is about the question
         self.says = says                # how firmly that check must say yes
+        self.knows = knows              # if set: what it merely believes must pass this too
+        self.ask_knows = ask_knows or knows is not None
         self.words = words
 
     # ------------------------------------------------------- what it sees
-    def view(self, question: str, pages=(), aside=()) -> list:
-        """What the model reads before it answers. Without a page: itself and
-        all it holds (but for lines set aside). With a page: itself and that
-        page only, because what it reads should not be coloured by what it holds."""
+    def view(self, question: str, page=None, alone: bool = False) -> list:
+        """What the model reads before it answers.
+
+        With a page: itself and that page only, because what it reads should
+        not be coloured by what it holds. Alone: itself only. Otherwise:
+        itself and all it holds."""
         ask = f"Question: {question}\n{TAIL}"
-        if pages:
-            shown = "\n".join(f"[{p.source}] {p.text}" for p in pages)
+        if page is not None:
+            shown = f"{READ}\n[{page.source}] {page.text}\n\n"
             return [{"role": "system", "content": SELF},
-                    {"role": "user", "content": f"{READ}\n{shown}\n\n{ask}"}]
-        notes = self.present.text(aside)
+                    {"role": "user", "content": shown + ask, "keep": len(shown)}]
+        notes = "" if alone else self.present.text()
         return [{"role": "system", "content": SELF + (f"\n\n{NOTES}\n{notes}" if notes else "")},
                 {"role": "user", "content": ask}]
 
     @staticmethod
-    def check(question: str, answer: str, shown: list) -> list:
-        """Is this (a line of the present, or pages) about what was asked?"""
-        body = (f"{READ}\n" + "\n".join(shown)
-                + f"\n\nQuestion: {question}\nAnswer: {answer}\n{CHECK}")
-        return [{"role": "system", "content": SELF}, {"role": "user", "content": body}]
+    def check(question: str, answer: str, shown: str) -> list:
+        """Is this (a line of the present, or a page) about what was asked?"""
+        shown = f"{READ}\n{shown}\n\n"
+        return [{"role": "system", "content": SELF},
+                {"role": "user", "content": shown + f"Question: {question}\nAnswer: {answer}\n{CHECK}",
+                 "keep": len(shown)}]
 
-    def _lean(self, question: str, said, aside: list, res: Answer) -> tuple:
-        """The line it is speaking from, and whether that line is about the question."""
-        line = self.present.leaned(question, said.text, skip=aside)
-        if line is None or line.q == question or not self.grounded:
-            return line, True
-        says = self.belief.yes(self.check(question, said.text,
-                                          [f"[your notes] {line.q} {line.a}"]))
+    @staticmethod
+    def know(question: str, answer: str) -> list:
+        """Speaking from belief alone: does it say it knows this?"""
+        return [{"role": "system", "content": SELF},
+                {"role": "user", "content": f"Question: {question}\nAnswer: {answer}\n{KNOW}"}]
+
+    def _about(self, question: str, said, line, res: Answer) -> bool:
+        """Is the line it is speaking from about the question?"""
+        if line.q == question or not self.grounded:
+            return True
+        says = self.belief.yes(self.check(question, said.text, f"[your notes] {line.q} {line.a}"))
         res.note_checks.append({"q": line.q, "a": line.a, "said": said.text, "says": says})
-        return line, says >= self.says
+        return says >= self.says
 
     def _stands(self, line) -> bool:
         """Does anywhere this line was read still stand unchanged? (A place the
@@ -139,21 +151,22 @@ class Wake:
         touched = world.touched if world is not None else 0
 
         # 2. what I expect, from what I am and what I hold. Nothing is looked at.
-        before = self.view(question)
-        first = self.belief.expect(before, self.words)
+        stood = self.view(question)
+        first = self.belief.expect(stood, self.words)
         res.first, res.first_sure = first.text, first.sure
         res.looks_before_expecting = (world.touched if world is not None else 0) - touched
         if on_expect is not None:
             on_expect(res)
 
-        # Am I speaking from a line that is about something else? Then it is
-        # not grounds: set my notes aside and ask what I would say on my own.
-        said = first
-        lean, about = self._lean(question, said, [], res)
-        if lean is not None and not about:
-            res.set_aside = 1
+        # My present speaks only through a line that is about the question.
+        # If I am not speaking from such a line, I answer from belief alone.
+        said, lean = first, present.leaned(question, first.text)
+        if lean is not None and not self._about(question, first, lean, res):
             lean = None
-            said = self.belief.expect(self.view(question, aside=present.lines), self.words)
+        if lean is None and present.lines and self.grounded:
+            res.set_aside = 1
+            stood = self.view(question, alone=True)
+            said = self.belief.expect(stood, self.words)
         res.leaned = lean.q if lean is not None else None
 
         # a glance: has anywhere I read this changed since?
@@ -162,14 +175,20 @@ class Wake:
         doubt = bool(lean is not None and world is not None and not self._stands(lean))
         res.in_doubt = doubt
 
+        # what I merely believe has no line and no page behind it
+        if lean is None and self.ask_knows and said.sure >= standard:
+            res.knows = self.belief.yes(self.know(question, said.text))
+        believed = self.knows is None or res.knows is None or res.knows >= self.knows
+        enough = said.sure >= standard and (lean is not None or believed)
+
         # 3. sure enough? If not, look where I expect the answer: one page at
         # a time, each read on its own, until one settles it or the looks run out.
-        pages, settled, surest = [], None, None
-        if world is not None and looks > 0 and (doubt or said.sure < standard):
+        before, pages, settled, surest = said, [], None, None
+        if world is not None and looks > 0 and (doubt or not enough):
             for page in world.pages(question, first=list(lean.where) if doubt else (),
                                     most=looks):
-                seen = self.view(question, [page])
-                if not self.belief.fits(seen, self.words + 8):
+                seen = self.view(question, page)
+                if not self.belief.fits(seen, self.words + 16):
                     continue
                 pages.append(page)
                 read = self.belief.expect(seen, self.words)
@@ -182,7 +201,7 @@ class Wake:
                     continue
                 if self.grounded:
                     look["says"] = self.belief.yes(self.check(
-                        question, read.text, [f"[{page.source}] {page.text}"]))
+                        question, read.text, f"[{page.source}] {page.text}"))
                     if look["says"] < self.says:
                         continue
                 settled, said = page, read
@@ -194,17 +213,17 @@ class Wake:
             res.grounds = "read" if res.resolved else "none"
             res.source = settled.source if settled is not None else None
         else:
-            res.resolved = said.sure >= standard
-            res.grounds = ("present" if lean is not None else "belief") if res.resolved else "none"
+            res.resolved = enough
+            res.grounds = ("present" if lean is not None else "belief") if enough else "none"
         res.said, res.sure = said.text, said.sure
 
         # 4. fold in what the look taught me.
         if pages:
-            # how much of what I expected at first already said this?
-            prior = sum(p for text, p in [(first.text, first.p)] + list(first.others)
+            # how much of what I expected before looking already said this?
+            prior = sum(p for text, p in [(before.text, before.p)] + list(before.others)
                         if same_for(question, text, said.text))
             if said.tokens:
-                prior = max(prior, math.exp(self.belief.score(before, said.tokens)))
+                prior = max(prior, math.exp(self.belief.score(stood, said.tokens)))
             res.bits = math.log2(max(said.sure, 1e-12) / max(prior, 1e-12))
         if res.resolved and settled is not None:
             src, stamp = settled.source, world.stamp(settled.source)

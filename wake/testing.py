@@ -14,6 +14,11 @@ what its script says about that:
     borrows {question: another question}  with a note for the other question
             in view, it gives that note's answer to this one (as a small
             model does with a note about something similar)
+    blurred {question: (answer, probability)}  what it says to this question
+            when it holds any notes at all and none of them is for it
+    owns    {question: probability}  how likely it is to say it knows its
+            own answer for a fact (default: 0.99 for what is in `knows`,
+            0.05 for anything else)
 
 A note in its present that answers the question (in either wording) is said
 back with probability `p_note`. Anything else gets `guess`.
@@ -24,7 +29,7 @@ from __future__ import annotations
 import math
 
 from .belief import Belief, Said
-from .mind import NOTES, READ
+from .mind import NOTES, READ, KNOW
 from .same import same
 
 
@@ -51,10 +56,12 @@ def parse(messages: list) -> dict:
 class ScriptedBelief(Belief):
     def __init__(self, knows: dict | None = None, reads: dict | None = None,
                  states: dict | None = None, means: dict | None = None,
-                 borrows: dict | None = None,
+                 borrows: dict | None = None, blurred: dict | None = None,
+                 owns: dict | None = None,
                  p_note: float = 0.97, guess: tuple = ("I don't know", 0.2)):
         self.knows, self.reads = knows or {}, reads or {}
         self.states, self.means, self.borrows = states or {}, means or {}, borrows or {}
+        self.blurred, self.owns = blurred or {}, owns or {}
         self.p_note, self.guess = p_note, guess
         self.seen: list = []
         self.calls = 0
@@ -68,6 +75,8 @@ class ScriptedBelief(Belief):
         for wording in (v["question"], q, self.borrows.get(q)):
             if wording in v["notes"]:
                 return v["notes"][wording], self.p_note
+        if v["notes"] and q in self.blurred:
+            return self.blurred[q]
         return self.knows.get(q, self.guess)
 
     def expect(self, messages: list, max_tokens: int = 24) -> Said:
@@ -87,6 +96,8 @@ class ScriptedBelief(Belief):
         self.calls += 1
         v = parse(messages)
         q = self.means.get(v["question"], v["question"])
+        if KNOW in messages[-1]["content"]:
+            return self.owns.get(q, 0.99 if q in self.knows else 0.05)
         if q in self.states:
             return self.states[q]
         for page in v["pages"]:

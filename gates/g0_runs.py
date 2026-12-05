@@ -84,7 +84,7 @@ def main(argv=None) -> int:
         gaps.append(abs(belief.score(m, kept.tokens) - kept.logprob) / max(len(kept.tokens), 1))
         for tokens, lp in list(belief.forks):
             gaps.append(abs(belief.score(m, tokens) - lp) / max(len(tokens), 1))
-        belief._mind = None                              # make it read its present afresh
+        belief.forget()                                  # make it read its present afresh
         fresh = belief.expect(m, wake.words)
         moved.append(max(abs(fresh.logprob - kept.logprob), abs(fresh.p - kept.p),
                          float(fresh.others != kept.others)))

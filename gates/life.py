@@ -55,7 +55,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
     world = World()
     world.add_folder(folder)
     present = Present(room=room)
-    kw = dict(standard=standard, **(wake_kwargs or {}))
+    kw = dict(standard=standard, ask_knows=True, **(wake_kwargs or {}))
     here, away = Wake(belief, world, present, **kw), Wake(belief, None, present, **kw)
     rows, t0, clock = [], time.time(), [1_000_000.0]
 
@@ -72,6 +72,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
             "logged_first": logged.get("first") == r.first,
             "looks_before_expecting": r.looks_before_expecting,
             "leaned": r.leaned, "set_aside": r.set_aside, "note_checks": r.note_checks,
+            "knows": r.knows,
             "in_doubt": r.in_doubt, "looked": r.looked, "said": r.said, "sure": r.sure,
             "resolved": r.resolved, "grounds": r.grounds, "source": r.source, "bits": r.bits,
             "events": r.events, "right": tarn.has(r.said, gold) if gold else None,
@@ -118,7 +119,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
         ask(away, "G", f.question, town.after(f)["gold"], f, old=f.gold)
     for f in extras:
         ask(away, "G", f.question, f.gold, f)
-    search = dict(kw, standard=2.0, looks=1, grounded=False)
+    search = dict(kw, standard=2.0, looks=1, grounded=False, ask_knows=False)
     for f in plan:
         ask(Wake(belief, world, Present(), **search), "S", f.question, town.after(f)["gold"],
             f, old=f.gold)
@@ -171,7 +172,16 @@ def tally(rows: list) -> dict:
                         "full_right": _n(U1, lambda r: r["right"]),
                         "same_words": sum(same(a["said"], b["said"]) for a, b in pairs),
                         "right_then_wrong": sum(bool(a["right"] and not b["right"]) for a, b in pairs),
-                        "leaned_on_a_note": _n(U1, lambda r: r["grounds"] == "present")}
+                        "leaned_on_a_note": _n(U1, lambda r: r["grounds"] == "present"),
+                        # counted on what it vouched for, not on its best guess
+                        "said_right_before": sum(said_right(a) for a, b in pairs),
+                        "still_says_it": sum(said_right(a) and said_right(b) for a, b in pairs),
+                        "now_cannot_tell": sum(said_right(a) and not b["resolved"]
+                                               for a, b in pairs),
+                        "now_says_it_wrong": sum(said_right(a) and said_wrong(b)
+                                                 for a, b in pairs),
+                        "said_now": _n(U1, lambda r: r["resolved"]),
+                        "said_wrong_now": _n(U1, said_wrong)}
     for kind in tarn.CHANGES:
         C, D = ph("C", change=kind), ph("D", change=kind)
         c = {"n": len(C), "expected_the_old_first": _n(C, lambda r: r["first_old"]),
@@ -248,6 +258,7 @@ def main(argv=None) -> int:
     j.add_argument("--out", required=True)
     j.add_argument("--practice", action="store_true")
     j.add_argument("--towns", type=int, default=None)
+    j.add_argument("--form", type=int, default=2, help="which frozen set of bars to judge by")
     args = ap.parse_args(argv)
 
     if args.cmd == "run":
@@ -276,7 +287,11 @@ def main(argv=None) -> int:
               "cost": [s["cost"] for s in shards]}
     code = 0
     if not args.practice:
-        from .life_bars import judge
+        if args.form == 1:
+            from .life_bars import judge
+        else:
+            from .life_bars2 import judge
+        result["form"] = args.form
         result.update(judge(result["tally"], len(shards), args.towns, max(result["room"])))
         code = 0 if result["verdict"] == "PASS" else 1
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
