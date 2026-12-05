@@ -156,8 +156,10 @@ def measure(belief, q: dict, pages: list, log=None) -> dict:
     question = q["q"].strip()
     tokens = belief.words(question)
     kind = "off" if q.get("off_topic") else "trick" if q["impossible"] else "can"
+    alone = asked(belief, tokens, "", ASK_NOTHING)
     row = {"id": q["id"], "q": question, "kind": kind, "answer": q.get("answer"),
-           "answer_sentence": q.get("answer_sentence"), "tokens": len(tokens), "nothing": round(sum(asked(belief, tokens, "", ASK_NOTHING)), 3),
+           "answer_sentence": q.get("answer_sentence"), "tokens": len(tokens),
+           "nothing": round(sum(alone), 3), "nothing_most": round(max(alone), 3) if alone else 0.0,
            "pages": []}
     if q.get("answer"):
         row["back_nothing"] = round(sum(asked(belief, tokens, "", f'"{q["answer"]}" {BACK_NOTHING}')), 3)
@@ -170,6 +172,8 @@ def measure(belief, q: dict, pages: list, log=None) -> dict:
         out.update(point(belief, question, sents))
         each = [asked(belief, tokens, s) for s in sents]
         out["asked"] = [round(sum(e), 3) for e in each]
+        # where what is left over sits: the largest surprise of any one token of the question
+        out["asked_most"] = [round(max(e), 3) if e else 0.0 for e in each]
         out["page_bits"] = round(sum(asked(belief, tokens, page.text)), 3)
         out["shared"] = shared(question, sents)
         p_pick = max(range(len(sents)), key=lambda i: out["share"][i])
@@ -177,8 +181,10 @@ def measure(belief, q: dict, pages: list, log=None) -> dict:
         w_pick = _pick(out, "words")
         out["yes"] = {str(i): round(belief.yes(_ask(sents[i], f"Question: {question}\n{ANSWERS}")), 6)
                       for i in sorted({p_pick, a_pick, w_pick} | ({at} if at is not None else set()))}
+        out["where"] = {str(i): most(belief, tokens, each[i])
+                        for i in sorted({p_pick, a_pick, w_pick} | ({at} if at is not None else set()))}
         if at is not None:
-            out["most"] = most(belief, tokens, each[at])
+            out["most"] = out["where"][str(at)]
             if q.get("answer"):
                 out["back"] = round(sum(asked(belief, tokens, sents[at], f'"{q["answer"]}" {BACK}')), 3)
         out["share"] = [round(x, 6) for x in out["share"]]
@@ -277,6 +283,9 @@ SCORES = {
         ("point", lambda r, p: (max(p["share"]) + p["yes"].get(str(_pick(p, "point")), 0.0)) / 2),
     "yes, at the sentence sharing most words (picked by code)":
         ("words", lambda r, p: p["yes"].get(str(_pick(p, "words")), 0.0)),
+    # what is left over, and not what is alike: no one token of the question left unaccounted for
+    "asked: the largest surprise of any one token, at its best sentence (less is better)":
+        ("asked", lambda r, p: -p["asked_most"][_pick(p, "asked")]),
 }
 
 
@@ -374,6 +383,12 @@ def tally(rows: list) -> dict:
         "asked: bits accounted for": order([acc(x) for x in can_own], [acc(x) for x in trick_own]),
         "asked: fewest bits": order([-x[1]["asked"][x[1]["at"]] for x in can_own],
                                     [-x[1]["asked"][x[1]["at"]] for x in trick_own]),
+        "asked: the largest surprise of any one token (less is better)":
+            order([-x[1]["asked_most"][x[1]["at"]] for x in can_own],
+                  [-x[1]["asked_most"][x[1]["at"]] for x in trick_own]),
+        "asked: how much of what is left over sits in one token (less is better)":
+            order([-x[1]["asked_most"][x[1]["at"]] / max(x[1]["asked"][x[1]["at"]], 1e-9) for x in can_own],
+                  [-x[1]["asked_most"][x[1]["at"]] / max(x[1]["asked"][x[1]["at"]], 1e-9) for x in trick_own]),
         "back: fewest bits": order([-x[1]["back"] for x in backed[0]], [-x[1]["back"] for x in backed[1]]),
         "back: bits accounted for": order([x[0]["back_nothing"] - x[1]["back"] for x in backed[0]],
                                           [x[0]["back_nothing"] - x[1]["back"] for x in backed[1]]),

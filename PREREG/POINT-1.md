@@ -107,3 +107,22 @@ I had not counted this when I wrote the ranges above, and the lower ends of two 
 - For qwen-1.5b, point picks it more often than words do. I am about 3 to 2 on this. If it does not, then with a model this small the choosing is better done by code, and the model is asked one thing only: does the chosen sentence answer the question.
 - For qwen-3b, phi-3.5-mini and qwen-7b, point picks it more often than words do, by 5 points or more.
 - Yes, put to the sentence that words pick, through the loop's looks on plain questions (1.5B): 0.7 to 1.5 times the loop's right answers at the loop's count of wrong.
+
+## Added about 21:32 UTC the same day: the same study read from inside a bounded observer
+
+Still before any result of this study. Of the tenth practice I have seen which jobs have finished, and nothing else.
+
+The forecasts above reason from outside: how many words a trick shares with its sentence, how well a small model chooses. Read from inside, by the programme's own horizon law, the prediction is of another kind.
+
+- A belief is an archive with no position. Likeness is all it has. Its horizon is what it cannot tell apart: a statement and its near twin. Every wrong answer so far sits there.
+- More of the same does not cross a horizon. So three checks by the same belief saturate, a second belief with the same history falls for the same tricks, and a bigger belief is surer and no more honest. All three have been seen already. Weighed together, the small model's four numbers come to about one witness: their weights add to between 0.99 and 1.2 in five fits.
+- Sameness is a ceiling, and likeness flattens near a ceiling. What tells same from similar is what is left over, and where it sits. A trick is a true question with one part changed, which is the framework's own kind of test: structure under perturbation. So, given the sentence it was built from, what a trick leaves unexplained should sit in one place, and what a true question leaves should be spread thin.
+
+Forecast from that, on the answer's sentence against the lookalike's:
+
+- The largest surprise of any one token orders true above trick better than the total bits do, by 0.03 or more, for at least 4 of the 5 beliefs.
+- For qwen-1.5b it reaches 0.66 or more. I am about even on 0.70.
+
+If the single token orders no better than the total, then at the grain of tokens the leftover has no shape this meter can see, and difference has to be read another way. That would not touch the horizon reading, which rests on what has been seen already.
+
+What crosses a horizon is a view with another history that breaks the blind symmetry. In this loop there are three, and none of them is a model: the page's own words at their place (pointing gives a place, where writing gives a wording); time (a fact met again); and the person asking, shown the sentence. So what this study is for is narrower than I wrote above: to find the place cheaply and exactly, and to measure how much of the last doubt is left for the second view.

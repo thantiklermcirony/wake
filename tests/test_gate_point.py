@@ -141,7 +141,9 @@ def test_a_part_is_measured_and_counted():
         own = [p for p in r["pages"] if p["own"]]
         assert len(own) == (0 if r["kind"] == "off" else 1)
         for p in r["pages"]:
-            assert len(p["share"]) == len(p["asked"]) == p["n"] and 0 <= p["none"] <= 1
+            assert len(p["share"]) == len(p["asked"]) == len(p["asked_most"]) == p["n"] and 0 <= p["none"] <= 1
+            assert all(m <= total + 1e-9 for m, total in zip(p["asked_most"], p["asked"]))
+            assert str(point._pick(p, "words")) in p["where"] and len(p["where"]) == len(p["yes"])
             assert (p["at"] is not None) == p["own"]
             assert point.right_at(r, p) == (p["at"] if r["kind"] == "can" and p["own"] else None)
         if own and r["kind"] == "can":
@@ -158,6 +160,9 @@ def test_a_part_is_measured_and_counted():
     assert t["says_none_where_none_is_right"]["off_topic"].startswith("4 of ")
     assert t["orders_right_above_wrong"]["point: the share on its pick"] > 0.5
     assert t["answers_sentence_against_the_lookalikes"]["asked: fewest bits"] >= 0.5
+    # the stand-in is surprised by a word the sentence does not have, and a trick has one
+    assert t["answers_sentence_against_the_lookalikes"]["asked: the largest surprise of any one token (less is better)"] >= 0.5
+    assert all("nothing_most" in r for r in rows)
     front = t["through_the_loops_looks"]["point: the share on its pick"]
     assert front["right_with_at_most_20_wrong"] >= front["right_with_at_most_5_wrong"] >= 1
     assert set(t["pointing_when_its_pick_has_this_share"]) == {"0.5", "0.67", "0.75", "0.9", "0.97"}
@@ -166,7 +171,8 @@ def test_a_part_is_measured_and_counted():
 def test_what_would_be_said_goes_through_the_loops_looks_in_order():
     page = lambda look, own, at, share, none: {"look": look, "own": own, "at": at, "share": share,     # noqa: E731
                                                "none": none, "asked": [9.0] * len(share), "n": len(share),
-                                               "yes": {}, "page_bits": 5.0, "shared": [1] * len(share)}
+                                               "yes": {}, "page_bits": 5.0, "shared": [1] * len(share),
+                                               "asked_most": [3.0] * len(share)}
     rows = [{"kind": "can", "nothing": 20.0, "pages": [page(1, True, 1, [0.1, 0.8], 0.1), page(0, False, None, [0.3, 0.2], 0.5)]},
             {"kind": "can", "nothing": 20.0, "pages": [page(0, True, 0, [0.2, 0.7], 0.1)]},          # points at the wrong one
             {"kind": "trick", "nothing": 20.0, "pages": [page(0, True, 1, [0.1, 0.8], 0.1)]},        # takes the lookalike
@@ -183,7 +189,8 @@ def test_what_would_be_said_goes_through_the_loops_looks_in_order():
 def test_pointing_is_set_beside_the_loop_on_one_footing():
     page = lambda look, own, at, share, none: {"look": look, "own": own, "at": at, "share": share,     # noqa: E731
                                                "none": none, "asked": [9.0] * len(share), "n": len(share),
-                                               "yes": {}, "page_bits": 5.0, "shared": [1] * len(share)}
+                                               "yes": {}, "page_bits": 5.0, "shared": [1] * len(share),
+                                               "asked_most": [3.0] * len(share)}
     rows = [{"id": "q1", "kind": "can", "nothing": 20.0, "answer_sentence": "The ferry leaves at 8:05.",
              "pages": [page(0, True, 0, [0.9, 0.05], 0.05)]},
             {"id": "q2", "kind": "can", "nothing": 20.0, "answer_sentence": "The mill closed in 1987.",
