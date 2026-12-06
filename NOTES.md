@@ -1121,3 +1121,98 @@ The promised lines, on the seventeen: three of the four kept their promise and *
 For the 3.8B model on the seventeen: asked for 2 in 3, 30 right and 9 wrong where its tare expected 7.1; for 3 in 4, 24 and 5 where it expected 4.2.
 
 What is changed so it cannot happen again: a practice can now leave out every article an earlier practice used ([gates/seen_articles.json](gates/seen_articles.json), `--skip` in [gates/docs.py](gates/docs.py)), and the next one does. The ninth practice was the first on this pool, so it had nothing to overlap with. Nothing about the eye, the firm yes, the half-and-half trials or the lanes depends on this: none of them carries anything over from earlier rows.
+
+## 2026-12-06 (later): the pointing study (commit 92c87f4): the place is found by code, and one yes vouches for it about as well as four numbers
+
+Forecast: [PREREG/POINT-1.md](PREREG/POINT-1.md). Records: `RESULT/practice/POINT-92c87f4-*`, five beliefs. Nothing in the loop changed. The questions are the tenth practice's: for each belief 80 that can be answered, 80 tricks and 40 about other articles.
+
+**Picking the answer's sentence, on the right page** (of 80):
+
+| | qwen-0.5b | qwen-1.5b | qwen-3b | phi-3.5-mini | qwen-7b |
+|---|---|---|---|---|---|
+| the model's choice among numbered sentences (forecast) | 30 to 62% | 58 to 82% | 68 to 90% | 66 to 90% | 76 to 95% |
+| found | 37 (46%) | 52 (65%) | **54 (67.5%)** | 64 (80%) | 64 (80%) |
+| the meter: which sentence makes the question least surprising | 61 | 60 | 58 | 54 | 61 |
+| no model: the sentence sharing most words | 61 | 61 | 61 | 61 | 61 |
+
+All five ranges for the meter held, and it hardly depends on size, as forecast. Four of five held for the model's own choice. But I said the model's choice would beat words for the 1.5B model (3 to 2), and by five points or more for the three larger ones. **It did not, for any of them.** Words pick the answer's sentence for 61 of 80. The 7.6B model's own choice picks it for 64. Choosing the place is done as well by counting words as by a model five times the size of the one Wake uses.
+
+**Saying "none of these" where none is right.** Nine of fifteen ranges held. All six misses are beliefs saying none more often than I thought: the 0.5B model on 45% of tricks (I said at most 25%), the 3B on 86% (at most 60%), the 7B on 76% (at most 75%). The 3B model says none for 86% of tricks and also fails to pick the answer's sentence a third of the time when there is one.
+
+**Telling a true question from its near twin, at the sentence** (0.5 is a coin):
+
+| | qwen-0.5b | qwen-1.5b | qwen-3b | phi-3.5-mini | qwen-7b |
+|---|---|---|---|---|---|
+| yes or no at the sentence | 0.84 | 0.88 | 0.86 | 0.90 | 0.89 |
+| the model's choice is not "none" | 0.59 | 0.72 | 0.90 | 0.87 | 0.90 |
+| the meter: fewest bits of the question left | 0.64 | 0.66 | 0.68 | 0.67 | 0.67 |
+| the largest surprise of any one word of the question | 0.61 | 0.69 | 0.66 | 0.56 | 0.61 |
+
+The four forecasts for the 1.5B model held. No meter reached 0.80 for any belief, as I said. The meter is the same at every size.
+
+**The forecast I made from inside, and it failed.** A trick is a true question with one part changed, so I said what it leaves unexplained would sit in one place, and the largest surprise of a single word would order true above trick better than the total, by 0.03 or more, for four of the five beliefs. It did so for none: +0.02 for the 1.5B model, worse for the other four. Read by hand, 20 tricks: for 16 one of the three most surprising words is the part that was changed ("promotes" for "inhibits", "finished" for "started", "last" for "first", "civilians" for "troops"; I said at least 10). So the model's surprise does find where a twin differs. It cannot say whether that difference matters, because a true question has surprising words too, the asker's own. Where the difference is and whether it is a difference are two things, and likeness sees the first.
+
+**Ordering pages where the pick is right above the rest** (1.5B): the share on its own choice 0.863 and the meter 0.851, both as forecast. A yes at the picked sentence: **0.938, above my range** (0.80 to 0.92). The two together 0.937, so nothing gained by adding the share.
+
+**Beside the loop, on the same questions.** Right answers at the loop's count of wrong, as a multiple of the loop's:
+
+| | qwen-1.5b | qwen-3b | qwen-7b |
+|---|---|---|---|
+| all questions: a yes at the sentence words pick | 20 of 28 (0.71) | 15 of 29 (0.52) | 18 of 31 (0.58) |
+| plain questions: the same | 25 of 28 (0.89) | 16 of 29 (0.55) | 0 of 31 at the loop's one wrong |
+| plain questions: the model's choice and its yes | 32 of 28 (1.14) | 14 of 29 | 7 of 31 |
+| the model's share alone | 11 of 28 (0.39) | 7 of 29 | 0 of 31 |
+
+For the 1.5B model the forecast held: about as well as the loop (0.6 to 1.4 on all questions, 0.8 to 1.6 on plain ones). **For the larger beliefs I said pointing would do better than the loop, 0.8 to 1.8 times, and it did about half as well.** The share a model gives its own choice is not a measure of anything: taken alone it is the weakest voucher here, and by the condition I wrote it is dropped. The 0.5B model, which said nothing at all in the loop, vouched for 8 right places and no wrong one.
+
+**What I got wrong in the study itself.** I called the count exact: one right place, the sentence of the accepted answer on the question's own page. Read by hand, of 7 firm yeses of the 7.6B model on another page, 4 are right: the same fact is stated in two paragraphs ("The Royal Navy is constructing two new larger STOVL aircraft carriers..." appears twice). For the 1.5B model 3 of 7. So about one firm yes in ten is a right place counted wrong, and the tares drawn from these rows are a little more cautious than they should be.
+
+**What it settles.**
+
+1. The place is picked by code. A model is not needed for it and a bigger one does not do it better.
+2. The model is asked one thing: does this sentence answer the question. That one yes orders right places above wrong at 0.93 to 0.95, which is what the four numbers of the written loop do.
+3. Nothing read off the same model added to it: its share, the meter, where its surprise sits. For the 0.5B model the meter adds a little (0.414 to 0.371 bits lost a page).
+4. A near twin is told from the real thing by the yes and by nothing else measured here.
+
+## 2026-12-06 (later): a unit of its own (commit 579c1e1): what it drew for itself was as good as what people's marks give
+
+Forecast: [PREREG/OWN-1.md](PREREG/OWN-1.md). Records: `RESULT/practice/OWN-579c1e1-*`. The trial against people's questions was counted afterwards with `gates.own tally --marked`, because the pointing study's rows landed later.
+
+The belief wrote questions from sentences of the tenth practice's articles, was shown the pages it would look at with the page there, with the page gone, and for a near twin it made by changing one detail of its own question.
+
+**A mistake of mine first.** I took the first line of what it wrote. The 1.5B model often writes "This passage answers the question:" and puts the question on the next line, so 69 of its 160 were thrown away. The forecast of 150 or more failed on my parsing. It is fixed ([wake/unit.py](wake/unit.py), `question_in`). The run stands as it was made.
+
+| what it made | forecast | 1.5B | 1.5B, "words of your own" | 0.5B |
+|---|---|---|---|---|
+| questions | 150 or more (0.5B: 120) | **91** | 156 | 153 |
+| twins that differ | 120 or more (0.5B: 80) | **86** | 148 | **67** |
+| share of its words taken from the sentence | 0.6 or more | 0.67 | 0.64 | 0.58 |
+| its page among the two looked at | 90% or more | 94.5% | 93% | 90% |
+| words pick its sentence there | 85% or more | 98% | 97% | 93% |
+| yes of 0.9 or more at its own sentence | 7 in 10 | 9 in 10 | 7.5 in 10 | 2 in 10 |
+| page gone: yes under 0.5 at the pick | 7 in 10 | 7 in 10 | 6 in 10 | 5 in 10 |
+| its twin fools it (yes of 0.5 or more) | 4 in 10 or more | **3.8 in 10** | 4.3 in 10 | 6.3 in 10 |
+
+The twins are real near twins when read: Yale for Stanford, the English iterations for the Japanese, legal custody for historical custody, "before the New York plant" for "before the Schenectady plant". A few are the same question in other words.
+
+**The unit, tried on people's questions about the same articles** (picking by words, asked for 3 in 4, counted a page):
+
+| | one bit worth, start | bits lost a page | right, wrong | forecast |
+|---|---|---|---|---|
+| drawn on people's marks, on these same rows | 0.74, -3.73 | 0.349 | 17, 7 | 15 to 30% wrong: 29% |
+| **drawn by the model itself, with its twins** | 0.95, -4.82 | 0.361 | 20, 9 | 30 to 50% wrong: 31% |
+| drawn by itself without the twins | (two witnesses) 0.56, -2.60 | 0.458 | 27, 17 | 38 to 60%, and more than with them: 39% |
+
+The three ranges held. What I did not expect is how close the first two rows are. I said its own unit would lose 0.02 to 0.15 bits a page more than the marked one. It lost 0.012 more. Across the whole range the two give nearly the same chance: a yes of 0.99 is worth 0.73 by its own unit and 0.69 by the marked one.
+
+I forecast "too sure" and gave the reason that a question it writes is easier than one a person writes. The questions are easier. The unit is not too sure for that reason: both units are wrong about three times in ten when asked for 3 in 4, the marked one as much as its own. That is the witness. One yes from this model is right about three times in four at its firmest on this mix, and no unit can make it more.
+
+By the letter of what I wrote, its own unit is not usable (31% wrong where I set 30%), and the same letter would rule out the marked one by a point (29%). By what was found: **with near twins it makes itself, the 1.5B model drew a unit as good as one drawn from people's marks, and without them it did not.**
+
+The 0.5B model is the other way round. Its own unit is far too cautious (start -4.1 where its marked one is -1.5): its twins fool it six times in ten, so it learns that its yes is worth little, and on people's questions its yes is worth more than that. Asked for 3 in 4 it vouches for 3 places, all right, where the marked unit vouches for 12 with 2 wrong. I said it would be no further off than the 1.5B model. **It is much further off**, on the safe side.
+
+Asking for "words of your own" changed little, as forecast (29% wrong against 31%).
+
+**Tried beside it, with no machine time, and it failed.** If the start of a unit belongs to the world and the scale to the model, the start might be found from the observer's own unmarked looks, by the old method for a changed share of right cases (Saerens and others, 2002). On rows in hand, with the mix changed on purpose (only questions that can be answered; three to one), it made every case worse: it took the missing tricks to mean it was right more often, and at 3 in 4 said 83 right and 22 wrong where it expected 8. The unit as drawn said 49 and 3 where it expected 8. When the mix changes, the wrong cases change in kind, so it is not only a change of share. What does hold: a unit drawn where near twins are thick errs on the safe side where they are thin. An observer cannot find its start from unmarked looks. It needs cases it knows the answer to, and it can make those.
+
+**What follows.** The step is built ([wake/unit.py](wake/unit.py)) and is in the eleventh practice's second part, in the loop, on new articles and in the towns.
