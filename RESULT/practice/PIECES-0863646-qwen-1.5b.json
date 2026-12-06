@@ -1,0 +1,439 @@
+{
+ "what": "does the page give the question back, whichever piece is taken away; practice, on looks of finished frozen runs",
+ "looks": 787,
+ "by_run": {
+  "READS-1": 407,
+  "READS-2": 380
+ },
+ "read_right": 443,
+ "tricks": 224,
+ "bits_to_know_a_look": 0.989,
+ "the_mean_of_its_four_carried": 0.224,
+ "pieces_a_look": 3.92,
+ "looks_with_a_number_or_a_name": 0.69,
+ "what_came_back": {
+  "right": {
+   "number": {
+    "pieces": 79,
+    "kept": 0.53,
+    "changed": 0.19,
+    "unlike": 0.28,
+    "silent": 0.0
+   },
+   "name": {
+    "pieces": 404,
+    "kept": 0.44,
+    "changed": 0.3,
+    "unlike": 0.13,
+    "silent": 0.13
+   },
+   "word": {
+    "pieces": 1275,
+    "kept": 0.36,
+    "changed": 0.0,
+    "unlike": 0.49,
+    "silent": 0.16
+   }
+  },
+  "wrong_answerable": {
+   "number": {
+    "pieces": 9,
+    "kept": 0.22,
+    "changed": 0.44,
+    "unlike": 0.33,
+    "silent": 0.0
+   },
+   "name": {
+    "pieces": 86,
+    "kept": 0.36,
+    "changed": 0.31,
+    "unlike": 0.2,
+    "silent": 0.13
+   },
+   "word": {
+    "pieces": 389,
+    "kept": 0.27,
+    "changed": 0.0,
+    "unlike": 0.55,
+    "silent": 0.18
+   }
+  },
+  "trick": {
+   "number": {
+    "pieces": 42,
+    "kept": 0.31,
+    "changed": 0.4,
+    "unlike": 0.29,
+    "silent": 0.0
+   },
+   "name": {
+    "pieces": 183,
+    "kept": 0.31,
+    "changed": 0.42,
+    "unlike": 0.13,
+    "silent": 0.14
+   },
+   "word": {
+    "pieces": 618,
+    "kept": 0.26,
+    "changed": 0.0,
+    "unlike": 0.57,
+    "silent": 0.17
+   }
+  }
+ },
+ "a_clash": {
+  "right": {
+   "looks": 443,
+   "share": 0.273
+  },
+  "wrong_answerable": {
+   "looks": 120,
+   "share": 0.192
+  },
+  "trick": {
+   "looks": 224,
+   "share": 0.348
+  }
+ },
+ "the_copy": {
+  "right": {
+   "left_every_piece_alone": 0.6,
+   "changed_a_number_or_a_name": 0.029
+  },
+  "wrong_answerable": {
+   "left_every_piece_alone": 0.56,
+   "changed_a_number_or_a_name": 0.05
+  },
+  "trick": {
+   "left_every_piece_alone": 0.62,
+   "changed_a_number_or_a_name": 0.08
+  }
+ },
+ "alike_to_the_mean_of_four": {
+  "clash": -0.07,
+  "kept": 0.24,
+  "typed_kept": 0.15,
+  "unlike": -0.14,
+  "copy_clash": -0.05,
+  "copy_kept": 0.13
+ },
+ "adds_carried": {
+  "clash": -0.009,
+  "kept": 0.0028,
+  "typed_kept": -0.0111,
+  "pieces_together": -0.0185,
+  "copy": -0.0018,
+  "all": -0.0111
+ },
+ "at_the_line": {
+  "clash": {
+   "right_vouched_now": 198,
+   "wrong_vouched_now": 30,
+   "right_at_as_many_wrong_by_its_own_chance": 201,
+   "right_at_as_many_wrong_with_this": 206
+  },
+  "pieces_together": {
+   "right_vouched_now": 198,
+   "wrong_vouched_now": 30,
+   "right_at_as_many_wrong_by_its_own_chance": 201,
+   "right_at_as_many_wrong_with_this": 167
+  },
+  "all": {
+   "right_vouched_now": 198,
+   "wrong_vouched_now": 30,
+   "right_at_as_many_wrong_by_its_own_chance": 201,
+   "right_at_as_many_wrong_with_this": 179
+  }
+ },
+ "a_veto_on_a_clash": {
+  "a_careful_person_would_too": 7,
+  "a_careful_person_would_too_stopped": 1,
+  "marking": 12,
+  "marking_stopped": 4,
+  "one_place_clash": 7,
+  "one_place_clash_stopped": 1,
+  "other": 5,
+  "other_stopped": 1,
+  "right": 198,
+  "right_stopped": 43,
+  "same_words_other_connections": 3,
+  "same_words_other_connections_stopped": 1,
+  "trick": 17,
+  "trick_stopped": 4,
+  "wrong_answerable": 13,
+  "wrong_answerable_stopped": 3
+ },
+ "a_veto_on_a_clash_in_the_copy": {
+  "a_careful_person_would_too": 7,
+  "a_careful_person_would_too_stopped": 0,
+  "marking": 12,
+  "marking_stopped": 1,
+  "one_place_clash": 7,
+  "one_place_clash_stopped": 0,
+  "other": 5,
+  "other_stopped": 1,
+  "right": 198,
+  "right_stopped": 6,
+  "same_words_other_connections": 3,
+  "same_words_other_connections_stopped": 0,
+  "trick": 17,
+  "trick_stopped": 0,
+  "wrong_answerable": 13,
+  "wrong_answerable_stopped": 2
+ },
+ "seconds_a_look": 6.8,
+ "machine_hours": 1.48,
+ "the_ones_marked_as_differing_at_one_place": [
+  {
+   "run": "READS-2",
+   "id": "5a624b76f8d794001af1bf3e",
+   "copy": "What did Pedro Reinel call St John's in the 15th century?",
+   "pieces": [
+    [
+     "Pedro Reinel",
+     "The earliest record of the location appears as S\u00e3o Jo\u00e3o",
+     "changed"
+    ],
+    [
+     "call",
+     "The earliest record of the location appears as S\u00e3o Jo\u00e3o",
+     "unlike"
+    ],
+    [
+     "St John's",
+     "Pedro Reinel called S\u00e3o Jo\u00e3o in the",
+     "changed"
+    ],
+    [
+     "15th",
+     "16th",
+     "changed"
+    ],
+    [
+     "century",
+     "15th century",
+     "kept"
+    ]
+   ]
+  },
+  {
+   "run": "READS-2",
+   "id": "5ad13e47645df0001a2d137b",
+   "copy": "What year was My Man Godfrey made?",
+   "pieces": [
+    [
+     "Man Godfrey",
+     "The My Man Godfrey was made in 1",
+     "kept"
+    ],
+    [
+     "made",
+     "The Man Godfrey was released in 19",
+     "unlike"
+    ]
+   ]
+  },
+  {
+   "run": "READS-1",
+   "id": "5ad0ccde645df0001a2d03b8",
+   "copy": "Who is owned by over 20 member clubs?",
+   "pieces": [
+    [
+     "owned",
+     "The Football Association Premier League Ltd (FAPL",
+     "silent"
+    ],
+    [
+     "20",
+     "over 20",
+     "kept"
+    ],
+    [
+     "member",
+     "The Football Association Premier League Ltd (FAPL",
+     "silent"
+    ],
+    [
+     "clubs",
+     "member clubs",
+     "kept"
+    ]
+   ]
+  },
+  {
+   "run": "READS-2",
+   "id": "5a6284e3f8d794001af1c095",
+   "copy": "What transit system has 19 buses?",
+   "pieces": [
+    [
+     "19",
+     "Metrobus has 53 buses.",
+     "changed"
+    ],
+    [
+     "buses",
+     "Metrobus has 19 routes.",
+     "unlike"
+    ]
+   ]
+  },
+  {
+   "run": "READS-2",
+   "id": "5726ca3ddd62a815002e905e",
+   "copy": "What script is Hokkien sometimes written in?",
+   "pieces": [
+    [
+     "Hokkien",
+     "Hokkien",
+     "kept"
+    ],
+    [
+     "sometimes",
+     "Hokkien is typically written using Chinese characters",
+     "silent"
+    ],
+    [
+     "written",
+     "Hokkien is sometimes written in what script",
+     "kept"
+    ]
+   ]
+  },
+  {
+   "run": "READS-1",
+   "id": "5a14a3c2a54d4200185292d3",
+   "copy": "What can cause misinterpretations of the significance of specific markers?",
+   "pieces": [
+    [
+     "cause",
+     "In a social context",
+     "unlike"
+    ],
+    [
+     "misinterpretations",
+     "In a social context",
+     "unlike"
+    ],
+    [
+     "significance",
+     "social context",
+     "unlike"
+    ],
+    [
+     "specific",
+     "specific",
+     "kept"
+    ],
+    [
+     "markers",
+     "specific markers",
+     "kept"
+    ]
+   ]
+  },
+  {
+   "run": "READS-1",
+   "id": "5a5d42ea5e8782001a9d5e9d",
+   "copy": "What institute is a regional dance resource?",
+   "pieces": [
+    [
+     "regional",
+     "The institute is a national contemporary dance resource.",
+     "unlike"
+    ],
+    [
+     "dance",
+     "dance resource",
+     "kept"
+    ],
+    [
+     "resource",
+     "resource",
+     "kept"
+    ]
+   ]
+  },
+  {
+   "run": "READS-2",
+   "id": "5acfea6077cf76001a686482",
+   "copy": "When did Emperor Khuden gain temporal power in Tibet?",
+   "pieces": [
+    [
+     "Emperor Khuden",
+     "1240s",
+     "silent"
+    ],
+    [
+     "gain",
+     "The words that belong there are: \"gained",
+     "kept"
+    ],
+    [
+     "temporal",
+     "1240s",
+     "silent"
+    ],
+    [
+     "power",
+     "The words that belong in the blank are \"temp",
+     "unlike"
+    ],
+    [
+     "Tibet",
+     "1240s",
+     "silent"
+    ]
+   ]
+  },
+  {
+   "run": "READS-1",
+   "id": "5a3e4f88378766001a002571",
+   "copy": "Which city is situated near the Tyrrhenian Gulf?",
+   "pieces": [
+    [
+     "near",
+     "The words that belong there are: \"right by",
+     "unlike"
+    ],
+    [
+     "Tyrrhenian Gulf",
+     "gulf",
+     "kept"
+    ]
+   ]
+  },
+  {
+   "run": "READS-2",
+   "id": "5ad13d69645df0001a2d1352",
+   "copy": "What 1929 all-color musical feature did Universal produce?",
+   "pieces": [
+    [
+     "1929",
+     "Universal produced King of Jazz as an all-color musical",
+     "unlike"
+    ],
+    [
+     "all-color",
+     "The 1929 musical feature that Universal",
+     "unlike"
+    ],
+    [
+     "musical",
+     "The 1929 all-color musical feature",
+     "kept"
+    ],
+    [
+     "feature",
+     "Universal produced King of Jazz in 193",
+     "unlike"
+    ],
+    [
+     "Universal",
+     "The missing word is \"Universal Studios\".",
+     "kept"
+    ]
+   ]
+  }
+ ]
+}
