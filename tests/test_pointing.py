@@ -652,3 +652,55 @@ def test_when_the_world_changes_what_the_old_words_answered_goes_with_them():
     assert r.said == "9:40" and [e["type"] for e in r.events] == [CHANGED]
     assert set(m.present.lines[0].asked) == {"when does the ferry leave"}     # the pier is no longer in what it holds
     assert m.present.lines[0].said == {"when does the ferry leave": "9:40"}
+
+
+# ---- keep the least that brings it back
+def least(b, w=None, present=None):
+    return Pointer(b, w if w is not None else world(), present if present is not None else Present(),
+                   point={"tare": TARE, "read": "written", "keep": "least"}, tare=UNIT)
+
+
+class PoorFromMemory(ScriptedBelief):
+    """A stand-in that is sure of the place with the whole page in view and not with the sentence alone."""
+    def yes(self, messages):
+        content = messages[-1]["content"]
+        if (ANSWERS in content or CAN in content) and "Ada Marsh" not in content:
+            self.seen.append(messages)
+            self.calls += 1
+            return 0.2
+        return super().yes(messages)
+
+
+def test_a_sentence_that_brings_its_answer_back_is_kept_alone():
+    b = belief()
+    m = least(b)
+    first = m.ask(Q, now=1000.0)
+    assert first.resolved and first.grounds == "read" and first.said == "8:05"
+    line = m.present.lines[0]
+    assert line.sentence == SENTENCE and line.asked == {} and line.said == {}
+    assert m.present.text() == f"- {SENTENCE}"                          # and that is all its room is charged
+    gone = Pointer(b, None, m.present, point=m.point, tare=UNIT)
+    again = gone.ask(Q, now=2000.0)
+    assert again.resolved and again.grounds == "present" and again.said == "8:05"
+    assert not again.note_checks[0].get("asked_before")                 # weighed from memory, as it was when kept
+    assert line.asked == {}                                             # and still nothing more is kept
+
+
+def test_where_the_sentence_alone_would_not_bring_it_back_the_question_is_kept_with_it():
+    b = PoorFromMemory(knows={Q: ("9:00", 0.2)}, reads={Q: [("leaves at 8:05", "8:05", 0.96)]})
+    m = least(b)
+    first = m.ask(Q, now=1000.0)
+    assert first.resolved and first.said == "8:05"
+    line = m.present.lines[0]
+    assert list(line.asked) == ["when does the ferry leave"] and line.said == {"when does the ferry leave": "8:05"}
+    gone = Pointer(b, None, m.present, point=m.point, tare=UNIT)
+    calls = b.calls
+    again = gone.ask(Q, now=2000.0)
+    assert again.resolved and again.said == "8:05" and again.note_checks[0]["asked_before"]
+    assert b.calls == calls                                             # settled: the model is not asked
+
+
+def test_without_the_setting_the_question_is_always_kept():
+    m = written(belief())
+    m.ask(Q, now=1000.0)
+    assert list(m.present.lines[0].asked) == ["when does the ferry leave"]

@@ -308,6 +308,9 @@ def main(argv=None) -> int:
     r.add_argument("--recall", choices=("pointed", "written"), default="pointed",
                    help="with --read written: how what it holds is remembered. written: by the same act "
                         "as a page is read, weighed with the same unit")
+    r.add_argument("--keep", choices=("all", "least"), default="all",
+                   help="with --read written: least keeps the question and the answer with a sentence only "
+                        "where the sentence alone would not bring the answer back (PREREG/LEAST-1.md)")
     r.add_argument("--out", required=True)
     j = sub.add_parser("judge")
     j.add_argument("--shards", required=True)
@@ -339,6 +342,8 @@ def main(argv=None) -> int:
                 kw["point"]["read"] = "written"
                 if args.recall == "written":
                     kw["point"]["recall"] = "written"
+                if args.keep == "least":
+                    kw["point"]["keep"] = "least"
             mind = Pointer
         elif args.tares:
             # the loop that writes and checks, with its lines for a page replaced by a chance

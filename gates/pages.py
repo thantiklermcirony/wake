@@ -377,6 +377,9 @@ def main(argv=None) -> int:
     r.add_argument("--unit", default=None)
     r.add_argument("--recall", choices=("pointed", "written"), default="pointed",
                    help="with --read written: remember by the same act as a page is read")
+    r.add_argument("--keep", choices=("all", "least"), default="all",
+                   help="with --read written: keep the question with a sentence only where the sentence "
+                        "alone would not bring the answer back")
     r.add_argument("--holds", type=int, default=0,
                    help="what it holds, at scale: give it this many real sentences as if read, and ask with "
                         "the files away (run_held). The rest come from the articles in --fill")
@@ -406,6 +409,9 @@ def main(argv=None) -> int:
                 if args.recall == "written":
                     kw["point"]["recall"] = "written"
                     what += "; what it holds is read the same way"
+                if args.keep == "least":
+                    kw["point"]["keep"] = "least"
+                    what += "; the question kept only where the sentence alone would not bring the answer back"
         elif args.tares:
             with open(args.tares, encoding="utf-8") as fh:
                 kw["tare"] = json.load(fh)[args.tag]["tare"]

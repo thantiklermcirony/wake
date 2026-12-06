@@ -156,6 +156,24 @@ class Pointer(Wake):
                 out["share"] = share if share is not None else 0.5
         return out, chance(real(out, self.point["tare"]))
 
+    def _alone(self, question: str, sentence: str, source: str, said: str, standard: float) -> bool:
+        """Would this sentence, alone and from memory, bring the same answer back?
+
+        Asked only with `point={"keep": "least"}`, at the moment something is kept, while the page
+        is still there to fall back on. It is the act of remembering done once in advance: the one
+        yes and the one can at the sentence, weighed with the tare for what it holds, and then the
+        words read off the sentence alone. If it is sure enough and the words say the same, the
+        sentence is all that needs keeping. If not, the question and the answer are kept with it.
+        (A thing weighed twice falls back under the line it cleared: so weigh it the second time
+        now. PREREG/LEAST-1.md.)"""
+        if self.point.get("keep") != "least":
+            return False
+        _, sure = self._weigh(question, sentence, source, None)
+        if sure < standard:
+            return False
+        again = self.belief.expect(self.view(question, Passage("held", source, sentence)), self.words)
+        return same_for(question, again.text, said)
+
     def _recall(self, question: str, standard: float, res: Answer) -> tuple:
         """Does a statement it holds answer the question? Returns (line, what it says, chance)."""
         # Has it been asked this very question, and answered it from a statement it still holds?
@@ -372,20 +390,26 @@ class Pointer(Wake):
                 lean.met = lean.last = now
                 lean.seen += 1
                 lean.sentence, lean.chance = found["sentence"], max(lean.chance, found["chance"])
-                lean.answers(question, found["chance"], said.text)
+                if as_asked(question) in lean.asked or not self._alone(question, lean.sentence, src,
+                                                                       said.text, standard):
+                    lean.answers(question, found["chance"], said.text)
                 res.events.append({"type": STILL_SO, "q": question, "a": said.text, "source": src,
                                    "sentence": lean.sentence, "was_in_doubt": doubt, "moved": moved})
             elif doubt:
                 was, old = before.text, lean.sentence
                 lean.where, lean.bits = {src: stamp}, max(res.bits, 0.0)
                 lean.sentence, lean.chance, lean.seen = found["sentence"], found["chance"], 1
-                lean.answers(question, found["chance"], said.text, only=True)   # what the old words answered is gone with them
+                lean.asked, lean.said = {}, {}            # what the old words answered is gone with them
+                if not self._alone(question, lean.sentence, src, said.text, standard):
+                    lean.answers(question, found["chance"], said.text)
                 lean.met = lean.last = now
                 res.events.append({"type": CHANGED, "q": question, "was": was, "a": said.text,
                                    "source": src, "sentence": lean.sentence, "was_sentence": old})
             elif res.bits >= self.keep_bits:
-                line = present.hold(found["sentence"], src, stamp, res.bits, now, found["chance"],
-                                    question=question, said=said.text)
+                line = present.hold(found["sentence"], src, stamp, res.bits, now, found["chance"])
+                if as_asked(question) in line.asked or not self._alone(question, line.sentence, src,
+                                                                       said.text, standard):
+                    line.answers(question, found["chance"], said.text)
                 res.events.append({"type": KEPT, "q": question, "a": said.text, "source": src,
                                    "sentence": line.sentence, "bits": res.bits})
             else:
