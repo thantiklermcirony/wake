@@ -225,7 +225,7 @@ def test_a_tare_for_the_loop_that_points_is_drawn_from_the_study():
     assert seen and all(set(n) <= {"yes", "share", "can"} and "yes" in n for n, ok, sh in seen)
     assert any(ok for n, ok, sh in seen) and any(not ok for n, ok, sh in seen)
     book = point.tares(rows)
-    assert set(book) == {"words", "point"}
+    assert set(book) == {"words", "point", "words+point"}
     for entry in book.values():
         assert entry["witnesses"][0] == "yes" and entry["tare"]["together"] and len(entry["tare"]["weights"]) == 1
         assert entry["tare"]["keys"] == entry["witnesses"]
