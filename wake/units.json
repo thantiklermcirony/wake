@@ -68,7 +68,7 @@
     "looks": 327,
     "right": 58
    },
-   "tested": "frozen: its unit passed the test on real documents (READS-1); its tare for what it holds passed the fifth life (LIFE-5)",
+   "tested": "frozen: with this unit and this tare the one mind passed the second run on real documents (READS-2) and the sixth life (LIFE-6)",
    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
    "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
    "size": "1.1 GB"
