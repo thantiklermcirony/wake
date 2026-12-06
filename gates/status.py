@@ -55,7 +55,8 @@ def main() -> int:
     else:
         out += ["G0 Runs: not yet run on the rebuilt loop.", ""]
     shown = False
-    for title, path in (("fifth frozen run, the mind that points", "RESULT/LIFE-5.json"),
+    for title, path in (("sixth frozen run, the one mind", "RESULT/LIFE-6.json"),
+                        ("fifth frozen run, the mind that points", "RESULT/LIFE-5.json"),
                         ("fourth frozen run", "RESULT/LIFE-4.json"),
                         ("third frozen run", "RESULT/LIFE-3.json"),
                         ("second frozen run", "RESULT/LIFE-2.json"),
@@ -81,9 +82,14 @@ def main() -> int:
         out += _table(life["tally"]) + [""]
     if not shown:
         out += ["A life in Tarn (the frozen test): not yet run.", ""]
-    reads = _load("RESULT/READS-1.json")
-    if reads:
-        out += [f"**Real documents, frozen run (gate G3 Reads): {reads.get('verdict')}** "
+    any_reads = False
+    for title, path in (("second frozen run, the one mind", "RESULT/READS-2.json"),
+                        ("first frozen run, the loop that writes with its unit", "RESULT/READS-1.json")):
+        reads = _load(path)
+        if not reads:
+            continue
+        any_reads = True
+        out += [f"**Real documents, {title} (gate G3 Reads): {reads.get('verdict')}** "
                 f"(commit {reads['commit'][:7]}, {reads['parts']} parts, kept-back articles).", ""]
         for gate, g in (reads.get("gates") or {}).items():
             out += ["| bar | result | needs | verdict |", "|---|---|---|---|"]
@@ -91,7 +97,7 @@ def main() -> int:
                 out.append(f"| {name} | {bar['got']} of {bar['of']} | {bar['needs']} | "
                            f"{bar['verdict']} |")
             out.append("")
-    else:
+    if not any_reads:
         out += ["Real documents (gate G3 Reads, the frozen test): not yet run.", ""]
     real = ("Wikipedia paragraphs; half the questions cannot be answered from them. "
             "Practice runs are for finding faults. They are never a gate's result.")

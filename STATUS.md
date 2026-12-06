@@ -70,7 +70,7 @@ A life in Tarn, second frozen run (commit d7586ac): **FAIL** (G2 Honest FAIL; G1
 
 A life in Tarn, first frozen run (commit d56e299): **FAIL** (G2 Honest FAIL; G1 Carries PASS). Record: `RESULT/LIFE.json`.
 
-**Real documents, frozen run (gate G3 Reads): PASS** (commit 22554ac, 8 parts, kept-back articles).
+**Real documents, first frozen run, the loop that writes with its unit (gate G3 Reads): PASS** (commit 22554ac, 8 parts, kept-back articles).
 
 | bar | result | needs | verdict |
 |---|---|---|---|
