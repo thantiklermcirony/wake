@@ -172,14 +172,27 @@ def same_place(a: str | None, b: str | None) -> bool:
 def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
               per_article: int = 16, log=print, wake_kwargs: dict | None = None,
               off_topic: int = 0, half: str | None = None, skip=(), own_unit: int = 0,
-              mind=Wake) -> dict:
+              mind=Wake, only: str | None = None, asker: bool = False) -> dict:
+    """`only`: ask just the questions that can be answered ("answers") or just the tricks ("tricks"):
+    an asker of one kind. `asker`: after each sentence the mind shows, vouched for or handed over,
+    it is told yes or no (yes: that is the answer's sentence), as a person could tell it, and what
+    it is told moves where its unit starts for the questions after (wake/asker.py)."""
     articles, questions = sample(data, seed, shard, n_articles, per_article, off_topic, half, skip)
     places(articles, questions)
+    if only:
+        questions = [q for q in questions if not q.get("off_topic")
+                     and bool(q["impossible"]) == (only == "tricks")]
+    hears = None
+    if asker:
+        from wake.asker import Asker
+        hears = Asker()
     world = World()
     for a in articles:
         for i, p in enumerate(a["paragraphs"]):
             world.add_text(f"{a['title']}#{i}", p["context"])
     kw = dict(believe=False, **(wake_kwargs or {}))
+    if hears is not None:
+        kw["asker"] = hears
     drawn = None
     if own_unit and kw.get("point"):
         # the belief draws its own unit on these very pages, with nobody's marks (wake/unit.py),
@@ -224,6 +237,13 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
                                     and same_place(r.closest["sentence"], want))
         row["closest_is_the_lookalike"] = bool(r.closest and q["impossible"] and want
                                                and same_place(r.closest["sentence"], want))
+        if hears is not None:
+            row["shown"] = r.shown
+            if r.shown:
+                yes = bool(not q["impossible"] and same_place(r.shown["sentence"], want))
+                row["told"] = yes
+                hears.heard(r.shown["bits"], yes)
+            row["start_moved"] = round(hears.move, 3)
         rows.append(row)
         mark = ("off topic" if q.get("off_topic") else "no answer" if q["impossible"]
                 else ("+" if row["right"] else "-"))
@@ -231,7 +251,9 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
             f"looks={len(r.looked)} {r.said[:40]!r} | always: {b.said[:30]!r} :: {q['q'][:70]}")
     return {"seed": seed, "shard": shard, "articles": [a["title"] for a in articles],
             "pages": len(world.passages), "rows": rows, "cost": belief.cost(),
-            "its_own_unit": drawn, "seconds": round(time.time() - t0, 1)}
+            "its_own_unit": drawn, "seconds": round(time.time() - t0, 1),
+            "asker": ({"only": only, "said": hears.said(), "start_moved": round(hears.move, 3)}
+                      if hears is not None else None)}
 
 
 def _stopped(r: dict) -> str:
@@ -420,6 +442,10 @@ def main(argv=None) -> int:
     r.add_argument("--recall", choices=("pointed", "written"), default="pointed",
                    help="how the one mind remembers. Each question here is asked with nothing held, so "
                         "this changes nothing it does: it is taken so that the mind is named in full")
+    r.add_argument("--only", choices=("answers", "tricks"), default=None,
+                   help="an asker of one kind: only questions that can be answered, or only tricks")
+    r.add_argument("--asker", action="store_true",
+                   help="after each sentence it shows, tell it yes or no, as a person could (the one mind only)")
     r.add_argument("--standard", type=float, default=None, help="the chance it must have before it says so")
     r.add_argument("--hand-over", type=float, default=0.1,
                    help="the least chance at which the nearest place is still handed to the asker")
@@ -483,7 +509,7 @@ def main(argv=None) -> int:
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
                         args.articles, args.per_article, log=lambda s: print(s, flush=True),
                         wake_kwargs=kw or None, off_topic=args.off_topic, half=args.half, skip=skip,
-                        own_unit=args.own_unit, mind=mind)
+                        own_unit=args.own_unit, mind=mind, only=args.only, asker=args.asker)
         res["articles_left_out"] = len(skip)
         res["reading"] = ({"one mind: written, weighed with the unit, said only at a sentence": kw["tare"],
                            "what it holds is weighed by": kw["point"]} if mind is not Wake else None) or \

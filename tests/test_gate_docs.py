@@ -262,3 +262,23 @@ def test_the_loop_that_writes_is_counted_by_place_too():
     by = {r["id"]: r for r in res["rows"]}
     assert by["a1"]["resolved"] and by["a1"]["place_right"] and by["a1"]["closest"] is None
     assert docs.tally(res["rows"])["by_place"]["can_be_answered"]["vouched_right_place"] == 1
+
+
+def test_an_asker_of_one_kind_who_says_yes_and_no_moves_where_the_unit_starts():
+    from wake import Pointer
+    data = _with_places()
+    tare = {"keys": ["yes", "can"], "together": True, "weights": [0.3], "start": -1.0}
+    unit = {"keys": ["sure", "can", "says", "claim_says"], "together": True, "weights": [0.24], "start": -3.84}
+    ferry, mill = "When does the ferry leave each morning?", "When was the mill closed?"
+    b = ScriptedBelief(knows={ferry: ("9:00", 0.2), mill: ("1900", 0.2)},
+                       reads={ferry: [("leaves at 8:05", "8:05", 0.96)], mill: [("closed in 1987", "1987", 0.96)]})
+    kw = {"point": {"tare": tare, "read": "written"}, "tare": unit}
+    res = docs.run_shard(b, data, "s", 0, n_articles=1, per_article=4, log=lambda s: None, wake_kwargs=kw,
+                         mind=Pointer, only="answers", asker=True)
+    assert [r["impossible"] for r in res["rows"]] == [False, False]          # only what can be answered was asked
+    assert all(r["shown"] and r["told"] is True for r in res["rows"])
+    assert res["asker"]["said"] == (2, 2) and res["asker"]["start_moved"] > 0.5
+    assert res["rows"][0]["start_moved"] < res["rows"][1]["start_moved"]
+    tricks = docs.run_shard(b, data, "s", 0, n_articles=1, per_article=4, log=lambda s: None, wake_kwargs=kw,
+                            mind=Pointer, only="tricks", asker=True)
+    assert all(r["impossible"] for r in tricks["rows"]) and tricks["asker"]["start_moved"] <= 0

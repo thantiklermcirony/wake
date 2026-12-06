@@ -46,3 +46,19 @@ For the 0.5B model, whose unit did not carry to new articles in the eleventh pra
 ## What it is for
 
 If it holds: `wake` asks "was that it?" after it shows a sentence, keeps the answers, and uses them. A yes to a sentence it only handed over is also a reason to keep that sentence, on the asker's word. The promise it can then make is the one a person wants: how often it has been right with them.
+
+## Added 6 December, about 03:25 UTC: the result on the twelfth practice's rows, and the same thing live
+
+**The test above held.** Run unchanged on the twelfth practice's rows: for the 1.5B model, with every question answerable, 79.5 right places vouched for where the fixed unit vouched for 41 (1.9 times), 8.9 wrong where its chances expected 8.2, the start moved +2.0 bits. On the mix the unit was drawn on the start moved -0.05 bits. Asked only tricks it vouched for 0.2 where the fixed unit vouched for 6. Every range for both models held ([NOTES.md](../NOTES.md)).
+
+That was a count on a record: what the mind would have vouched for had it been told. Now the mind itself is told. [gates/docs.py](../gates/docs.py) with `--asker`: after each sentence it shows, vouched for or handed over, it is told yes or no by the marks that came with the question, and what it is told moves where its unit starts for the next question ([wake/asker.py](../wake/asker.py), in [wake/pointer.py](../wake/pointer.py)). The twelfth practice's twenty articles again, the 1.5B model, the one mind. Two runs of 160 questions, each one asker in one order: all the questions that can be answered, and all the tricks. Written before either has started.
+
+| | counted on the record (twenty orders, averaged) | forecast, live, one order |
+|---|---|---|
+| answers only: right places vouched for, of 160 | 79.5 | 68 to 90 |
+| answers only: wrong among what it vouched for, against what its chances expected | 8.9 against 8.2 | within 6 |
+| answers only: where the start ends | +2.0 bits | +1.4 to +2.7 |
+| tricks only: vouched for, of 160 | 0.2 | at most 3, all in the first thirty questions |
+| tricks only: where the start ends | -4.7 bits | -3 or lower |
+
+If the live count and the count on the record disagree by more than this, the difference is in the code that carries what it is told from one question to the next, and that is what to read.
