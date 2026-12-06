@@ -1959,3 +1959,65 @@ The veto at `site` stopped 17 of the 198 right readings to stop 3 of the 17 tric
 3. **Time.** A fact is known when it has carried. A sameness could be held as provisional and known when it has carried too.
 
 **What this is not.** It is not a gate. It is one model at one size; a larger second reader added six hundredths of a bit at the same look and was not tried here. The classes of the wrong readings are one reader's. And "it can find where" rests on small counts read by hand (16 of 20; 6 of 10), which is the next thing to count properly.
+
+## 2026-12-06 (later): does the page give the question back, whichever piece is taken away? (commit 0863646): as a check, no. What the model wrote into the gaps is the page's own statement
+
+Forecast: [PREREG/PIECES-1.md](PREREG/PIECES-1.md), written before the run. Record: `RESULT/practice/PIECES-0863646-qwen-1.5b.json` and its rows. Practice, on the same 787 looks as SIEVE-1. Nothing the mind does was changed.
+
+**Why it was tried.** SIEVE-1 was built on the wrong thing, and Danny said so, with another reader's replay of the frozen rows beside it (whose counts I checked against the rows: 105 readings vouched for in READS-2, six of them tricks, and an ordering by shared words that does no better than the mind's own). I had written that what a fact is lies in its connections and then tested its parts. A rewording changes the words and keeps what is joined to what; a trick keeps the words and changes one join. So each number, name and content word of the question was left out in turn, the model wrote what belongs in the gap with the sentence and the answer in view, and a program compared what it wrote with what was asked. No yes or no was asked anywhere.
+
+| | forecast | counted | |
+|---|---|---|---|
+| seconds a look | 4 to 9 | 6.8 | held |
+| numbers that come back, right readings | 60 to 85% | 53% | missed low |
+| names that come back, right readings | 60 to 85% | 44% | missed low |
+| other words that come back, right readings | 35 to 60% | 36% | held, at the bottom |
+| numbers that come back, tricks | 40 to 70% | 31% | missed low |
+| names that come back, tricks | 50 to 75% | 31% | missed low |
+| looks with a clash: right readings | 5 to 15% | **27%** | missed: far too many |
+| looks with a clash: tricks | 15 to 35% | 35% | held |
+| looks with a clash: wrong, on questions that have an answer | 10 to 30% | 19% | held |
+| alike to the mean of four: the share of pieces kept | 0.25 to 0.50 | 0.24 | missed, narrowly |
+| alike to the mean of four: a clash | -0.30 to -0.10 | -0.07 | missed |
+| adds, carried, bits a look: a clash | +0.003 to +0.025 | -0.009 | missed |
+| the share kept | +0.003 to +0.030 | +0.003 | missed, narrowly (0.0028) |
+| everything from the pieces together | +0.005 to +0.035 | **-0.019** | missed |
+| the copy | -0.003 to +0.015 | -0.002 | held |
+| pieces and copy together | +0.005 to +0.040 | -0.011 | missed |
+| right readings at no more than 30 wrong, with the pieces (201 by its own chance) | 199 to 218 | 167 | missed low |
+| a veto on a clash, among the vouched: right ones stopped, of 198 | 6 to 24 | **43** | missed |
+| tricks stopped, of 17 | 3 to 7 | 4 | held |
+| wrong ones on questions that have an answer stopped, of 13 | 1 to 4 | 3 | held |
+| my class "one word differs in the same place", of 7 | 2 to 4 | 1 | missed |
+| "same words, other connections", of 3 | 1 to 2 | 1 | held |
+| "a careful person would too", of 7 | 0 to 2 | 1 | held |
+| "marking", of 12 | 0 to 2 | 4 | missed |
+| the copy leaves every piece alone: right readings | 30 to 60% | 60% | held, at the top |
+| the copy leaves every piece alone: tricks | 20 to 50% | 62% | missed: it copies a trick as readily |
+| the copy changes a number or a name: right readings | 2 to 10% | 2.9% | held |
+| the copy changes a number or a name: tricks | 8 to 25% | 8.0% | held, at the bottom |
+| of the ten differing at one place, the page's own word for that place came back | 4 to 7 | 6, by my reading of the record | held |
+| "19" taken out of "what transit has 19 buses": what comes back | 53 | "Metrobus has 53 buses." | held |
+
+**By the rule written beforehand: it failed.** A clash, as the program judged it, is 1.27 times as common among tricks as among right readings, where the rule asked for one and a half. A veto on it would have stopped 43 of the 198 right readings the mind vouched for to stop 7 of the 30 wrong ones. As a check, as built, it is worse than nothing, and adding its numbers to the mind's makes the ordering worse (167 right readings at no more than 30 wrong, from 201).
+
+**What was written into the gaps, read from the record.** Asked for the words that belong in a gap, the model mostly wrote a whole statement, and the statement is the page's:
+
+- "What transit has ____ buses?" got "Metrobus has 53 buses." and "What transit has 19 ____?" got "Metrobus has 19 routes." Those are the two joins of that sentence, one at a time.
+- "the 15th century" taken out got "16th" (the page says 1519). "regional" taken out got "The institute is a national contemporary dance resource." "sometimes" taken out got "Hokkien is typically written using Chinese characters". Asked to write the question again, it wrote "What year was My Man Godfrey made?" where "The Man Godfrey" was asked.
+- It did not come back for "over 20" (it wrote "over 20"), for "Emperor Khuden" (it wrote the answer again), for "the Tyrrhenian Gulf", or for the cause asked the wrong way round.
+
+So for six of the ten the page's own word for the differing place is in what it wrote, as forecast, and the forecast for the one in the picture I had drawn for Danny held to the letter.
+
+**Why the check still failed, as far as I can tell after the fact.** Two things, and I cannot weigh them against each other on these looks without fooling myself.
+
+1. *My program judged badly.* It expected a few words and got statements, so a statement with any capital in it counted as "another name". The label of the page, which the prompt shows in brackets, came back as an answer ("YouTube#27" for the year 2007, "Infection#2" for "Diseases"). Ten tokens cut statements short ("After a bill is delivered to the Office of the", which was on its way to the Office of the Federal Register, the OFR that was asked). Misspelt questions ("Charles Towe", "Lorrain-Alscace") came back spelt right and were counted as changed.
+2. *The model writes the wrong piece often enough by itself.* For "What was ____ market share at the end of 2006?" with the answer 13.9% it wrote "HP's", from a sentence that gives Dell's 13.9% and HP's 17.4%. A number came back for only about half of the right readings.
+
+**Exploration, not a result.** Judging the number pieces again after seeing them (the label stripped; "kept" if the asked number is anywhere in what was written, "changed" if another number is that the question does not have): a changed number in 11 of the 68 right readings that have a number piece (16%) and in 13 of 36 such tricks (36%); among the vouched, 5 of 34 and 3 of 5. That is the same looks judged twice, the second time knowing how the first came out, on a seventh of the looks. It is a reason to count numbers properly on other looks, with a forecast, and nothing more.
+
+**Two counts made beside it, forecasts kept in the working log and not here** (the same weakness as before). A name or number of the asked question that the free reading back of SIEVE-1 does not have: 38% of right readings and 52% of tricks (forecast 25 to 40 and 45 to 65: held), worth -0.004 bits a look carried (forecast +0.003 to +0.020: missed). And the thought that sentences holding many joins are where the mind goes wrong: among the 228 it vouched for, the half whose sentence holds more numbers and names is wrong 14.2% of the time against 12.2% (forecast: one and a half times or more; missed), and by length 13.2% against 13.2% (missed). That thought is dropped.
+
+**What I take from the night's eleven counts and two practices together.** Every way tried of getting a better verdict out of the model on its own reading has come back empty: four numbers, a fifth, a second model, three second looks, and now a program's judgment of what it wrote. Every time it was asked instead to write what the page says, it did: the answer (which is how the mind reads), the place, the question read back, and now the join a gap belongs to. It is a good witness and a poor judge. A program can judge its testimony only where the comparison is exact: the same place (which is what the one mind is built on), and perhaps the same number. Whether "laws" is "Acts" is in neither the page nor the model.
+
+**What this is not.** Not a gate, and not a fair trial of the idea either way: the measure written beforehand failed, and my reading of why is a reading after the fact by the person who wanted it to work. SQuAD's wrong ones are also a poor place to look for one mechanism: of the 34 the mind vouched for wrongly, by my reading 12 are marking and 7 are tricks a careful person would fall for. A place where the truth is exact and the only difference between a true question and a false one is a swapped join does not exist in this repository yet. The towns have one join to a sentence.
