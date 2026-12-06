@@ -1814,3 +1814,12 @@ On real pages, where a sentence alone brings back half, it kept the question whe
 **What it cost.** One fact in the towns. A sentence the files had reworded stood alone when it was tested, at the change, and with the files away the mind could not bring it back: 39 right after the change where there had been 40. Tested alone a sentence has no rivals. Remembered later it has to be picked from among the others like it, and this one was not. That is the outcome the forecast file names as the way this could fail, seen once in 48. And the three wrong answers later on real pages are the same kind as before: a first reading that was already wrong, kept and repeated. With more room, more of those are still held.
 
 **What it means.** The question is what the sentence alone would lose, and a mind can tell from inside when that is. This is the candidate for the next frozen life, with the room counted in full. It has had one practice, in towns the rest of this mind has been practised in many times, so it is not frozen tonight.
+
+## 2026-12-06 (later): what `wake ask` runs changed (commit 0eaa6d1)
+
+[PREREG/LIFE-6.md](PREREG/LIFE-6.md) said what a pass of both frozen tests would mean: the one mind becomes what `wake ask` runs. Both passed, so it does (`wake/cli.py`, `MIND`). `WAKE_MIND=lines` runs the first loop. Two things to read with that:
+
+- **It is not byte for byte the mind that was frozen.** Since the sixth life it counts everything it keeps in its room, keeps its answer with the question, and does not keep a question it answered from memory ([PREREG/ROOM-1.md](PREREG/ROOM-1.md)). Those are practised and not frozen. The rule that keeps the least ([PREREG/LEAST-1.md](PREREG/LEAST-1.md)) is not in what `wake ask` runs.
+- **A newcomer's first five minutes ran with it on Linux, macOS and Windows** (the `newcomer` job, with no setting of which mind): install, `wake setup` with the 0.4 GB model, `wake add`, three questions, `wake yes`, `wake present`, `wake status`. With that smaller model it does not vouch for the market fee. It hands over the sentence at 44 in 100, is told yes, and keeps it. That run showed `wake status` printing the first loop's room for the one mind, which is mended.
+
+In the command line the one mind's room is 30,000 characters, not the 2,000 of the towns. What it holds there is bounded by honesty and not by room: with a thousand real sentences held it vouched for nothing it did not hold ([PREREG/HELD-1.md](PREREG/HELD-1.md)).
