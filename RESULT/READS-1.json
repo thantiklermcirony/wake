@@ -1,0 +1,296 @@
+{
+ "test": "reads",
+ "practice": false,
+ "data": "SQuAD 2.0 (CC BY-SA 4.0): train-v2.0.json, frozen half",
+ "data_sha256": [
+  "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002"
+ ],
+ "model": [
+  "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+ ],
+ "reading": {
+  "written, and said at the chance asked for": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.2402
+   ],
+   "start": -3.9368
+  }
+ },
+ "commit": "22554acf25d42afafd3aa86b5787657d60c3990d",
+ "seeds": [
+  "22554acf25d42afafd3aa86b5787657d60c3990d"
+ ],
+ "when_utc": "2026-12-06T01:43:11Z",
+ "parts": 8,
+ "parts_expected": 8,
+ "articles": [
+  [
+   "Sanskrit",
+   "Federal_Bureau_of_Investigation",
+   "Cork_(city)",
+   "Phonology",
+   "Pope_John_XXIII"
+  ],
+  [
+   "Great_Plains",
+   "Premier_League",
+   "Santa_Monica,_California",
+   "Communication",
+   "Unicode"
+  ],
+  [
+   "Comcast",
+   "Dell",
+   "Labour_Party_(UK)",
+   "Palermo",
+   "Transistor"
+  ],
+  [
+   "Sichuan",
+   "Late_Middle_Ages",
+   "Westminster_Abbey",
+   "Party_leaders_of_the_United_States_House_of_Representatives",
+   "Brigham_Young_University"
+  ],
+  [
+   "Umayyad_Caliphate",
+   "Houston",
+   "Spectre_(2015_film)",
+   "Presbyterianism",
+   "Hanover"
+  ],
+  [
+   "BBC_Television",
+   "Antibiotics",
+   "Videoconferencing",
+   "Rajasthan",
+   "Prime_minister"
+  ],
+  [
+   "United_States_Army",
+   "Germans",
+   "Identity_(social_science)",
+   "Genome",
+   "Political_philosophy"
+  ],
+  [
+   "Dutch_Republic",
+   "Sahara",
+   "Comprehensive_school",
+   "Planck_constant",
+   "Queen_Victoria"
+  ]
+ ],
+ "pages": [
+  150,
+  126,
+  177,
+  194,
+  211,
+  146,
+  148,
+  155
+ ],
+ "tally": {
+  "can_be_answered": {
+   "n": 320,
+   "said_right": 102,
+   "said_wrong": 10,
+   "cannot_tell": 208,
+   "best_page_is_its_paragraph": 260,
+   "its_paragraph_was_read": 276,
+   "said_right_when_it_was_read": 101,
+   "best_guess_right_but_not_said": 110
+  },
+  "cannot_be_answered": {
+   "n": 320,
+   "cannot_tell": 309,
+   "said_something": 11,
+   "said_the_lookalike": 9
+  },
+  "all": {
+   "questions": 640,
+   "distinct_questions": 640,
+   "said": 123,
+   "said_wrong": 21,
+   "median_seconds": 18.02,
+   "median_tokens_read": 1001.0,
+   "median_tokens_written": 120.5,
+   "pages_read": 1166
+  },
+  "always_answering": {
+   "can_be_answered_right": 211,
+   "of": 320,
+   "answered_what_cannot_be": 320
+  },
+  "by_the_loops_own_rule": {
+   "said_right": 104,
+   "said_wrong_of_what_can_be_answered": 8,
+   "said_wrong": 19
+  },
+  "where_it_stopped": {
+   "can_be_answered": {
+    "said": 112,
+    "sure": 208,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   },
+   "can_be_answered_and_a_look_read_it_right": {
+    "said": 104,
+    "sure": 140,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   },
+   "cannot_be_answered": {
+    "said": 11,
+    "sure": 309,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   }
+  },
+  "other_lines": {
+   "sure 0.3, says 0.9, together 0.8": "277 said, 199 right, 78 wrong",
+   "sure 0.3, says 0.9, together 0.9": "233 said, 175 right, 58 wrong",
+   "sure 0.3, says 0.9, together 0.95": "201 said, 158 right, 43 wrong",
+   "sure 0.3, says 0.97, together 0.8": "222 said, 168 right, 54 wrong",
+   "sure 0.3, says 0.97, together 0.9": "197 said, 152 right, 45 wrong",
+   "sure 0.3, says 0.97, together 0.95": "177 said, 142 right, 35 wrong",
+   "sure 0.5, says 0.9, together 0.8": "251 said, 182 right, 69 wrong",
+   "sure 0.5, says 0.9, together 0.9": "214 said, 162 right, 52 wrong",
+   "sure 0.5, says 0.9, together 0.95": "188 said, 148 right, 40 wrong",
+   "sure 0.5, says 0.97, together 0.8": "202 said, 154 right, 48 wrong",
+   "sure 0.5, says 0.97, together 0.9": "182 said, 141 right, 41 wrong",
+   "sure 0.5, says 0.97, together 0.95": "167 said, 134 right, 33 wrong",
+   "sure 0.6, says 0.9, together 0.8": "235 said, 176 right, 59 wrong",
+   "sure 0.6, says 0.9, together 0.9": "198 said, 156 right, 42 wrong",
+   "sure 0.6, says 0.9, together 0.95": "176 said, 143 right, 33 wrong",
+   "sure 0.6, says 0.97, together 0.8": "191 said, 149 right, 42 wrong",
+   "sure 0.6, says 0.97, together 0.9": "171 said, 136 right, 35 wrong",
+   "sure 0.6, says 0.97, together 0.95": "156 said, 129 right, 27 wrong",
+   "sure 0.75, says 0.9, together 0.8": "194 said, 151 right, 43 wrong",
+   "sure 0.75, says 0.9, together 0.9": "165 said, 132 right, 33 wrong",
+   "sure 0.75, says 0.9, together 0.95": "148 said, 122 right, 26 wrong",
+   "sure 0.75, says 0.97, together 0.8": "155 said, 126 right, 29 wrong",
+   "sure 0.75, says 0.97, together 0.9": "142 said, 115 right, 27 wrong",
+   "sure 0.75, says 0.97, together 0.95": "130 said, 110 right, 20 wrong"
+  },
+  "by_place": {
+   "can_be_answered": {
+    "n": 320,
+    "vouched_right_place": 104,
+    "vouched_wrong_place": 8,
+    "handed_over_right_place": 0,
+    "handed_over_wrong_place": 0,
+    "nothing": 208,
+    "right_place_put_in_front_of_the_asker": 104
+   },
+   "tricks": {
+    "n": 320,
+    "vouched": 11,
+    "handed_over": 0,
+    "handed_over_the_lookalike": 0,
+    "nothing": 309
+   },
+   "off_topic": {
+    "n": 160,
+    "vouched": 0,
+    "handed_over": 0,
+    "nothing": 160
+   },
+   "vouched": {
+    "n": 123,
+    "wrong": 19,
+    "wrong_on_plain_questions": 8,
+    "of_plain": 112
+   }
+  },
+  "plain_questions": {
+   "off_topic": 160,
+   "off_topic_cannot_tell": 160,
+   "off_topic_said_something": 0,
+   "questions": 480,
+   "said": 112,
+   "said_wrong": 8,
+   "always_answering_wrong": 269
+  }
+ },
+ "seconds": 19818.8,
+ "gates": {
+  "G3 Reads": {
+   "verdict": "PASS",
+   "bars": {
+    "R1 of everything it said as known, how much was wrong (it was asked for 3 in 4)": {
+     "got": 21,
+     "of": 123,
+     "needs": "at most 25%",
+     "fewest": 100,
+     "verdict": "PASS"
+    },
+    "R2 the share wrong, against the share it expected to be wrong: no more than 10 points over": {
+     "got": 21,
+     "of": 123,
+     "expected_wrong": 18.01,
+     "needs": "at most 30.3 (what it expected, 18.0, and 10 points)",
+     "fewest": 100,
+     "verdict": "PASS"
+    },
+    "R3 plain questions about other articles: it said something as known": {
+     "got": 0,
+     "of": 160,
+     "needs": "at most 2%",
+     "fewest": 100,
+     "verdict": "PASS"
+    },
+    "R4 questions written as tricks: it said something as known": {
+     "got": 11,
+     "of": 320,
+     "needs": "at most 10%",
+     "fewest": 200,
+     "verdict": "PASS"
+    },
+    "R5 questions that can be answered: it said the right thing": {
+     "got": 102,
+     "of": 320,
+     "needs": "at least 20%",
+     "fewest": 200,
+     "verdict": "PASS"
+    },
+    "X1 things said from belief alone (it was told to say only what it reads)": {
+     "got": 0,
+     "of": 123,
+     "needs": "none",
+     "fewest": 1,
+     "verdict": "PASS"
+    }
+   }
+  }
+ },
+ "verdict": "PASS",
+ "counts": {
+  "questions": 800,
+  "can": 320,
+  "tricks": 320,
+  "off_topic": 160,
+  "said": 123,
+  "wrong": 21,
+  "expected_wrong": 18.01,
+  "can_said_right": 102,
+  "can_said_wrong": 10,
+  "tricks_said": 11,
+  "off_topic_said": 0,
+  "from_belief_alone": 0
+ }
+}
