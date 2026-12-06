@@ -1,0 +1,363 @@
+{
+ "what": "a second look that stands somewhere else; practice, on looks of finished frozen runs",
+ "looks": 787,
+ "by_run": {
+  "READS-1": 407,
+  "READS-2": 380
+ },
+ "read_right": 443,
+ "tricks": 224,
+ "bits_to_know_a_look": 0.989,
+ "the_mean_of_its_four": {
+  "on_these_looks": 0.23,
+  "carried": 0.224
+ },
+ "the_question_read_back": {
+  "is_a_question": 1.0,
+  "has_every_content_word_of_the_one_asked": 0.1
+ },
+ "arms": {
+  "same_q": {
+   "nothing_to_judge": 0,
+   "alike_to_the_mean_of_four": 0.36,
+   "adds_carried": -0.0017,
+   "veto": {
+    "a_careful_person_would_too": 7,
+    "a_careful_person_would_too_stopped": 3,
+    "marking": 12,
+    "marking_stopped": 2,
+    "one_place_clash": 7,
+    "one_place_clash_stopped": 0,
+    "other": 5,
+    "other_stopped": 1,
+    "right": 198,
+    "right_stopped": 21,
+    "same_words_other_connections": 3,
+    "same_words_other_connections_stopped": 2,
+    "trick": 17,
+    "trick_stopped": 5,
+    "wrong_answerable": 13,
+    "wrong_answerable_stopped": 3
+   }
+  },
+  "site": {
+   "nothing_to_judge": 80,
+   "alike_to_the_mean_of_four": 0.16,
+   "adds_carried": 0.0044,
+   "veto": {
+    "a_careful_person_would_too": 7,
+    "a_careful_person_would_too_stopped": 1,
+    "marking": 12,
+    "marking_stopped": 0,
+    "one_place_clash": 7,
+    "one_place_clash_stopped": 2,
+    "other": 5,
+    "other_stopped": 0,
+    "right": 198,
+    "right_stopped": 17,
+    "same_words_other_connections": 3,
+    "same_words_other_connections_stopped": 0,
+    "trick": 17,
+    "trick_stopped": 3,
+    "wrong_answerable": 13,
+    "wrong_answerable_stopped": 0
+   }
+  },
+  "left_site": {
+   "nothing_to_judge": 142,
+   "alike_to_the_mean_of_four": 0.09,
+   "adds_carried": -0.0034,
+   "veto": {
+    "a_careful_person_would_too": 7,
+    "a_careful_person_would_too_stopped": 1,
+    "marking": 12,
+    "marking_stopped": 1,
+    "one_place_clash": 7,
+    "one_place_clash_stopped": 1,
+    "other": 5,
+    "other_stopped": 2,
+    "right": 198,
+    "right_stopped": 14,
+    "same_words_other_connections": 3,
+    "same_words_other_connections_stopped": 0,
+    "trick": 17,
+    "trick_stopped": 3,
+    "wrong_answerable": 13,
+    "wrong_answerable_stopped": 2
+   }
+  },
+  "worst_site": {
+   "nothing_to_judge": 0,
+   "alike_to_the_mean_of_four": 0.24,
+   "adds_carried": 0.0002,
+   "veto": {
+    "a_careful_person_would_too": 7,
+    "a_careful_person_would_too_stopped": 1,
+    "marking": 12,
+    "marking_stopped": 4,
+    "one_place_clash": 7,
+    "one_place_clash_stopped": 1,
+    "other": 5,
+    "other_stopped": 0,
+    "right": 198,
+    "right_stopped": 20,
+    "same_words_other_connections": 3,
+    "same_words_other_connections_stopped": 0,
+    "trick": 17,
+    "trick_stopped": 2,
+    "wrong_answerable": 13,
+    "wrong_answerable_stopped": 3
+   }
+  },
+  "back_left": {
+   "nothing_to_judge": 0,
+   "alike_to_the_mean_of_four": 0.33,
+   "adds_carried": -0.0068,
+   "veto": {
+    "a_careful_person_would_too": 7,
+    "a_careful_person_would_too_stopped": 0,
+    "marking": 12,
+    "marking_stopped": 1,
+    "one_place_clash": 7,
+    "one_place_clash_stopped": 1,
+    "other": 5,
+    "other_stopped": 0,
+    "right": 198,
+    "right_stopped": 19,
+    "same_words_other_connections": 3,
+    "same_words_other_connections_stopped": 3,
+    "trick": 17,
+    "trick_stopped": 4,
+    "wrong_answerable": 13,
+    "wrong_answerable_stopped": 1
+   }
+  },
+  "misses": {
+   "nothing_to_judge": 0,
+   "alike_to_the_mean_of_four": -0.61,
+   "adds_carried": 0.0145,
+   "veto": {
+    "a_careful_person_would_too": 7,
+    "a_careful_person_would_too_stopped": 0,
+    "marking": 12,
+    "marking_stopped": 1,
+    "one_place_clash": 7,
+    "one_place_clash_stopped": 0,
+    "other": 5,
+    "other_stopped": 0,
+    "right": 198,
+    "right_stopped": 26,
+    "same_words_other_connections": 3,
+    "same_words_other_connections_stopped": 0,
+    "trick": 17,
+    "trick_stopped": 0,
+    "wrong_answerable": 13,
+    "wrong_answerable_stopped": 1
+   }
+  }
+ },
+ "seconds_a_look": 5.6,
+ "machine_hours": 1.23,
+ "all_together": {
+  "adds_carried": -0.0129,
+  "at_the_line": {
+   "right_vouched_now": 198,
+   "wrong_vouched_now": 30,
+   "right_at_as_many_wrong_by_its_own_chance": 201,
+   "right_at_as_many_wrong_with_the_second_look": 187
+  },
+  "with_the_control_too": -0.0016
+ },
+ "best_single": {
+  "arm": "site",
+  "at_the_line": {
+   "right_vouched_now": 198,
+   "wrong_vouched_now": 30,
+   "right_at_as_many_wrong_by_its_own_chance": 201,
+   "right_at_as_many_wrong_with_the_second_look": 195
+  }
+ },
+ "the_ones_marked_as_differing_at_one_place": [
+  {
+   "run": "READS-2",
+   "id": "5a624b76f8d794001af1bf3e",
+   "back": "What is the earliest known name for the location now known as St. John's, Newfoundland and Labrador?",
+   "same_q": 0.17,
+   "site_words": [
+    "Pedro",
+    "Reinel",
+    "call",
+    "15th"
+   ],
+   "site": 0.75,
+   "left_words": [
+    "call",
+    "St",
+    "John",
+    "15th"
+   ],
+   "left_site": 0.77,
+   "worst_words": "called",
+   "worst_site": 0.48
+  },
+  {
+   "run": "READS-2",
+   "id": "5ad13e47645df0001a2d137b",
+   "back": "Which year did My Man Godfrey, another production by Universal Studios during this period, premiere?",
+   "same_q": 0.13,
+   "site_words": [
+    "made"
+   ],
+   "site": 0.43,
+   "left_words": [
+    "year",
+    "made"
+   ],
+   "left_site": 0.65,
+   "worst_words": "Godfrey",
+   "worst_site": 0.39
+  },
+  {
+   "run": "READS-1",
+   "id": "5ad0ccde645df0001a2d03b8",
+   "back": "Who owns the Football Association Premier League Ltd (FAPL)?",
+   "same_q": 0.09,
+   "site_words": [
+    "owned",
+    "20",
+    "member",
+    "clubs"
+   ],
+   "site": 0.98,
+   "left_words": [],
+   "left_site": null,
+   "worst_words": "owned",
+   "worst_site": 0.76
+  },
+  {
+   "run": "READS-2",
+   "id": "5a6284e3f8d794001af1c095",
+   "back": "What is the name of the public transportation system mentioned in the text?",
+   "same_q": 0.06,
+   "site_words": [
+    "transit",
+    "19",
+    "buses"
+   ],
+   "site": 0.83,
+   "left_words": [
+    "transit"
+   ],
+   "left_site": 0.25,
+   "worst_words": "annual ridership",
+   "worst_site": 0.45
+  },
+  {
+   "run": "READS-2",
+   "id": "5726ca3ddd62a815002e905e",
+   "back": "What writing system is typically used for Hokkien?",
+   "same_q": 0.47,
+   "site_words": [
+    "sometimes",
+    "written",
+    "script"
+   ],
+   "site": 0.74,
+   "left_words": [
+    "sometimes",
+    "script"
+   ],
+   "left_site": 0.56,
+   "worst_words": "typically",
+   "worst_site": 0.58
+  },
+  {
+   "run": "READS-1",
+   "id": "5a14a3c2a54d4200185292d3",
+   "back": "What causes misunderstandings in a social context?",
+   "same_q": 0.05,
+   "site_words": [
+    "cause",
+    "misinterpretations",
+    "significance",
+    "specific"
+   ],
+   "site": 0.97,
+   "left_words": [
+    "cause"
+   ],
+   "left_site": 0.33,
+   "worst_words": "specific",
+   "worst_site": 0.64
+  },
+  {
+   "run": "READS-1",
+   "id": "5a5d42ea5e8782001a9d5e9d",
+   "back": "What is a national contemporary dance resource mentioned in the text?",
+   "same_q": 0.1,
+   "site_words": [
+    "institute",
+    "regional"
+   ],
+   "site": 0.44,
+   "left_words": [
+    "regional"
+   ],
+   "left_site": 0.33,
+   "worst_words": "regional",
+   "worst_site": 0.33
+  },
+  {
+   "run": "READS-2",
+   "id": "5acfea6077cf76001a686482",
+   "back": "When did the Mongolian prince Khuden gain temporal power in Tibet?",
+   "same_q": 0.12,
+   "site_words": [
+    "Emperor"
+   ],
+   "site": 0.15,
+   "left_words": [
+    "Emperor"
+   ],
+   "left_site": 0.15,
+   "worst_words": "gained",
+   "worst_site": 0.54
+  },
+  {
+   "run": "READS-1",
+   "id": "5a3e4f88378766001a002571",
+   "back": "Where is Palermo located?",
+   "same_q": 0.08,
+   "site_words": [
+    "city",
+    "near",
+    "Tyrrhenian",
+    "Gulf"
+   ],
+   "site": 0.97,
+   "left_words": [
+    "city",
+    "near"
+   ],
+   "left_site": 0.88,
+   "worst_words": "gulf",
+   "worst_site": 0.47
+  },
+  {
+   "run": "READS-2",
+   "id": "5ad13d69645df0001a2d1352",
+   "back": "Which of the following was the first all-color musical feature for Universal Studios: King of Jazz (1930), Broadway (1929), or Show Boat (1929)?",
+   "same_q": 0.37,
+   "site_words": [
+    "produce"
+   ],
+   "site": 0.3,
+   "left_words": [
+    "produce"
+   ],
+   "left_site": 0.3,
+   "worst_words": "all-color",
+   "worst_site": 0.77
+  }
+ ]
+}
