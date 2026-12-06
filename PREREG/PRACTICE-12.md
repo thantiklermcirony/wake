@@ -118,3 +118,23 @@ Beside it, from the twelfth practice's logs, the one mind as first built: 47 of 
 | wrong, of everything said | 0 | at most 2 |
 
 The row that matters is the third. The two minds that write with everything they hold in view found 40 and 39 of 48 in other words, and the fifth frozen life found 63 of 96 by pointing, three over its bar. If writing with what comes to mind in view finds 40 or more, this is the better way to remember, and it is what goes to the frozen run.
+
+## Added 6 December, about 02:43 UTC: the mind put forward, practised as it will be frozen
+
+Written before these runs. What I have seen since the last addition: the twelfth practice's records and the life on real pages, both in [NOTES.md](../NOTES.md); from the logs of finished jobs, four of the eight spent towns lived with the glance (nothing wrong in 642 things said, and the wrong answers of the fifth frozen life in towns 1, 3 and 7 are gone), and one of the four practice towns. Nothing yet of the mind that remembers as it reads, in towns or on pages.
+
+One thing those logs showed that I had not forecast. With the glance, the mind reads the file before saying a schoolbook fact the file also states, and in 9 of 60 such questions it then said nothing: it had believed "60 minutes", read "60 minutes", was not sure enough of the reading, and so kept quiet. So one more rule, written at 02:38 ([wake/pointer.py](../wake/pointer.py)): when what it read at a place on the page says the same as what it believed, it says it. Two views saying one thing do not need either to be sure alone.
+
+**The mind put forward** is `--read written --recall written` with that rule: a page and what it holds are read by one act and weighed with one unit, the world's sentence is kept, the nearest sentence is handed over, and a belief gives way to the files unless they say nothing or say the same. This run is its practice as it stands: the eleventh practice's four towns (`[life-same]`) and the four spent towns of the fifth frozen life (`[life-again]`).
+
+| | forecast |
+|---|---|
+| the eleventh practice's towns: first meetings, carried, other words, later, wrong | 45 to 48, 44 to 48, 38 to 45, 122 to 136, at most 2 (as written at 02:08) |
+| spent towns: wrong, of everything said (the fifth frozen life: 13) | at most 2 |
+| spent towns: first meetings right, of 48 | 44 to 48 |
+| spent towns: files away, other words, of 48 | 34 to 44 |
+| both: schoolbook facts the files also state, said right (of 80 each) | 74 to 80 |
+| both: of those, kept | at most 2 |
+| both: a wrong belief said because a reading it was not sure of said the same | none |
+
+If the last row is not none, the new rule is the hole it was meant to close, turned round, and it comes out again before anything is frozen.
