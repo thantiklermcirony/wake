@@ -1,0 +1,149 @@
+{
+ "_": "The 34 readings the mind vouched for in the two frozen runs on real documents that the runs marked wrong, put into classes by one reader, by eye, on 6 December 2026, before the practice that uses them (PREREG/SIEVE-1.md). The classes are a reading and not a count by rule: one_place_clash (one word of the question differs from the sentence in the same place), same_words_other_connections (the words are there and joined differently), a_careful_person_would_too (a trick I think a careful person would have answered as the mind did), marking (right in substance, lost on how it was marked), other.",
+ "one_place_clash": [
+  {
+   "run": "READS-1",
+   "id": "5a5d42ea5e8782001a9d5e9d"
+  },
+  {
+   "run": "READS-1",
+   "id": "5ad0ccde645df0001a2d03b8"
+  },
+  {
+   "run": "READS-2",
+   "id": "5ad13e47645df0001a2d137b"
+  },
+  {
+   "run": "READS-2",
+   "id": "5ad13d69645df0001a2d1352"
+  },
+  {
+   "run": "READS-2",
+   "id": "5acfea6077cf76001a686482"
+  },
+  {
+   "run": "READS-2",
+   "id": "5726ca3ddd62a815002e905e"
+  },
+  {
+   "run": "READS-2",
+   "id": "5a624b76f8d794001af1bf3e"
+  }
+ ],
+ "same_words_other_connections": [
+  {
+   "run": "READS-1",
+   "id": "5a3e4f88378766001a002571"
+  },
+  {
+   "run": "READS-1",
+   "id": "5a14a3c2a54d4200185292d3"
+  },
+  {
+   "run": "READS-2",
+   "id": "5a6284e3f8d794001af1c095"
+  }
+ ],
+ "a_careful_person_would_too": [
+  {
+   "run": "READS-1",
+   "id": "5a8214c031013a001a3351af"
+  },
+  {
+   "run": "READS-1",
+   "id": "59d29f642763a60018284123"
+  },
+  {
+   "run": "READS-1",
+   "id": "5ad138be645df0001a2d123a"
+  },
+  {
+   "run": "READS-1",
+   "id": "5a8362f3e60761001a2eb64a"
+  },
+  {
+   "run": "READS-1",
+   "id": "5a1dfe873de3f40018b2643e"
+  },
+  {
+   "run": "READS-1",
+   "id": "5a4c50d07a6c4c001a2bbbe4"
+  },
+  {
+   "run": "READS-2",
+   "id": "5ad2a3c1d7d075001a429d66"
+  }
+ ],
+ "marking": [
+  {
+   "run": "READS-1",
+   "id": "570c2ab3ec8fbc190045bcfe"
+  },
+  {
+   "run": "READS-1",
+   "id": "5727b28f2ca10214002d942f"
+  },
+  {
+   "run": "READS-1",
+   "id": "572edbc103f9891900756a97"
+  },
+  {
+   "run": "READS-1",
+   "id": "5727b50e2ca10214002d946e"
+  },
+  {
+   "run": "READS-1",
+   "id": "57269d2bf1498d1400e8e4f2"
+  },
+  {
+   "run": "READS-1",
+   "id": "5709847a200fba1400368111"
+  },
+  {
+   "run": "READS-1",
+   "id": "5723febc0a492a19004355d8"
+  },
+  {
+   "run": "READS-2",
+   "id": "5727d99a3acd2414000dee0d"
+  },
+  {
+   "run": "READS-2",
+   "id": "56e81e5837bdd419002c4428"
+  },
+  {
+   "run": "READS-2",
+   "id": "5706b0a62eaba6190074ac3a"
+  },
+  {
+   "run": "READS-2",
+   "id": "5706bb610eeca41400aa0dbf"
+  },
+  {
+   "run": "READS-2",
+   "id": "57293b691d0469140077918f"
+  }
+ ],
+ "other": [
+  {
+   "run": "READS-1",
+   "id": "5727f4f83acd2414000df0c4"
+  },
+  {
+   "run": "READS-1",
+   "id": "57302106a23a5019007fcdf9"
+  },
+  {
+   "run": "READS-1",
+   "id": "57097200200fba140036800d"
+  },
+  {
+   "run": "READS-1",
+   "id": "5a21ce268a6e4f001aa08eeb"
+  },
+  {
+   "run": "READS-2",
+   "id": "5727be5c4b864d1900163c47"
+  }
+ ]
+}
