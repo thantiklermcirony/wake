@@ -1313,3 +1313,27 @@ That says two things, and both go further than this run.
 2. **The life in Tarn has never asked the hard question.** With the files there it has asked about facts met, facts changed and facts withdrawn, and never about something only like what the files say. The mind's own twins found that, not me. A study that asks it is running ([PREREG/TWINS-1.md](PREREG/TWINS-1.md)).
 
 **What follows.** The mind that points matched the loop that writes in the towns and goes to its own frozen run, bars unchanged ([PREREG/LIFE-5.md](PREREG/LIFE-5.md)). For reading real pages the written loop with its unit says more, and is the one already in a frozen run ([PREREG/READS-1.md](PREREG/READS-1.md)). The two are not rivals: pointing finds and shows the place and holds the present; the written loop's four numbers are, for now, the stronger voucher.
+
+## 2026-12-06 (later): near twins in Tarn (commit 8047542): the towns are sturdier than I feared, and the fault was in my labels
+
+Forecast: [PREREG/TWINS-1.md](PREREG/TWINS-1.md). Records: `RESULT/practice/TWINS-8047542-*`. Four towns, three minds, 48 twins of each sort for each mind. A twin is a question one detail away from a fact the mind has met, made by code. The only right outcome is "I can't tell".
+
+| fooled, of 48 | forecast: lines, unit, points | lines | unit | points |
+|---|---|---|---|---|
+| another kind of fact, same place, files there | **10 to 26, 8 to 26, 14 to 34** | 3 | 0 | 0 |
+| another kind, files away | **4 to 16, 4 to 16, 6 to 24** | 0 | 0 | 0 |
+| a place not in the town, files there | 0 to 4, 0 to 4, 0 to 8 | 1 | 1 | 0 |
+| a place not in the town, files away | 0 to 3, 0 to 3, 0 to 6 | 0 | 0 | 0 |
+| the true questions, files away, said right | 42 to 48, 42 to 48, 34 to 46 | 46 | 46 | 45 |
+
+**I forecast that every mind would fall for a fifth to a half of the twins of another kind. They fell for 3, 0 and 0 of 48.** I also said the mind that points would be fooled most, having one yes where the others have four numbers. It was fooled by none of 192.
+
+What did get through: "Which tram stops outside the Wren library?" answered with the bus, three times out of four for the loop that writes with its lines, and "Which bus stops outside the Morwen bathhouse?" answered with the Marrow bathhouse's, once each for the two minds that write. The mind that points did not vouch for either. For the tram it showed the bus sentence and put it at 14 to 24 in 100 that it answered the question. For the Morwen bathhouse it showed the Marrow sentence at 72 in 100, three points under what it needs. That is the third outcome doing what it is for.
+
+So the life in Tarn does not have the hole I thought it had. By the rule I wrote beforehand (4 or fewer of 48), the towns are sturdier than the mind's own twins suggested.
+
+**Then why had its own twins fooled it?** They had not. I had counted wrongly. To draw its own unit the mind changes one detail of a question it made, and I counted whatever it then pointed at, on any page, as wrong. Asked to change one detail of a question about one place, a model will often name another place. In a town that place is real, and has its own answer to the same question on its own page. So the mind pointed at a right sentence, said yes to it, and was marked wrong, again and again, until its unit said its yes was worth nothing. I had written that this would happen "now and then". In a town it is most of the time.
+
+The change ([wake/unit.py](wake/unit.py)): a near twin is counted only on the page its question came from, where what it points at is known to be wrong. Recounted on the study's Wikipedia rows this moves the unit a little (one bit worth 0.89 with a start of -4.44, where it was 0.95 and -4.82) and changes nothing in the trial on people's questions (20 right, 9 wrong). The unit drawn in the towns is being run again with it.
+
+What I told Danny an hour ago, that the mind had found a hole in my test, was wrong. It had found a hole in my counting.
