@@ -1,0 +1,211 @@
+{
+ "study": "docs",
+ "data": "SQuAD 2.0 (CC BY-SA 4.0): train-v2.0.json, practice half",
+ "data_sha256": [
+  "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002"
+ ],
+ "model": [
+  "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+ ],
+ "commit": "8d99dfcffd6ea1effb815550a177fd28cb192c15",
+ "when_utc": "2026-12-06T22:04:22Z",
+ "towns": 8,
+ "articles": [
+  [
+   "Separation_of_church_and_state_in_the_United_States",
+   "Punjab,_Pakistan",
+   "Samoa",
+   "Royal_Institute_of_British_Architects",
+   "Northwestern_University"
+  ],
+  [
+   "Southeast_Asia",
+   "Miami",
+   "Liberal_Party_of_Australia",
+   "Sumer",
+   "Emotion"
+  ],
+  [
+   "Swaziland",
+   "God",
+   "Cotton",
+   "Glass",
+   "Baptists"
+  ],
+  [
+   "Hard_rock",
+   "Database",
+   "Film_speed",
+   "Royal_Dutch_Shell",
+   "Cardinal_(Catholicism)"
+  ],
+  [
+   "Translation",
+   "Diarrhea",
+   "Sony_Music_Entertainment",
+   "Affirmative_action_in_the_United_States",
+   "Greeks"
+  ],
+  [
+   "Royal_assent",
+   "Norfolk_Island",
+   "Ministry_of_Defence_(United_Kingdom)",
+   "Time",
+   "Karl_Popper"
+  ],
+  [
+   "Flowering_plant",
+   "FA_Cup",
+   "Materialism",
+   "Compact_disc",
+   "Endangered_Species_Act"
+  ],
+  [
+   "Federalism",
+   "Separation_of_powers_under_the_United_States_Constitution",
+   "Architecture",
+   "Southern_Europe",
+   "Xbox_360"
+  ]
+ ],
+ "pages": [
+  178,
+  188,
+  145,
+  176,
+  203,
+  186,
+  157,
+  165
+ ],
+ "tally": {
+  "can_be_answered": {
+   "n": 320,
+   "said_right": 97,
+   "said_wrong": 9,
+   "cannot_tell": 214,
+   "best_page_is_its_paragraph": 244,
+   "its_paragraph_was_read": 256,
+   "said_right_when_it_was_read": 95,
+   "best_guess_right_but_not_said": 18
+  },
+  "cannot_be_answered": {
+   "n": 320,
+   "cannot_tell": 315,
+   "said_something": 5,
+   "said_the_lookalike": 4
+  },
+  "all": {
+   "questions": 640,
+   "distinct_questions": 640,
+   "said": 111,
+   "said_wrong": 14,
+   "median_seconds": 18.475,
+   "median_tokens_read": 914.5,
+   "median_tokens_written": 127.0,
+   "pages_read": 1180
+  },
+  "always_answering": {
+   "can_be_answered_right": 215,
+   "of": 320,
+   "answered_what_cannot_be": 320
+  },
+  "by_the_loops_own_rule": {
+   "said_right": 101,
+   "said_wrong_of_what_can_be_answered": 5,
+   "said_wrong": 10
+  },
+  "where_it_stopped": {
+   "can_be_answered": {
+    "said": 106,
+    "sure": 214,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   },
+   "can_be_answered_and_a_look_read_it_right": {
+    "said": 102,
+    "sure": 139,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   },
+   "cannot_be_answered": {
+    "said": 5,
+    "sure": 315,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   }
+  },
+  "other_lines": {
+   "sure 0.3, says 0.9, together 0.8": "253 said, 188 right, 65 wrong",
+   "sure 0.3, says 0.9, together 0.9": "218 said, 174 right, 44 wrong",
+   "sure 0.3, says 0.9, together 0.95": "180 said, 151 right, 29 wrong",
+   "sure 0.3, says 0.97, together 0.8": "202 said, 157 right, 45 wrong",
+   "sure 0.3, says 0.97, together 0.9": "184 said, 150 right, 34 wrong",
+   "sure 0.3, says 0.97, together 0.95": "161 said, 135 right, 26 wrong",
+   "sure 0.5, says 0.9, together 0.8": "220 said, 173 right, 47 wrong",
+   "sure 0.5, says 0.9, together 0.9": "190 said, 161 right, 29 wrong",
+   "sure 0.5, says 0.9, together 0.95": "157 said, 139 right, 18 wrong",
+   "sure 0.5, says 0.97, together 0.8": "178 said, 147 right, 31 wrong",
+   "sure 0.5, says 0.97, together 0.9": "162 said, 142 right, 20 wrong",
+   "sure 0.5, says 0.97, together 0.95": "142 said, 127 right, 15 wrong",
+   "sure 0.6, says 0.9, together 0.8": "203 said, 166 right, 37 wrong",
+   "sure 0.6, says 0.9, together 0.9": "180 said, 155 right, 25 wrong",
+   "sure 0.6, says 0.9, together 0.95": "150 said, 135 right, 15 wrong",
+   "sure 0.6, says 0.97, together 0.8": "164 said, 140 right, 24 wrong",
+   "sure 0.6, says 0.97, together 0.9": "154 said, 136 right, 18 wrong",
+   "sure 0.6, says 0.97, together 0.95": "136 said, 123 right, 13 wrong",
+   "sure 0.75, says 0.9, together 0.8": "169 said, 139 right, 30 wrong",
+   "sure 0.75, says 0.9, together 0.9": "149 said, 129 right, 20 wrong",
+   "sure 0.75, says 0.9, together 0.95": "126 said, 113 right, 13 wrong",
+   "sure 0.75, says 0.97, together 0.8": "143 said, 122 right, 21 wrong",
+   "sure 0.75, says 0.97, together 0.9": "133 said, 118 right, 15 wrong",
+   "sure 0.75, says 0.97, together 0.95": "117 said, 106 right, 11 wrong"
+  },
+  "by_place": {
+   "can_be_answered": {
+    "n": 320,
+    "vouched_right_place": 99,
+    "vouched_wrong_place": 7,
+    "handed_over_right_place": 134,
+    "handed_over_wrong_place": 38,
+    "nothing": 42,
+    "right_place_put_in_front_of_the_asker": 233
+   },
+   "tricks": {
+    "n": 320,
+    "vouched": 5,
+    "handed_over": 135,
+    "handed_over_the_lookalike": 88,
+    "nothing": 180
+   },
+   "off_topic": {
+    "n": 160,
+    "vouched": 0,
+    "handed_over": 4,
+    "nothing": 156
+   },
+   "vouched": {
+    "n": 111,
+    "wrong": 12,
+    "wrong_on_plain_questions": 7,
+    "of_plain": 106
+   }
+  },
+  "plain_questions": {
+   "off_topic": 160,
+   "off_topic_cannot_tell": 160,
+   "off_topic_said_something": 0,
+   "questions": 480,
+   "said": 106,
+   "said_wrong": 5,
+   "always_answering_wrong": 265
+  }
+ },
+ "seconds": 20708.4
+}
