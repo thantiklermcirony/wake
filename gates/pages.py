@@ -239,6 +239,8 @@ def main(argv=None) -> int:
                    help="with --point: how a page is read; written needs --unit")
     r.add_argument("--units", default="gates/units.json")
     r.add_argument("--unit", default=None)
+    r.add_argument("--recall", choices=("pointed", "written"), default="pointed",
+                   help="with --read written: remember by the same act as a page is read")
     r.add_argument("--out", required=True)
     t = sub.add_parser("tally")
     t.add_argument("--shards", required=True)
@@ -261,6 +263,9 @@ def main(argv=None) -> int:
                     kw["tare"] = json.load(fh)[args.unit]["tare"]
                 kw["point"]["read"] = "written"
                 what = "holds the world's sentence; a page written and weighed with the unit"
+                if args.recall == "written":
+                    kw["point"]["recall"] = "written"
+                    what += "; what it holds is read the same way"
         elif args.tares:
             with open(args.tares, encoding="utf-8") as fh:
                 kw["tare"] = json.load(fh)[args.tag]["tare"]

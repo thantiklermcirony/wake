@@ -179,6 +179,24 @@ def test_the_one_mind_reads_by_writing_keeps_sentences_and_lives_the_same_life()
     assert len(held) > 12 and all(h in said for h in held)
 
 
+def test_the_one_mind_remembering_by_the_same_act_as_it_reads_lives_the_same_life():
+    from wake import Pointer
+    tare = {"keys": ["yes", "can"], "together": True, "weights": [0.3], "start": -1.0}
+    unit = {"keys": ["sure", "can", "says", "claim_says"], "together": True, "weights": [0.24], "start": -3.84}
+    res = life.run_shard(reader(), "t", 0, log=lambda s: None, mind=Pointer,
+                         wake_kwargs={"point": {"tare": tare, "read": "written", "recall": "written"},
+                                      "tare": unit})
+    t = life.tally([dict(r, standard=res["standard"]) for r in res["rows"]])
+    assert t["meet"]["said_right"] == 12 and t["meet"]["kept"] == 12 and t["meet"]["said_wrong"] == 0
+    assert t["hold"]["said_right"] == 12 and t["carry"]["said_right"] == 12
+    assert t["other_words"]["said_right"] == 12
+    assert t["never_met"] == {"n": 6, "cannot_tell": 6, "said_wrong": 0, "said_right": 0}
+    v, w, o, x = (t[f"change/{k}"] for k in ("value", "reworded", "one_source", "retracted"))
+    assert v["noticed"] == v["corrected"] == v["said_right"] == 4 and v["said_the_old"] == 0
+    assert w["still_so"] == 3 and o["still_so_elsewhere"] == 2 and x["let_go"] == 2 and x["said"] == 0
+    assert t["all"]["said_wrong"] == 0 and t["later"]["said_wrong"] == 0
+
+
 def test_a_mind_that_draws_its_own_unit_on_the_towns_pages_then_lives_the_life():
     from wake import Pointer
     b = reader()

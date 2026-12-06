@@ -305,6 +305,9 @@ def main(argv=None) -> int:
                         "weighed with the belief's unit (--units, --unit); the sentence is still what is kept")
     r.add_argument("--units", default="gates/units.json", help="a file of units, one for each belief")
     r.add_argument("--unit", default=None, help="which belief's unit to use with --read written")
+    r.add_argument("--recall", choices=("pointed", "written"), default="pointed",
+                   help="with --read written: how what it holds is remembered. written: by the same act "
+                        "as a page is read, weighed with the same unit")
     r.add_argument("--out", required=True)
     j = sub.add_parser("judge")
     j.add_argument("--shards", required=True)
@@ -334,6 +337,8 @@ def main(argv=None) -> int:
                 with open(args.units, encoding="utf-8") as fh:
                     kw["tare"] = json.load(fh)[args.unit]["tare"]
                 kw["point"]["read"] = "written"
+                if args.recall == "written":
+                    kw["point"]["recall"] = "written"
             mind = Pointer
         elif args.tares:
             # the loop that writes and checks, with its lines for a page replaced by a chance
@@ -344,6 +349,8 @@ def main(argv=None) -> int:
                         log=lambda s: print(s, flush=True), wake_kwargs=kw, mind=mind,
                         own_unit=args.own_unit)
         res["mind"] = ("points, with a unit it drew for itself" if args.point and args.own_unit else
+                       "reads a page and what it holds by the same act: written, weighed with the unit"
+                       if args.point and args.read == "written" and args.recall == "written" else
                        "reads a page by writing and weighing, keeps the sentence, remembers by pointing"
                        if args.point and args.read == "written" else
                        "points" if args.point else

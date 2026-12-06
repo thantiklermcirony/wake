@@ -450,3 +450,57 @@ def test_with_the_files_away_a_belief_is_said_unless_something_it_holds_may_answ
     r = Pointer(b2, None, m2.present, point=m2.point, tare=UNIT).ask(BACK, now=2000.0)
     assert r.note_checks and 0.1 <= r.note_checks[0]["chance"] < 0.75
     assert not r.resolved and r.first == "6:00" and r.grounds == "none"
+
+
+# ---- remembering by the same act as reading: what comes to mind is a short page, read with the unit
+def both(b, w=None, present=None):
+    return Pointer(b, w if w is not None else world(), present if present is not None else Present(),
+                   point={"tare": TARE, "read": "written", "recall": "written"}, tare=UNIT)
+
+
+def test_to_remember_by_writing_it_needs_the_unit_too():
+    import pytest
+    with pytest.raises(ValueError):
+        Pointer(belief(), world(), Present(), point={"tare": TARE, "recall": "written"})
+
+
+def test_what_it_holds_is_read_as_a_page_is_and_weighed_with_the_same_unit():
+    b = belief()
+    m = both(b)
+    m.ask(Q, now=1000.0)
+    asked = len(b.seen)
+    again = Pointer(b, None, m.present, point=m.point, tare=UNIT).ask(Q, now=2000.0)
+    assert again.resolved and again.grounds == "present" and again.said == "8:05" and again.looked == []
+    note = again.note_checks[0]
+    assert note["sentence"] == SENTENCE and note["passes"] and note["said"] == "8:05"
+    assert all(note[k] is not None for k in ("sure", "can", "says", "claim_says")) and 0.78 < note["chance"] < 0.83
+    assert again.leaned == SENTENCE and again.sure == note["chance"] and m.present.lines[0].used == 1
+    # the model saw only what came to mind, never anything else
+    shown = [x[-1]["content"] for x in b.seen[asked:] if "8:05" in x[-1]["content"] or SENTENCE in x[-1]["content"]]
+    assert shown and all("Ada Marsh" not in c for c in shown)
+
+
+def test_remembering_by_writing_another_wording_and_a_question_it_cannot_answer():
+    b = belief(means={OTHER: Q})
+    m = both(b)
+    m.ask(Q, now=1000.0)
+    gone = Pointer(b, None, m.present, point=m.point, tare=UNIT)
+    r = gone.ask(OTHER, now=2000.0)
+    assert r.resolved and r.grounds == "present" and r.said == "8:05"
+    back = gone.ask(BACK, now=3000.0)                 # the sentence comes to mind and does not answer this
+    assert not back.resolved and back.set_aside == 1 and not back.note_checks[0]["passes"]
+
+
+def test_remembering_by_writing_two_statements_about_one_thing_are_told_apart_by_the_answer_it_expects():
+    where = "Where does the ferry leave from?"
+    w = world("The ferry leaves at 8:05 each morning. The ferry leaves from the east pier.")
+    b = belief(reads={Q: [("leaves at 8:05", "8:05", 0.96)], where: [("from the east pier", "the east pier", 0.96)]},
+               knows={Q: ("9:00", 0.2), where: ("the quay", 0.2)})
+    m = both(b, w)
+    assert m.ask(Q, now=1000.0).said == "8:05" and m.ask(where, now=1100.0).said == "the east pier"
+    assert len(m.present.lines) == 2
+    gone = Pointer(b, None, m.present, point=m.point, tare=UNIT)
+    a, c = gone.ask(where, now=2000.0), gone.ask(Q, now=2100.0)
+    assert a.grounds == "present" and a.said == "the east pier" and a.leaned == "The ferry leaves from the east pier."
+    assert c.grounds == "present" and c.said == "8:05" and c.leaned == SENTENCE
+    assert a.note_checks[0]["in_view"] == 2

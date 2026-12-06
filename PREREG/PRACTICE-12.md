@@ -102,3 +102,19 @@ Written before these runs. What I have seen since the forecast above: both froze
 **Forecast, the eleventh practice's towns.** First meetings within 2 of the same mind without the changes. Nothing wrong said, or at most 2. It reads more: every schoolbook fact the files state is now looked at once each time it is asked, where before none were.
 
 **What I am unsure of.** Whether "can this page answer it?" says yes too easily for a small model. If it does, unrelated questions get read for and a few go unsaid. The last row of the table is where that would show.
+
+## Added 6 December, about 02:08 UTC: the same act for remembering as for reading, in the towns
+
+Written before this run. The mind and the reason are in [PAGES-1.md](PAGES-1.md), added at the same time. Here it lives the eleventh practice's four towns (`[life-same]`, arm `qwen-1.5b.same`), with the glance and the place for an answer in other words, like the second run of the one mind.
+
+Beside it, from the twelfth practice's logs, the one mind as first built: 47 of 48 first meetings, 47 carried, 37 in other words, 133 of 144 later, nothing wrong.
+
+| | one mind (seen) | same act, forecast |
+|---|---|---|
+| first meetings said right, of 48 | 47 | 45 to 48 |
+| files away, same question, of 48 | 47 | 44 to 48 |
+| files away, other words, of 48 | 37 | 38 to 45 |
+| later, with its present full, of 144 | 133 | 122 to 136 |
+| wrong, of everything said | 0 | at most 2 |
+
+The row that matters is the third. The two minds that write with everything they hold in view found 40 and 39 of 48 in other words, and the fifth frozen life found 63 of 96 by pointing, three over its bar. If writing with what comes to mind in view finds 40 or more, this is the better way to remember, and it is what goes to the frozen run.

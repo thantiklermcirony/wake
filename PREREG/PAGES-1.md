@@ -65,3 +65,22 @@ What I expect, said plainly:
 - If the one mind carries 85% or more of what it kept and is fooled by no more tricks than the others, the worry above is wrong and it goes forward as it is.
 - If the minds that hold sentences answer fewer than one in ten second questions, a held sentence is not worth its length on real pages, and the present goes back to questions and answers there.
 - If any mind is fooled by a third or more of the tricks about sentences it holds, remembering has a hole that reading does not, and that comes first.
+
+## Added 6 December, about 02:08 UTC: a fifth mind, which remembers by the same act as it reads
+
+Written before any result of this study was seen. The four minds above are still running. What I have seen since the forecast above: both frozen verdicts, and from the logs of the twelfth practice the one mind's life in four towns (47 of 48 first meetings, 37 of 48 in other words, 133 of 144 later, nothing wrong).
+
+The worry written above is that the one mind lets a sentence in on four numbers and has to find it again on one yes and one can. The fifth mind takes that away. The few statements a question brings to mind are put in front of it together as a short page. It writes its answer, the statement that answer was read in is found by code, and the same four numbers are weighed with the same unit. Reading a page and remembering are then one act with one unit (`point={"read": "written", "recall": "written"}`, arm `qwen-1.5b.same`, token `[pages-same]`).
+
+| | one (forecast above) | same |
+|---|---|---|
+| meet: said right, of 192 | 48 to 78 | the same as `one`, within 4 (it reads a page the same way) |
+| carry: said right, of those it kept | 45 to 80% | 80 to 100% |
+| other: said right, of those whose sentence it still held | 25 to 55% | 30 to 60% |
+| twin: fooled, of those whose sentence it still held | at most 3 | at most 3 |
+| never: said anything, of 32 | at most 1 | at most 1 |
+| later: said right, of 192 | 18 to 45 | 28 to 55 |
+
+- It carries more of what it kept than the one mind does, by 15 points or more.
+- It is slower with the files away: five things asked of the model for each thing remembered, where pointing asks three.
+- If it is fooled by more tricks than the one mind, that is the cost of seeing several statements at once, and the count will show it.

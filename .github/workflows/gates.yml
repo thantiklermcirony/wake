@@ -523,7 +523,8 @@ jobs:
       (contains(github.event.head_commit.message, '[life-written]') ||
       contains(github.event.head_commit.message, '[life-pointed]') ||
       contains(github.event.head_commit.message, '[life-own]') ||
-      contains(github.event.head_commit.message, '[life-one]'))
+      contains(github.event.head_commit.message, '[life-one]') ||
+      contains(github.event.head_commit.message, '[life-same]'))
     strategy:
       fail-fast: false
       matrix:
@@ -541,6 +542,9 @@ jobs:
           # world's sentence is what it keeps and what it remembers by pointing (as `points` does)
           - {tag: qwen-1.5b.one, when: "[life-one]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
              args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b"}
+          # the same, and what it holds is remembered by the same act as a page is read
+          - {tag: qwen-1.5b.same, when: "[life-same]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+             args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --recall written"}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
@@ -702,42 +706,54 @@ jobs:
     needs: [unit, machinery]
     if: >
       github.event_name != 'pull_request' &&
-      contains(github.event.head_commit.message, '[pages]')
+      (contains(github.event.head_commit.message, '[pages]') ||
+      contains(github.event.head_commit.message, '[pages-same]'))
     strategy:
       fail-fast: false
       matrix:
         shard: [0, 1, 2, 3]
+        # An arm runs when its token is in the commit message; otherwise its job does nothing.
         mind:
           # what it holds: its own question and answer
-          - {tag: qwen-1.5b.lines, args: ""}
-          - {tag: qwen-1.5b.unit, args: "--tares gates/units.json --tag qwen-1.5b"}
+          - {tag: qwen-1.5b.lines, when: "[pages]", args: ""}
+          - {tag: qwen-1.5b.unit, when: "[pages]", args: "--tares gates/units.json --tag qwen-1.5b"}
           # what it holds: the world's sentence
-          - {tag: qwen-1.5b.points, args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point"}
-          - {tag: qwen-1.5b.one, args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b"}
+          - {tag: qwen-1.5b.points, when: "[pages]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point"}
+          - {tag: qwen-1.5b.one, when: "[pages]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b"}
+          # the world's sentence, remembered by the same act as a page is read
+          - {tag: qwen-1.5b.same, when: "[pages-same]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --recall written"}
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    env:
+      MINE: ${{ contains(github.event.head_commit.message, matrix.mind.when) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        if: env.MINE == 'true'
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-gates.txt
       - name: Install
+        if: env.MINE == 'true'
         run: |
           python -m pip install -r requirements-gates.txt
           python -m pip install -e ".[dev]"
       - name: Cache the model file
+        if: env.MINE == 'true'
         uses: actions/cache@v4
         with:
           path: models
           key: model-${{ env.MODEL_REPO }}-${{ env.MODEL_PATTERN }}
       - name: Fetch the model
+        if: env.MINE == 'true'
         id: model
         run: python -m gates.fetch_model --repo "$MODEL_REPO" --pattern "$MODEL_PATTERN" --dir models
       - name: Fetch SQuAD 2.0, the training articles (CC BY-SA 4.0; not kept in this repository)
+        if: env.MINE == 'true'
         run: python -m gates.docs fetch --dir squad --which train
       - name: It meets real sentences, and is then asked about them with the files away
+        if: env.MINE == 'true'
         run: >
           python -m gates.pages run
           --model "${{ steps.model.outputs.path }}"
@@ -747,6 +763,7 @@ jobs:
           ${{ matrix.mind.args }}
           --out out/pages-${{ matrix.mind.tag }}/pages_${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
+        if: env.MINE == 'true'
         with:
           name: pages-${{ matrix.mind.tag }}-shard-${{ matrix.shard }}
           path: out/

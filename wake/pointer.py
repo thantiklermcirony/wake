@@ -42,6 +42,13 @@ writes of its answer. If no sentence shares a word with that statement there
 is no place, and nothing is said. What it holds it still remembers by
 pointing.
 
+With `point={"recall": "written", ...}` as well, remembering is that same
+act and no other: the few statements a question brings to mind are put in
+front of it together as a short page, it writes its answer, and the
+statement that answer was read in is weighed with the same unit. Then the
+answer it expects is the cue to the place in what it holds, as it is on a
+page. (In practice. The mind in the fifth frozen life remembers by pointing.)
+
 What it merely believes has nothing behind it, so the world outranks it
 wherever the world speaks. With files in reach it glances first: can any of
 the pages nearest the question answer it? If none can, it says what it
@@ -64,8 +71,21 @@ import time
 from .mind import (ANSWERS, CAN, CHANGED, EXPECTED, KEPT, LET_GO, MOST, STILL_SO,
                    Answer, Wake, sentence_of, sentences, shares)
 from .odds import chance, real
-from .same import same_for
+from .same import key, same_for, value
 from .world import Passage
+
+
+def among(question: str, answer: str, held: list) -> str | None:
+    """The one of these sentences an answer was read in: the one holding the most of what the
+    answer adds to the question, and then the most of the question (as `sentence_of` on a page)."""
+    want, asked = value(answer, question), key(question)
+    best, rank = None, (0, 0)
+    for sentence in held:
+        words = key(sentence)
+        r = (len(want & words), len(asked & words))
+        if r[0] and r > rank:
+            best, rank = sentence, r
+    return best
 
 
 class Pointer(Wake):
@@ -75,23 +95,26 @@ class Pointer(Wake):
         point = dict(point)
         point.setdefault("pick", "words+point")
         point.setdefault("witnesses", tuple(point["tare"]["keys"]))
-        if point.get("read") == "written" and not kw.get("tare"):
-            raise ValueError("to read a page by writing, the mind needs the belief's unit (tare=...)")
+        if "written" in (point.get("read"), point.get("recall")) and not kw.get("tare"):
+            raise ValueError("to read or remember by writing, the mind needs the belief's unit (tare=...)")
         super().__init__(belief, world, present, point=point, **kw)
 
-    def _written(self, question: str, page) -> tuple:
+    def _written(self, question: str, page, held: list | None = None) -> tuple:
         """A page read by writing an answer and weighing its four numbers with the belief's
         unit (as wake/mind.py does), and the sentence the answer was read in. Returns
-        (what it read, a look for the record, the place as `_point` would give it)."""
+        (what it read, a look for the record, the place as `_point` would give it).
+        `held`: the page is a few statements it holds, and the place is one of them."""
+        place = (lambda q, a: among(q, a, held)) if held is not None else \
+                (lambda q, a: sentence_of(q, a, page.text))
         read = self.belief.expect(self.view(question, page), self.words)
         look = {"source": page.source, "said": read.text, "sure": read.sure, "p": read.p,
                 "others": [[t, p] for t, p in read.others], "says": None, "stopped": None,
-                "sentence": sentence_of(question, read.text, page.text)}
+                "sentence": place(question, read.text)}
         look.update(self.angles(question, read.text, page.source, look["sentence"], page.text,
                                 every=True))
         if look["sentence"] is None and look.get("claim"):
             # its words are in no sentence: the place is the sentence nearest its statement of the answer
-            look["sentence"] = sentence_of("", look["claim"], page.text)
+            look["sentence"] = place("", look["claim"])
             look["placed_by"] = "statement" if look["sentence"] else None
         look["bits"] = real(look, self.tare)
         look["chance"] = chance(look["bits"])
@@ -121,6 +144,17 @@ class Pointer(Wake):
         if not cued:                                # nothing it holds is like the question:
             return None, None, 0.0                  # nothing comes to mind, and the model is not asked
         held = [x for _, x in cued]
+        if self.point.get("recall") == "written":
+            # the same act as reading a page: what comes to mind is a short page in the world's words
+            page = Passage("held", "what I hold", " ".join(x.sentence for x in held))
+            read, look, at = self._written(question, page, [x.sentence for x in held])
+            line = next((x for x in held if x.sentence == at["sentence"]), None)
+            res.note_checks.append({"sentence": at["sentence"], "in_view": len(held), "said": read.text,
+                                    **{k: look[k] for k in self.tare["keys"]},
+                                    "chance": at["chance"], "passes": at["chance"] >= standard})
+            if line is None or at["chance"] < standard:
+                return None, None, at["chance"]
+            return line, read, at["chance"]
         tied = [i for i, (n, _) in enumerate(cued) if n == cued[0][0]]
         at, share, pick = 0, None, self.point["pick"]
         if pick == "point" or "share" in self.point["tare"]["keys"]:
