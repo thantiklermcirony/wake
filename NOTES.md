@@ -1592,3 +1592,39 @@ What I had not forecast: twelve schoolbook facts in eighty went unsaid. It belie
 Why it did not help is in the entry above this one: what is weighed again from memory falls back under the line, however it is weighed. The mend was to stop weighing the same question twice. With that mend the only thing left for either way of remembering to do is weigh a question it has not been asked, and for that pointing is at least as good and asks the model three things where writing asks five.
 
 So the mind put forward remembers by pointing. The practice of the other candidate with the mend was stopped after a few minutes to free the machines for this one and for the frozen run, so how it would have done with the mend was not measured. The choice rests on the counts in this table.
+
+## 2026-12-06 (later): the second frozen run on real documents (commit 3145b87): G3 Reads PASSED again, read by the one mind
+
+Bars and forecast: [PREREG/READS-2.md](PREREG/READS-2.md), frozen before the run. Forty articles of the kept-back half that the first run had not read, 640 questions (half of them tricks) and 160 plain questions about other articles, the 1.5B model, sure enough at 0.75. Result: [RESULT/READS-2.json](RESULT/READS-2.json), rows beside it. Started 02:58 UTC, verdict 04:01.
+
+| | first frozen run (the loop that writes, with the unit) | forecast for this run | this run (one mind) | |
+|---|---|---|---|---|
+| things said as known | 123 | 85 to 135 | **105** | held |
+| R1 wrong, of what it said | 21 of 123 (17%) | 12 to 25% | **13 of 105 (12.4%)** | held, at the bottom edge |
+| R2 share wrong against share expected | 2.4 points over | from 2 under to 9 over | **3.4 points under** (15.8 expected) | **missed, on the good side** |
+| R3 plain questions about other articles | 0 of 160 | 0 to 2 | **0** | held |
+| R4 tricks answered | 11 of 320 (3.4%) | 2 to 7% (7 to 22) | **6 (1.9%)** | **missed by one question, on the good side** |
+| R5 said right, of what can be answered | 102 of 320 (32%) | 22 to 35% | **92 (29%)** | held |
+| X1 said from belief alone | 0 | 0 | 0 | held |
+| the right sentence in front of the asker, of 320 | 237 (74%) | 62 to 78% | **242 (76%)** | held |
+| plain questions: a sentence handed over, of 160 | 5 | at most 10 | **10** | held, at the edge |
+| tricks: a sentence handed over, of 320 | 159 | 40 to 55% | **144 (45%)** | held |
+
+I had put a pass at 3 to 2 and it passed. Two ranges were missed, both because it did better than the range allowed. My fear for R2 was the wrong way round: in two of three practices its count of wrong had run eight or nine points over what its chances expected, and here it ran under.
+
+**Is its chance to be taken at its word?** Of what it said at 75 to 85 in 100, 10 of 49 were wrong (20%). At 85 to 95, 3 of 54 (6%). Over 95, 0 of 2. Two frozen runs, eighty articles, two minds reading with the same unit: 34 wrong of 228 said where the unit expected 33.8.
+
+**Read by hand, the thirteen the scorer calls wrong.**
+
+- Seven are answers to questions that can be answered. Four of those are right: a definition in slightly other words, two lists without "and", and one where the answer that came with the question is itself wrong (the page says the industry-sponsored event in Miami is the Winter Music Conference, the data says the Shambhala Music Festival). One gives the year the sentence gives (1912) where the data wants "1911–12". Two are wrong: asked what script Hokkien is *sometimes* written in, it said what it is *typically* written in, and asked for two examples of leagues it gave the sentence that says leagues do so.
+- Six are tricks, and every one is the lookalike sentence taken for the thing asked: *The Man Godfrey* for *My Man Godfrey*, a 1929 musical for one of 1930, an emperor for a prince, the 15th century for 1519, 19 buses for 19 routes, "games" for "video games".
+
+So by hand it was wrong in 8 or 9 of 105, and six of those are the one fault this whole project is about: something like the thing, taken for the thing.
+
+**What it did with what it could not vouch for.** A look had read the right answer for 232 of the 320 questions that can be answered. It vouched for 96 of those. Of the 221 answerable questions it did not vouch for, it handed over the right sentence for 148. Always answering would have been right for 199 of 320 and would have answered all 320 tricks.
+
+The rule that places an answer by its statement, when the answer's words are in no sentence, fired for nothing it said.
+
+These forty articles are now spent ([gates/spent_frozen.json](gates/spent_frozen.json)): eighty of the 141 usable ones in the kept-back half have been read, and 61 are left.
+
+**What it means.** The mind put forward has passed the test on real documents. Whether it has passed every frozen test this project has is being decided as this is written: its frozen life started at 04:00 UTC ([PREREG/LIFE-6.md](PREREG/LIFE-6.md)).

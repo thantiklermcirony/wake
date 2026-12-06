@@ -54,7 +54,7 @@ Fifth run, frozen ([PREREG/LIFE-5.md](PREREG/LIFE-5.md)): the same bars, lived b
 
 Both gates say something about invented towns only. The first practice on real documents (SQuAD 2.0, in [NOTES.md](NOTES.md)) shows the same loop saying 19 wrong things in 68 and holding back most of what it had right.
 
-## G3 Reads — PASSED on its first frozen run, 6 December 2026 ([PREREG/READS-1.md](PREREG/READS-1.md), [RESULT/READS-1.json](RESULT/READS-1.json))
+## G3 Reads — PASSED on both frozen runs, 6 December 2026 ([PREREG/READS-1.md](PREREG/READS-1.md), [RESULT/READS-1.json](RESULT/READS-1.json); [PREREG/READS-2.md](PREREG/READS-2.md), [RESULT/READS-2.json](RESULT/READS-2.json))
 
 On real pages it has never seen, half of whose questions were written to look answerable and are not: is what it says as known at the chance asked for right at least that often, does it say nothing about what its pages do not hold, and does it still answer enough to be of use?
 
@@ -82,7 +82,19 @@ Kill: if it fails R1 or R2, its chance cannot be taken at its word on new pages,
 
 All five forecast ranges held. Read by hand, six or seven of the ten answers the scorer calls wrong on answerable questions are right in other words. The forty articles are spent: their rows have been read, and a later frozen run leaves them out.
 
-**What this gate has not passed.** The loop that passed it has not lived a frozen life (G1, G2), and the loop that passed those has not been put to this. One loop has to pass all three before `wake ask` can be said to have passed anything on real documents.
+**Second run (commit 3145b87).** The same bars, forty other articles of the kept-back half, read by the one mind ([wake/pointer.py](wake/pointer.py)): a page read by writing and weighed with the same unit, what it says has to be at a sentence, and what it is not sure of is handed over.
+
+| bar | counted | |
+|---|---|---|
+| R1 | 13 wrong of 105 said (12%) | PASS |
+| R2 | 13 wrong against 15.8 expected (3.4 points under) | PASS |
+| R3 | 0 of 160 | PASS |
+| R4 | 6 of 320 (1.9%) | PASS |
+| R5 | 92 of 320 (29%) | PASS |
+
+Eight of ten forecast ranges held and two were missed on the good side, each narrowly: its count of wrong came in further under what it expected than I had allowed (3.4 points under, where I said from 2 under to 9 over), and it answered 6 tricks where I said 7 to 22. Reported and not bars: the right sentence was in front of the asker, vouched for or handed over, for 242 of the 320 questions that can be answered (76%). Read by hand, four of the seven answers the scorer calls wrong on answerable questions are right (one against a wrong answer in the data), one gives the year the page gives, and two are wrong. All six tricks it answered are the lookalike: a title, a year or a rank one word away from the sentence. These forty articles are spent too.
+
+**What this gate has not passed.** The loop that passed the first run has not lived a frozen life (G1, G2). The one mind passed the second and is living its frozen life as this is written ([PREREG/LIFE-6.md](PREREG/LIFE-6.md)). One mind has to pass all three before `wake ask` can be said to have passed anything on real documents.
 
 ## Later gates — proposed, not frozen
 
