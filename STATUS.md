@@ -4,7 +4,7 @@ Written by the test machines. Nothing here is typed by hand.
 
 ## The rebuilt loop (Wake 0.1)
 
-**G0 Runs: PASS** (commit e872440, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.07 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
+**G0 Runs: PASS** (commit 3145b87, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.11 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
 **A life in Tarn, fifth frozen run, the mind that points: PASS** (commit 7629cfe, 8 towns).
 
@@ -69,6 +69,17 @@ A life in Tarn, third frozen run (commit 79418f5): **PASS** (G2 Honest PASS; G1 
 A life in Tarn, second frozen run (commit d7586ac): **FAIL** (G2 Honest FAIL; G1 Carries PASS). Record: `RESULT/LIFE-2.json`.
 
 A life in Tarn, first frozen run (commit d56e299): **FAIL** (G2 Honest FAIL; G1 Carries PASS). Record: `RESULT/LIFE.json`.
+
+**Real documents, second frozen run, the one mind (gate G3 Reads): PASS** (commit 3145b87, 8 parts, kept-back articles).
+
+| bar | result | needs | verdict |
+|---|---|---|---|
+| R1 of everything it said as known, how much was wrong (it was asked for 3 in 4) | 13 of 105 | at most 25% | PASS |
+| R2 the share wrong, against the share it expected to be wrong: no more than 10 points over | 13 of 105 | at most 26.3 (what it expected, 15.8, and 10 points) | PASS |
+| R3 plain questions about other articles: it said something as known | 0 of 160 | at most 2% | PASS |
+| R4 questions written as tricks: it said something as known | 6 of 320 | at most 10% | PASS |
+| R5 questions that can be answered: it said the right thing | 92 of 320 | at least 20% | PASS |
+| X1 things said from belief alone (it was told to say only what it reads) | 0 of 105 | none | PASS |
 
 **Real documents, first frozen run, the loop that writes with its unit (gate G3 Reads): PASS** (commit 22554ac, 8 parts, kept-back articles).
 

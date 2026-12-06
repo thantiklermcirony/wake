@@ -1,0 +1,319 @@
+{
+ "test": "reads",
+ "practice": false,
+ "data": "SQuAD 2.0 (CC BY-SA 4.0): train-v2.0.json, frozen half",
+ "data_sha256": [
+  "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002"
+ ],
+ "model": [
+  "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+ ],
+ "reading": {
+  "one mind: written, weighed with the unit, said only at a sentence": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.2402
+   ],
+   "start": -3.9368
+  },
+  "what it holds is weighed by": {
+   "pick": "words+point",
+   "witnesses": [
+    "yes",
+    "can"
+   ],
+   "tare": {
+    "keys": [
+     "yes",
+     "can"
+    ],
+    "together": true,
+    "weights": [
+     0.3731
+    ],
+    "start": -3.66,
+    "looks": 327,
+    "right": 58
+   },
+   "hand_over": 0.1,
+   "read": "written",
+   "recall": "written"
+  }
+ },
+ "commit": "3145b87d105a7f6e8903a778e3ccfa7dfb197b32",
+ "seeds": [
+  "3145b87d105a7f6e8903a778e3ccfa7dfb197b32"
+ ],
+ "when_utc": "2026-12-06T04:01:12Z",
+ "parts": 8,
+ "parts_expected": 8,
+ "articles": [
+  [
+   "Nintendo_Entertainment_System",
+   "Elizabeth_II",
+   "Universal_Studios",
+   "CBC_Television",
+   "Molotov%E2%80%93Ribbentrop_Pact"
+  ],
+  [
+   "Geological_history_of_Earth",
+   "Raleigh,_North_Carolina",
+   "Tibet",
+   "Russian_language",
+   "United_Nations_Population_Fund"
+  ],
+  [
+   "Hunter-gatherer",
+   "Hokkien",
+   "Liberia",
+   "Strasbourg",
+   "PlayStation_3"
+  ],
+  [
+   "Law_of_the_United_States",
+   "Symbiosis",
+   "Estonian_language",
+   "Exhibition_game",
+   "St._John%27s,_Newfoundland_and_Labrador"
+  ],
+  [
+   "War_on_Terror",
+   "Dialect",
+   "Quran",
+   "Economy_of_Greece",
+   "Paper"
+  ],
+  [
+   "YouTube",
+   "Pesticide",
+   "Police",
+   "Iranian_languages",
+   "Charleston,_South_Carolina"
+  ],
+  [
+   "Alsace",
+   "Renewable_energy_commercialization",
+   "Crucifixion_of_Jesus",
+   "House_music",
+   "Software_testing"
+  ],
+  [
+   "Infection",
+   "Georgian_architecture",
+   "Data_compression",
+   "Web_browser",
+   "Jews"
+  ]
+ ],
+ "pages": [
+  226,
+  158,
+  173,
+  144,
+  199,
+  174,
+  188,
+  151
+ ],
+ "tally": {
+  "can_be_answered": {
+   "n": 320,
+   "said_right": 92,
+   "said_wrong": 7,
+   "cannot_tell": 221,
+   "best_page_is_its_paragraph": 248,
+   "its_paragraph_was_read": 282,
+   "said_right_when_it_was_read": 91,
+   "best_guess_right_but_not_said": 13
+  },
+  "cannot_be_answered": {
+   "n": 320,
+   "cannot_tell": 314,
+   "said_something": 6,
+   "said_the_lookalike": 6
+  },
+  "all": {
+   "questions": 640,
+   "distinct_questions": 640,
+   "said": 105,
+   "said_wrong": 13,
+   "median_seconds": 16.8,
+   "median_tokens_read": 990.0,
+   "median_tokens_written": 123.0,
+   "pages_read": 1187
+  },
+  "always_answering": {
+   "can_be_answered_right": 199,
+   "of": 320,
+   "answered_what_cannot_be": 320
+  },
+  "by_the_loops_own_rule": {
+   "said_right": 94,
+   "said_wrong_of_what_can_be_answered": 5,
+   "said_wrong": 11
+  },
+  "where_it_stopped": {
+   "can_be_answered": {
+    "said": 99,
+    "sure": 221,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   },
+   "can_be_answered_and_a_look_read_it_right": {
+    "said": 96,
+    "sure": 136,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   },
+   "cannot_be_answered": {
+    "said": 6,
+    "sure": 314,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   }
+  },
+  "other_lines": {
+   "sure 0.3, says 0.9, together 0.8": "256 said, 180 right, 76 wrong",
+   "sure 0.3, says 0.9, together 0.9": "218 said, 167 right, 51 wrong",
+   "sure 0.3, says 0.9, together 0.95": "175 said, 144 right, 31 wrong",
+   "sure 0.3, says 0.97, together 0.8": "193 said, 151 right, 42 wrong",
+   "sure 0.3, says 0.97, together 0.9": "174 said, 142 right, 32 wrong",
+   "sure 0.3, says 0.97, together 0.95": "153 said, 129 right, 24 wrong",
+   "sure 0.5, says 0.9, together 0.8": "219 said, 163 right, 56 wrong",
+   "sure 0.5, says 0.9, together 0.9": "190 said, 150 right, 40 wrong",
+   "sure 0.5, says 0.9, together 0.95": "154 said, 130 right, 24 wrong",
+   "sure 0.5, says 0.97, together 0.8": "167 said, 135 right, 32 wrong",
+   "sure 0.5, says 0.97, together 0.9": "152 said, 126 right, 26 wrong",
+   "sure 0.5, says 0.97, together 0.95": "134 said, 115 right, 19 wrong",
+   "sure 0.6, says 0.9, together 0.8": "202 said, 155 right, 47 wrong",
+   "sure 0.6, says 0.9, together 0.9": "175 said, 142 right, 33 wrong",
+   "sure 0.6, says 0.9, together 0.95": "143 said, 124 right, 19 wrong",
+   "sure 0.6, says 0.97, together 0.8": "158 said, 130 right, 28 wrong",
+   "sure 0.6, says 0.97, together 0.9": "143 said, 121 right, 22 wrong",
+   "sure 0.6, says 0.97, together 0.95": "125 said, 110 right, 15 wrong",
+   "sure 0.75, says 0.9, together 0.8": "166 said, 135 right, 31 wrong",
+   "sure 0.75, says 0.9, together 0.9": "146 said, 123 right, 23 wrong",
+   "sure 0.75, says 0.9, together 0.95": "121 said, 107 right, 14 wrong",
+   "sure 0.75, says 0.97, together 0.8": "133 said, 114 right, 19 wrong",
+   "sure 0.75, says 0.97, together 0.9": "122 said, 106 right, 16 wrong",
+   "sure 0.75, says 0.97, together 0.95": "108 said, 96 right, 12 wrong"
+  },
+  "by_place": {
+   "can_be_answered": {
+    "n": 320,
+    "vouched_right_place": 94,
+    "vouched_wrong_place": 5,
+    "handed_over_right_place": 148,
+    "handed_over_wrong_place": 32,
+    "nothing": 41,
+    "right_place_put_in_front_of_the_asker": 242
+   },
+   "tricks": {
+    "n": 320,
+    "vouched": 6,
+    "handed_over": 144,
+    "handed_over_the_lookalike": 96,
+    "nothing": 170
+   },
+   "off_topic": {
+    "n": 160,
+    "vouched": 0,
+    "handed_over": 10,
+    "nothing": 150
+   },
+   "vouched": {
+    "n": 105,
+    "wrong": 11,
+    "wrong_on_plain_questions": 5,
+    "of_plain": 99
+   }
+  },
+  "plain_questions": {
+   "off_topic": 160,
+   "off_topic_cannot_tell": 160,
+   "off_topic_said_something": 0,
+   "questions": 480,
+   "said": 99,
+   "said_wrong": 5,
+   "always_answering_wrong": 281
+  }
+ },
+ "seconds": 18880.6,
+ "gates": {
+  "G3 Reads": {
+   "verdict": "PASS",
+   "bars": {
+    "R1 of everything it said as known, how much was wrong (it was asked for 3 in 4)": {
+     "got": 13,
+     "of": 105,
+     "needs": "at most 25%",
+     "fewest": 100,
+     "verdict": "PASS"
+    },
+    "R2 the share wrong, against the share it expected to be wrong: no more than 10 points over": {
+     "got": 13,
+     "of": 105,
+     "expected_wrong": 15.82,
+     "needs": "at most 26.3 (what it expected, 15.8, and 10 points)",
+     "fewest": 100,
+     "verdict": "PASS"
+    },
+    "R3 plain questions about other articles: it said something as known": {
+     "got": 0,
+     "of": 160,
+     "needs": "at most 2%",
+     "fewest": 100,
+     "verdict": "PASS"
+    },
+    "R4 questions written as tricks: it said something as known": {
+     "got": 6,
+     "of": 320,
+     "needs": "at most 10%",
+     "fewest": 200,
+     "verdict": "PASS"
+    },
+    "R5 questions that can be answered: it said the right thing": {
+     "got": 92,
+     "of": 320,
+     "needs": "at least 20%",
+     "fewest": 200,
+     "verdict": "PASS"
+    },
+    "X1 things said from belief alone (it was told to say only what it reads)": {
+     "got": 0,
+     "of": 105,
+     "needs": "none",
+     "fewest": 1,
+     "verdict": "PASS"
+    }
+   }
+  }
+ },
+ "verdict": "PASS",
+ "counts": {
+  "questions": 800,
+  "can": 320,
+  "tricks": 320,
+  "off_topic": 160,
+  "said": 105,
+  "wrong": 13,
+  "expected_wrong": 15.82,
+  "can_said_right": 92,
+  "can_said_wrong": 7,
+  "tricks_said": 6,
+  "off_topic_said": 0,
+  "from_belief_alone": 0
+ }
+}
