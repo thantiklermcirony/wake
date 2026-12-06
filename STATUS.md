@@ -4,7 +4,7 @@ Written by the test machines. Nothing here is typed by hand.
 
 ## The rebuilt loop (Wake 0.1)
 
-**G0 Runs: PASS** (commit 0121287, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.38 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
+**G0 Runs: PASS** (commit f607f5e, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 12.6 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
 **A life in Tarn, sixth frozen run, the one mind: PASS** (commit 0121287, 8 towns).
 
@@ -401,7 +401,7 @@ Wikipedia paragraphs; half the questions cannot be answered from them. Practice 
 
 ### Practice: a life in Tarn
 
-Latest practice run: `RESULT/practice/LIFE-67ada9a-qwen-1.5b.one.json` (4 towns). Throwaway invented towns. Practice runs are for finding faults. They are never a gate's result.
+Latest practice run: `RESULT/practice/LIFE-f607f5e-qwen-1.5b.one.json` (4 towns). Throwaway invented towns. Practice runs are for finding faults. They are never a gate's result.
 
 | part | counts |
 |---|---|
@@ -422,10 +422,10 @@ Latest practice run: `RESULT/practice/LIFE-67ada9a-qwen-1.5b.one.json` (4 towns)
 | after/retracted | n 8, said_right 0, said 0, said_the_old 0 |
 | change/none | n 4, expected_the_old_first 4, noticed 2, looked 2, said_right 4, said 4, said_the_old 4, corrected 0, still_so 2, still_so_elsewhere 0, let_go 0 |
 | after/none | n 4, said_right 4, said 4, said_the_old 4 |
-| full | n 96, said_right 95, said_wrong 0, let_go_to_make_room 0 |
-| later | n 144, said_right 135, said_wrong 0, said_what_was_withdrawn 0, cannot_tell 9 |
+| full | n 96, said_right 95, said_wrong 0, let_go_to_make_room 80 |
+| later | n 144, said_right 55, said_wrong 0, said_what_was_withdrawn 0, cannot_tell 89 |
 | search_baseline | n 48, answer_right 32, answered_what_was_withdrawn 8 |
-| all | asks 728, said 627, said_wrong 0, looked_before_expecting 0, prediction_logged_first 872, rows 872, asks_that_looked 271, pages_read 298, largest_present 1945, page_checks 288, page_checks_refused 0, refused_at (can 0, says 0, together 0), right_readings_refused_at (can 0, says 0, together 0), line_checks 576, line_checks_refused 223, asks_with_a_line_set_aside 223, median_seconds 3.21, median_seconds_when_it_looked 13.04, median_seconds_when_it_did_not 1.73 |
+| all | asks 728, said 547, said_wrong 0, looked_before_expecting 0, prediction_logged_first 872, rows 872, asks_that_looked 271, pages_read 298, largest_present 2000, page_checks 288, page_checks_refused 0, refused_at (can 0, says 0, together 0), right_readings_refused_at (can 0, says 0, together 0), line_checks 567, line_checks_refused 294, asks_with_a_line_set_aside 294, median_seconds 3.175, median_seconds_when_it_looked 9.41, median_seconds_when_it_did_not 1.1 |
 
 ## On record: the first loop (Wake 0.0.2, the code at commit `1dfc5b8`)
 
