@@ -890,9 +890,11 @@ jobs:
           name: second-towns.${{ matrix.arm }}-shard-${{ matrix.shard }}
           path: out/
 
-  # The same two minds on real pages: forty articles of the practice half that no practice has
-  # read (gates/seen_articles.json, both lists), with the mind and the mix of the second frozen
-  # run on real documents (PREREG/READS-2.md).
+  # The same two minds on real pages: forty articles of the practice half that no practice had
+  # read when they were drawn (gates/seen_articles.json: every title, and the list in use by the
+  # twelfth practice), with the mind and the mix of the second frozen run on real documents
+  # (PREREG/READS-2.md). They are now in use themselves (practice-13), and naming the list that
+  # was left out makes the same draw again.
   second-pages:
     name: practice, one more sentence of the page, real pages (${{ matrix.arm }}, part ${{ matrix.shard }})
     needs: [unit, machinery]
@@ -937,7 +939,7 @@ jobs:
           --data squad/train-v2.0.json --half practice
           --seed practice-13 --shard ${{ matrix.shard }} --per-article 16
           --off-topic 20 --standard 0.75
-          --skip gates/seen_articles.json --skip-in-use
+          --skip gates/seen_articles.json --skip-in-use practice-12
           --point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point
           --read written --unit qwen-1.5b --recall written
           ${{ matrix.arm == 'on' && '--second' || '' }}

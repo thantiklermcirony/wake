@@ -115,7 +115,7 @@ def test_what_is_asked_of_it_on_real_pages():
 
 def test_a_real_page_is_counted_by_the_annotated_sentence():
     want = "The treaty was signed in 1648 at Osnabruck."
-    row = {"id": "a1", "impossible": False, "off_topic": False, "resolved": True, "right": True,
+    row = {"id": "a1", "shard": 3, "impossible": False, "off_topic": False, "resolved": True, "right": True,
            "answer_sentence": want, "answer_sentence_at": [2, 3], "place_right": True,
            "tokens": {"tokens_in": 900, "tokens_out": 60},
            "looked": [{"sentence": "It ended the war.", "said": "the war", "chance": 0.2, "can": 0.8, "stopped": "chance"},
@@ -123,6 +123,9 @@ def test_a_real_page_is_counted_by_the_annotated_sentence():
     c = second.of_page(row)
     assert c["true"] and c["found"] and c["right"] and not c["false"] and c["where"] == "last"
     assert c["second"] == {"at_it": True, "chance": 0.9, "vouched": True} and c["group"] == "can be answered"
+    # the same question asked again in another part, as one about another article, is another question
+    again = second.of_page(dict(row, shard=5, impossible=True, off_topic=True))
+    assert c["id"] != again["id"] and again["group"] == "about another article"
     trick = dict(row, id="t1", impossible=True, right=False, answer_sentence_at=[0, 3])
     t = second.of_page(trick)
     assert not t["true"] and t["false"] and not t["right"] and t["group"] == "a trick" and t["where"] == "first"

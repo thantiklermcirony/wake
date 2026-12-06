@@ -282,3 +282,26 @@ def test_an_asker_of_one_kind_who_says_yes_and_no_moves_where_the_unit_starts():
     tricks = docs.run_shard(b, data, "s", 0, n_articles=1, per_article=4, log=lambda s: None, wake_kwargs=kw,
                             mind=Pointer, only="tricks", asker=True)
     assert all(r["impossible"] for r in tricks["rows"]) and tricks["asker"]["start_moved"] <= 0
+
+
+def test_where_the_search_puts_a_questions_own_paragraph_is_counted_without_a_model():
+    from wake import World
+    w = World()
+    for i, para in enumerate(DATA["data"][0]["paragraphs"]):
+        w.add_text(f"Harrow#{i}", para["context"])
+    assert docs.rank_of(w, "When does the ferry leave?", "Harrow#0") == 1
+    assert docs.rank_of(w, "When does the ferry leave?", "Harrow#1") in (2, None)
+    rows = [{"shard": 0, "id": "a1", "impossible": False, "its_paragraph_was_read": True},
+            {"shard": 0, "id": "a3", "impossible": False, "its_paragraph_was_read": False}]
+    out = docs.ranks(DATA, "s", 1, n_articles=1, per_article=4, rows=rows)
+    assert out["questions"] == 2 and out["pages_a_part"] == [2] and sum(out["all"].values()) == 2
+    assert sum(out["never_read"].values()) == 1
+
+
+def test_a_draw_can_leave_out_every_list_in_use_or_only_the_ones_named(tmp_path):
+    import json
+    path = tmp_path / "seen.json"
+    path.write_text(json.dumps({"titles": ["A"], "in_use": {"_": "note", "practice-12": ["B"], "practice-13": ["C"]}}))
+    assert docs.left_out(None) == [] and docs.left_out(str(path)) == ["A"]
+    assert sorted(docs.left_out(str(path), [])) == ["A", "B", "C"]
+    assert docs.left_out(str(path), ["practice-12"]) == ["A", "B"]

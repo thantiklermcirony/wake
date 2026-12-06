@@ -98,8 +98,11 @@ def of_page(row: dict) -> dict:
     where = None if not at else "only" if at[1] == 1 else "first" if at[0] == 0 else \
         "last" if at[0] == at[1] - 1 else "inside"
     group = "about another article" if row.get("off_topic") else "a trick" if row["impossible"] else "can be answered"
+    # A question's id is not enough to tell it by: the same question can be asked in its own
+    # article's part and again, in another part, as a question about another article. (The first
+    # count of SECOND-1 paired by id alone and so set 12 questions beside the wrong twin.)
     return _case(row["looked"], here, bool(row["resolved"]), bool(row["right"]), not row["impossible"], row,
-                 id=row["id"], group=group, where=where,
+                 id=f"{row['shard']}|{row['id']}", group=group, where=where,
                  at_the_right_sentence=bool(row.get("place_right")))
 
 
@@ -332,12 +335,36 @@ def main(argv=None) -> int:
                         "second-pages.on (docs_*.json)")
     t.add_argument("--tag", default="qwen-1.5b")
     t.add_argument("--out", required=True)
+    c = sub.add_parser("recount", help="the same count again, from the rows a finished run left")
+    c.add_argument("--towns", required=True, help="SECOND-<commit>-<tag>_towns_rows.jsonl")
+    c.add_argument("--pages-off", required=True, help="DOCS-<commit>-second-pages.off_rows.jsonl")
+    c.add_argument("--pages-on", required=True, help="DOCS-<commit>-second-pages.on_rows.jsonl")
+    c.add_argument("--why", default="")
+    c.add_argument("--out", required=True)
     f = sub.add_parser("stages", help="stage by stage, from the rows of a finished run")
     f.add_argument("--towns", help="SECOND-<commit>-<tag>_towns_rows.jsonl")
     f.add_argument("--pages-off", help="DOCS-<commit>-second-pages.off_rows.jsonl")
     f.add_argument("--pages-on", help="DOCS-<commit>-second-pages.on_rows.jsonl")
     f.add_argument("--out", required=True)
     args = ap.parse_args(argv)
+
+    if args.cmd == "recount":
+        jl = lambda path: [json.loads(line) for line in open(path, encoding="utf-8")]       # noqa: E731
+        towns = jl(args.towns)
+        result = {"study": "where the question itself points: one more sentence of the same page", "practice": True,
+                  "forecast": "PREREG/SECOND-1.md", "recount": args.why,
+                  "when_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                  "towns": one_set([of_town(r) for r in towns if r["arm"] == "off"],
+                                   [of_town(r) for r in towns if r["arm"] == "on"]),
+                  "pages": one_set([of_page(r) for r in jl(args.pages_off)], [of_page(r) for r in jl(args.pages_on)])}
+        result["asked_of_it"] = asked_of_it(result["pages"])
+        os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+        with open(args.out, "w", encoding="utf-8") as fh:
+            json.dump(result, fh, indent=1, ensure_ascii=False)
+        for kind in ("towns", "pages"):
+            print(kind, json.dumps(result[kind]["side_by_side"]))
+        print(json.dumps(result["asked_of_it"]))
+        return 0
 
     if args.cmd == "stages":
         jl = lambda path: [json.loads(line) for line in open(path, encoding="utf-8")]       # noqa: E731
@@ -349,7 +376,8 @@ def main(argv=None) -> int:
             arm = lambda a: {f"{r['shard']}|{r['q']}": stages_of_town(r) for r in rows if r["arm"] == a}   # noqa: E731
             out["towns"] = stage_by_stage(arm("off"), arm("on"))
         if args.pages_off and args.pages_on:
-            arm = lambda path: {r["id"]: stages_of_page(r) for r in jl(path) if not r["impossible"]}       # noqa: E731
+            arm = lambda path: {f"{r['shard']}|{r['id']}": stages_of_page(r) for r in jl(path)             # noqa: E731
+                                if not r["impossible"]}
             out["pages"] = stage_by_stage(arm(args.pages_off), arm(args.pages_on))
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as fh:

@@ -1,0 +1,36 @@
+{
+ "questions": 320,
+ "pages_a_part": [
+  178,
+  188,
+  145,
+  176,
+  203,
+  186,
+  157,
+  165
+ ],
+ "all": {
+  "1": 244,
+  "6 to 10": 11,
+  "3": 16,
+  "31 or lower": 6,
+  "2": 26,
+  "4 or 5": 13,
+  "not returned": 1,
+  "11 to 30": 3
+ },
+ "never_read": {
+  "6 to 10": 11,
+  "3": 16,
+  "31 or lower": 6,
+  "2": 1,
+  "4 or 5": 13,
+  "not returned": 1,
+  "11 to 30": 3
+ },
+ "seed": "practice-13",
+ "half": "practice",
+ "rows": "RESULT/practice/DOCS-8d99dfc-second-pages.off_rows.jsonl",
+ "when_utc": "2026-12-06T22:11:40Z"
+}

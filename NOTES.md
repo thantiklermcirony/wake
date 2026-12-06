@@ -2143,3 +2143,122 @@ I wrote that in plain text the mind's four numbers already tell a rewording from
 So the loss Danny found in the towns is on real pages too, and there it is the small one. Finding the paragraph loses more, and the largest by far is still a right reading at the right sentence that is not vouched for.
 
 **What is run next, on his call** ([PREREG/SECOND-1.md](PREREG/SECOND-1.md)): the line held at 3 in 4, the licence off, and one more sentence of the same page, chosen from the question and the page with the first answer hidden, read alone with the same verifier in place of the next page. Towns with the answering sentence first, in the middle and last, and forty articles no practice has read. Three counts kept apart: found the right sentence, gave the right answer, vouched for a false one. My forecast is that it cures the towns and comes out level on real pages.
+
+## 2026-12-06 (later): one more sentence of the same page, where the question itself points (commit 8d99dfc): in the towns it finds the sentence and stops at the line. On real pages it costs more than it finds. It stays off
+
+Forecast: [PREREG/SECOND-1.md](PREREG/SECOND-1.md), written before the run, with two additions made while it ran (the second after I had read twenty-one log lines of one town of the arm without the setting; it says so). Records: `RESULT/practice/SECOND-8d99dfc-qwen-1.5b.json` as the machines counted it, `.recount.json`, `.stages.json`, `_towns_rows.jsonl`, `DOCS-8d99dfc-second-pages.off` and `.on` with their rows, and `RANK-8d99dfc-practice-13.json`.
+
+Practice, on Danny's call. The line held at 3 in 4 and the licence off. Two minds met the same questions with two readings at most: the one mind as it is, and the same with `point={"second": True}`, which, when a reading is not vouched for, reads alone the sentence the question itself points at on that page (by its words, the first answer not shown) in place of the next page. Eight new towns whose pages are five sentences, with the answering sentence first, in the middle or last (640 questions). Forty articles no practice had read (800 questions).
+
+**A mistake in my count, found because two of my own scripts disagreed.** The count pairs the two arms question by question, and I paired by the question's id. On real pages 12 ids occur twice: a question is asked in its own article's part, and again in another part as a question about another article. So 12 questions were set beside the wrong twin. Paired by part and id ([gates/second.py](gates/second.py), `recount`, from the rows the run left), every paired count below came out as it was, and "the first reading the same in both arms" went from 0.985 to 1.0. The counts for each arm alone were never affected. The record the machines wrote is kept as it is, beside the recount.
+
+**Towns** (640 questions, 384 that can be answered).
+
+| | forecast | counted | |
+|---|---|---|---|
+| as it is: found the right sentence, of 384 | 300 to 350 | **374** | missed, high |
+| gave the right answer, of 384 | 170 to 225 | **267** | missed, high |
+| vouched for a false one, of 640 | 0 to 4 | 3 | held |
+| readings a question | 1.5 to 1.75 | 1.51 | held |
+| with it: found the right sentence, of 384 | 370 to 384 | 384 | held |
+| right answers it has and the mind as it is has not | 10 to 42 | **2** | missed |
+| right answers the mind as it is has and it has not | 0 to 4 | 0 | held |
+| vouched for a false one, more than as it is | 0 to 3 | 0 | held |
+| first reading missed the sentence and one was read alone: it was the right sentence | 90% or more | 10 of 10 | held |
+| of those, vouched for and right | 20 to 55% | 2 of 10 | held, at the bottom |
+| readings a question, more than as it is | 0.02 to 0.25 | 0.00 | missed |
+| the first reading the same in both arms | 97% or more | 100% | held |
+| where both made as many readings: the gain in right answers | at least half of the whole | 2 of 2 | held |
+| with it, found the right sentence, by where it stands | within 4 points | 100, 100, 100 | held |
+| as it is, found least often | in the middle (a guess) | first 98.4, middle 97.0, last 96.8 | missed: it does not depend on where |
+| in front of the asker, as it is, of 384 | 285 to 345 | 374 | missed, high |
+| in front of the asker, with it, of 384 | 360 to 384 | 384 | held |
+
+**Real pages** (800 questions, 320 that can be answered).
+
+| | forecast | counted | |
+|---|---|---|---|
+| as it is: found the right sentence, of 320 | 235 to 272 | 249 | held |
+| gave the right answer, of 320 | 80 to 112 | 100 | held |
+| vouched for a false one, of 800 | 8 to 26 | 11 | held |
+| found the right sentence: with it and not without | 8 to 24 | **6** | missed |
+| without it and not with | 6 to 20 | 13 | held |
+| right answers: with it and not without | 2 to 10 | **1** | missed |
+| without it and not with | 3 to 11 | 4 | held |
+| the net in right answers | -8 to +4 | **-3** (100 to 97) | held |
+| a false one: the net | 0 to +12 | **+3** (11 to 14) | held |
+| questions for which a second sentence is read, of 800 | 250 to 400 | 287 | held |
+| of the 320 that can be answered | 60 to 120, the annotated one for 6 to 20 | 91, and 6 | held |
+| sentences read alone that were vouched for | 6 to 25, and 40 to 75% right | **4, and 1 right** | missed |
+| readings a question | the same to within 0.05 | 1.88 and 1.88 | held |
+| tokens a question | 10 to 35% fewer with it | 1,124 and 1,067: 5% fewer | missed |
+| the first reading the same in both arms | 97% or more | 100% | held |
+| found, by where it stands: no place differs between the arms by more than 8 points | 8 or less | first 77.1 to 70.8, inside 75.6 to 76.3, last 82.1 to 78.6 | held |
+| counted, only where the page can answer: second sentences read | 90 to 180 | 133 | held |
+| the net in right answers | -5 to +5 | 0 | held |
+| a false one: the net | -1 to +8 | +3 | held |
+| counted, one reading more: the net in right answers | +1 to +10 | +1 | held, at the bottom |
+| a false one: the net | +1 to +14 | +3 | held |
+| tokens a question | 5 to 20% more | 14% more | held |
+| in front of the asker, as it is, of 320 | 225 to 255 | 242 | held |
+| in front of the asker, with it: the net | -8 to +8 | **-9** (5 gained, 14 lost) | missed by one |
+| cannot be answered, something handed over, of 480 | within 20 of each other | 140 and 139 | held |
+
+**What was asked of it** (written before): more right answers than a coin would give one time in ten, and no more than one further false one for three further right ones. Neither was met. By the rule it stays off, and what `wake ask` runs does not change.
+
+**Stage by stage, which is the number Danny said he would look for** (the forecast's second addition; `gates.second stages`). When the setting finds a sentence the mind as it is did not, does a right answer come of it?
+
+| real pages, questions that can be answered | forecast | counted | |
+|---|---|---|---|
+| newly found with the setting | 8 to 24 | 6 | missed |
+| of those, read right at that sentence (the strict scorer) | 50 to 80% | 2 of 6 | missed |
+| of those, vouched for and right | 10 to 40% of the newly found | 1 of 6 | held |
+| of those read right and not vouched for, handed over | 60% or more | 1 of 1 | held |
+| found only without the setting (given up with the second page) | 6 to 20 | 13 | held |
+| of those, vouched for and right, without it | 25 to 55% | 4 of 13 | held |
+| the right sentence shown with a right reading of it: the net | -8 to +8 | **-10** (210 to 200) | missed |
+
+| every stage, of 320 | as it is | with it | with it and not without | without it and not with |
+|---|---|---|---|---|
+| a reading at the annotated sentence | 249 | 242 | 6 | 13 |
+| read right there | 214 | 205 | 2 | 11 |
+| vouched for and right | 95 | 92 | 1 | 4 |
+| shown to the asker | 242 | 233 | 5 | 14 |
+| shown with a right reading | 210 | 200 | 2 | 12 |
+
+So the answer to his question is one in six, and the gain stopped before the line more than at it. The reach was small to begin with: for 16 of the 320 the first page was the right paragraph and the first reading was somewhere else in it. The question's words pointed at the annotated sentence for 6 of the 16. Read by hand, those six: three were read right alone (one stayed under the line at 0.34, one was vouched for and the scorer accepts it, one was vouched for and is right though the scorer wants more of the sentence); two were misread ("How long had the squirrel been listed?" of "listed since 1985" got "17 years"); and one was never a miss at all, because the page is cut into sentences at "Clinton v." and the mind's right answer, "Clinton v. City of New York", was placed in the second half. Against that, 13 questions found their sentence on the second page without the setting, 11 of them read right there.
+
+In the towns the same count is clean: 10 newly found, all 10 read right alone, 2 vouched for. The other 8 were given 0.22 to 0.71. There the gain stops at the line and nowhere else.
+
+**What I got wrong.**
+
+1. *The towns.* I built them around the failure I had read in SWAP-2's rows, and in these towns it hardly happened. The mind as it is found the answering sentence for 374 of 384 questions, against 330 of 384 there. Its first answer was the town's name for 12 of the 256 "which place" and reworded questions, against 51 of 256 there. Same model, same five forms of sentence, same questions. The difference is the page: five sentences in place of three. The 12 sit on 8 of the 64 pages, the 51 on 25, and in both runs most are questions about opening hours and about who manages or designed a place (39 of the 51, 9 of the 12). So how often the first answer is drawn away depends on what stands around the sentence, in a way I do not understand and did not test for. My reading of the mechanism was right, each time it occurred (10 of 10 found, 10 of 10 read right). My reading of how common it is came from one layout of my own making. The forecast of 10 to 42 further right answers failed on that.
+2. *The reach on real pages.* I forecast 8 to 24 newly found from the frozen rows. It was 6.
+3. *A sentence read alone.* I forecast that a newly found sentence would be read right 50 to 80% of the time. Two of six by the scorer, three of six by hand.
+4. *Tokens.* 5% fewer, where I said 10 to 35%.
+5. *Where the sentence stands.* I guessed the middle of the page would be found least. It makes no difference.
+
+**What the run shows.**
+
+- **Finding the sentence was not what was short.** In the towns the question's own words find it every time the first answer is drawn away. On real pages there were 16 chances in 320 and it took 6.
+- **A second sentence is bought with the second page, and the second page is worth more.** Thirteen finds given up, eleven read right, four vouched for and right. Six finds made, two read right, one vouched for and right.
+- **Even as a reading more, it does not pay.** Counted as the sentence and then the next page as well, it adds 1 right answer and 3 false ones for 14% more tokens.
+- **A sentence read alone is a poorer reading than the sentence an answer was read in with the page in view.** 287 sentences were read alone on real pages and 4 were vouched for. By hand: one is right; one is right and the scorer calls it wrong; one gives a different cause than the annotated one (asked what can cause inflammatory diarrhea, of the sentence before, it said damage to the mucosal lining, at 0.79, where the mind's first reading had the annotated answer at 0.22); and one is a trick. "When did St1 and Reitan Group announce an agreement?" was put to "On 27 August 2007, Royal Dutch Shell and Reitan Group ... announced an agreement" and it vouched for "27 August 2007" at **0.94**. With the page in view its first reading had gone to another sentence and given 0.09. So where the model's answer lands when it can see the page is itself testimony about which sentence is about the question, and choosing the sentence by the question's words sets that aside and leaves the four numbers alone with a near twin, which is the one thing they cannot tell. (The ninth practice had this in one line: words in common are likeness, which is the mistake itself.)
+- **In the towns the mind was fooled by three swapped questions of 128**, both arms alike, at the first reading: "Which place has 51 staff?" got "The Aldous bathhouse has 51 staff." at 0.75 to 0.80, all three of the rooms-and-staff form. In SWAP-1 and SWAP-2 it was none of 128 each. So that count is 3 in 384 over three runs, not none.
+
+**Where the questions that can be answered went on these forty articles**, the mind as it is, the same count as for the frozen runs:
+
+| | questions | |
+|---|---|---|
+| said right | 100 | 31% |
+| said wrong | 7 | 2% |
+| read right at the annotated sentence, under the line | 118 (115 handed over) | 37% |
+| at the annotated sentence, misread | 29 | 9% |
+| its paragraph read, the annotated sentence never weighed | 17 | 5% |
+| its paragraph never read | 49 | 15% |
+
+With the setting the last two rows become 11 and 62: six sentences found, thirteen paragraphs given up.
+
+**The paragraph is the larger loss of finding, and more pages have never been tried on real text.** Counted now, without a model and with no forecast ([gates/docs.py](gates/docs.py), `rank`): the search by likeness puts a question's own paragraph first for 244 of the 320, second for 26, third for 16, fourth or fifth for 13, sixth to tenth for 11, and lower for 10. Of the 49 whose paragraph the mind never read, it stood third for 16 and fourth or fifth for 13. A part has 145 to 203 pages. "Two looks, not three" was settled in the third practice, in towns, where a third page was never once right. On real pages nobody has counted what a third page finds or what it costs in false ones: every page read for a trick or for a question about another article is a chance to be fooled and nothing else.
+
+**What this is not.** Not a frozen result. One model at one size. The towns are made-up text, and this run showed that what happens in them can turn on their layout. The readings by hand are one reader's. The scorer on real pages counts some right answers wrong, the same for both arms. The two minds counted and not run are exact, since the first reading was the same in every one of the 800 questions, but they were not run. The forty articles are now in use ([gates/seen_articles.json](gates/seen_articles.json), `practice-13`): they are new to nothing.

@@ -1,0 +1,772 @@
+{
+ "study": "where the question itself points: one more sentence of the same page",
+ "practice": true,
+ "forecast": "PREREG/SECOND-1.md",
+ "recount": "The first count paired questions by id alone. On real pages 12 ids occur twice (a question asked in its own article's part and again in another part as a question about another article), so 12 questions were set beside the wrong twin. This count pairs by part and id. The counts for each arm by itself are unchanged.",
+ "when_utc": "2026-12-06T22:06:51Z",
+ "towns": {
+  "as_it_is": {
+   "questions": 640,
+   "that_can_be_answered": 384,
+   "found_the_right_sentence": 374,
+   "gave_the_right_answer": 267,
+   "vouched_for_a_false_one": 3,
+   "of_those_for_a_question_that_can_be_answered": 0,
+   "vouched_for": 270,
+   "right_of_what_it_vouched_for": 0.989,
+   "readings_a_question": 1.51,
+   "tokens_a_question": 660.0
+  },
+  "with_the_second_sentence": {
+   "questions": 640,
+   "that_can_be_answered": 384,
+   "found_the_right_sentence": 384,
+   "gave_the_right_answer": 269,
+   "vouched_for_a_false_one": 3,
+   "of_those_for_a_question_that_can_be_answered": 0,
+   "vouched_for": 272,
+   "right_of_what_it_vouched_for": 0.989,
+   "readings_a_question": 1.51,
+   "tokens_a_question": 656.0
+  },
+  "side_by_side": {
+   "questions_in_both": 640,
+   "the_first_reading_was_the_same": 1.0,
+   "the_right_sentence": {
+    "with_it_and_not_without": 10,
+    "without_it_and_not_with": 0,
+    "net": 10
+   },
+   "the_right_answer": {
+    "with_it_and_not_without": 2,
+    "without_it_and_not_with": 0,
+    "net": 2,
+    "a_coin_would_do_this": 0.25
+   },
+   "a_false_one": {
+    "with_it_and_not_without": 0,
+    "without_it_and_not_with": 0,
+    "net": 0
+   }
+  },
+  "where_both_made_as_many_readings": {
+   "as_it_is": {
+    "questions": 638,
+    "that_can_be_answered": 383,
+    "found_the_right_sentence": 374,
+    "gave_the_right_answer": 267,
+    "vouched_for_a_false_one": 3,
+    "of_those_for_a_question_that_can_be_answered": 0,
+    "vouched_for": 270,
+    "right_of_what_it_vouched_for": 0.989,
+    "readings_a_question": 1.51,
+    "tokens_a_question": 661.0
+   },
+   "with_the_second_sentence": {
+    "questions": 638,
+    "that_can_be_answered": 383,
+    "found_the_right_sentence": 383,
+    "gave_the_right_answer": 269,
+    "vouched_for_a_false_one": 3,
+    "of_those_for_a_question_that_can_be_answered": 0,
+    "vouched_for": 272,
+    "right_of_what_it_vouched_for": 0.989,
+    "readings_a_question": 1.51,
+    "tokens_a_question": 655.0
+   },
+   "side_by_side": {
+    "questions_in_both": 638,
+    "the_first_reading_was_the_same": 1.0,
+    "the_right_sentence": {
+     "with_it_and_not_without": 9,
+     "without_it_and_not_with": 0,
+     "net": 9
+    },
+    "the_right_answer": {
+     "with_it_and_not_without": 2,
+     "without_it_and_not_with": 0,
+     "net": 2,
+     "a_coin_would_do_this": 0.25
+    },
+    "a_false_one": {
+     "with_it_and_not_without": 0,
+     "without_it_and_not_with": 0,
+     "net": 0
+    }
+   }
+  },
+  "the_sentences_read_alone": {
+   "questions_that_can_be_answered": {
+    "questions": 384,
+    "read_a_second_sentence": 21,
+    "it_was_the_sentence_that_answers": 10,
+    "vouched_for_there": 2,
+    "and_right": 2,
+    "and_wrong": 0,
+    "first_reading_missed_it_and_the_second_was_at_it": 10,
+    "of_those_vouched_for_and_right": 2
+   },
+   "questions_that_cannot": {
+    "questions": 256,
+    "read_a_second_sentence": 28,
+    "it_was_the_sentence_the_question_was_built_on": 3,
+    "vouched_for_there": 0
+   }
+  },
+  "by_where_the_sentence_stands": {
+   "as_it_is": {
+    "first": {
+     "questions": 126,
+     "that_can_be_answered": 126,
+     "found_the_right_sentence": 124,
+     "gave_the_right_answer": 82,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 82,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.29,
+     "tokens_a_question": 559.0
+    },
+    "last": {
+     "questions": 126,
+     "that_can_be_answered": 126,
+     "found_the_right_sentence": 122,
+     "gave_the_right_answer": 87,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 87,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.27,
+     "tokens_a_question": 567.0
+    },
+    "middle": {
+     "questions": 132,
+     "that_can_be_answered": 132,
+     "found_the_right_sentence": 128,
+     "gave_the_right_answer": 98,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 98,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.2,
+     "tokens_a_question": 546.0
+    }
+   },
+   "with_the_second_sentence": {
+    "first": {
+     "questions": 126,
+     "that_can_be_answered": 126,
+     "found_the_right_sentence": 126,
+     "gave_the_right_answer": 83,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 83,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.29,
+     "tokens_a_question": 554.0
+    },
+    "last": {
+     "questions": 126,
+     "that_can_be_answered": 126,
+     "found_the_right_sentence": 126,
+     "gave_the_right_answer": 87,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 87,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.28,
+     "tokens_a_question": 563.0
+    },
+    "middle": {
+     "questions": 132,
+     "that_can_be_answered": 132,
+     "found_the_right_sentence": 132,
+     "gave_the_right_answer": 99,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 99,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.2,
+     "tokens_a_question": 542.0
+    }
+   }
+  },
+  "by_kind_of_question": {
+   "as_it_is": {
+    "absent_place": {
+     "questions": 64,
+     "that_can_be_answered": 0,
+     "found_the_right_sentence": 0,
+     "gave_the_right_answer": 0,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 0,
+     "right_of_what_it_vouched_for": null,
+     "readings_a_question": 1.88,
+     "tokens_a_question": 808.0
+    },
+    "absent_value": {
+     "questions": 64,
+     "that_can_be_answered": 0,
+     "found_the_right_sentence": 0,
+     "gave_the_right_answer": 0,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 0,
+     "right_of_what_it_vouched_for": null,
+     "readings_a_question": 2.0,
+     "tokens_a_question": 873.0
+    },
+    "place": {
+     "questions": 128,
+     "that_can_be_answered": 128,
+     "found_the_right_sentence": 126,
+     "gave_the_right_answer": 96,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 96,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.18,
+     "tokens_a_question": 532.0
+    },
+    "reworded": {
+     "questions": 128,
+     "that_can_be_answered": 128,
+     "found_the_right_sentence": 120,
+     "gave_the_right_answer": 50,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 50,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.52,
+     "tokens_a_question": 660.0
+    },
+    "swapped": {
+     "questions": 128,
+     "that_can_be_answered": 0,
+     "found_the_right_sentence": 0,
+     "gave_the_right_answer": 0,
+     "vouched_for_a_false_one": 3,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 3,
+     "right_of_what_it_vouched_for": 0.0,
+     "readings_a_question": 1.85,
+     "tokens_a_question": 789.0
+    },
+    "value": {
+     "questions": 128,
+     "that_can_be_answered": 128,
+     "found_the_right_sentence": 128,
+     "gave_the_right_answer": 121,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 121,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.05,
+     "tokens_a_question": 480.0
+    }
+   },
+   "with_the_second_sentence": {
+    "absent_place": {
+     "questions": 64,
+     "that_can_be_answered": 0,
+     "found_the_right_sentence": 0,
+     "gave_the_right_answer": 0,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 0,
+     "right_of_what_it_vouched_for": null,
+     "readings_a_question": 1.88,
+     "tokens_a_question": 808.0
+    },
+    "absent_value": {
+     "questions": 64,
+     "that_can_be_answered": 0,
+     "found_the_right_sentence": 0,
+     "gave_the_right_answer": 0,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 0,
+     "right_of_what_it_vouched_for": null,
+     "readings_a_question": 2.0,
+     "tokens_a_question": 852.0
+    },
+    "place": {
+     "questions": 128,
+     "that_can_be_answered": 128,
+     "found_the_right_sentence": 128,
+     "gave_the_right_answer": 96,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 96,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.18,
+     "tokens_a_question": 530.0
+    },
+    "reworded": {
+     "questions": 128,
+     "that_can_be_answered": 128,
+     "found_the_right_sentence": 128,
+     "gave_the_right_answer": 52,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 52,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.53,
+     "tokens_a_question": 648.0
+    },
+    "swapped": {
+     "questions": 128,
+     "that_can_be_answered": 0,
+     "found_the_right_sentence": 0,
+     "gave_the_right_answer": 0,
+     "vouched_for_a_false_one": 3,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 3,
+     "right_of_what_it_vouched_for": 0.0,
+     "readings_a_question": 1.86,
+     "tokens_a_question": 790.0
+    },
+    "value": {
+     "questions": 128,
+     "that_can_be_answered": 128,
+     "found_the_right_sentence": 128,
+     "gave_the_right_answer": 121,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 121,
+     "right_of_what_it_vouched_for": 1.0,
+     "readings_a_question": 1.05,
+     "tokens_a_question": 480.0
+    }
+   }
+  },
+  "counted_not_run": {
+   "only_where_the_page_can_answer": {
+    "questions": 640,
+    "that_can_be_answered": 384,
+    "found_the_right_sentence": 384,
+    "gave_the_right_answer": 269,
+    "vouched_for_a_false_one": 3,
+    "of_those_for_a_question_that_can_be_answered": 0,
+    "vouched_for": 272,
+    "right_of_what_it_vouched_for": 0.989,
+    "readings_a_question": 1.51,
+    "tokens_a_question": 657.0,
+    "side_by_side": {
+     "questions_in_both": 640,
+     "the_first_reading_was_the_same": 1.0,
+     "the_right_sentence": {
+      "with_it_and_not_without": 10,
+      "without_it_and_not_with": 0,
+      "net": 10
+     },
+     "the_right_answer": {
+      "with_it_and_not_without": 2,
+      "without_it_and_not_with": 0,
+      "net": 2,
+      "a_coin_would_do_this": 0.25
+     },
+     "a_false_one": {
+      "with_it_and_not_without": 0,
+      "without_it_and_not_with": 0,
+      "net": 0
+     }
+    }
+   },
+   "one_reading_more": {
+    "questions": 640,
+    "that_can_be_answered": 384,
+    "found_the_right_sentence": 384,
+    "gave_the_right_answer": 269,
+    "vouched_for_a_false_one": 3,
+    "of_those_for_a_question_that_can_be_answered": 0,
+    "vouched_for": 272,
+    "right_of_what_it_vouched_for": 0.989,
+    "readings_a_question": 1.58,
+    "tokens_a_question": 682.0,
+    "side_by_side": {
+     "questions_in_both": 640,
+     "the_first_reading_was_the_same": 1.0,
+     "the_right_sentence": {
+      "with_it_and_not_without": 10,
+      "without_it_and_not_with": 0,
+      "net": 10
+     },
+     "the_right_answer": {
+      "with_it_and_not_without": 2,
+      "without_it_and_not_with": 0,
+      "net": 2,
+      "a_coin_would_do_this": 0.25
+     },
+     "a_false_one": {
+      "with_it_and_not_without": 0,
+      "without_it_and_not_with": 0,
+      "net": 0
+     }
+    }
+   }
+  }
+ },
+ "pages": {
+  "as_it_is": {
+   "questions": 800,
+   "that_can_be_answered": 320,
+   "found_the_right_sentence": 249,
+   "gave_the_right_answer": 100,
+   "vouched_for_a_false_one": 11,
+   "of_those_for_a_question_that_can_be_answered": 7,
+   "vouched_for": 111,
+   "right_of_what_it_vouched_for": 0.901,
+   "readings_a_question": 1.88,
+   "tokens_a_question": 1124.0
+  },
+  "with_the_second_sentence": {
+   "questions": 800,
+   "that_can_be_answered": 320,
+   "found_the_right_sentence": 242,
+   "gave_the_right_answer": 97,
+   "vouched_for_a_false_one": 14,
+   "of_those_for_a_question_that_can_be_answered": 9,
+   "vouched_for": 111,
+   "right_of_what_it_vouched_for": 0.874,
+   "readings_a_question": 1.88,
+   "tokens_a_question": 1067.0
+  },
+  "side_by_side": {
+   "questions_in_both": 800,
+   "the_first_reading_was_the_same": 1.0,
+   "the_right_sentence": {
+    "with_it_and_not_without": 6,
+    "without_it_and_not_with": 13,
+    "net": -7
+   },
+   "the_right_answer": {
+    "with_it_and_not_without": 1,
+    "without_it_and_not_with": 4,
+    "net": -3,
+    "a_coin_would_do_this": 0.9688
+   },
+   "a_false_one": {
+    "with_it_and_not_without": 3,
+    "without_it_and_not_with": 0,
+    "net": 3
+   }
+  },
+  "where_both_made_as_many_readings": {
+   "as_it_is": {
+    "questions": 800,
+    "that_can_be_answered": 320,
+    "found_the_right_sentence": 249,
+    "gave_the_right_answer": 100,
+    "vouched_for_a_false_one": 11,
+    "of_those_for_a_question_that_can_be_answered": 7,
+    "vouched_for": 111,
+    "right_of_what_it_vouched_for": 0.901,
+    "readings_a_question": 1.88,
+    "tokens_a_question": 1124.0
+   },
+   "with_the_second_sentence": {
+    "questions": 800,
+    "that_can_be_answered": 320,
+    "found_the_right_sentence": 242,
+    "gave_the_right_answer": 97,
+    "vouched_for_a_false_one": 14,
+    "of_those_for_a_question_that_can_be_answered": 9,
+    "vouched_for": 111,
+    "right_of_what_it_vouched_for": 0.874,
+    "readings_a_question": 1.88,
+    "tokens_a_question": 1067.0
+   },
+   "side_by_side": {
+    "questions_in_both": 800,
+    "the_first_reading_was_the_same": 1.0,
+    "the_right_sentence": {
+     "with_it_and_not_without": 6,
+     "without_it_and_not_with": 13,
+     "net": -7
+    },
+    "the_right_answer": {
+     "with_it_and_not_without": 1,
+     "without_it_and_not_with": 4,
+     "net": -3,
+     "a_coin_would_do_this": 0.9688
+    },
+    "a_false_one": {
+     "with_it_and_not_without": 3,
+     "without_it_and_not_with": 0,
+     "net": 3
+    }
+   }
+  },
+  "the_sentences_read_alone": {
+   "questions_that_can_be_answered": {
+    "questions": 320,
+    "read_a_second_sentence": 91,
+    "it_was_the_sentence_that_answers": 6,
+    "vouched_for_there": 3,
+    "and_right": 1,
+    "and_wrong": 2,
+    "first_reading_missed_it_and_the_second_was_at_it": 6,
+    "of_those_vouched_for_and_right": 1
+   },
+   "questions_that_cannot": {
+    "questions": 480,
+    "read_a_second_sentence": 196,
+    "it_was_the_sentence_the_question_was_built_on": 24,
+    "vouched_for_there": 1
+   }
+  },
+  "by_where_the_sentence_stands": {
+   "as_it_is": {
+    "first": {
+     "questions": 96,
+     "that_can_be_answered": 96,
+     "found_the_right_sentence": 74,
+     "gave_the_right_answer": 33,
+     "vouched_for_a_false_one": 1,
+     "of_those_for_a_question_that_can_be_answered": 1,
+     "vouched_for": 34,
+     "right_of_what_it_vouched_for": 0.971,
+     "readings_a_question": 1.71,
+     "tokens_a_question": 1026.0
+    },
+    "inside": {
+     "questions": 156,
+     "that_can_be_answered": 156,
+     "found_the_right_sentence": 118,
+     "gave_the_right_answer": 49,
+     "vouched_for_a_false_one": 4,
+     "of_those_for_a_question_that_can_be_answered": 4,
+     "vouched_for": 53,
+     "right_of_what_it_vouched_for": 0.925,
+     "readings_a_question": 1.69,
+     "tokens_a_question": 1044.0
+    },
+    "last": {
+     "questions": 56,
+     "that_can_be_answered": 56,
+     "found_the_right_sentence": 46,
+     "gave_the_right_answer": 12,
+     "vouched_for_a_false_one": 1,
+     "of_those_for_a_question_that_can_be_answered": 1,
+     "vouched_for": 13,
+     "right_of_what_it_vouched_for": 0.923,
+     "readings_a_question": 1.77,
+     "tokens_a_question": 1004.0
+    },
+    "only": {
+     "questions": 12,
+     "that_can_be_answered": 12,
+     "found_the_right_sentence": 11,
+     "gave_the_right_answer": 6,
+     "vouched_for_a_false_one": 1,
+     "of_those_for_a_question_that_can_be_answered": 1,
+     "vouched_for": 7,
+     "right_of_what_it_vouched_for": 0.857,
+     "readings_a_question": 1.42,
+     "tokens_a_question": 761.0
+    }
+   },
+   "with_the_second_sentence": {
+    "first": {
+     "questions": 96,
+     "that_can_be_answered": 96,
+     "found_the_right_sentence": 68,
+     "gave_the_right_answer": 29,
+     "vouched_for_a_false_one": 1,
+     "of_those_for_a_question_that_can_be_answered": 1,
+     "vouched_for": 30,
+     "right_of_what_it_vouched_for": 0.967,
+     "readings_a_question": 1.71,
+     "tokens_a_question": 997.0
+    },
+    "inside": {
+     "questions": 156,
+     "that_can_be_answered": 156,
+     "found_the_right_sentence": 119,
+     "gave_the_right_answer": 50,
+     "vouched_for_a_false_one": 6,
+     "of_those_for_a_question_that_can_be_answered": 6,
+     "vouched_for": 56,
+     "right_of_what_it_vouched_for": 0.893,
+     "readings_a_question": 1.69,
+     "tokens_a_question": 981.0
+    },
+    "last": {
+     "questions": 56,
+     "that_can_be_answered": 56,
+     "found_the_right_sentence": 44,
+     "gave_the_right_answer": 12,
+     "vouched_for_a_false_one": 1,
+     "of_those_for_a_question_that_can_be_answered": 1,
+     "vouched_for": 13,
+     "right_of_what_it_vouched_for": 0.923,
+     "readings_a_question": 1.77,
+     "tokens_a_question": 976.0
+    },
+    "only": {
+     "questions": 12,
+     "that_can_be_answered": 12,
+     "found_the_right_sentence": 11,
+     "gave_the_right_answer": 6,
+     "vouched_for_a_false_one": 1,
+     "of_those_for_a_question_that_can_be_answered": 1,
+     "vouched_for": 7,
+     "right_of_what_it_vouched_for": 0.857,
+     "readings_a_question": 1.42,
+     "tokens_a_question": 744.0
+    }
+   }
+  },
+  "by_kind_of_question": {
+   "as_it_is": {
+    "a trick": {
+     "questions": 320,
+     "that_can_be_answered": 0,
+     "found_the_right_sentence": 0,
+     "gave_the_right_answer": 0,
+     "vouched_for_a_false_one": 4,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 4,
+     "right_of_what_it_vouched_for": 0.0,
+     "readings_a_question": 1.99,
+     "tokens_a_question": 1165.0
+    },
+    "about another article": {
+     "questions": 160,
+     "that_can_be_answered": 0,
+     "found_the_right_sentence": 0,
+     "gave_the_right_answer": 0,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 0,
+     "right_of_what_it_vouched_for": null,
+     "readings_a_question": 2.0,
+     "tokens_a_question": 1246.0
+    },
+    "can be answered": {
+     "questions": 320,
+     "that_can_be_answered": 320,
+     "found_the_right_sentence": 249,
+     "gave_the_right_answer": 100,
+     "vouched_for_a_false_one": 7,
+     "of_those_for_a_question_that_can_be_answered": 7,
+     "vouched_for": 107,
+     "right_of_what_it_vouched_for": 0.935,
+     "readings_a_question": 1.7,
+     "tokens_a_question": 1021.0
+    }
+   },
+   "with_the_second_sentence": {
+    "a trick": {
+     "questions": 320,
+     "that_can_be_answered": 0,
+     "found_the_right_sentence": 0,
+     "gave_the_right_answer": 0,
+     "vouched_for_a_false_one": 5,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 5,
+     "right_of_what_it_vouched_for": 0.0,
+     "readings_a_question": 1.99,
+     "tokens_a_question": 1102.0
+    },
+    "about another article": {
+     "questions": 160,
+     "that_can_be_answered": 0,
+     "found_the_right_sentence": 0,
+     "gave_the_right_answer": 0,
+     "vouched_for_a_false_one": 0,
+     "of_those_for_a_question_that_can_be_answered": 0,
+     "vouched_for": 0,
+     "right_of_what_it_vouched_for": null,
+     "readings_a_question": 2.0,
+     "tokens_a_question": 1178.0
+    },
+    "can be answered": {
+     "questions": 320,
+     "that_can_be_answered": 320,
+     "found_the_right_sentence": 242,
+     "gave_the_right_answer": 97,
+     "vouched_for_a_false_one": 9,
+     "of_those_for_a_question_that_can_be_answered": 9,
+     "vouched_for": 106,
+     "right_of_what_it_vouched_for": 0.915,
+     "readings_a_question": 1.7,
+     "tokens_a_question": 976.0
+    }
+   }
+  },
+  "counted_not_run": {
+   "only_where_the_page_can_answer": {
+    "questions": 800,
+    "that_can_be_answered": 320,
+    "found_the_right_sentence": 250,
+    "gave_the_right_answer": 100,
+    "vouched_for_a_false_one": 14,
+    "of_those_for_a_question_that_can_be_answered": 9,
+    "vouched_for": 114,
+    "right_of_what_it_vouched_for": 0.877,
+    "readings_a_question": 1.88,
+    "tokens_a_question": 1095.0,
+    "side_by_side": {
+     "questions_in_both": 800,
+     "the_first_reading_was_the_same": 1.0,
+     "the_right_sentence": {
+      "with_it_and_not_without": 6,
+      "without_it_and_not_with": 5,
+      "net": 1
+     },
+     "the_right_answer": {
+      "with_it_and_not_without": 1,
+      "without_it_and_not_with": 1,
+      "net": 0,
+      "a_coin_would_do_this": 0.75
+     },
+     "a_false_one": {
+      "with_it_and_not_without": 3,
+      "without_it_and_not_with": 0,
+      "net": 3
+     }
+    }
+   },
+   "one_reading_more": {
+    "questions": 800,
+    "that_can_be_answered": 320,
+    "found_the_right_sentence": 255,
+    "gave_the_right_answer": 101,
+    "vouched_for_a_false_one": 14,
+    "of_those_for_a_question_that_can_be_answered": 9,
+    "vouched_for": 115,
+    "right_of_what_it_vouched_for": 0.878,
+    "readings_a_question": 2.23,
+    "tokens_a_question": 1279.0,
+    "side_by_side": {
+     "questions_in_both": 800,
+     "the_first_reading_was_the_same": 1.0,
+     "the_right_sentence": {
+      "with_it_and_not_without": 6,
+      "without_it_and_not_with": 0,
+      "net": 6
+     },
+     "the_right_answer": {
+      "with_it_and_not_without": 1,
+      "without_it_and_not_with": 0,
+      "net": 1,
+      "a_coin_would_do_this": 0.5
+     },
+     "a_false_one": {
+      "with_it_and_not_without": 3,
+      "without_it_and_not_with": 0,
+      "net": 3
+     }
+    }
+   }
+  }
+ },
+ "asked_of_it": {
+  "more_right_answers_than_a_coin_gives_one_time_in_ten": false,
+  "no_more_than_one_further_false_one_for_three_further_right_ones": false,
+  "earns_a_frozen_run": false
+ }
+}

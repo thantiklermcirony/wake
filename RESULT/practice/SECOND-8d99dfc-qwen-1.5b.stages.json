@@ -1,0 +1,114 @@
+{
+ "study": "one more sentence of the same page, stage by stage",
+ "practice": true,
+ "forecast": "PREREG/SECOND-1.md, the addition of 21:36 UTC",
+ "when_utc": "2026-12-06T22:15:01Z",
+ "towns": {
+  "questions": 384,
+  "newly_found_with_it": {
+   "n": 10,
+   "read_right_there": 10,
+   "vouched_for_and_right": 2,
+   "shown": 10,
+   "shown_with_a_right_reading": 10
+  },
+  "found_only_without_it": {
+   "n": 0,
+   "read_right_there": 0,
+   "vouched_for_and_right": 0,
+   "shown": 0,
+   "shown_with_a_right_reading": 0
+  },
+  "in_all": {
+   "found": {
+    "as_it_is": 374,
+    "with_it": 384,
+    "with_it_and_not_without": 10,
+    "without_it_and_not_with": 0
+   },
+   "read_right_there": {
+    "as_it_is": 374,
+    "with_it": 384,
+    "with_it_and_not_without": 10,
+    "without_it_and_not_with": 0
+   },
+   "vouched_for_and_right": {
+    "as_it_is": 267,
+    "with_it": 269,
+    "with_it_and_not_without": 2,
+    "without_it_and_not_with": 0
+   },
+   "shown": {
+    "as_it_is": 374,
+    "with_it": 384,
+    "with_it_and_not_without": 10,
+    "without_it_and_not_with": 0
+   },
+   "shown_with_a_right_reading": {
+    "as_it_is": 374,
+    "with_it": 384,
+    "with_it_and_not_without": 10,
+    "without_it_and_not_with": 0
+   }
+  },
+  "where_the_newly_found_stopped": {
+   "misread": 0,
+   "read_right_and_under_the_line": 8,
+   "vouched_for_and_right": 2
+  }
+ },
+ "pages": {
+  "questions": 320,
+  "newly_found_with_it": {
+   "n": 6,
+   "read_right_there": 2,
+   "vouched_for_and_right": 1,
+   "shown": 5,
+   "shown_with_a_right_reading": 2
+  },
+  "found_only_without_it": {
+   "n": 13,
+   "read_right_there": 11,
+   "vouched_for_and_right": 4,
+   "shown": 12,
+   "shown_with_a_right_reading": 11
+  },
+  "in_all": {
+   "found": {
+    "as_it_is": 249,
+    "with_it": 242,
+    "with_it_and_not_without": 6,
+    "without_it_and_not_with": 13
+   },
+   "read_right_there": {
+    "as_it_is": 214,
+    "with_it": 205,
+    "with_it_and_not_without": 2,
+    "without_it_and_not_with": 11
+   },
+   "vouched_for_and_right": {
+    "as_it_is": 95,
+    "with_it": 92,
+    "with_it_and_not_without": 1,
+    "without_it_and_not_with": 4
+   },
+   "shown": {
+    "as_it_is": 242,
+    "with_it": 233,
+    "with_it_and_not_without": 5,
+    "without_it_and_not_with": 14
+   },
+   "shown_with_a_right_reading": {
+    "as_it_is": 210,
+    "with_it": 200,
+    "with_it_and_not_without": 2,
+    "without_it_and_not_with": 12
+   }
+  },
+  "where_the_newly_found_stopped": {
+   "misread": 4,
+   "read_right_and_under_the_line": 1,
+   "vouched_for_and_right": 1
+  }
+ }
+}

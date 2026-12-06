@@ -75,7 +75,7 @@ Tried in eight towns (PREREG/SWAP-2.md) and it made the mind worse: it
 vouched for 29 of 256 false questions where the mind without it vouched for
 one. It is kept only so that practice can be run again. Do not turn it on.
 
-And one that is being tried (PREREG/SECOND-1.md), off unless asked for:
+And one more, tried in practice and off unless asked for:
 `point={"second": True}`. A page read by writing is weighed at the sentence
 its answer was read in. The first answer can be drawn to the wrong part of a
 page (asked "which place", it wrote the name of the town), and the sentence
@@ -87,6 +87,12 @@ not shown to the choice or to the reading. If that is a sentence other than
 the one just weighed, it is read by itself, in place of the next page. If it
 is the same sentence, there is nothing more here and the next page is read as
 before. The four numbers and the line are as they were.
+Tried in eight towns and on forty real articles (PREREG/SECOND-1.md). In the
+towns it found every sentence the mind had missed, and two of ten cleared the
+line. On real pages it found six and gave up thirteen that the next page
+would have found, eleven of them read right. Of the four sentences read
+alone that it vouched for, one was a trick taken at 0.94. It is kept so that
+the practice can be run again. Do not turn it on.
 
 Where this has been in a frozen run. The mind that points lived the fifth
 frozen life and passed. With `read: written` and the unit, the one mind

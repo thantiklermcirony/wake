@@ -128,7 +128,7 @@
   "Yale_University"
  ],
  "in_use": {
-  "_": "Articles a practice is still using for paired runs. They are NOT new to anything: every study of the twelfth practice, the asker's studies, the life on real pages (PAGES-1), HELD-1, ROOM-1 and LEAST-1 have read them. They are kept out of `titles` only because `titles` is what a run leaves out when it draws, and the same draw (seed practice-12) has to be made again for a later mind to be compared on the same pages. Before calling any article new, check it against `titles` and against this list. When the paired runs are over, move them into `titles`.",
+  "_": "Articles a practice is still using for paired runs. They are NOT new to anything. practice-12: every study of the twelfth practice, the asker's studies, the life on real pages (PAGES-1), HELD-1, ROOM-1 and LEAST-1 have read them. practice-13: both arms of SECOND-1 (8d99dfc) have read them, and their rows have been read by hand. They are kept out of `titles` only because `titles` is what a run leaves out when it draws, and the same draw has to be made again for a later mind to be compared on the same pages: for practice-12, `--skip` alone; for practice-13, `--skip` with `--skip-in-use practice-12`, which is what was left out when it was drawn. Before calling any article new, check it against `titles` and against every list here (`--skip-in-use` with no name leaves them all out). When the paired runs are over, move them into `titles`.",
   "practice-12": [
    "Rule_of_law",
    "Asphalt",
@@ -150,6 +150,48 @@
    "Spanish_language_in_the_United_States",
    "Mary_(mother_of_Jesus)",
    "Utrecht"
+  ],
+  "practice-13": [
+   "Separation_of_church_and_state_in_the_United_States",
+   "Punjab,_Pakistan",
+   "Samoa",
+   "Royal_Institute_of_British_Architects",
+   "Northwestern_University",
+   "Southeast_Asia",
+   "Miami",
+   "Liberal_Party_of_Australia",
+   "Sumer",
+   "Emotion",
+   "Swaziland",
+   "God",
+   "Cotton",
+   "Glass",
+   "Baptists",
+   "Hard_rock",
+   "Database",
+   "Film_speed",
+   "Royal_Dutch_Shell",
+   "Cardinal_(Catholicism)",
+   "Translation",
+   "Diarrhea",
+   "Sony_Music_Entertainment",
+   "Affirmative_action_in_the_United_States",
+   "Greeks",
+   "Royal_assent",
+   "Norfolk_Island",
+   "Ministry_of_Defence_(United_Kingdom)",
+   "Time",
+   "Karl_Popper",
+   "Flowering_plant",
+   "FA_Cup",
+   "Materialism",
+   "Compact_disc",
+   "Endangered_Species_Act",
+   "Federalism",
+   "Separation_of_powers_under_the_United_States_Constitution",
+   "Architecture",
+   "Southern_Europe",
+   "Xbox_360"
   ]
  }
 }

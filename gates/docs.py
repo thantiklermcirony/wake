@@ -167,6 +167,40 @@ def places(articles: list, questions: list) -> list:
     return questions
 
 
+def rank_of(world, question: str, source: str) -> int | None:
+    """Where the search by likeness puts a question's own paragraph among every page there is:
+    1 is the first page the mind would read. None: the search does not return it at all."""
+    ranked = [p.source for p, _ in world.search(question, k=len(world.passages))]
+    return ranked.index(source) + 1 if source in ranked else None
+
+
+def ranks(data: dict, seed: str, parts: int, n_articles: int = 5, per_article: int = 16,
+          off_topic: int = 0, half: str | None = None, skip=(), rows: list | None = None) -> dict:
+    """For every question that can be answered: where its own paragraph stands in the search, with
+    no model asked. `rows`: the rows of a run on the same draw, to say of the questions whose
+    paragraph the mind never read how far down it was."""
+    bands = ((1, "1"), (2, "2"), (3, "3"), (5, "4 or 5"), (10, "6 to 10"), (30, "11 to 30"))
+    band = lambda n: "not returned" if n is None else next((name for top, name in bands if n <= top), "31 or lower")  # noqa: E731
+    read = {(r["shard"], r["id"]): bool(r["its_paragraph_was_read"]) for r in rows or [] if not r["impossible"]}
+    out = {"questions": 0, "pages_a_part": [], "all": {}, "never_read": {} if rows else None}
+    for shard in range(parts):
+        articles, questions = sample(data, seed, shard, n_articles, per_article, off_topic, half, skip)
+        world = World()
+        for a in articles:
+            for i, para in enumerate(a["paragraphs"]):
+                world.add_text(f"{a['title']}#{i}", para["context"])
+        out["pages_a_part"].append(len(world.passages))
+        for q in questions:
+            if q["impossible"]:
+                continue
+            b = band(rank_of(world, q["q"], q["source"]))
+            out["questions"] += 1
+            out["all"][b] = out["all"].get(b, 0) + 1
+            if rows and not read.get((shard, q["id"]), True):
+                out["never_read"][b] = out["never_read"].get(b, 0) + 1
+    return out
+
+
 def same_place(a: str | None, b: str | None) -> bool:
     """Are two sentences the same place on a page (a page may be cut a little differently)?"""
     a, b = (a or "").strip(), (b or "").strip()
@@ -408,6 +442,21 @@ def by_place(rows: list) -> dict:
     }
 
 
+def left_out(path: str | None, in_use=None) -> list:
+    """The articles a draw leaves out: every title in the list, and with `in_use` the articles a
+    practice is still using for paired runs ([]: all of those lists; names: only those)."""
+    if not path:
+        return []
+    with open(path, encoding="utf-8") as fh:
+        seen = json.load(fh)
+    skip = list(seen["titles"])
+    if in_use is not None:
+        lists = seen.get("in_use", {})
+        for name in in_use or [k for k in lists if k != "_"]:
+            skip += lists[name]
+    return skip
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -456,16 +505,43 @@ def main(argv=None) -> int:
                    help="the one mind with point={'second': True}: when a reading is not vouched for, the sentence "
                         "the question itself points at on the same page is read alone, in place of the next page "
                         "(PREREG/SECOND-1.md)")
-    r.add_argument("--skip-in-use", action="store_true",
+    r.add_argument("--skip-in-use", nargs="*", default=None, metavar="PRACTICE",
                    help="with --skip: leave out the articles a practice is still using for paired runs as well, "
-                        "so that every article drawn is one no practice has read")
+                        "so that every article drawn is one no practice has read. With names, only those lists "
+                        "(to make a practice's own draw again, name the lists that were left out when it was made)")
     r.add_argument("--hand-over", type=float, default=0.1,
                    help="the least chance at which the nearest place is still handed to the asker")
     r.add_argument("--out", required=True)
     t = sub.add_parser("tally")
     t.add_argument("--shards", required=True)
     t.add_argument("--out", required=True)
+    k = sub.add_parser("rank", help="where the search puts each question's own paragraph. No model")
+    k.add_argument("--data", required=True)
+    k.add_argument("--half", choices=("practice", "frozen"), default=None)
+    k.add_argument("--seed", required=True)
+    k.add_argument("--parts", type=int, default=8)
+    k.add_argument("--articles", type=int, default=5)
+    k.add_argument("--per-article", type=int, default=16)
+    k.add_argument("--off-topic", type=int, default=0)
+    k.add_argument("--skip", default=None)
+    k.add_argument("--skip-in-use", nargs="*", default=None, metavar="PRACTICE")
+    k.add_argument("--rows", default=None, help="the rows of a run on the same draw")
+    k.add_argument("--out", required=True)
     args = ap.parse_args(argv)
+
+    if args.cmd == "rank":
+        with open(args.data, "rb") as fh:
+            data = json.loads(fh.read())
+        rows = [json.loads(line) for line in open(args.rows, encoding="utf-8")] if args.rows else None
+        res = ranks(data, args.seed, args.parts, args.articles, args.per_article, args.off_topic, args.half,
+                    left_out(args.skip, args.skip_in_use), rows)
+        res.update(seed=args.seed, half=args.half, rows=args.rows,
+                   when_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+        os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+        with open(args.out, "w", encoding="utf-8") as fh:
+            json.dump(res, fh, indent=1, ensure_ascii=False)
+        print(json.dumps(res, indent=1))
+        return 0
 
     if args.cmd == "fetch":
         os.makedirs(args.dir, exist_ok=True)
@@ -516,13 +592,7 @@ def main(argv=None) -> int:
                 kw["tare"] = json.load(fh)[args.tag]["tare"]
         if args.standard is not None:
             kw["standard"] = args.standard
-        skip = ()
-        if args.skip:
-            with open(args.skip, encoding="utf-8") as fh:
-                seen = json.load(fh)
-            skip = list(seen["titles"])
-            if args.skip_in_use:
-                skip += [t for k, v in seen.get("in_use", {}).items() if k != "_" for t in v]
+        skip = left_out(args.skip, args.skip_in_use)
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
                         args.articles, args.per_article, log=lambda s: print(s, flush=True),
                         wake_kwargs=kw or None, off_topic=args.off_topic, half=args.half, skip=skip,
