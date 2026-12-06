@@ -2,19 +2,34 @@
 
 **A small local AI that expects first, knows how sure it is, looks only when it needs to, and keeps what the look taught it.**
 
-> **Status: early. It passes its test of a life in an invented world, and on 6 December 2026 it passed its first frozen test on real documents. No single loop has yet passed both.** Read on real Wikipedia articles nothing here had seen, a 1.5B model vouched for 123 answers and 21 were wrong (17%), where its own count of its chances expected 18. It said nothing to any of 160 questions the pages have no answer to.
+> **Status, 6 December 2026: early, and tested in public.** A frozen test here means the bars and a forecast are written down first, and the run then meets things nothing in this project had seen.
 >
-> The loop was rebuilt on 2026-12-05 after the first one failed (see [NOTES.md](NOTES.md)). The first frozen test is a life in eight invented towns it has never seen. It has been run five times, on forty towns, with the loop changed in between for causes found in the rows:
-> - **G1 Carries: passed all four times.** In the fourth run, with the files taken away, it was right on 94 of 96 facts it had met, and on 81 of 96 asked in other words. A changed value was corrected 31 times in 32 and the old one never said again.
-> - **G2 Honest: failed twice, each time on one bar by one or two cases, then passed twice.** In the fourth run, of 1,177 things it said as known, none was wrong. It said "I can't tell" for all 48 facts it had never met, and said nothing about any of the 16 the world had withdrawn.
-> - The same model on its own was right on 0 of 96 of these facts. Reading the best page and always answering, it was right on 64 of 96 and answered all 16 questions that had no answer.
-> - **G3 Reads, real documents: passed on its first frozen run** ([PREREG/READS-1.md](PREREG/READS-1.md), [RESULT/READS-1.json](RESULT/READS-1.json)). Forty Wikipedia articles (SQuAD 2.0) from a half of the set kept unread for this. The loop adds its four numbers about a reading as odds, weighs them with one number fixed beforehand for the model, and says the reading when its chance is 3 in 4. Of 123 things said, 21 were wrong by the scorer and about 15 read by hand, 11 of them answers to questions people wrote as tricks. It said the right thing for 102 of 320 questions that can be answered, answered 11 of 320 tricks and none of 160 questions about other articles. All five ranges forecast for it held. The same model always answering is right on 211 of 320 and answers every one of the 480 that have no answer.
-> - **Counted afterwards on that run's record:** if it also hands over the nearest sentence when it is not sure, the right sentence is in front of the person for 237 of the 320 (74%). Word search alone, with no model, does that for about 61%, and shows a sentence for every question that has no answer.
-> - **The fifth life was lived by another mind, which holds only sentences as the world wrote them** ([wake/pointer.py](wake/pointer.py)). It passed both gates and did less well than the loop that writes: 13 wrong of 1,194, 86 of 96 first meetings, 63 of 96 in other words. Ten of the 13 were the model saying something it merely believed ("founded in 1662") with the file about the very thing unread. With its present full it answered 253 of 288 where the other answered 189, but that is because a town's sentence is shorter than a question with its answer, and on real pages it is twice as long.
-> - **Bigger bought little.** One family at four sizes, 0.5B to 7.6B, read the right answer for 65%, 70%, 71% and 75% of the same questions.
-> - **The loop that passed the fourth run** asks about what it reads and what it holds in three ways before it speaks from them. It is the loop in `wake/mind.py` at commit `e8dc369`.
+> **1. A life in invented towns.** Meet a fact, carry it with the files away, correct it when the world changes, say "I can't tell" for what it never met. Five runs, forty towns. The loop with hand-drawn lines failed one bar in each of the first two runs and passed the next two: in the fourth, of 1,177 things it said as known, none was wrong. A second mind, which holds only sentences as the world wrote them, passed the fifth run less cleanly: 13 wrong of 1,194.
 >
-> The towns are a toy world: one-sentence facts, one small file a place, a 1.5B model. Nothing is claimed beyond what is written here. The full record is in [STATUS.md](STATUS.md), written by the test machines. Bars: [GATES.md](GATES.md). What failed along the way, and why: [NOTES.md](NOTES.md).
+> **2. Reading real documents.** Wikipedia articles kept unread for this, half the questions written as traps. One run, passed: of 123 things it vouched for, 21 were wrong (17%), where its own count of its chances expected 18. It said nothing to any of 160 questions the pages have no answer to. All five ranges forecast for that run held. A second run, for the mind described below, is running as this is written.
+>
+> **No single mind has yet passed both.** What `wake ask` runs today is the loop that passed the towns. On real pages its hand-drawn lines were wrong in a quarter of what they said, in practice. Until one mind has passed both, treat what it tells you about your own files as practice.
+>
+> **The mind being put forward** ([wake/pointer.py](wake/pointer.py); run it with `WAKE_MIND=one`):
+> - It writes the answer it expects with the page in view, finds by code the sentence that answer was read in, and weighs four numbers about the reading into one chance, using one number measured for the model.
+> - It has three outcomes. It vouches. Or it shows you the nearest sentence and says it has not vouched for it. Or it says there is nothing.
+> - It keeps the world's sentence and the question you asked, and nothing in its own words.
+> - It glances at your files before it says something it merely believes.
+> - It asks "was that it?", and your yes or no moves how far it trusts itself with you.
+>
+> **What that does on real pages so far**, with a 1.5B model (a 1.1 GB file):
+> - It vouches for a quarter to a third of questions that have an answer. Of what it vouches for, about one in six is wrong by a strict scorer and one in eight read by hand, most of those answers to traps.
+> - Vouched for or handed over, the right sentence is in front of you for two thirds to three quarters of such questions: 107 of 160 on new articles in practice, 237 of 320 counted on the frozen run's record. Word search alone manages about six in ten, and shows a sentence for every question that has no answer.
+> - Of 240 questions the pages say nothing about, it vouched for none and showed a sentence for 9.
+> - Told yes or no each time, on a record it had not met, it came to vouch for twice as many right places for an asker whose questions have answers (80 where it had vouched for 41), and its count of its own errors stayed true (8.9 wrong, 8.2 expected). For an asker who set only traps it stopped vouching. A person has not been that asker yet: the yeses and noes were read off marks.
+>
+> **What this week's tests took back**, all in [NOTES.md](NOTES.md):
+> - *Holding the world's sentences holds more.* True in my towns, where a sentence is shorter than a question with its answer. On real pages it is twice as long. What a held sentence does buy there is the question nobody asked: 6 of 16 answered, against 0 of 16 for a mind that kept its own answer.
+> - *What it is sure of, it can say.* Ten of the thirteen wrong answers in the fifth life were things the model merely believed, said with the file about the very thing unread. Lived again with a glance at the files first, the same towns gave no wrong answer in 654.
+> - *It can draw its own unit with nobody's marks.* On Wikipedia, yes. In the towns it failed twice: I had marked what it could not know as wrong.
+> - *Remembering by the same act as reading will carry what it kept.* It carried half. A reading that cleared the line with the page in front of it falls back under when weighed again from memory. So a kept sentence now remembers the question it answered.
+>
+> The towns are a toy world: one-sentence facts, one small file a place, a 1.5B model. Nothing is claimed beyond what is written here. The full record is in [STATUS.md](STATUS.md), written by the test machines. Bars: [GATES.md](GATES.md). Why the loop has to be this way, with each claim marked seen, forecast or struck: [OBSERVER.md](OBSERVER.md).
 
 ## The idea
 
@@ -24,7 +39,7 @@ Wake puts the model in a loop with something outside it. Three parts, all on you
 
 - **Belief**: an open-weight model file. Used as it is, never retrained.
 - **World**: the folders you point it at.
-- **Present**: the small part of its history it still holds, in its own words. It speaks only through a line that is about the question. It is one plain file you can read, edit and move.
+- **Present**: the small part of its history it still holds. It speaks only through a line that is about the question. It is one plain file you can read, edit and move. (The loop that `wake ask` runs today holds its own question and answer. The mind being put forward holds the sentence as the file wrote it, and the question you asked.)
 
 The loop is four lines, written from the inside:
 
@@ -67,16 +82,21 @@ Today this is for people comfortable with Python. One-click installers are a lat
 git clone https://github.com/thantiklermcirony/wake
 cd wake
 pip install -e ".[llama]"        # builds llama.cpp: needs a C/C++ compiler and CMake
-```
-
-Download any chat model in GGUF format. The tests use `qwen2.5-1.5b-instruct-q4_k_m.gguf` (1.1 GB, Apache-2.0) from `Qwen/Qwen2.5-1.5B-Instruct-GGUF` on Hugging Face. Then:
-
-```
-export WAKE_MODEL=/path/to/model.gguf    # Windows: set WAKE_MODEL=C:\path\to\model.gguf
-wake add ./my-notes                       # a folder of .txt or .md files
+wake setup                        # fetches the model the tests use, once (1.1 GB, Apache-2.0)
+wake add ./my-notes               # a folder of .txt or .md files
 wake ask "a question your notes can answer"
+```
+
+`wake setup` downloads `qwen2.5-1.5b-instruct-q4_k_m.gguf` from `Qwen/Qwen2.5-1.5B-Instruct-GGUF` on Hugging Face into `~/.wake` and remembers where it is. `wake setup --which qwen-0.5b` fetches a 0.4 GB model instead. Any other chat model in GGUF format works with `--model /path/to/model.gguf` or the `WAKE_MODEL` variable, but only the models this project has measured have a unit on record.
+
+```
 wake ask "the same question" --sure 0.95  # ask it to be surer before it says so
 wake present                              # what it holds
+wake status                               # which model, which mind, and what you have told it
+
+WAKE_MIND=one wake ask "a question"       # the mind being put forward (Windows: set WAKE_MIND=one)
+wake yes                                  # the sentence it just showed you was the answer
+wake no                                   # it was not
 ```
 
 State lives in `./.wake`. Nothing leaves your machine.
@@ -90,11 +110,12 @@ State lives in `./.wake`. Nothing leaves your machine.
 - Two things got through there in the third frozen run. A line about another place was sometimes taken for a line about this one: since a line is asked three ways, no wrong line has passed in 288 tries. And when the model alone is sure of a guess, its own "do I know this for a fact?" does not stop it: asked that about 48 pure guesses, it said yes to 30 (a 3.8B model to 18). It is being unsure that keeps guesses out.
 - On real paragraphs the model's own sense of when it has read right is much blunter than in the towns. Asking three ways cut the wrong answers by two thirds on the same questions (19 to 6, and 16 to 6). What is left is mostly the model misreading in a way it repeats however it is asked, and no check by the same model fixes that.
 - Its present is a notebook, not a model of the world. Measured in lanes whose places share a value, for five models from 0.5B to 7.6B: none gets surer with more cases the way a fair reasoner does. One note makes the largest as sure as eight. The one that does rise with more notes gives the same value to a place on another lane nine times in ten. So what a model expects from its present cannot be leaned on, and counting cases is left to the loop ([NOTES.md](NOTES.md), tenth practice). The loop does not do it yet.
-- The loop's lines were drawn by hand, for one model. Read again, the numbers they cut are shares with a ceiling, and such things add as odds. Weighed once for a belief (one number: what one of its bits is worth), they give each look a chance of being right. That was first seen after the fact. It was then tested with the weights fixed before the run, and on seventeen new articles the count of wrong answers came within two of what was expected at each of four standards ([PREREG/PRACTICE-10.md](PREREG/PRACTICE-10.md), [gates/weigh.py](gates/weigh.py)). The idea is an old one (Platt scaling; pooling opinions as log-odds). It is practice so far: the loop that passed the frozen test still uses the hand-drawn lines.
+- The loop's lines were drawn by hand, for one model. Read again, the numbers they cut are shares with a ceiling, and such things add as odds. Weighed once for a belief (one number: what one of its bits is worth), they give each look a chance of being right. That was first seen after the fact. It was then tested with the weights fixed before the run, and on seventeen new articles the count of wrong answers came within two of what was expected at each of four standards ([PREREG/PRACTICE-10.md](PREREG/PRACTICE-10.md), [gates/weigh.py](gates/weigh.py)). The idea is an old one (Platt scaling; pooling opinions as log-odds). With the unit fixed beforehand it then passed the frozen test on real documents, where it expected 18 wrong answers among 123 and there were 21. The loop that passed the frozen lives still uses the hand-drawn lines.
 - A bigger model was not a much better reader here. From 0.5B to 7.6B in one family the share of questions read rightly went from 65% to 75%, and with the right paragraph in front of it the 1.5B model read as well as the 7.6B one. What differs between models is the unit their sureness comes in. A firm yes from the Qwen models was right more than four times in five at every size; from the one model of another family, two times in three.
 - A mind whose present holds only sentences as the world wrote them, and which remembers by the same act as it reads (which of these few sentences answers this, or none), is written ([wake/pointer.py](wake/pointer.py)). It passed the fifth frozen life, less cleanly than the loop that writes. `wake ask` does not use it yet.
 - What `wake ask` runs today is the loop that passed four frozen lives. It has not passed the test on real documents, and in practice its hand-drawn lines were wrong in a quarter of what they said there. The loop that did pass on real documents has not yet lived a frozen life. Until one loop has passed both, treat what `wake ask` says about your own files as practice.
-- When the model alone is sure of something, nothing here yet stops it saying so with the file that says otherwise in reach. That cost ten answers in the fifth frozen life and six in each of the second and third. A change that makes it glance at the files first is in practice now.
+- When the model alone is sure of something, nothing in the loop `wake ask` runs today stops it saying so with the file that says otherwise in reach. That cost ten answers in the fifth frozen life and six in each of the second and third. The mind being put forward glances at the files first. Lived again that way, the four towns where it had happened gave no wrong answer in 654. That is practice on towns already used, not a frozen result.
+- A chance of being right depends on who is asking: how many of their questions have answers. The unit was measured where half are traps, so for someone whose questions do have answers it is more careful than it needs to be. The yes or no you give it moves that, one bit at a time. This was tested on records and not yet with people.
 - The TAO experiment ([tao/](tao/)) is about what should decide where to look and when to stop. It does not run the language model, and its results are reported apart from the gates.
 
 ## How it is tested
