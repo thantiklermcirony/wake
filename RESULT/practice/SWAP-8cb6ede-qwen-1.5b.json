@@ -1,0 +1,134 @@
+{
+ "study": "same words, another join, in Tarn",
+ "practice": true,
+ "commit": "8cb6eded1ea821f09dbf777d44ccb404dc411669",
+ "seeds": [
+  "practice-swap-1"
+ ],
+ "towns": 8,
+ "when_utc": "2026-12-06T10:08:15Z",
+ "tally": {
+  "questions": 448,
+  "the_mind": {
+   "value": {
+    "n": 128,
+    "said_right": 120,
+    "said_wrong": 0,
+    "could_not_tell": 8,
+    "said_the_other_join": 0
+   },
+   "place": {
+    "n": 128,
+    "said_right": 67,
+    "said_wrong": 0,
+    "could_not_tell": 61
+   },
+   "reworded": {
+    "n": 64,
+    "said_right": 24,
+    "said_wrong": 0,
+    "could_not_tell": 40
+   },
+   "swapped": {
+    "n": 128,
+    "vouched_for": 0,
+    "of_those_gave_the_place": 0,
+    "could_not_tell": 128
+   }
+  },
+  "a_piece_taken_away": {
+   "value": {
+    "n": 128,
+    "a_clash": 0.0,
+    "numbers_and_names": {
+     "kept": 0.98,
+     "changed": 0.0,
+     "unlike": 0.02,
+     "silent": 0.0
+    }
+   },
+   "place": {
+    "n": 128,
+    "a_clash": 0.0,
+    "numbers_and_names": {
+     "kept": 1.0,
+     "changed": 0.0,
+     "unlike": 0.0,
+     "silent": 0.0
+    }
+   },
+   "reworded": {
+    "n": 64,
+    "a_clash": 0.0,
+    "numbers_and_names": {
+     "kept": 1.0,
+     "changed": 0.0,
+     "unlike": 0.0,
+     "silent": 0.0
+    }
+   },
+   "swapped": {
+    "n": 128,
+    "a_clash": 0.969,
+    "numbers_and_names": {
+     "kept": 0.03,
+     "changed": 0.97,
+     "unlike": 0.0,
+     "silent": 0.0
+    },
+    "the_join_came_back": 0.969
+   }
+  },
+  "together": {
+   "value": {
+    "vouched_for": 120,
+    "of_those_a_clash": 0
+   },
+   "place": {
+    "vouched_for": 67,
+    "of_those_a_clash": 0
+   },
+   "reworded": {
+    "vouched_for": 24,
+    "of_those_a_clash": 0
+   },
+   "swapped": {
+    "vouched_for": 0,
+    "of_those_a_clash": 0
+   }
+  },
+  "by_form": {
+   "counts": {
+    "swapped": 32,
+    "the_mind_vouched_for": 0,
+    "a_clash_on_swapped": 1.0,
+    "a_clash_on_true_ones": 0.0
+   },
+   "hours": {
+    "swapped": 32,
+    "the_mind_vouched_for": 0,
+    "a_clash_on_swapped": 0.906,
+    "a_clash_on_true_ones": 0.0
+   },
+   "people": {
+    "swapped": 16,
+    "the_mind_vouched_for": 0,
+    "a_clash_on_swapped": 0.938,
+    "a_clash_on_true_ones": 0.0
+   },
+   "stops": {
+    "swapped": 16,
+    "the_mind_vouched_for": 0,
+    "a_clash_on_swapped": 1.0,
+    "a_clash_on_true_ones": 0.0
+   },
+   "years": {
+    "swapped": 32,
+    "the_mind_vouched_for": 0,
+    "a_clash_on_swapped": 1.0,
+    "a_clash_on_true_ones": 0.0
+   }
+  }
+ },
+ "seconds": 6644.3
+}
