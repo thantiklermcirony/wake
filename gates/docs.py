@@ -417,6 +417,9 @@ def main(argv=None) -> int:
                         "it says must be at a sentence, and the nearest sentence is handed over otherwise")
     r.add_argument("--units", default="gates/units.json", help="a file of units, one for each belief")
     r.add_argument("--unit", default=None, help="which belief's unit to use with --read written")
+    r.add_argument("--recall", choices=("pointed", "written"), default="pointed",
+                   help="how the one mind remembers. Each question here is asked with nothing held, so "
+                        "this changes nothing it does: it is taken so that the mind is named in full")
     r.add_argument("--standard", type=float, default=None, help="the chance it must have before it says so")
     r.add_argument("--hand-over", type=float, default=0.1,
                    help="the least chance at which the nearest place is still handed to the asker")
@@ -464,6 +467,8 @@ def main(argv=None) -> int:
                 with open(args.units, encoding="utf-8") as fh:
                     kw["tare"] = json.load(fh)[args.unit]["tare"]
                 kw["point"]["read"] = "written"
+                if args.recall == "written":
+                    kw["point"]["recall"] = "written"
                 mind = Pointer
         elif args.tares:
             # written and checked as before, with the lines replaced by a chance: the belief's unit
