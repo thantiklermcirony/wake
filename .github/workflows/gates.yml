@@ -871,17 +871,24 @@ jobs:
     needs: [unit, machinery]
     if: >
       github.event_name != 'pull_request' &&
-      (contains(github.event.head_commit.message, '[life]') || inputs.gate == 'life')
+      (contains(github.event.head_commit.message, '[life]') ||
+      contains(github.event.head_commit.message, '[life-points]') || inputs.gate == 'life')
     strategy:
       fail-fast: false
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    env:
+      # [life-points]: the life is lived by the mind that points (wake/pointer.py), with the
+      # tare from the pointing study, and judged by the same bars (PREREG/LIFE-5.md).
+      # [life]: by the loop that writes and checks (PREREG/LIFE-4.md).
+      LIFE_ARGS: ${{ contains(github.event.head_commit.message, '[life-points]') && '--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point' || '' }}
+      LIFE_PREREG: ${{ contains(github.event.head_commit.message, '[life-points]') && 'PREREG/LIFE-5.md' || 'PREREG/LIFE-4.md' }}
     steps:
       - uses: actions/checkout@v4
       - name: The bars must be frozen in this commit
-        run: test -f PREREG/LIFE-4.md && test -f PREREG/LIFE-2.md && test -f gates/life_bars2.py
+        run: test -f "$LIFE_PREREG" && test -f PREREG/LIFE-2.md && test -f gates/life_bars2.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -904,6 +911,7 @@ jobs:
           python -m gates.life run
           --model "${{ steps.model.outputs.path }}"
           --seed "${{ github.sha }}" --shard ${{ matrix.shard }} --sets AB --room 2000
+          $LIFE_ARGS
           --out out/life_${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:
@@ -917,6 +925,8 @@ jobs:
       always() && (needs.life.result == 'success' || needs.life.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      LIFE_OUT: ${{ contains(github.event.head_commit.message, '[life-points]') && 'LIFE-5' || 'LIFE-4' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -931,15 +941,15 @@ jobs:
       - name: Judge against the frozen bars
         id: judge
         continue-on-error: true
-        run: python -m gates.life judge --shards out --out RESULT/LIFE-4.json --towns 8 --form 2
+        run: python -m gates.life judge --shards out --out "RESULT/$LIFE_OUT.json" --towns 8 --form 2
       - name: Hand the result on
         uses: actions/upload-artifact@v4
         with:
           name: life-result
           path: |
-            RESULT/LIFE-4.json
-            RESULT/LIFE-4_rows.jsonl
-            RESULT/LIFE-4_presents.json
+            RESULT/${{ env.LIFE_OUT }}.json
+            RESULT/${{ env.LIFE_OUT }}_rows.jsonl
+            RESULT/${{ env.LIFE_OUT }}_presents.json
       - name: The job is red unless every gate in it passed
         if: steps.judge.outcome != 'success'
         run: exit 1

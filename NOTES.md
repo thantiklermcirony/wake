@@ -1261,3 +1261,55 @@ Over all five it is a little cautious. The eleventh is the worst of the five and
 Every forecast for the towns held. With the unit the life was at least as good as with the lines, and nothing was said wrongly. As forecast, the unit is cautious there: of 199 readings it said at 3 in 4 or more, all 199 were right, where its chances added up to about 14 wrong. A start drawn where one look in five is right is too low for a world where nearly every look is. It cost four readings.
 
 **What follows.** The condition I wrote for not freezing (more than 25% wrong) was not met, and the condition for calling it held was missed by two points. The lines it would replace did worse on the same questions (26% wrong, which would fail the frozen bar). So the unit loop is put forward for the frozen run on real documents, with its unit drawn again on every row now in hand, and with a forecast that says plainly where it could fail ([PREREG/READS-1.md](PREREG/READS-1.md)).
+
+## 2026-12-06 (later): eleventh practice, second part (commit 6a26707): pointing reads less and says less; the mind that points lived the life cleanly
+
+Forecast: the addition to [PREREG/PRACTICE-11.md](PREREG/PRACTICE-11.md), written before this part and before the first part's record existed. Records: `RESULT/practice/DOCS-6a26707-*`, `LIFE-6a26707-*`. The same 320 questions and 80 plain ones as the first part, and the same four towns.
+
+**Real documents**, by the scorer on the words read off the sentence it vouches for. The two written arms of the first part are beside them.
+
+| 1.5B model | written, unit | pointed, by words | pointed, its own choice | pointed, a unit it drew itself |
+|---|---|---|---|---|
+| said right, of 160 | 51 (32%) | 30 (19%) | 22 (14%) | 40 (25%) |
+| forecast | | 14 to 28% | 10 to 24% | within 8 points of "by words" |
+| wrong, of what it said | 16 of 67 (24%) | 10 of 40 (25%) | **13 of 35 (37%)** | 16 of 56 (29%) |
+| forecast | | 15 to 34% | 15 to 36% | within 10 points of "by words" |
+| said something to a plain question, of 80 | 0 | 0 | 0 | 0 |
+| the right sentence put in front of the asker, vouched for or handed over, of 160 | 54 (it hands nothing over) | 96 (60%) | 75 (47%) | 90 (56%) |
+| forecast | | 50 to 70% | 40 to 62% | within 5 points of "by words" |
+| tokens read a question (median) | 998 | 225 | 628 | 225 |
+| seconds a question (median) | 20 | 4 | 10 | 5 |
+
+All but one of the forecasts for the 1.5B model held (the miss: its own choice was wrong 37 times in 100 where I said at most 36).
+
+- **Pointing said fewer right answers than the written loop, as I forecast, and was wrong about as often.** One yes is one witness, and the written loop has four numbers.
+- **It read less than a quarter of the tokens and took a fifth of the time.**
+- **It put the right sentence in front of the asker for 96 of 160 questions**, where the written loop vouched for the right sentence 54 times and showed nothing for the rest. Of the 96, it vouched for 34 and handed 62 over as the nearest place it found, saying it had not vouched for them. It also handed over 30 wrong sentences for questions that can be answered, and something for 49 of the 160 tricks, 26 of those the very sentence the trick was built on. So a handed-over place is right about two times in five. That is what the third outcome is: not a claim, a place to look, with the chance stated.
+- The model's own choice among numbered sentences is the worst way to pick, here as in the study.
+- **The unit it drew for itself**, on each part's own pages, from forty questions and near twins of its own making: 40 right and 16 wrong against 30 and 10 with the unit from people's marks. More said, at four points more wrong. One bit came out worth 1.06, 0.80, 1.12 and 1.37 on the four parts (I said between 0.5 and 1.4 on at least three; the marked one is 0.74).
+
+For the 0.5B model: by words with the study's tare it vouched for 24 things and **14 were wrong** (I said at most 35 in 100). With a unit of its own it vouched for 5. Its yes is not worth vouching on, by any unit tried tonight. It still put the right sentence in front of the asker 98 times in 160, because that part is done by counting words.
+
+**A life in four towns: the mind that points** ([wake/pointer.py](wake/pointer.py)). Its present holds only sentences as the world wrote them, and remembering is the same act as reading.
+
+| | forecast, tare from the study | the mind that points | the loop that writes (lines; unit) |
+|---|---|---|---|
+| facts met for the first time, said right, of 48 | **26 to 42** | 45 | 46; 47 |
+| wrong, of everything said as known | at most 3 | **0 of 611** | 3 of 586; 0 of 588 |
+| files away, same question, right, of 48 | **20 to 40** | 45 | 46; 46 |
+| files away, other words, right, of 48 | **14 to 34** | 36 | 40; 39 |
+| a changed value corrected, of 16 | 8 to 15 | 15 | 15; 16 |
+| never met: could not tell, of 24 | 23 or 24 | 24 | 24; 24 |
+| after its present was full, files away: right, of 144 | (no forecast) | **130** | 95; 94 |
+| seconds a question when it looked (median) | | 9.8 | 17.2; 18.6 |
+
+**I forecast that it would fall short of the frozen bars by being too cautious. It did not.** Three of my ranges were too low. Counted as the frozen bars count, four towns of it pass every bar of both gates. It said nothing wrong in 611 things. And it holds more: with its present full it still answered 130 of 144 where the loop that writes answered 95, in the same 2,000 characters, because a sentence takes less room than a question with its answer and serves more than one question.
+
+**With a unit it drew for itself in the town it failed, the other way from what I expected.** I put it at about even that its own unit would do better there. It said 14 of 48 first meetings, and in two towns of four it vouched for nothing at all. Nothing it said was wrong. The reason is in the units: one bit worth 0.52 to 0.59 with a start between -4.0 and -4.8, so that in two of the towns even its firmest yes comes to less than 3 in 4, and in the other two only just to it. Its own near twins fool it in the towns, where a page holds twelve sentences about one place and a twin changes "weekdays" to "weekends". So it learns that its yes is worth little there.
+
+That says two things, and both go further than this run.
+
+1. **A chance needs to know what will be asked, and the mind cannot know that.** Its unit was drawn on a mix that is one third near twins. On Wikipedia, where half the questions people wrote are near twins, that mix was about right and its unit did as well as the marked one. In the life in Tarn nobody asks a near twin, so the same unit is far too cautious. What a mind can measure where it stands are two rates of its own: of right places, how many it would vouch for, and of its own near twins, how many would get past it. A chance of being right also needs the share of near twins among what it is asked, which belongs to the asker. So what it can promise is a bound on being fooled, and [wake/unit.py](wake/unit.py) now reports the two rates beside the unit.
+2. **The life in Tarn has never asked the hard question.** With the files there it has asked about facts met, facts changed and facts withdrawn, and never about something only like what the files say. The mind's own twins found that, not me. A study that asks it is running ([PREREG/TWINS-1.md](PREREG/TWINS-1.md)).
+
+**What follows.** The mind that points matched the loop that writes in the towns and goes to its own frozen run, bars unchanged ([PREREG/LIFE-5.md](PREREG/LIFE-5.md)). For reading real pages the written loop with its unit says more, and is the one already in a frozen run ([PREREG/READS-1.md](PREREG/READS-1.md)). The two are not rivals: pointing finds and shows the place and holds the present; the written loop's four numbers are, for now, the stronger voucher.
