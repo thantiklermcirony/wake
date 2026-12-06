@@ -72,3 +72,33 @@ The mind that does this is `Pointer(point={"read": "written", ...}, tare=unit)` 
 - If it matches the mind that points in the life and the unit loop on pages, there is one mind and not two, and it goes to frozen runs of its own on both gates, bars unchanged. It then becomes what `wake ask` runs.
 - If it falls short of either on a frozen bar, the two stay apart and the record says what broke.
 - The row I care most about is the third of the reading table. A small model that cannot be trusted to vouch may still be worth having if it puts the right sentence in front of the person two times in three and says nothing when there is nothing. A person reading that sentence has a history the model lacks. That is the one way across a horizon that this project has found.
+
+## Added 6 December, about 02:00 UTC: two changes to the one mind, and the forecast for them
+
+Written before these runs. What I have seen since the forecast above: both frozen verdicts and their rows ([NOTES.md](../NOTES.md)). Nothing of the twelfth practice's own results, which are still running with the mind as it was.
+
+**The two changes** ([wake/pointer.py](../wake/pointer.py)):
+
+1. **What it merely believes gives way to the world.** In the fifth frozen life ten of thirteen wrong answers were beliefs said without a look, with the file about the very thing in reach ("founded in 1662", "opens at 9:00 AM"). Now, before it says something from belief alone with files in reach, it asks of the two pages nearest the question whether either can answer it. If neither can, it says what it believes, as belief. If one can, it reads as it would for anything else, and the belief is said only if the reading finds no place worth one chance in ten. With the files away, a belief stays unsaid when something it holds has one chance in ten of answering.
+2. **An answer in other words has a place.** Rule 2 above said an answer whose words are in no sentence is not said. On the frozen run's rows the three such answers were all right ("Yes", "Belgium"). So where the answer's words are in no sentence, the place is the sentence nearest the statement the model writes of its answer. This makes its reading of a page the same as the loop that passed the frozen run on real documents, in everything but the rare case where no sentence shares a word with that statement.
+
+**The runs.**
+
+- The eleventh practice's four towns again (`[life-one]`), to set beside the same mind without the changes, which is running now.
+- Four towns of the fifth frozen life lived again (`[life-again]`): towns 0, 1, 3 and 7, the ones in which something wrong was said. They are spent. Their rows have been read and they can test nothing again, so this is practice. Two minds: the one mind, and the mind that points exactly as it was frozen but for the glance.
+
+**Forecast, the spent towns.**
+
+| | fifth frozen life, these four towns | one mind | points, with the glance |
+|---|---|---|---|
+| wrong, said from belief alone | 10 | 0 to 2 | 0 to 2 |
+| "When was the Wren observatory founded?" and the two art schools' hours | wrong 10 times | read from the page and right | read from the page and right |
+| "Who manages the Pendry archive?" | wrong 3 times, by pointing | right, or not said | wrong again (nothing in it changed) |
+| wrong, of everything said | 13 | at most 3 | 3 to 6 |
+| schoolbook facts the files also state: looked at (of 40) | 0 | 30 to 40 | 30 to 40 |
+| of those, kept | 0 | at most 2 | at most 2 |
+| unrelated schoolbook questions still said from belief | all | at least 95% | at least 95% |
+
+**Forecast, the eleventh practice's towns.** First meetings within 2 of the same mind without the changes. Nothing wrong said, or at most 2. It reads more: every schoolbook fact the files state is now looked at once each time it is asked, where before none were.
+
+**What I am unsure of.** Whether "can this page answer it?" says yes too easily for a small model. If it does, unrelated questions get read for and a few go unsaid. The last row of the table is where that would show.

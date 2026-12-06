@@ -1,7 +1,7 @@
 """Reading as pointing: the answer is on the page already, or it is not here.
 Tested with the scripted stand-in for the model."""
 from wake import Wake, World, Present
-from wake.mind import KEPT, ANSWERS, POINT, sentences, shared
+from wake.mind import KEPT, ANSWERS, CAN, POINT, sentences, shared
 from wake.testing import ScriptedBelief
 
 Q = "When does the ferry leave?"
@@ -203,8 +203,10 @@ def test_a_question_that_shares_no_word_with_what_it_holds_brings_nothing_to_min
     r = m.ask(paris, now=2000.0)
     assert r.resolved and r.grounds == "belief" and r.said == "Paris" and r.looked == []
     assert r.note_checks == [] and r.set_aside == 0
-    shown = [x for x in b.seen if paris in x[-1]["content"]]
-    assert shown and all(SENTENCE not in x[-1]["content"] for x in shown)   # the model was never shown it
+    shown = [x[-1]["content"] for x in b.seen if paris in x[-1]["content"]]
+    # nothing it holds was put to the model. The pages were glanced at (can any answer this?) and none can
+    assert shown and all(CAN in c for c in shown if SENTENCE in c)
+    assert r.glance and all(g["can"] < 0.5 for g in r.glance)
 
 
 def test_where_words_cannot_tell_sentences_apart_the_belief_chooses_among_them():
@@ -352,14 +354,16 @@ def test_what_it_read_by_writing_it_remembers_by_pointing():
     assert all(SENTENCE in c and "Ada Marsh" not in c for c in shown)
 
 
-def test_an_answer_whose_words_are_in_no_sentence_has_no_place_and_is_not_said():
-    # it reads the page and writes an answer the page does not hold
-    b = belief(reads={Q: [("leaves at 8:05", "noon", 0.96)]})
+def test_an_answer_in_words_the_page_does_not_use_is_placed_by_the_statement_it_writes_of_it():
+    # "Is there a morning ferry?" "Yes": no sentence holds the word, so its words give no place
+    yes = "Is there a morning ferry?"
+    b = belief(knows={yes: ("No idea", 0.2)}, reads={yes: [("each morning", "Yes", 0.96)]})
     m = written(b)
-    r = m.ask(Q, now=1000.0)
-    assert not r.resolved and r.grounds == "none" and r.sentence is None and r.closest is None
-    assert r.looked[0]["stopped"] == "no place" and r.looked[0]["sentence"] is None
-    assert m.present.lines == []
+    r = m.ask(yes, now=1000.0)
+    look = r.looked[0]
+    assert r.resolved and r.said == "Yes" and r.grounds == "read"
+    assert look["placed_by"] == "statement" and r.sentence == SENTENCE      # the sentence nearest "... morning ferry? Yes"
+    assert [x.sentence for x in m.present.lines] == [SENTENCE]
 
 
 def test_not_sure_enough_of_what_it_wrote_it_hands_over_the_place_it_read_it_in():
@@ -391,3 +395,58 @@ def test_read_by_writing_a_changed_file_is_still_so_by_the_words_or_corrected():
     gone = m.ask(Q, now=4000.0)                                         # and now it says nothing of it
     assert gone.in_doubt and not gone.resolved and [e["type"] for e in gone.events] == [LET_GO]
     assert m.present.lines == []
+
+
+# ---- what it merely believes: the world outranks it wherever the world speaks
+PARIS = "What is the capital of France?"
+
+
+def test_sure_of_a_belief_and_with_a_page_that_can_answer_it_reads_and_says_what_the_page_says():
+    b = belief(knows={Q: ("9:00", 0.9)})                   # it believes 9:00 and would say it knows
+    r = written(b).ask(Q, now=1000.0)
+    assert r.first == "9:00" and r.knows >= 0.8 and r.glance and r.glance[0]["can"] >= 0.5
+    assert r.resolved and r.grounds == "read" and r.said == "8:05" and r.sentence == SENTENCE
+    # the mind that points does the same
+    r = mind(belief(knows={Q: ("9:00", 0.9)})).ask(Q, now=1000.0)
+    assert r.grounds == "read" and r.said == "8:05"
+    # with the glance turned off it says what it believes, wrongly, and never looks: the fifth frozen life
+    old = Pointer(belief(knows={Q: ("9:00", 0.9)}), world(), Present(), point={"tare": TARE, "glance": False})
+    r = old.ask(Q, now=1000.0)
+    assert r.resolved and r.grounds == "belief" and r.said == "9:00" and r.looked == [] and r.glance is None
+
+
+def test_sure_of_a_belief_and_no_page_can_answer_it_says_so_as_belief_and_reads_nothing():
+    b = belief(knows={Q: ("9:00", 0.2), PARIS: ("Paris", 0.99)})
+    r = written(b).ask(PARIS, now=1000.0)
+    assert r.resolved and r.grounds == "belief" and r.said == "Paris" and r.looked == []
+    assert [g["source"] for g in r.glance] and all(g["can"] < 0.5 for g in r.glance)
+
+
+def test_a_page_seemed_able_to_answer_but_no_place_is_worth_one_in_ten_so_the_belief_is_said():
+    b = belief(knows={Q: ("9:00", 0.2), PARIS: ("Paris", 0.99)}, cans={PARIS: 0.9})
+    r = written(b).ask(PARIS, now=1000.0)
+    assert r.glance[0]["can"] >= 0.5 and r.looked and all(x["chance"] < 0.1 for x in r.looked)
+    assert r.resolved and r.grounds == "belief" and r.said == "Paris" and r.closest is None and r.source is None
+
+
+def test_a_page_can_answer_and_it_is_not_sure_of_what_it_read_so_the_belief_is_not_said():
+    b = belief(knows={Q: ("9:00", 0.9)}, cans={Q: 0.5})
+    r = written(b).ask(Q, now=1000.0)
+    assert r.first == "9:00" and not r.resolved and r.grounds == "none"
+    assert r.closest and r.closest["sentence"] == SENTENCE and 0.1 <= r.closest["chance"] < 0.75
+
+
+def test_with_the_files_away_a_belief_is_said_unless_something_it_holds_may_answer():
+    b = belief(knows={Q: ("9:00", 0.2), PARIS: ("Paris", 0.99)})
+    m = written(b)
+    m.ask(Q, now=1000.0)
+    gone = Pointer(b, None, m.present, point=m.point, tare=UNIT)
+    r = gone.ask(PARIS, now=2000.0)
+    assert r.resolved and r.grounds == "belief" and r.said == "Paris" and r.glance is None
+    # it believes it knows when the ferry returns, and holds a sentence that may be about that
+    b2 = belief(knows={Q: ("9:00", 0.2), BACK: ("6:00", 0.9)}, cans={BACK: 0.9})
+    m2 = written(b2)
+    m2.ask(Q, now=1000.0)
+    r = Pointer(b2, None, m2.present, point=m2.point, tare=UNIT).ask(BACK, now=2000.0)
+    assert r.note_checks and 0.1 <= r.note_checks[0]["chance"] < 0.75
+    assert not r.resolved and r.first == "6:00" and r.grounds == "none"

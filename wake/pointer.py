@@ -35,11 +35,20 @@ One setting changes how a page of the world is read, and nothing else:
 mind then reads a page as the loop in wake/mind.py does with a unit: it
 writes an answer, takes its four numbers, and says the reading at the chance
 asked for. What it keeps is still the world's own sentence, the one the
-answer was read in, found by code. If the words of its answer are in no
-sentence of the page there is no place to keep and nothing is said. On real
-pages four numbers vouch for more than one yes does (eleventh practice), and
-a present of sentences holds more than a present of questions and answers.
-This puts the two together. What it holds it still remembers by pointing.
+answer was read in, found by code: the sentence that holds the words its
+answer adds to the question, or, where no sentence holds them ("Yes", or
+"Belgium" for "King of the Belgians"), the sentence nearest the statement it
+writes of its answer. If no sentence shares a word with that statement there
+is no place, and nothing is said. What it holds it still remembers by
+pointing.
+
+What it merely believes has nothing behind it, so the world outranks it
+wherever the world speaks. With files in reach it glances first: can any of
+the pages nearest the question answer it? If none can, it says what it
+believes, as belief. If one can, it reads as it would for anything else, and
+what it believed is said only if the reading finds no place worth even one
+chance in ten. In the fifth frozen life ten of thirteen wrong answers were
+beliefs said with the file about the very thing lying unread (NOTES.md).
 
 When the file a statement came from has changed, the mind looks again, and
 if the same sentence is still there it is still so, by the words alone.
@@ -80,6 +89,10 @@ class Pointer(Wake):
                 "sentence": sentence_of(question, read.text, page.text)}
         look.update(self.angles(question, read.text, page.source, look["sentence"], page.text,
                                 every=True))
+        if look["sentence"] is None and look.get("claim"):
+            # its words are in no sentence: the place is the sentence nearest its statement of the answer
+            look["sentence"] = sentence_of("", look["claim"], page.text)
+            look["placed_by"] = "statement" if look["sentence"] else None
         look["bits"] = real(look, self.tare)
         look["chance"] = chance(look["bits"])
         at = {"n": None, "at": 0 if look["sentence"] else None, "sentence": look["sentence"],
@@ -162,6 +175,7 @@ class Pointer(Wake):
         doubt = bool(lean is not None and world is not None and not self._stands(lean))
         res.in_doubt = doubt
 
+        believed, glanced = False, False
         if lean is not None:
             enough = True                           # a statement I hold answers it
         else:                                       # what I merely believe has nothing behind it
@@ -169,7 +183,21 @@ class Pointer(Wake):
             if believed and self.knows is not None:
                 res.knows = self.belief.yes(self.know(question, said.text))
                 believed = res.knows >= self.knows
+            floor = self.point.get("hand_over", 0.1)
+            if believed and any(c["chance"] >= floor for c in res.note_checks):
+                believed = False                    # something I hold may answer it: belief stays quiet
             enough = believed
+            if believed and world is not None and looks > 0 and self.point.get("glance", True):
+                # the world outranks belief wherever the world speaks: can a page in reach answer this?
+                res.glance = []
+                for page in world.pages(question, most=looks):
+                    if not self.belief.fits(self.view(question, page), self.words + 16):
+                        continue
+                    can = self.belief.yes(self._under(f"[{page.source}] {page.text}",
+                                                      f"Question: {question}\n{CAN}"))
+                    res.glance.append({"source": page.source, "can": can})
+                glanced = any(g["can"] >= 0.5 for g in res.glance)
+                enough = not glanced                # a page can answer it: read, as for anything else
 
         # 3. sure enough? If not, look: one page at a time, pointing.
         before, pages, settled, found, nearest = said, [], None, None, None
@@ -217,7 +245,11 @@ class Pointer(Wake):
                     nearest[0]["chance"] >= self.point.get("hand_over", 0.1):
                 res.closest = {"source": nearest[1].source, "sentence": nearest[0]["sentence"],
                                "chance": nearest[0]["chance"]}
-        if pages or doubt:
+        if glanced and settled is None and not doubt and (
+                nearest is None or nearest[0]["chance"] < self.point.get("hand_over", 0.1)):
+            # it read, and no place is worth even one chance in ten: what it believes is said, as belief
+            res.resolved, res.grounds, res.closest = True, "belief", None
+        elif pages or doubt:
             res.resolved = settled is not None
             res.grounds = "read" if res.resolved else "none"
             res.source = settled.source if settled is not None else None

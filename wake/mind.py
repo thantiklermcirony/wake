@@ -134,6 +134,7 @@ class Answer:
     in_doubt: bool = False          # the line it spoke from was read somewhere that has changed
     looked: list = field(default_factory=list)    # one entry per page read, in order
     closest: dict | None = None     # not sure enough to say: the nearest place it found, for the asker to look at
+    glance: list | None = None      # about to speak from belief alone with files in reach: could a page answer it?
     bits: float | None = None       # how much looking changed its mind; None if it did not look
     events: list = field(default_factory=list)    # what this did to the present
     present_size: int = 0
