@@ -67,7 +67,8 @@ def main() -> int:
     else:
         out += ["G0 Runs: not yet run on the rebuilt loop.", ""]
     shown = False
-    for title, path in (("sixth frozen run, the one mind", "RESULT/LIFE-6.json"),
+    for title, path in (("seventh frozen run, the one mind with its room counted in full", "RESULT/LIFE-7.json"),
+                        ("sixth frozen run, the one mind", "RESULT/LIFE-6.json"),
                         ("fifth frozen run, the mind that points", "RESULT/LIFE-5.json"),
                         ("fourth frozen run", "RESULT/LIFE-4.json"),
                         ("third frozen run", "RESULT/LIFE-3.json"),
@@ -80,6 +81,8 @@ def main() -> int:
             gates = "; ".join(f"{g} {v['verdict']}" for g, v in (life.get("gates") or {}).items())
             out += [f"A life in Tarn, {title} (commit {life['commit'][:7]}): "
                     f"**{life.get('verdict')}** ({gates}). Record: `{path}`.", ""]
+            if path in READ_WITH:
+                out += [READ_WITH[path], ""]
             continue
         shown = True
         out += [f"**A life in Tarn, {title}: {life.get('verdict')}** "

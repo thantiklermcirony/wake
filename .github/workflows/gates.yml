@@ -1149,7 +1149,8 @@ jobs:
       github.event_name != 'pull_request' &&
       (contains(github.event.head_commit.message, '[life]') ||
       contains(github.event.head_commit.message, '[life-points]') ||
-      contains(github.event.head_commit.message, '[life-6]') || inputs.gate == 'life')
+      contains(github.event.head_commit.message, '[life-6]') ||
+      contains(github.event.head_commit.message, '[life-7]') || inputs.gate == 'life')
     strategy:
       fail-fast: false
       matrix:
@@ -1160,11 +1161,14 @@ jobs:
       # [life-points]: the life is lived by the mind that points (wake/pointer.py), with the
       # tare from the pointing study, and judged by the same bars (PREREG/LIFE-5.md).
       # [life]: by the loop that writes and checks (PREREG/LIFE-4.md).
+      # [life-7]: the one mind with its room counted in full, keeping the least that brings it back
+      # (PREREG/LIFE-7.md): the question and the answer are kept with a sentence only where the
+      # sentence alone would not bring the answer back.
       # [life-6]: by the one mind (PREREG/LIFE-6.md): a page read by writing and weighed with the unit,
       # the world's sentence kept with the questions it has answered, what it holds remembered by
       # pointing, and a glance at the files before it says what it merely believes.
-      LIFE_ARGS: ${{ contains(github.event.head_commit.message, '[life-6]') && '--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b' || contains(github.event.head_commit.message, '[life-points]') && '--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point' || '' }}
-      LIFE_PREREG: ${{ contains(github.event.head_commit.message, '[life-6]') && 'PREREG/LIFE-6.md' || contains(github.event.head_commit.message, '[life-points]') && 'PREREG/LIFE-5.md' || 'PREREG/LIFE-4.md' }}
+      LIFE_ARGS: ${{ contains(github.event.head_commit.message, '[life-7]') && '--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --keep least' || contains(github.event.head_commit.message, '[life-6]') && '--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b' || contains(github.event.head_commit.message, '[life-points]') && '--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point' || '' }}
+      LIFE_PREREG: ${{ contains(github.event.head_commit.message, '[life-7]') && 'PREREG/LIFE-7.md' || contains(github.event.head_commit.message, '[life-6]') && 'PREREG/LIFE-6.md' || contains(github.event.head_commit.message, '[life-points]') && 'PREREG/LIFE-5.md' || 'PREREG/LIFE-4.md' }}
     steps:
       - uses: actions/checkout@v4
       - name: The bars must be frozen in this commit
@@ -1206,7 +1210,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      LIFE_OUT: ${{ contains(github.event.head_commit.message, '[life-6]') && 'LIFE-6' || contains(github.event.head_commit.message, '[life-points]') && 'LIFE-5' || 'LIFE-4' }}
+      LIFE_OUT: ${{ contains(github.event.head_commit.message, '[life-7]') && 'LIFE-7' || contains(github.event.head_commit.message, '[life-6]') && 'LIFE-6' || contains(github.event.head_commit.message, '[life-points]') && 'LIFE-5' || 'LIFE-4' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
