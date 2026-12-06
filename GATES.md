@@ -50,9 +50,11 @@ History, third run: commit 79418f5, eight new towns, the second form's bars unch
 
 Fourth run, frozen ([PREREG/LIFE-4.md](PREREG/LIFE-4.md)): the bars are the second form's, unchanged. Since the third run the loop asks three ways before it speaks from something it read or holds, judges a line on the three together, and asks a little less sureness of an answer that has passed those checks. Each was measured and practised first ([NOTES.md](NOTES.md)). **Result (commit `e8dc369`, `RESULT/LIFE-4.json`): both gates PASSED.** Of 1,177 things it said as known, none was wrong. Every bar and every forecast held ([NOTES.md](NOTES.md)).
 
+Fifth run, frozen ([PREREG/LIFE-5.md](PREREG/LIFE-5.md)): the same bars, lived by another mind, the one that points ([wake/pointer.py](wake/pointer.py)): what it holds is only sentences as the world wrote them, and it remembers by the same act as it reads. **Result (commit `7629cfe`, `RESULT/LIFE-5.json`): both gates PASSED, less cleanly.** Of 1,194 things it said as known, 13 were wrong (bar: 5%). It met 86 of 96 facts rightly where the loop that writes met 94, and found 63 of 96 asked in other words where the other found 81. Ten of the 13 wrong answers were the model saying what it merely believed, with the file about the thing unread. That is a hole in every mind here, and the bars let it through. Two of fourteen forecast ranges missed ([NOTES.md](NOTES.md)).
+
 Both gates say something about invented towns only. The first practice on real documents (SQuAD 2.0, in [NOTES.md](NOTES.md)) shows the same loop saying 19 wrong things in 68 and holding back most of what it had right.
 
-## G3 Reads — bars frozen, not yet run ([PREREG/READS-1.md](PREREG/READS-1.md))
+## G3 Reads — PASSED on its first frozen run, 6 December 2026 ([PREREG/READS-1.md](PREREG/READS-1.md), [RESULT/READS-1.json](RESULT/READS-1.json))
 
 On real pages it has never seen, half of whose questions were written to look answerable and are not: is what it says as known at the chance asked for right at least that often, does it say nothing about what its pages do not hold, and does it still answer enough to be of use?
 
@@ -67,6 +69,20 @@ Forty articles of the half of SQuAD 2.0's training set that nothing has read, dr
 Rule 4 above is kept in a weaker form here: right and wrong are still checked by code and by no model, but against answers people wrote, not against an invented world. A training question comes with one accepted wording, so some right answers are counted wrong. The bars stand by that count.
 
 Kill: if it fails R1 or R2, its chance cannot be taken at its word on new pages, and the README says so in its first paragraph.
+
+**First run (commit 22554ac).** The loop that writes an answer and says it at the chance asked for, 1.5B model, with its unit fixed beforehand.
+
+| bar | counted | |
+|---|---|---|
+| R1 | 21 wrong of 123 said (17%) | PASS |
+| R2 | 21 wrong against 18.0 expected (2.4 points over) | PASS |
+| R3 | 0 of 160 | PASS |
+| R4 | 11 of 320 (3.4%) | PASS |
+| R5 | 102 of 320 (32%) | PASS |
+
+All five forecast ranges held. Read by hand, six or seven of the ten answers the scorer calls wrong on answerable questions are right in other words. The forty articles are spent: their rows have been read, and a later frozen run leaves them out.
+
+**What this gate has not passed.** The loop that passed it has not lived a frozen life (G1, G2), and the loop that passed those has not been put to this. One loop has to pass all three before `wake ask` can be said to have passed anything on real documents.
 
 ## Later gates — proposed, not frozen
 
