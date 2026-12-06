@@ -125,6 +125,22 @@ def _values(text) -> set:
     return {re.sub(r"\D", "", m) for m in re.findall(r"\d[\d,.:]*\d|\d", text or "")}
 
 
+def held(piece: dict, text: str) -> bool:
+    """Does a text hold this number or name of a question? By code: a number as a whole value,
+    a name by each of its words (a final s or ed apart, or one letter). No model is asked, so
+    "the company" does not hold "Shell": that takes knowing what the words stand for."""
+    if piece["kind"] == "number":
+        return _values(piece["text"]) <= _values(text)
+    have = _stems(text)
+    for w in re.findall(r"[^\W\d_]+", piece["text"]):
+        low = w.lower()
+        if len(low) < 2 or low in JOINS:
+            continue
+        if not (low in have or stem(low) in have or any(_near(low, h) for h in have)):
+            return False
+    return True
+
+
 def _near(a: str, b: str) -> bool:
     """The same word but for one letter (a misspelt name)."""
     a, b = a.lower(), b.lower()

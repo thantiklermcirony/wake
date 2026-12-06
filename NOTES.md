@@ -2262,3 +2262,29 @@ With the setting the last two rows become 11 and 62: six sentences found, thirte
 **The paragraph is the larger loss of finding, and more pages have never been tried on real text.** Counted now, without a model and with no forecast ([gates/docs.py](gates/docs.py), `rank`): the search by likeness puts a question's own paragraph first for 244 of the 320, second for 26, third for 16, fourth or fifth for 13, sixth to tenth for 11, and lower for 10. Of the 49 whose paragraph the mind never read, it stood third for 16 and fourth or fifth for 13. A part has 145 to 203 pages. "Two looks, not three" was settled in the third practice, in towns, where a third page was never once right. On real pages nobody has counted what a third page finds or what it costs in false ones: every page read for a trick or for a question about another article is a chance to be fooled and nothing else.
 
 **What this is not.** Not a frozen result. One model at one size. The towns are made-up text, and this run showed that what happens in them can turn on their layout. The readings by hand are one reader's. The scorer on real pages counts some right answers wrong, the same for both arms. The two minds counted and not run are exact, since the first reading was the same in every one of the 800 questions, but they were not run. The forty articles are now in use ([gates/seen_articles.json](gates/seen_articles.json), `practice-13`): they are new to nothing.
+
+## 2026-12-06 (later): a reading of the weekend, from Danny's axiom, written before VIEW-1. Not a result
+
+Danny asked for the whole thing to be thought through from associativity: a bounded observer, a world it lives in, and a question about it. This is the reading I gave him. It earns nothing until a count agrees with it, and [PREREG/VIEW-1.md](PREREG/VIEW-1.md) is the first count.
+
+**What the axiom gives.** If the order and grouping in which evidence is met must not change what is concluded, evidence adds as odds. That is Cox's theorem, from the same equation Aczel solved, and it is already the arithmetic here ([wake/odds.py](wake/odds.py)). The rule cannot check two things for itself:
+
+- **The same thing.** Evidence may be added only about the same join: the same participants in the same roles.
+- **Another history.** Views may be added only if they did not come from the same place.
+
+**What the weekend looks like read that way.**
+
+| what happened | which condition |
+|---|---|
+| the same model looking again from elsewhere added nothing (SIEVE-1, PIECES-1, the count of witnesses) | another history: it was not one |
+| the licence counted the echo of the mind's own answer (SWAP-2) | another history: it was not one |
+| St1: evidence about one company's agreement was added to a claim about another's, at 0.9986 (SECOND-1) | the same thing: it was not |
+| true questions in other words were lost under the line | the same thing: it was, and was not known to be |
+| the asker's yes moved the start by two bits and the count came out as the chances said (ASKER-1) | another history: it was one |
+
+**What it says about state.** Associativity is also what lets a stretch of history be summed up and the sums merged later in any grouping. A bounded observer cannot hold its history and can hold that sum. So the weights can stay fixed and plain, and what makes a mind this person's is state: the world's own sentences, where each was read, and what the person said yes and no to. The present here already is that, at the grain of a sentence.
+
+**The map.** An observer has four places evidence can come from: what it is (belief), what it kept, the world now, and another observer. A fifth thing is not a source: the same facts laid out as joins, which turns "is this the same thing?" from an opinion into a lookup. Each piece of a question then meets the world's join in one of four ways: the same, a different one, not spoken of, or the same in other words. SWAP-2's four kinds of question were these four. With the join written down a program settles three. The fourth takes another history once, and then it is state.
+
+**What it does not give.** The rule and not the content: nothing in it tells St1 from Shell. No new witness: four numbers from one look are two, counted. And whether a 1.5B model can write down a sentence's participants on real text, before any claim is shown, is not known. VIEW-1 counts that.
+

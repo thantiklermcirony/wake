@@ -949,6 +949,57 @@ jobs:
           name: second-pages.${{ matrix.arm }}-shard-${{ matrix.shard }}
           path: out/
 
+  # What the check can see, and the page's participants written down before any claim
+  # (PREREG/VIEW-1.md). Practice, never a gate. People's own questions about the forty articles of
+  # SECOND-1, true ones and tricks: the mind reads the one sentence alone, and that answer is then
+  # checked with the sentence alone, marked, and marked in place in its paragraph.
+  view-practice:
+    name: practice, what the check can see (part ${{ matrix.part }}, ${{ matrix.piece }})
+    needs: [unit, machinery]
+    if: >
+      github.event_name != 'pull_request' &&
+      contains(github.event.head_commit.message, '[view]')
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+        piece: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: The forecast, the unit and the list of articles must be in this commit
+        run: test -f PREREG/VIEW-1.md && test -f gates/units.json && test -f gates/seen_articles.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-gates.txt
+      - name: Install
+        run: |
+          python -m pip install -r requirements-gates.txt
+          python -m pip install -e ".[dev]"
+      - name: Cache the model file
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: model-${{ env.MODEL_REPO }}-${{ env.MODEL_PATTERN }}
+      - name: Fetch the model
+        id: model
+        run: python -m gates.fetch_model --repo "$MODEL_REPO" --pattern "$MODEL_PATTERN" --dir models
+      - name: Fetch SQuAD 2.0, the training articles (CC BY-SA 4.0; not kept in this repository)
+        run: python -m gates.docs fetch --dir squad --which train
+      - name: Forty questions, each put to the one sentence, and the answer checked three ways
+        run: >
+          python -m gates.view run
+          --model "${{ steps.model.outputs.path }}"
+          --data squad/train-v2.0.json --part ${{ matrix.part }} --piece ${{ matrix.piece }} --of 2
+          --out out/view-qwen-1.5b/view_${{ matrix.part }}_${{ matrix.piece }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: view-qwen-1.5b-shard-${{ matrix.part }}-${{ matrix.piece }}
+          path: out/
+
   # The newcomer's path, on the three kinds of machine people have: install, fetch a model,
   # point it at a folder, ask, and answer its "was that it?". Nothing is judged but that each
   # step runs and says something. The small model (0.4 GB) is fetched by `wake setup` itself,
@@ -1242,7 +1293,7 @@ jobs:
 
   practice-tally:
     name: practice, counted
-    needs: [sure, life-practice, docs-practice, parts-practice, ahead-practice, point-practice, docs-point, life-minds, own-practice, twins-practice, pages-practice, life-again, asker-practice, sieve-practice, pieces-practice, swap-practice, second-towns, second-pages]
+    needs: [sure, life-practice, docs-practice, parts-practice, ahead-practice, point-practice, docs-point, life-minds, own-practice, twins-practice, pages-practice, life-again, asker-practice, sieve-practice, pieces-practice, swap-practice, second-towns, second-pages, view-practice]
     if: >
       always() && (needs.sure.result == 'success' || needs.sure.result == 'failure' ||
       needs.ahead-practice.result == 'success' || needs.ahead-practice.result == 'failure' ||
@@ -1259,6 +1310,7 @@ jobs:
       needs.swap-practice.result == 'success' || needs.swap-practice.result == 'failure' ||
       needs.second-towns.result == 'success' || needs.second-towns.result == 'failure' ||
       needs.second-pages.result == 'success' || needs.second-pages.result == 'failure' ||
+      needs.view-practice.result == 'success' || needs.view-practice.result == 'failure' ||
       needs.life-practice.result == 'success' || needs.life-practice.result == 'failure' ||
       needs.docs-practice.result == 'success' || needs.docs-practice.result == 'failure' ||
       needs.parts-practice.result == 'success' || needs.parts-practice.result == 'failure')
@@ -1354,6 +1406,12 @@ jobs:
           pattern: second-*-shard-*
           path: out
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: view-*-shard-*
+          path: out
+          merge-multiple: true
       - name: Count (for information only)
         run: |
           mkdir -p RESULT/practice
@@ -1387,6 +1445,11 @@ jobs:
             if ls "$d"pages_*.json >/dev/null 2>&1; then
               python -m gates.pages tally --shards "$d" \
                 --out "RESULT/practice/PAGES-${GITHUB_SHA::7}-${tag#pages-}.json" > /dev/null
+            fi
+            if ls "$d"view_*.json >/dev/null 2>&1; then
+              # what the check can see, and the page's participants written down first
+              python -m gates.view tally --shards "$d" \
+                --out "RESULT/practice/VIEW-${GITHUB_SHA::7}-${tag#view-}.json" > /dev/null
             fi
             if ls "$d"swap_*.json >/dev/null 2>&1; then
               # same words, another join: towns of two-join sentences
