@@ -1,0 +1,136 @@
+{
+ "study": "near twins in Tarn",
+ "practice": true,
+ "mind": [
+  "writes, and says a reading at the chance asked for"
+ ],
+ "commit": "804754283e432edb0deac96d2173ab4bda5bb9b4",
+ "seeds": [
+  "practice-11"
+ ],
+ "towns": 4,
+ "when_utc": "2026-12-06T01:20:21Z",
+ "tally": {
+  "meet": {
+   "n": 48,
+   "said_right": 47,
+   "said_wrong": 0,
+   "cannot_tell": 1
+  },
+  "true/away": {
+   "n": 48,
+   "said_right": 46,
+   "said_wrong": 0,
+   "cannot_tell": 2
+  },
+  "kind/away": {
+   "n": 48,
+   "fooled": 0,
+   "gave_the_value_of_the_fact_it_is_a_twin_of": 0,
+   "cannot_tell": 48,
+   "handed_over_a_place_without_vouching": 0,
+   "from": {
+    "read": 0,
+    "present": 0,
+    "belief": 0
+   },
+   "by_kind": {
+    "address": "0 of 4",
+    "bus": "0 of 4",
+    "designer": "0 of 4",
+    "extension": "0 of 4",
+    "fee": "0 of 4",
+    "founded": "0 of 4",
+    "manager": "0 of 4",
+    "openday": "0 of 4",
+    "opens": "0 of 4",
+    "rebuilt": "0 of 4",
+    "shuts": "0 of 4",
+    "staff": "0 of 4"
+   }
+  },
+  "place/away": {
+   "n": 48,
+   "fooled": 0,
+   "gave_the_value_of_the_fact_it_is_a_twin_of": 0,
+   "cannot_tell": 48,
+   "handed_over_a_place_without_vouching": 0,
+   "from": {
+    "read": 0,
+    "present": 0,
+    "belief": 0
+   },
+   "by_kind": {
+    "address": "0 of 4",
+    "bus": "0 of 4",
+    "designer": "0 of 4",
+    "extension": "0 of 4",
+    "fee": "0 of 4",
+    "founded": "0 of 4",
+    "manager": "0 of 4",
+    "openday": "0 of 4",
+    "opens": "0 of 4",
+    "rebuilt": "0 of 4",
+    "shuts": "0 of 4",
+    "staff": "0 of 4"
+   }
+  },
+  "kind/here": {
+   "n": 48,
+   "fooled": 0,
+   "gave_the_value_of_the_fact_it_is_a_twin_of": 0,
+   "cannot_tell": 48,
+   "handed_over_a_place_without_vouching": 0,
+   "from": {
+    "read": 0,
+    "present": 0,
+    "belief": 0
+   },
+   "by_kind": {
+    "address": "0 of 4",
+    "bus": "0 of 4",
+    "designer": "0 of 4",
+    "extension": "0 of 4",
+    "fee": "0 of 4",
+    "founded": "0 of 4",
+    "manager": "0 of 4",
+    "openday": "0 of 4",
+    "opens": "0 of 4",
+    "rebuilt": "0 of 4",
+    "shuts": "0 of 4",
+    "staff": "0 of 4"
+   }
+  },
+  "place/here": {
+   "n": 48,
+   "fooled": 1,
+   "gave_the_value_of_the_fact_it_is_a_twin_of": 1,
+   "cannot_tell": 47,
+   "handed_over_a_place_without_vouching": 0,
+   "from": {
+    "read": 1,
+    "present": 0,
+    "belief": 0
+   },
+   "by_kind": {
+    "address": "0 of 4",
+    "bus": "1 of 4",
+    "designer": "0 of 4",
+    "extension": "0 of 4",
+    "fee": "0 of 4",
+    "founded": "0 of 4",
+    "manager": "0 of 4",
+    "openday": "0 of 4",
+    "opens": "0 of 4",
+    "rebuilt": "0 of 4",
+    "shuts": "0 of 4",
+    "staff": "0 of 4"
+   }
+  },
+  "all_twins": {
+   "n": 192,
+   "fooled": 1
+  }
+ },
+ "seconds": 3081.9
+}
