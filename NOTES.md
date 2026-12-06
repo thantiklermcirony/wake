@@ -1553,3 +1553,42 @@ Why. A reading is let in only if all four of its numbers are near one. Weighed a
 The two minds that hold their own question and answer do not suffer it, because they hold the question. Asked it again they decide nothing.
 
 **So a sentence now remembers the questions it has answered** (commit c730c86): the asker's words, with the chance it had when the page was in front of it. The same question again is settled, and the words are read off the sentence. One word different and it is weighed afresh. It still holds nothing in its own words. This is in practice now, in the towns and on these pages.
+
+## 2026-12-06 (later): remembering by the same act as reading (commit b6d3254): it was not the better way, and four towns lived again without a wrong belief
+
+Forecasts: the 02:00 and 02:08 additions to [PREREG/PRACTICE-12.md](PREREG/PRACTICE-12.md) and the 02:08 addition to [PREREG/PAGES-1.md](PREREG/PAGES-1.md). Counts from the jobs' logs; the machines' records are `RESULT/practice/LIFE-a6e8962-*`, `LIFE-b6d3254-*` and `PAGES-b6d3254-*`.
+
+**The glance, in four spent towns of the fifth frozen life** (towns 0, 1, 3 and 7, where its thirteen wrong answers were; practice, because their rows had been read).
+
+| | fifth frozen life, these towns | forecast: one mind, points | one mind with the glance | the mind that points, with the glance |
+|---|---|---|---|---|
+| wrong, said from belief alone | 10 | 0 to 2 each | 0 | 0 |
+| wrong, of everything said | 13 | at most 3, 3 to 6 | 0 of 654 | 3 of 633 |
+| first meetings right, of 48 | | | 45 | 42 |
+| schoolbook facts the files also state: looked at, of 80 | 0 | most of them | 80 | 80 |
+| of those, said | 80 | | **68** | **68** |
+| unrelated questions still said from belief | all | at least 95% | all | all |
+
+Every range held. The founding year of the Wren observatory and the opening hours of two art schools were read from their files and said rightly. The three wrong answers left to the mind that points are the one pointing error of the frozen run ("Who manages the Pendry archive?"), which nothing here was meant to change, and the one mind did not make it.
+
+What I had not forecast: twelve schoolbook facts in eighty went unsaid. It believed "60 minutes", looked because the file can answer that, read "60 minutes", was not sure enough of the reading alone, and so said nothing. That is the rule doing harm. So one more was added: when what it read at a place on the page says the same as what it believed, it says it.
+
+**The mind that remembers by writing**, as first built (a sentence did not yet remember its questions).
+
+| | forecast | one mind, remembers by pointing | remembers by writing |
+|---|---|---|---|
+| practice towns: first meetings, of 48 | 45 to 48 | 47 | 47 |
+| practice towns: files away, same question | 44 to 48 | 47 | 46 |
+| practice towns: files away, other words | **38 to 45** | 37 | **30** |
+| practice towns: later, of 144 | 122 to 136 | 133 | 130 |
+| practice towns: wrong | at most 2 | 0 of 625 | 0 of 662 |
+| real pages: carried, of what it kept | **80 to 100%** | 8 of 16 | **10 of 16** |
+| real pages: the second question, of those held | 30 to 60% | 6 of 16 | 5 of 16 |
+| real pages: later, said right, of 192 | **28 to 55** | 18 | **23** |
+| real pages: fooled by a trick, of those held | at most 3 | 1 of 5 | 1 of 5 |
+
+**Three of nine ranges missed, and they are the three the mind was built for.** I said putting what comes to mind in front of the model together, and weighing it with the unit, would find more of what was asked in other words and carry more on real pages. In the towns it found fewer (30 against 37, one over the frozen bar). On real pages it carried two more of sixteen.
+
+Why it did not help is in the entry above this one: what is weighed again from memory falls back under the line, however it is weighed. The mend was to stop weighing the same question twice. With that mend the only thing left for either way of remembering to do is weigh a question it has not been asked, and for that pointing is at least as good and asks the model three things where writing asks five.
+
+So the mind put forward remembers by pointing. The practice of the other candidate with the mend was stopped after a few minutes to free the machines for this one and for the frozen run, so how it would have done with the mend was not measured. The choice rests on the counts in this table.
