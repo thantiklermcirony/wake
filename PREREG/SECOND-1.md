@@ -130,7 +130,7 @@ In the towns of this run, without a model: the question's words point at the ans
 
 In a sentence: in the towns it finds the sentence nearly every time and gives more right answers with hardly a false one more. On real pages, at equal cost, I expect about as many right answers as now, bought and sold one for one, and a few more false ones, because the sentence read alone replaces a second page that is worth about as much, and is read for many questions that have no answer.
 
-### Added 6 December 2026, 21:14 UTC, while the run is under way and before any of it has been read
+### Added 6 December 2026, 21:12 UTC, while the run is under way and before any of it has been read
 
 One count the three above leave out, and it is the one that matters once somebody is there to say yes or no. The mind hands over the nearest place it found when it will not vouch, and an asker's yes moves where its unit starts: with an asker whose questions have answers, right places vouched for went from 41 to 78 of 160 (ASKER-1, live). So with a person there, most of the 39% comes back, and what is left is whether the right sentence ever reaches them. In the second frozen run it did for 242 of 320 questions that can be answered: 94 vouched for, 148 handed over. The other 78 are the losses of finding: the paragraph, the sentence in it, the reading of it.
 
