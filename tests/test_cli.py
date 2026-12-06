@@ -143,3 +143,33 @@ def test_yes_and_no_are_kept_and_change_what_it_holds(tmp_path, monkeypatch, cap
     assert Present(str(home / "present.jsonl")).lines == []
     a = Asker(str(home / "asker.json"))
     assert a.said() == (1, 2) and a.move < 0.5
+
+
+def test_setup_fetches_the_model_once_and_ask_then_finds_it(tmp_path, monkeypatch, capsys):
+    import os
+    monkeypatch.setenv("WAKE_MODELS", str(tmp_path / "shelf"))
+    monkeypatch.delenv("WAKE_MODEL", raising=False)
+    assert cli.model_path() is None and cli.model_path("given.gguf") == "given.gguf"
+    asked = []
+
+    def fetch(url, to):
+        asked.append(url)
+        with open(to, "wb") as f:
+            f.write(b"0" * 60_000_000)
+    said = []
+    assert cli.setup("qwen-1.5b", fetch=fetch, say=said.append) == 0
+    assert asked == ["https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/"
+                     "qwen2.5-1.5b-instruct-q4_k_m.gguf"]
+    path = cli.model_path()
+    assert path and os.path.basename(path) == "qwen2.5-1.5b-instruct-q4_k_m.gguf" and os.path.exists(path)
+    assert cli.unit_for(path)["name"] == "qwen-1.5b" and "Ready." in said[-1]
+    assert cli.setup("qwen-1.5b", fetch=fetch, say=said.append) == 0 and len(asked) == 1     # not fetched twice
+    monkeypatch.setenv("WAKE_MODEL", "/elsewhere/m.gguf")
+    assert cli.model_path() == "/elsewhere/m.gguf"                  # what the person names comes first
+    assert cli.setup("something-else", say=said.append) == 2 and "I can fetch" in said[-1]
+
+    def broken(url, to):
+        raise OSError("no network")
+    monkeypatch.setenv("WAKE_MODELS", str(tmp_path / "other"))
+    assert cli.setup("qwen-0.5b", fetch=broken, say=said.append) == 1 and "Could not fetch it" in said[-1]
+    assert not os.path.exists(tmp_path / "other" / "config.json")

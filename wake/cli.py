@@ -1,5 +1,6 @@
 """Command line.
 
+    wake setup                    fetch the model the tests use (1.1 GB, once) and remember where it is
     wake add  <folder>            point Wake at a folder of text files
     wake ask  "question"          say what it expects; look only if it needs to
     wake yes | wake no            tell it whether the sentence it just showed you was the answer
@@ -7,7 +8,8 @@
     wake status                   where things are and how big they are
 
 State lives in ./.wake unless WAKE_HOME is set. The model file is given with
---model or the WAKE_MODEL environment variable.
+--model or the WAKE_MODEL environment variable, or is the one `wake setup`
+fetched (kept in ~/.wake, or WAKE_MODELS if that is set).
 
 Which mind answers. WAKE_MIND=lines is the loop in wake/mind.py with its
 hand-drawn lines, which passed four frozen lives. WAKE_MIND=one is the mind
@@ -85,6 +87,70 @@ def home() -> str:
 def paths() -> tuple:
     h = home()
     return os.path.join(h, "world.jsonl"), os.path.join(h, "present.jsonl")
+
+
+def shelf() -> str:
+    """Where model files and the note of which one to use are kept, for every folder on this machine."""
+    return os.environ.get("WAKE_MODELS") or os.path.join(os.path.expanduser("~"), ".wake")
+
+
+def model_path(given: str | None = None) -> str | None:
+    """The model file to use: the one given, or WAKE_MODEL, or the one `wake setup` fetched."""
+    if given or os.environ.get("WAKE_MODEL"):
+        return given or os.environ.get("WAKE_MODEL")
+    try:
+        with open(os.path.join(shelf(), "config.json"), encoding="utf-8") as f:
+            path = json.load(f).get("model")
+    except (OSError, ValueError):
+        return None
+    return path if path and os.path.exists(path) else None
+
+
+def setup(name: str = "qwen-1.5b", fetch=None, say=print) -> int:
+    """Fetch a model this project has measured, once, and remember where it is."""
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "units.json")
+    with open(here, encoding="utf-8") as f:
+        known = {e["name"]: e for e in json.load(f)["beliefs"] if e.get("file")}
+    if name not in known:
+        say(f"I can fetch: {', '.join(sorted(known))}. For any other model, give its file with --model.")
+        return 2
+    entry = known[name]
+    os.makedirs(shelf(), exist_ok=True)
+    path = os.path.join(shelf(), entry["file"])
+    if os.path.exists(path) and os.path.getsize(path) > 50_000_000:
+        say(f"Already here: {path}")
+    else:
+        url = f"https://huggingface.co/{entry['repo']}/resolve/main/{entry['file']}"
+        say(f"Fetching {entry['file']} ({entry['size']}) from {entry['repo']} on Hugging Face.")
+        if fetch is None:
+            import urllib.request
+
+            def fetch(url, to):
+                with urllib.request.urlopen(url) as r, open(to, "wb") as out:
+                    total, got, last = int(r.headers.get("Content-Length") or 0), 0, -1
+                    while True:
+                        block = r.read(1 << 20)
+                        if not block:
+                            break
+                        out.write(block)
+                        got += len(block)
+                        tenth = (10 * got // total) if total else -1
+                        if tenth != last:
+                            last = tenth
+                            say(f"  {got // (1 << 20)} MB" + (f" of {total // (1 << 20)}" if total else ""))
+        tmp = path + ".part"
+        try:
+            fetch(url, tmp)
+        except Exception as e:                     # no network, or the file has moved
+            if os.path.exists(tmp):
+                os.remove(tmp)
+            say(f"Could not fetch it ({e}). Download the file yourself and give it with --model.")
+            return 1
+        os.replace(tmp, path)
+    with open(os.path.join(shelf(), "config.json"), "w", encoding="utf-8") as f:
+        json.dump({"model": path, "name": name}, f)
+    say(f"Ready. Next: wake add <a folder of .txt or .md files>, then wake ask \"a question\".")
+    return 0
 
 
 def told(yes: bool) -> str:
@@ -174,6 +240,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="wake", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    g = sub.add_parser("setup", help="fetch the model the tests use and remember where it is")
+    g.add_argument("--which", default="qwen-1.5b", help="qwen-1.5b (1.1 GB, the one tested) or qwen-0.5b (0.4 GB)")
     a = sub.add_parser("add", help="add a folder of text files to the world")
     a.add_argument("folder")
     q = sub.add_parser("ask", help="ask a question")
@@ -183,7 +251,7 @@ def main(argv=None) -> int:
     q.add_argument("--looks", type=int, default=None, help="pages it may read (default 2)")
     q.add_argument("--only-files", action="store_true",
                    help="say nothing from belief alone: only what it holds or reads")
-    q.add_argument("--model", default=os.environ.get("WAKE_MODEL"))
+    q.add_argument("--model", default=None)
     q.add_argument("--ctx", type=int, default=4096)
     q.add_argument("--json", action="store_true", help="print the full result as JSON")
     sub.add_parser("yes", help="the sentence it just showed you was the answer")
@@ -193,6 +261,9 @@ def main(argv=None) -> int:
     sub.add_parser("status", help="show where state lives and how big it is")
     args = ap.parse_args(argv)
     world_path, present_path = paths()
+
+    if args.cmd == "setup":
+        return setup(args.which)
 
     if args.cmd == "add":
         world = World.load(world_path)
@@ -229,11 +300,27 @@ def main(argv=None) -> int:
         print(f"home     {home()}")
         print(f"world    {len(world.passages)} pages")
         print(f"present  {len(present.lines)} lines, {present.size()} of {present.room} characters")
+        model = model_path()
+        which = (os.environ.get("WAKE_MIND") or MIND).lower()
+        entry = unit_for(model)
+        print(f"model    {model or 'none yet: run wake setup'}")
+        print(f"mind     {which}" + ("" if which != "one" else
+                                   f", with the unit on record for {entry['name']} ({entry['tested']})" if entry
+                                   else ", but no unit is on record for this model, so the lines are used"))
+        asker_path = os.path.join(home(), "asker.json")
+        if os.path.exists(asker_path):
+            from .asker import Asker
+            a = Asker(asker_path)
+            yes, said = a.said()
+            print(f"you      said yes to {yes} of {said} sentences it showed you; "
+                  f"its start for you has moved {a.move:+.1f} bits")
         return 0
 
     if args.cmd == "ask":
+        args.model = model_path(args.model)
         if not args.model:
-            print("Give a model file with --model or WAKE_MODEL (any GGUF).", file=sys.stderr)
+            print("There is no model file yet. Run `wake setup` to fetch the one the tests use, or give "
+                  "any GGUF model file with --model or WAKE_MODEL.", file=sys.stderr)
             return 2
         from .belief import LlamaBelief
         belief = LlamaBelief(args.model, n_ctx=args.ctx)

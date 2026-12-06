@@ -642,6 +642,47 @@ jobs:
           name: twins-${{ matrix.mind.tag }}-shard-${{ matrix.shard }}
           path: out/
 
+  # The newcomer's path, on the three kinds of machine people have: install, fetch a model,
+  # point it at a folder, ask, and answer its "was that it?". Nothing is judged but that each
+  # step runs and says something. The small model (0.4 GB) is fetched by `wake setup` itself,
+  # the way a person's machine would fetch it.
+  newcomer:
+    name: a newcomer's first five minutes (${{ matrix.os }})
+    needs: [unit]
+    if: >
+      github.event_name != 'pull_request' &&
+      contains(github.event.head_commit.message, '[setup]')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      WAKE_MIND: one
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install, as the README says
+        run: python -m pip install -e ".[llama]"
+      - name: wake setup
+        run: wake setup --which qwen-0.5b
+      - name: wake add
+        run: wake add gates/data/harrow
+      - name: wake ask, three questions
+        shell: bash
+        run: |
+          wake ask "How much does a market pitch cost in Harrow's Ford?"
+          wake yes
+          wake ask "Who is the mayor of Harrow's Ford?"
+          wake ask "What is the capital of France?"
+      - name: wake present, wake status
+        run: |
+          wake present
+          wake status
+
   # Towns a frozen run has already used are spent: their rows have been read, and they can
   # never test anything again. They can still be lived again in practice by a changed mind,
   # to see whether a change mends what went wrong in them. Here: the four towns of the fifth
