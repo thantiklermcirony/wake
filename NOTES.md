@@ -1907,3 +1907,55 @@ So of the 34, about a third are not errors of reading, about a third (the clashe
 Read that way, this mind has the template (the world's sentence, kept), the one-way step (settle at the best view and carry the settlement) and the stored background (the asker's start). It does not have the second sieve. The counts above say where a second sieve cannot stand: at the same look. The next practice tries it standing somewhere else: reading back from the answer without the question in view, and judging only what differs. Its forecast is to be written as PREREG/SIEVE-1.md before it runs.
 
 **What this is not.** It is not a gate and it changes nothing the mind does. The rows had been read before. The forecasts were kept in a private log. The reading of the 34 is one reader's, and the paragraph on living things is an analogy that has earned nothing yet.
+
+## 2026-12-06 (later): a second look that stands somewhere else (commit 6cf9baa): it added nothing. The mind can find where a question and the page differ, and cannot say whether the difference matters
+
+Forecast: [PREREG/SIEVE-1.md](PREREG/SIEVE-1.md), written before the run. Record: `RESULT/practice/SIEVE-6cf9baa-qwen-1.5b.json` and its rows. Practice: the looks are those of the two finished frozen runs on real documents that the mind gave at least one chance in five, 787 of them, 443 read right, 224 on trick questions. Nothing the mind does was changed. The same 1.5B model looked again at each from places the first look did not stand, and one control stood where the first look stood and asked the other way round.
+
+| | forecast | counted | |
+|---|---|---|---|
+| the question read back ends with a question mark | 90% or more | 100% | held |
+| it has every content word of the question asked | 5 to 20% | 10% | held |
+| seconds a look | 8 to 25 | 5.6 | missed (faster) |
+| alike to the mean of the mind's four numbers: `same_q` | 0.15 to 0.45 | 0.36 | held |
+| `site` | 0.05 to 0.35 | 0.16 | held |
+| `left_site` | 0.15 to 0.50 | 0.09 | missed low |
+| `worst_site` | 0.00 to 0.30 | 0.24 | held |
+| `back_left` | -0.45 to -0.15 | -0.33 | held |
+| `misses`, the control, turned so that higher is better | 0.40 to 0.75 | **-0.61** | missed: the other way round |
+| adds, carried, bits a look: `same_q` | +0.005 to +0.030 | -0.002 | missed low |
+| `site` | +0.002 to +0.020 | +0.004 | held |
+| `left_site` | +0.002 to +0.020 | -0.003 | missed low |
+| `worst_site` | -0.002 to +0.012 | +0.000 | held |
+| `back_left` | -0.002 to +0.010 | -0.007 | missed low |
+| `misses`, the control | -0.002 to +0.012 | +0.015 | above |
+| **the five that stand somewhere else, together** | +0.010 to +0.045 | **-0.013** | missed |
+| they add more than the control does alone | yes | no | missed |
+| the one that adds most | `same_q` | `site` | missed |
+| right readings at no more than 30 wrong, with the five together (201 by its own chance) | 198 to 225 | **187** | missed low |
+| veto at `site`: tricks stopped, of 17 | 3 to 7 | 3 | held, at the bottom |
+| wrong ones on questions that have an answer stopped, of 13 | 1 to 4 | 0 | missed |
+| my class "one word differs in the same place", stopped, of 7 | 2 to 5 | 2 | held, at the bottom |
+| "same words, other connections", of 3 | 0 to 2 | 0 | held |
+| "a careful person would too", of 7 | 0 to 2 | 1 | held |
+| "marking", of 12 | 0 to 2 | 0 | held |
+
+The veto at `site` stopped 17 of the 198 right readings to stop 3 of the 17 tricks, which is what a coin weighted the same way would do.
+
+**By the rule written beforehand:** the five together add less than 0.01, so at this size the model is not made a second witness to its own reading by moving where it stands. And the control added more than the best of the five, so the reading from living cells was not borne out here.
+
+**The control did not do what it was asked.** "Does the question ask about anything that what you have just read does not say?" was answered Yes to 91 in 100 at the middle for right readings and 78 for tricks. The model says Yes when the two fit, whichever way round the question is put. Turned the way I intended, the number runs against the other four (-0.61). Used with the sign it has, it is one more reading of the same meter, and that is why it adds a little.
+
+**Two of these had been measured before, and I did not look.** The fifth practice (gates/parts.py, 5 December) had already put "does the question say or assume anything that what you read does not say?" to this model and found it far worse than a coin (0.23), for the reason above. It had also read the question back and asked whether the two questions ask the same thing: the weakest check there (0.71). And the pointing study had already measured, for five beliefs, how surprised the model is by each word of the question asked once it has read the sentence: for 16 of 20 tricks read by hand, one of the three most surprising words is the part that was changed, and that surprise still could not tell a true question from its twin (0.56 to 0.69), because a true question has surprising words too. Had I read my own notes first I would have dropped two arms and forecast lower. What this run adds to those is the measure (bits added to what the mind already has, on the looks it was already close to vouching for, carried from one run to the other) and the three looks at the page with only the differing words in view, which had not been tried.
+
+**What did work is the reading back itself.** Shown only the sentence and the answer, the model writes the page's own version of the question, every time as a question. For six of the ten wrong readings I had classed as differing at one place, the page's version of that place is there to be read: "When did the Mongolian prince Khuden gain temporal power in Tibet?" where "Emperor Khuden" was asked; "a national contemporary dance resource" for "regional"; "typically used for Hokkien" for "sometimes"; "My Man Godfrey" for "The Man Godfrey"; "What causes misunderstandings" where the cause had been asked for the other way round. What failed is every judgment put after it. "Do the two questions ask for exactly the same thing?" gets a No for nearly everything, right readings too (0.18 at the middle, against 0.10 for tricks), because the page's version is worded differently throughout. The differing words put to the sentence alone do pick out a single word that clashes ("Emperor" 0.15, "regional" 0.33), but most questions leave several words over, most of those are the asker's own way of putting it, and a right reading then fails as often as a trick.
+
+**So three studies now say one thing.** The mind can find where a question and the page differ: by where its surprise sits, by reading the question back, sometimes by being asked which words fit worst. It cannot say whether the difference matters. "The homestead laws" and "the Homestead Acts" differ at one place and are the same thing. "Emperor Khuden" and "prince Khuden" differ at one place and are not. Nothing this model reads off itself, from any place it has been stood, separates those two cases.
+
+**Living cells have that case too, and what they do about it is not a third look.** A mismatch between two strands does not say which strand is right. Repair needs a mark that was put there earlier by something else (the older strand is tagged), and where the mark is missing the repair is a coin toss. Read that way, what is short here is the mark and not the proofreader. Three things could hold it, and none of them is this model looking again:
+
+1. **The person asking.** They know what they meant. The mind already hands over a place it cannot vouch for. It could hand over the difference: "you asked about Emperor Khuden; the page says prince Khuden". One bit from them settles it, and the bit can be kept, so the same difference is not asked about twice.
+2. **The world's own usage.** If the pages themselves use both wordings for one thing, they are one thing here.
+3. **Time.** A fact is known when it has carried. A sameness could be held as provisional and known when it has carried too.
+
+**What this is not.** It is not a gate. It is one model at one size; a larger second reader added six hundredths of a bit at the same look and was not tried here. The classes of the wrong readings are one reader's. And "it can find where" rests on small counts read by hand (16 of 20; 6 of 10), which is the next thing to count properly.
