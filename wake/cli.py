@@ -218,8 +218,9 @@ def render(r) -> str:
         out.append(f'The nearest I found, in {r.closest["source"]}: "{r.closest["sentence"]}"')
         out.append(f"I put it at {pct(r.closest['chance'])} that this answers it. Look for yourself.")
     else:
-        out.append(f"I can't tell.   (best guess: {r.said}, {pct(r.sure)} sure; "
-                   f"I only say so at {pct(r.standard)})")
+        # a guess it gives almost no chance is not shown: printed, it reads like an answer
+        guess = f"best guess: {r.said}, {pct(r.sure)} sure; " if r.said and r.sure >= 0.1 else ""
+        out.append(f"I can't tell.   ({guess}I only say so at {pct(r.standard)})")
         names = list(dict.fromkeys(x["source"] for x in r.looked))
         out.append(f"Looked in: {', '.join(names)}." if names else "There was nowhere to look.")
     for e in r.events:

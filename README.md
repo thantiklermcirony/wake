@@ -74,6 +74,29 @@ From belief alone. Nothing was read.
 
 The first was read: it expected a guess, looked, and the page changed its mind. The second is not in the files, and it says so after three pages. The third it knew, and it did not look. In the same run it could not tell on two questions the files do answer: once it had the right answer and was not sure enough of it, and once its own check on the page was not firm enough.
 
+**The mind being put forward, with a 0.4 GB model.** Recorded by the test machines at commit `90749bd`, on Linux, macOS and Windows alike, straight after `wake setup --which qwen-0.5b` and `wake add` on the same four files (`WAKE_MIND=one`):
+
+```
+$ wake ask "How much does a market pitch cost in Harrow's Ford?"
+I can't tell.   (I only say so at 75%)
+The nearest I found, in market.txt: "Stallholders pay a fee of twelve dollars for a pitch."
+I put it at 47% that this answers it. Look for yourself.
+Was that it? Tell me: wake yes, or wake no.
+
+$ wake yes
+Kept, on your word. Of 1 sentences I have shown you, you said yes to 1.
+
+$ wake ask "Who is the mayor of Harrow's Ford?"
+I can't tell.   (I only say so at 75%)
+Looked in: market.txt, library.txt.
+
+$ wake ask "What is the capital of France?"
+Paris   (sure: 85%)
+From belief alone. I glanced at market.txt, bridge.txt: nothing there answers it.
+```
+
+A model a third the size of the one above is not sure enough to vouch, so it shows the sentence and asks. The person's yes is what keeps it. In the second answer the run also printed a guess it gave no chance at all ("0% sure"). That line has since been taken out: a guess printed beside "I can't tell" reads like an answer.
+
 ## Try it
 
 Today this is for people comfortable with Python. One-click installers are a later gate.

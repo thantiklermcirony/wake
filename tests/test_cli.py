@@ -41,6 +41,9 @@ def test_it_says_when_it_cannot_tell_and_where_it_looked():
     out = cli.render(r)
     assert out.startswith("I can't tell.   (best guess: 9:00, 20% sure; I only say so at 75%)")
     assert "Looked in: a.txt, b.txt." in out and "Let go: q 8:05  (to make room)" in out
+    r.said, r.sure = "Sir John Houghton", 0.004                 # a guess it gives almost no chance is not printed
+    out = cli.render(r)
+    assert out.startswith("I can't tell.   (I only say so at 75%)") and "Houghton" not in out
 
 
 def test_it_says_when_the_world_changed_and_when_it_spoke_from_what_it_holds():
