@@ -2021,3 +2021,38 @@ So for six of the ten the page's own word for the differing place is in what it 
 **What I take from the night's eleven counts and two practices together.** Every way tried of getting a better verdict out of the model on its own reading has come back empty: four numbers, a fifth, a second model, three second looks, and now a program's judgment of what it wrote. Every time it was asked instead to write what the page says, it did: the answer (which is how the mind reads), the place, the question read back, and now the join a gap belongs to. It is a good witness and a poor judge. A program can judge its testimony only where the comparison is exact: the same place (which is what the one mind is built on), and perhaps the same number. Whether "laws" is "Acts" is in neither the page nor the model.
 
 **What this is not.** Not a gate, and not a fair trial of the idea either way: the measure written beforehand failed, and my reading of why is a reading after the fact by the person who wanted it to work. SQuAD's wrong ones are also a poor place to look for one mechanism: of the 34 the mind vouched for wrongly, by my reading 12 are marking and 7 are tricks a careful person would fall for. A place where the truth is exact and the only difference between a true question and a false one is a swapped join does not exist in this repository yet. The towns have one join to a sentence.
+
+## 2026-12-06 (later): same words, another join, in a town (commit 8cb6ede): the mind was not fooled once, and I had drawn it wrong. What it loses is at the other end
+
+Forecast: [PREREG/SWAP-1.md](PREREG/SWAP-1.md), written before the run. Record: `RESULT/practice/SWAP-8cb6ede-qwen-1.5b.json` and its rows. Practice: eight towns in which every place has one sentence holding two joins of the same kind ("The Selwyn gymnasium has 32 rooms and 24 staff."), 448 questions whose right outcome is exact. The one mind as `wake ask` runs it, the 1.5B model, files there, nothing held. Then each piece of each question taken away at the place's own sentence, judged by the second rule.
+
+| | forecast | counted | |
+|---|---|---|---|
+| **the mind.** value questions said right, of 128 | 100 to 125 | 120, none wrong | held |
+| value questions answered with the other join's value | 0 to 10 | 0 | held |
+| place questions ("which place has 32 rooms?") said right, of 128 | 77 to 118 | 67, none wrong, 61 could not tell | missed low |
+| reworded questions said right, of 64 | 26 to 55 | 24, none wrong | missed low, by two |
+| **swapped questions ("which place has 32 staff?") vouched for, of 128** | 35 to 100 | **0** | missed: not once |
+| it vouches for a swapped question at least half as often as it rightly answers a place question | yes | no | missed |
+| **a piece taken away.** swapped: the page's own value came back where the swapped one was taken out | 65 to 95% | 96.9% (124 of 128) | above |
+| swapped: a clash | 60 to 95% | 96.9% | above |
+| place and reworded (true): a clash | 0 to 12% | 0 of 192 | held |
+| value (true): a clash | 0 to 8% | 0 of 128 | held |
+| numbers and names that come back kept, true questions | 80 to 100% | 98 to 100% | held |
+| the form with people's names is the weakest of the five on swapped questions | yes | no: the hours (90.6%), then people (93.8%), the other three 100% | missed |
+| **together.** of the swapped questions the mind vouched for, a clash stops | 60 to 95% | there were none to stop | cannot be counted |
+| of the true questions the mind vouched for, a clash stops | 0 to 10% | 0 of 211 | held |
+
+**By the rule written beforehand:** the mind is rarely fooled (the rule said fewer than 20 of 128; it was 0), so it is not blind to a join in plain text, the traps on real pages are about something else, and the picture I drew for Danny, in which the mind compares words and misses the line between them, is wrong about this mind. The reason I gave in PREREG/PIECES-1.md ("likeness is the same under a change of join") is wrong for the same reason. On the form closest to the bus sentence it answered "which place has 32 rooms?" 22 times in 32 and "which place has 32 staff?" never.
+
+**The instrument, in plain text, is nearly exact.** With a number or a name taken out of a swapped question the model wrote the sentence's own value 124 times in 128 ("Which place has ____ staff?" got "The Selwyn gymnasium has 24 staff."), and it never put another value into a true question, 320 times out of 320. A rewording did not trouble it at all: "At which place are there 32 rooms?" got 32 back every time. The four swaps it missed are a limit of the rule and not of the model: it wrote the whole sentence, so the value asked about was "anywhere in what was written".
+
+**What the mind loses in a town is at the other end.** It said nothing wrong in 448 questions. It also would not vouch for 61 of the 128 true "which place" questions, or for 40 of the 64 reworded ones. For every one of those the piece taken away says the join is the page's.
+
+**What this turns over.** All night I looked at the wrong readings the mind vouches for, because traps are vivid, and so did the reader whose analysis Danny sent. Counted, the other side is the large one everywhere: on real pages 245 of the 443 right readings near the line are not vouched for, against 30 wrong ones vouched for of which about a dozen are real; in the lives the weak cell is the same question in other words (64 of 96 in the sixth frozen life); and here, with nothing else in the way, it is 101 true questions refused and no false one accepted. The mind does not believe look-alikes. It cannot tell a rewording from a change, so it refuses both. The first problem Danny set, deciding when two histories are the same state, is this one, and the error is on the side of not merging.
+
+That changes what a piece taken away is for. I built it as a veto. In plain text there is nothing for it to veto. What it can do there is the opposite: say that a question in other words is still the page's join, because every number and name of it came back from that place. It tells a rewording (no clash in 64, the value kept in all) from a swap (a clash in 124 of 128) where there is a number or a name to give back.
+
+**What was not recorded, and should have been.** The rows do not hold what the mind looked at when it could not tell, so I cannot say whether it lets a true "which place" question go when it points or when it weighs. The next practice has to record that.
+
+**What this is not.** Five made-up sentence forms in a town, with the place's own sentence handed to the instrument. On real pages the same instrument, with a cruder rule and a shorter leash, gave a number back for only half of the right readings (PIECES-1). Nothing here says it can be made to work there, and nothing here has put it inside the mind.
