@@ -20,6 +20,7 @@ question you asked, glances at the files before it says what it merely
 believes, and takes your yes or no into account. It needs a unit on
 record for the model (wake/units.json) and falls back to the lines without
 one. The default is whichever has passed every frozen test: see MIND below.
+Since 6 December 2026 that is the one mind.
 """
 from __future__ import annotations
 
@@ -35,7 +36,9 @@ from .present import Present
 from .world import World
 
 
-MIND = "lines"         # what `wake ask` runs unless WAKE_MIND says otherwise (see the note above)
+MIND = "one"           # what `wake ask` runs unless WAKE_MIND says otherwise (see the note above).
+#                        Since 6 December 2026 the one mind: it passed the second frozen run on real
+#                        documents and the sixth frozen life (PREREG/READS-2.md, PREREG/LIFE-6.md).
 # Characters the present may hold, for each mind. The loop with the lines reads everything it holds
 # at every question, so its room is small. The one mind puts at most nine statements in front of the
 # model whatever it holds, and in practice with a thousand real sentences held (160,000 characters)
@@ -76,8 +79,8 @@ def mind_for(belief, world, present, model: str | None, only_files: bool = False
     old = [x for x in present.lines if not x.sentence]
     for x in old:
         present.let_go(x)
-    note = (f"Let go of {len(old)} notes in my own words from an earlier version. I now keep only sentences "
-            f"as the files wrote them.") if old else None
+    note = (f"Let go of {len(old)} notes in my own words from an earlier version. I now keep sentences as the "
+            f"files wrote them, with the question you asked and what I answered.") if old else None
     point = {"pick": "words+point", "tare": entry["holds"], "read": "written", "hand_over": 0.1}
     asker = Asker(os.path.join(home(), "asker.json"))
     return Pointer(belief, world, present, point=point, tare=entry["unit"], asker=asker,

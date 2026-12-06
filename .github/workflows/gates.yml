@@ -712,8 +712,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
-    env:
-      WAKE_MIND: one
+    # No WAKE_MIND here: a newcomer gets whatever `wake ask` runs by default (wake/cli.py, MIND).
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

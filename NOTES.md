@@ -1733,3 +1733,37 @@ The counting is mended and in practice as this is written ([PREREG/ROOM-1.md](PR
 **Where it stopped short.** The 32 questions in other words it did not answer: the right sentence had come to mind for all 32. For 23 the chance came out between 50 and 75 in 100, just under the line, for 6 between 10 and 50, for 3 under 10. So in the towns the cue is not what bounds a question in other words. The model's own yes to a sentence worded differently from the question is, and nothing built this week touches that. A person shown that sentence and saying yes would.
 
 **What it spoke from**, of the 1,212: 482 read from a page, 586 from what it held, 144 from belief alone, none of those wrong. Of the 160 schoolbook facts the files also state, 136 were said as read and 24 as a belief the page agreed with. A question took 2.7 seconds at the median.
+
+## 2026-12-06 (later): everything it keeps counted in its room (commit f607f5e): what it answers with a full present fell from 135 to 55, and nothing else moved
+
+Forecast: [PREREG/ROOM-1.md](PREREG/ROOM-1.md), written before the run. Practice. Three changes to the mind that passed the sixth life: the room counts the sentence, each question settled with the page in view and the words said to it. Asked the same question again it says those words and the model is not asked. A question answered from memory is not kept. Counted from the jobs' logs.
+
+| | as frozen in the sixth life (practice) | forecast | counted in full | |
+|---|---|---|---|---|
+| towns: first meetings, of 48 | 47 | 45 to 48 | 47 | held |
+| towns: carried, same question | 47 | 45 to 48 | 47 | held |
+| towns: other words | 37 | 33 to 40 | 37 | held |
+| towns: a new value expected as the old one first, and said | 16 and 16 | 14 to 16 each | 16 and 16 | held |
+| towns: **later, of 144** | 135 | **55 to 80** | **55** | held, at the bottom edge |
+| towns: wrong, of everything said | 0 of 627 | at most 2 | 0 of 547 | held |
+| real pages: carried, said right, of 96 | 14, and 3 wrong | 8 to 14, at most 3 wrong | **15**, and 2 wrong | **missed by one, above** |
+| real pages: the second question, right, of those held | 6 of 16 | 25 to 55% | 6 of 16 | held |
+| real pages: **later, said right, of 192** | 34, and 6 wrong | **14 to 26** | **28**, and 1 wrong | **missed by two, above** |
+| real pages: a wrong answer from memory whose first reading was right | 4 | 0 | **0** | held |
+| real pages: never met, said | 0 of 32 | 0 or 1 | 0 | held |
+
+**The count of what this mind still answers once its present is full was the count of a room nobody was counting.** In the towns, 135 of 144 became 55. In the same towns the loop that keeps its own question and answer answers 95, and a mind that keeps the sentence and nothing else answered 133. Every other number in the towns is the same to the unit, because nothing else depends on the room until more has been met than fits.
+
+**On real pages it held fewer and was wrong less.** I had expected fewer right answers later, since eight facts fit where eleven had. It held 29 at the end where it had held 40, and said 28 of those rightly with 1 wrong, where the uncounted room gave 34 right and 6 wrong. From memory altogether, 3 wrong answers in 46, where there had been 9 in 57. Two reasons, both in the rows. None of the four right readings that had come back wrong in other words came back wrong: it said what it had said. And of the four first readings that were wrong, the smaller room had let two go by the time they were asked for again.
+
+So the three wrong answers it still gives from memory are all the same kind: a place it vouched for wrongly with the page in view, kept, and repeated ("Berlin and Hamburg" for the two city-states of Germany). That is what its chance means. What it vouches for at 8 in 10, it will also remember at 8 in 10.
+
+**What the three kinds of line say to build next.** There are now three measured ways to keep one fact:
+
+| what is kept | room for one fact, towns and real pages | carries the same question | answers a question nobody asked |
+|---|---|---|---|
+| the sentence alone | about 57 and 170 characters | in the towns 47 of 48, on real pages half | on real pages 6 of 16 |
+| the sentence, the question and the answer | about 125 and 250 | all of what it kept | 6 of 16 |
+| the question and the answer, in its own words (the first loop) | about 80 and 90 | nearly all | 1 of 31 |
+
+No one of these is right everywhere, and a mind does not know beforehand whether it is in a town or on a real page. But it can find out, one fact at a time, at the moment it keeps it: weigh the sentence once from memory while the page is still there. If the sentence alone brings the answer back, keep the sentence alone. If it does not, keep the question and the answer with it. And when room is short, let the sentence go first and keep the question, the answer and where it was read: the words stay in the world, one look away. **Keep the least that brings it back.** Not built. If it works, the towns should come back to about 130 of 144 later with the room counted in full, and real pages should hold more than 29 without carrying less.
