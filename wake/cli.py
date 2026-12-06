@@ -2,6 +2,7 @@
 
     wake add  <folder>            point Wake at a folder of text files
     wake ask  "question"          say what it expects; look only if it needs to
+    wake yes | wake no            tell it whether the sentence it just showed you was the answer
     wake present                  show what it holds (and --forget N)
     wake status                   where things are and how big they are
 
@@ -60,6 +61,7 @@ def mind_for(belief, world, present, model: str | None, only_files: bool = False
         return Wake(belief, world, present, believe=not only_files), note
     if which != "one":
         return Wake(belief, world, present, believe=not only_files), None
+    from .asker import Asker
     from .pointer import Pointer
     # what it holds in its own words, from the loop with the lines, is not something this mind can
     # stand on: a statement has to be the world's own sentence
@@ -69,7 +71,8 @@ def mind_for(belief, world, present, model: str | None, only_files: bool = False
     note = (f"Let go of {len(old)} notes in my own words from an earlier version. I now keep only sentences "
             f"as the files wrote them.") if old else None
     point = {"pick": "words+point", "tare": entry["holds"], "read": "written", "hand_over": 0.1}
-    return Pointer(belief, world, present, point=point, tare=entry["unit"],
+    asker = Asker(os.path.join(home(), "asker.json"))
+    return Pointer(belief, world, present, point=point, tare=entry["unit"], asker=asker,
                    believe=not only_files), note
 
 
@@ -80,6 +83,41 @@ def home() -> str:
 def paths() -> tuple:
     h = home()
     return os.path.join(h, "world.jsonl"), os.path.join(h, "present.jsonl")
+
+
+def told(yes: bool) -> str:
+    """The person says whether the sentence it last showed them was the answer. That is one bit
+    from a view with another history, and it is kept (wake/asker.py): it moves how sure the mind
+    is of what it reads, for this person. A yes to a sentence it only handed over is also a
+    reason to keep that sentence. A no to one it vouched for is a reason to let it go."""
+    from .asker import Asker
+    h = home()
+    last_path = os.path.join(h, "last.json")
+    if not os.path.exists(last_path):
+        return "There is nothing I showed you that I am waiting to hear about."
+    with open(last_path, encoding="utf-8") as f:
+        last = json.load(f)
+    os.remove(last_path)
+    asker = Asker(os.path.join(h, "asker.json"))
+    asker.heard(last["bits"], yes)
+    present = Present(os.path.join(h, "present.jsonl"), room=ROOM.get("one", 1500))
+    out = []
+    held = next((x for x in present.lines if x.sentence and x.sentence == last["sentence"]), None)
+    if yes and held is None and last["kind"] == "handed over":
+        present.hold(last["sentence"], last["source"], last.get("stamp", ""), last.get("surprise", 3.0),
+                     time.time(), 0.99)
+        present.fit(time.time())
+        present.save()
+        out.append("Kept, on your word.")
+    elif not yes and held is not None:
+        present.let_go(held)
+        present.save()
+        out.append("Let go.")
+    said_yes, said = asker.said()
+    out.append(f"Of {said} sentences I have shown you, you said yes to {said_yes}.")
+    if abs(asker.move) >= 0.5 and said >= 3:
+        out.append("So with you I will " + ("say so sooner." if asker.move > 0 else "be slower to say so."))
+    return " ".join(out)
 
 
 def pct(x: float) -> str:
@@ -99,6 +137,8 @@ def render(r) -> str:
         elif r.grounds == "present":
             out.append(f'From what I hold: "{r.sentence}"' if r.sentence and r.leaned == r.sentence
                        else "From what I hold. Nothing was read.")
+        elif r.glance and r.sentence:
+            out.append(f'What I believed, and {r.source} says the same: "{r.sentence}"')
         elif r.glance:
             names = ", ".join(dict.fromkeys(g["source"] for g in r.glance))
             out.append(f"From belief alone. I glanced at {names}: nothing there answers it.")
@@ -144,6 +184,8 @@ def main(argv=None) -> int:
     q.add_argument("--model", default=os.environ.get("WAKE_MODEL"))
     q.add_argument("--ctx", type=int, default=4096)
     q.add_argument("--json", action="store_true", help="print the full result as JSON")
+    sub.add_parser("yes", help="the sentence it just showed you was the answer")
+    sub.add_parser("no", help="the sentence it just showed you was not the answer")
     p = sub.add_parser("present", help="show or edit what it holds")
     p.add_argument("--forget", metavar="N", type=int)
     sub.add_parser("status", help="show where state lives and how big it is")
@@ -155,6 +197,10 @@ def main(argv=None) -> int:
         n = world.add_folder(args.folder)
         world.save(world_path)
         print(f"Added {n} pages. The world now holds {len(world.passages)}.")
+        return 0
+
+    if args.cmd in ("yes", "no"):
+        print(told(args.cmd == "yes"))
         return 0
 
     if args.cmd == "present":
@@ -197,10 +243,19 @@ def main(argv=None) -> int:
         result = wake.ask(args.question, standard=args.sure, looks=args.looks)
         if world.stamps != before:
             world.save(world_path)
+        last_path = os.path.join(home(), "last.json")
+        if result.shown:
+            # what it showed, for `wake yes` or `wake no` to be about
+            with open(last_path, "w", encoding="utf-8") as f:
+                json.dump(dict(result.shown, question=args.question, surprise=max(result.bits or 0.0, 0.0),
+                               stamp=world.stamp(result.shown["source"])), f)
+        elif os.path.exists(last_path):
+            os.remove(last_path)
         if args.json:
             print(json.dumps(asdict(result), indent=1))
         else:
-            print(render(result) + (f"\n{note}" if note else ""))
+            print(render(result) + (f"\n{note}" if note else "")
+                  + ("\nWas that it? Tell me: wake yes, or wake no." if result.shown else ""))
         return 0
     return 1
 

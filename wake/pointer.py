@@ -52,10 +52,12 @@ page. (In practice. The mind in the fifth frozen life remembers by pointing.)
 What it merely believes has nothing behind it, so the world outranks it
 wherever the world speaks. With files in reach it glances first: can any of
 the pages nearest the question answer it? If none can, it says what it
-believes, as belief. If one can, it reads as it would for anything else, and
-what it believed is said only if the reading finds no place worth even one
-chance in ten. In the fifth frozen life ten of thirteen wrong answers were
-beliefs said with the file about the very thing lying unread (NOTES.md).
+believes, as belief. If one can, it reads as it would for anything else.
+Sure of what it read, it says that. Not sure of it, it still says what it
+believed if what it read at a place on the page says the same (two views,
+one thing), or if no place is worth even one chance in ten. Otherwise the
+belief stays unsaid. In the fifth frozen life ten of thirteen wrong answers
+were beliefs said with the file about the very thing lying unread (NOTES.md).
 
 When the file a statement came from has changed, the mind looks again, and
 if the same sentence is still there it is still so, by the words alone.
@@ -89,7 +91,10 @@ def among(question: str, answer: str, held: list) -> str | None:
 
 
 class Pointer(Wake):
-    def __init__(self, belief, world=None, present=None, point: dict | None = None, **kw):
+    def __init__(self, belief, world=None, present=None, point: dict | None = None, asker=None, **kw):
+        # what the person has said yes and no to (wake/asker.py): it moves where the unit starts
+        # for a page read by writing. None: the unit is used as it was drawn.
+        self.asker = asker
         if not point or not point.get("tare"):
             raise ValueError("the mind that points needs a tare for its belief (gates/weigh.py)")
         point = dict(point)
@@ -116,10 +121,15 @@ class Pointer(Wake):
             # its words are in no sentence: the place is the sentence nearest its statement of the answer
             look["sentence"] = place("", look["claim"])
             look["placed_by"] = "statement" if look["sentence"] else None
-        look["bits"] = real(look, self.tare)
+        look["unit_bits"] = real(look, self.tare)
+        # the unit was drawn on one mix of questions. What this asker has said yes and no to moves
+        # its start for pages of the world (not for what the mind holds: that is another mix)
+        move = self.asker.move if self.asker is not None and held is None else 0.0
+        look["bits"] = look["unit_bits"] + move
         look["chance"] = chance(look["bits"])
         at = {"n": None, "at": 0 if look["sentence"] else None, "sentence": look["sentence"],
               "witnesses": {k: look[k] for k in self.tare["keys"]}, "bits": look["bits"],
+              "unit_bits": look["unit_bits"],
               "chance": look["chance"] if look["sentence"] else 0.0, "read": "written"}
         look["pointed"] = at
         return read, look, at
@@ -279,7 +289,23 @@ class Pointer(Wake):
                     nearest[0]["chance"] >= self.point.get("hand_over", 0.1):
                 res.closest = {"source": nearest[1].source, "sentence": nearest[0]["sentence"],
                                "chance": nearest[0]["chance"]}
-        if glanced and settled is None and not doubt and (
+        if found is not None and settled is not None and found.get("unit_bits") is not None:
+            res.shown = {"kind": "vouched", "source": settled.source, "sentence": found["sentence"],
+                         "bits": found["unit_bits"]}
+        elif settled is None and nearest is not None and res.closest is not None \
+                and nearest[0].get("unit_bits") is not None:
+            res.shown = {"kind": "handed over", "source": nearest[1].source,
+                         "sentence": nearest[0]["sentence"], "bits": nearest[0]["unit_bits"]}
+        # it believed, glanced, and read. Did what it read at a place on a page say the same?
+        agreed = next((x for x in res.looked if glanced and settled is None and not doubt
+                       and x.get("sentence") and x.get("said")
+                       and same_for(question, x["said"], before.text)), None)
+        if agreed is not None:
+            # two views say one thing: what it believed, and what it read off the page with the page
+            # in view. It was not sure of the reading alone, and it does not need to be.
+            res.resolved, res.grounds, res.closest, res.shown = True, "belief", None, None
+            res.source, res.sentence = agreed["source"], agreed["sentence"]
+        elif glanced and settled is None and not doubt and (
                 nearest is None or nearest[0]["chance"] < self.point.get("hand_over", 0.1)):
             # it read, and no place is worth even one chance in ten: what it believes is said, as belief
             res.resolved, res.grounds, res.closest = True, "belief", None

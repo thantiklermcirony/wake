@@ -108,6 +108,37 @@ def test_it_says_what_it_spoke_from_when_that_is_a_sentence_or_a_belief_it_check
     r = Answer(question="q", said="Paris", sure=0.99, resolved=True, standard=0.75, grounds="belief",
                glance=[{"source": "a.txt", "can": 0.02}, {"source": "b.txt", "can": 0.1}])
     assert "From belief alone. I glanced at a.txt, b.txt: nothing there answers it." in cli.render(r)
+    r = Answer(question="q", said="Paris", sure=0.99, resolved=True, standard=0.75, grounds="belief",
+               glance=[{"source": "a.txt", "can": 0.9}], source="a.txt", sentence="The capital of France is Paris.")
+    assert 'What I believed, and a.txt says the same: "The capital of France is Paris."' in cli.render(r)
     r = Answer(question="q", said="x", sure=0.2, resolved=False, standard=0.75,
                events=[{"type": LET_GO, "q": "", "a": "", "sentence": "The mayor is Ada Marsh.", "why": "to make room"}])
     assert "Let go: The mayor is Ada Marsh.  (to make room)" in cli.render(r)
+
+
+def test_yes_and_no_are_kept_and_change_what_it_holds(tmp_path, monkeypatch, capsys):
+    import json
+    import os
+    from wake import Present
+    from wake.asker import Asker
+    home = tmp_path / "home"
+    monkeypatch.setenv("WAKE_HOME", str(home))
+    os.makedirs(home)
+    assert cli.main(["yes"]) == 0 and "nothing I showed you" in capsys.readouterr().out
+    last = {"kind": "handed over", "source": "ferry.txt", "sentence": "The ferry leaves at 8:05 each morning.",
+            "bits": 0.4, "question": "When does the ferry leave?", "surprise": 9.0, "stamp": "s1"}
+    json.dump(last, open(home / "last.json", "w"))
+    assert cli.main(["yes"]) == 0
+    out = capsys.readouterr().out
+    assert "Kept, on your word." in out and "Of 1 sentences I have shown you, you said yes to 1." in out
+    p = Present(str(home / "present.jsonl"))
+    assert [x.sentence for x in p.lines] == [last["sentence"]] and p.lines[0].where == {"ferry.txt": "s1"}
+    assert not os.path.exists(home / "last.json") and Asker(str(home / "asker.json")).said() == (1, 1)
+    # a no to something it had vouched for and kept lets it go
+    json.dump(dict(last, kind="vouched", bits=2.5), open(home / "last.json", "w"))
+    assert cli.main(["no"]) == 0
+    out = capsys.readouterr().out
+    assert "Let go." in out and "you said yes to 1" in out and "Of 2 sentences" in out
+    assert Present(str(home / "present.jsonl")).lines == []
+    a = Asker(str(home / "asker.json"))
+    assert a.said() == (1, 2) and a.move < 0.5

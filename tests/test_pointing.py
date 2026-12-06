@@ -506,3 +506,68 @@ def test_remembering_by_writing_two_statements_about_one_thing_are_told_apart_by
     assert a.grounds == "present" and a.said == "the east pier" and a.leaned == "The ferry leaves from the east pier."
     assert c.grounds == "present" and c.said == "8:05" and c.leaned == SENTENCE
     assert a.note_checks[0]["in_view"] == 2
+
+
+# ---- the asker's bits: a yes or no from the person moves where the unit starts, for pages
+def test_what_it_shows_the_asker_is_on_record_with_the_bits_its_unit_gave():
+    r = written(belief()).ask(Q, now=1000.0)
+    assert r.shown["kind"] == "vouched" and r.shown["sentence"] == SENTENCE and r.shown["source"] == "harrow.txt"
+    assert r.shown["bits"] == r.looked[0]["unit_bits"] == r.looked[0]["bits"]       # nobody has said anything yet
+    r = written(belief(cans={Q: 0.5})).ask(Q, now=1000.0)
+    assert not r.resolved and r.shown["kind"] == "handed over" and r.shown["sentence"] == SENTENCE
+    assert written(belief(knows={Q: ("9:00", 0.2), PARIS: ("Paris", 0.99)})).ask(PARIS, now=1000.0).shown is None
+
+
+def test_an_asker_who_keeps_saying_yes_makes_it_bolder_and_one_who_says_no_makes_it_quiet(tmp_path):
+    from wake.asker import Asker
+    unsure = dict(cans={Q: 0.5})                       # by its unit alone: about 6 in 10, not said
+    plain = Pointer(belief(**unsure), world(), Present(), point={"tare": TARE, "read": "written"}, tare=UNIT)
+    first = plain.ask(Q, now=1000.0)
+    assert not first.resolved and 0.5 < first.looked[0]["chance"] < 0.65
+    asker = Asker(str(tmp_path / "asker.json"))
+    for _ in range(6):                                  # six times it showed a sentence like this and was told yes
+        asker.heard(first.shown["bits"], True)
+    assert asker.move > 1.0 and asker.said() == (6, 6)
+    bold = Pointer(belief(**unsure), world(), Present(), point={"tare": TARE, "read": "written"}, tare=UNIT,
+                   asker=asker)
+    r = bold.ask(Q, now=1000.0)
+    assert r.resolved and r.said == "8:05" and r.looked[0]["bits"] == r.looked[0]["unit_bits"] + asker.move
+    assert r.shown["bits"] == r.looked[0]["unit_bits"]             # what a yes or no is about is the unit's own count
+    # it is kept between runs
+    again = Asker(str(tmp_path / "asker.json"))
+    assert again.said() == (6, 6) and abs(again.move - asker.move) < 1e-9
+    # and an asker who says no to what it was sure of takes its sureness away
+    sure = written(belief()).ask(Q, now=1000.0)
+    wary = Asker()
+    for _ in range(8):
+        wary.heard(sure.shown["bits"], False)
+    assert wary.move < -2.0
+    quiet = Pointer(belief(), world(), Present(), point={"tare": TARE, "read": "written"}, tare=UNIT, asker=wary)
+    r = quiet.ask(Q, now=1000.0)
+    assert not r.resolved and r.shown["kind"] in ("handed over",) or r.shown is None
+
+
+def test_the_askers_word_does_not_move_how_it_weighs_what_it_holds():
+    from wake.asker import Asker
+    asker = Asker()
+    for _ in range(6):
+        asker.heard(0.0, True)
+    b = belief()
+    m = Pointer(b, world(), Present(), point={"tare": TARE, "read": "written", "recall": "written"}, tare=UNIT,
+                asker=asker)
+    m.ask(Q, now=1000.0)
+    again = Pointer(b, None, m.present, point=m.point, tare=UNIT, asker=asker).ask(Q, now=2000.0)
+    assert again.grounds == "present" and 0.78 < again.note_checks[0]["chance"] < 0.83     # the unit's own count
+
+
+def test_not_sure_of_what_it_read_but_it_says_the_same_as_what_it_believed_so_it_is_said():
+    # it believes 8:05 and would say it knows; the page can answer; it reads 8:05 there, at 6 in 10
+    b = belief(knows={Q: ("8:05", 0.9)}, cans={Q: 0.5})
+    r = written(b).ask(Q, now=1000.0)
+    assert r.glance and r.looked and r.looked[0]["chance"] < 0.75 and r.looked[0]["said"] == "8:05"
+    assert r.resolved and r.grounds == "belief" and r.said == "8:05" and r.sure == 0.9
+    assert r.sentence == SENTENCE and r.source == "harrow.txt" and r.closest is None     # where the files agree
+    # had it believed otherwise, the same reading would have kept it quiet
+    b = belief(knows={Q: ("9:00", 0.9)}, cans={Q: 0.5})
+    r = written(b).ask(Q, now=1000.0)
+    assert not r.resolved and r.closest["sentence"] == SENTENCE

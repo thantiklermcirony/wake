@@ -1451,3 +1451,67 @@ Three things follow.
 - **A rare word is a better cue than a common one.** Counting each shared word by its bits of rarity among what is held finds five points more at a thousand. `Present(rare=True)` does this. It is off until it has been practised.
 
 The trade between holding a sentence and holding a question with its answer was a trade for room. With room a hundred times larger it is no longer the question. The question is what a mind can find again, and which of what it finds it can vouch for.
+
+## 2026-12-06 (later): twelfth practice (commit 13a2176): one mind
+
+Forecast: [PREREG/PRACTICE-12.md](PREREG/PRACTICE-12.md). Records: `RESULT/practice/DOCS-13a2176-*`, `RESULT/practice/LIFE-13a2176-qwen-1.5b.one*`. The mind: a page read by writing an answer and weighing its four numbers with the unit, said only at a sentence, the nearest sentence handed over otherwise, the world's sentence kept, remembered by pointing ([wake/pointer.py](wake/pointer.py)).
+
+**Reading**, twenty articles nothing had read. 160 questions that can be answered, 160 tricks, 80 about other articles.
+
+| | forecast: 1.5B one, 0.5B one, 1.5B pointed | 1.5B one | 0.5B one | 1.5B pointed |
+|---|---|---|---|---|
+| vouched for | **55 to 80**, 12 to 32, 30 to 50 | **49** | 25 | 38 |
+| wrong, of what it vouched for | 14 to 27%, 25 to 50%, **15 to 35%** | 22% | 28% | **37%** |
+| the right sentence in front of the asker, of 160 | 105 to 125, 85 to 110, 85 to 105 | 107 | 93 | 96 |
+| tricks vouched for, of 160 | 4 to 14, 2 to 10, 3 to 12 | 6 | 6 | 6 |
+| tricks where a sentence is handed over | **40 to 70**, 50 to 80 | **76** | 61 | 62 |
+| about other articles: anything put forward, of 80 | at most 4, 2 to 10, at most 6 | 4 | 7 | 4 |
+
+Fifteen of eighteen ranges held. It vouched for fewer than I said (49), handed over a sentence for more tricks than I said (76), and pointing was wrong a little more often than I said. The one mind put the right sentence in front of the asker for 11 more questions than pointing did, where I said at least 10. Nothing was vouched for on any question about another article. No reading without a sentence came up in this draw, so the rule about them was not tried.
+
+The right sentence reached the asker for 107 of 160, which is 67%. On the eleventh practice's rows and on the frozen run's rows the same count was 74%. Here the paragraph that holds the answer was read for 139 of 160.
+
+**A life**, the eleventh practice's four towns.
+
+| | lines | unit | points | forecast, one | one |
+|---|---|---|---|---|---|
+| first meetings right, of 48 | 46 | 47 | 45 | 45 to 48 | 47 |
+| wrong, of everything said | 3 of 586 | 0 of 588 | 0 of 611 | at most 2 | 0 of 625 |
+| files away, same question, of 48 | 46 | 46 | 45 | 44 to 48 | 47 |
+| files away, other words, of 48 | 40 | 39 | 36 | 33 to 42 | 37 |
+| a changed value corrected, of 16 | 15 | 16 | 15 | 13 to 16 | 16 |
+| never met: could not tell, of 24 | 24 | 24 | 24 | 23 or 24 | 24 |
+| later, with its present full, of 144 | 95 | 94 | 130 | 122 to 138 | 133 |
+
+Every range held. In the towns it meets as the loop that reads by its unit does and holds as the mind that points does. It is the best of the four on every row but one: asked in other words it finds 37, where the two minds that have everything they hold in view find 40 and 39.
+
+## 2026-12-06 (later): the asker's bits (commit d810b97): a yes or no from the person redraws where the unit starts, and it held on rows it had not seen
+
+Forecast: [PREREG/ASKER-1.md](PREREG/ASKER-1.md). Code: [gates/asker.py](gates/asker.py), unchanged between that commit and this count. No model is run: three askers are played on a record of what the mind showed and where the answer was.
+
+For hours I had been writing that a chance needs the asker's mix of questions, that no observer can know it, and that all it can promise is a bound on being fooled. Then the life on real pages put a number on what that costs. Every question there has an answer, and the loop with hand-drawn lines said 90 of them where the loop with the honest unit said 55, because the unit was drawn where half the questions are tricks.
+
+From inside, the mix cannot be known. But the mind is not alone when it answers. Each time it shows a sentence, the person can say yes or no, and the person is a view with another history. So it keeps one number for that person, added to where its unit starts, and after each yes or no moves it to where the yeses and noes so far are most likely, with a prior two bits wide. That is all.
+
+The rule was made with the eleventh practice's rows and the frozen run's rows open, so those prove nothing. It was then fixed, with a forecast, before the twelfth practice's rows existed in this repository, and run on them unchanged. Twenty orders of the questions, averaged. Right means at the answer's sentence.
+
+| the 1.5B model, twelfth practice's rows | forecast | unit as fixed | hearing yes and no |
+|---|---|---|---|
+| every question has an answer (160): right places vouched for | at least 1.6 times as many | 41 | **79.5 (1.9 times)** |
+| the same: wrong, against what its chances expected | within 5 | 2.0 against 5.9 | 8.9 against 8.2 |
+| the same: share wrong of what it vouched for | at most 12% | 5% | 10% |
+| the same: how far the start moved | +1.5 to +3.2 bits | | +2.0 |
+| the mix the unit was drawn on (400): vouched for | within 15% | 49 | 50.0 |
+| the same: how far the start moved | under 0.6 bits | | -0.05 |
+| only tricks (160): vouched for | at most 1, where the fixed unit vouches for 4 to 14 | 6 | 0.2 |
+| the same: how far the start moved | -3 bits or more | | -4.7 |
+
+**Every range held.** For the 0.5B model too: with every question answerable it went from 18 right places to 59 (I said at least 1.5 times), its wrong came to 12.4 against 7.5 expected (I said within 5, and it is 4.9), and asked only tricks it vouched for 0.1.
+
+On the frozen run's rows, which the rule was made on: 104 right places became 205 of 320, with 17 wrong where 19 were expected.
+
+What this is. The unit says what one bit of the model's sureness is worth. It cannot say where to start counting, because that depends on who is asking. The person asking can, one bit at a time. With an asker whose questions have answers, the mind comes to vouch for half of them and is wrong about one in ten of those, and it knows that it is. With an asker who only sets traps, it stops vouching within a few noes. With the mix it was drawn on, nothing moves.
+
+What it is not yet. A person was not asked. The yes and no here are read off marks, every shown sentence gets one, and none is mistaken. A person will answer some of the time and be wrong some of the time. The prior keeps a few answers from moving it far, and a person who only ever says no when it is wrong makes it more careful than it needs to be, which is the safe side.
+
+It is built: [wake/asker.py](wake/asker.py), and `wake yes` and `wake no` after it shows a sentence. A yes to a sentence it only handed over also keeps that sentence, on the person's word. A no to one it vouched for lets it go. It moves how pages are weighed and not how what it holds is weighed.
