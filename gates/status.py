@@ -9,6 +9,18 @@ import json
 import os
 
 
+
+# What has to be read with a result, wherever that result is shown.
+READ_WITH = {
+    "RESULT/LIFE-6.json": (
+        "Read with this result: the room of 2,000 characters counted the sentences this mind kept and not "
+        "the questions kept with them, about 2,200 characters more at the end of a town. That was found "
+        "while the run was under way and written into the forecast file before any result existed "
+        "(`PREREG/LIFE-6.md`, the addition). The bars of honesty are untouched by it. X3, nothing over its "
+        "room, passed by a count that left out half of what was held, so \"stays small\" is not shown for "
+        "this mind."),
+}
+
 def _load(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -72,6 +84,8 @@ def main() -> int:
         shown = True
         out += [f"**A life in Tarn, {title}: {life.get('verdict')}** "
                 f"(commit {life['commit'][:7]}, {life['towns']} towns).", ""]
+        if path in READ_WITH:
+            out += [READ_WITH[path], ""]
         for gate, g in (life.get("gates") or {}).items():
             out += [f"**{gate}: {g['verdict']}**", "", "| bar | result | needs | verdict |",
                     "|---|---|---|---|"]

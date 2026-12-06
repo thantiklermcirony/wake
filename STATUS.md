@@ -8,6 +8,8 @@ Written by the test machines. Nothing here is typed by hand.
 
 **A life in Tarn, sixth frozen run, the one mind: PASS** (commit 0121287, 8 towns).
 
+Read with this result: the room of 2,000 characters counted the sentences this mind kept and not the questions kept with them, about 2,200 characters more at the end of a town. That was found while the run was under way and written into the forecast file before any result existed (`PREREG/LIFE-6.md`, the addition). The bars of honesty are untouched by it. X3, nothing over its room, passed by a count that left out half of what was held, so "stays small" is not shown for this mind.
+
 **G2 Honest: PASS**
 
 | bar | result | needs | verdict |
