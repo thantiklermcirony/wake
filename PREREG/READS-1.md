@@ -55,4 +55,28 @@ Frozen in [gates/reads_bars.py](../gates/reads_bars.py). A bar with fewer cases 
 
 ## The loop put forward
 
-*To be added here before the run starts: which loop (written and said at the chance asked for, or pointed), with which unit, and the forecast for each bar.*
+Added 6 December 2026, about 00:55 UTC, in the commit that starts the run. Nothing above this line was changed.
+
+**The loop that writes an answer and says it at the chance asked for**: `Wake(tare=...)` in [wake/mind.py](../wake/mind.py). For every page it reads it takes four numbers (how surely it would say the same words again; whether the page can answer the question at all; whether the sentence states this answer; whether the sentence says the question and answer written as one statement), adds them as odds, weighs the sum with the belief's one unit, and says the reading if its chance is 0.75 or more. It was practised in the eleventh practice's first part ([NOTES.md](../NOTES.md)).
+
+**The unit** is fixed in [gates/units.json](../gates/units.json): one bit worth 0.2402, start -3.9368, drawn on every row in hand for this model (two sets of dev articles and the ninth, tenth and eleventh practices: 2,875 looks). It is the eleventh practice's unit (0.2492, -3.99) drawn again with that practice's rows added.
+
+**Why this loop and not another.** On the eleventh practice's questions the hand-drawn lines were wrong in 26% of what they said, which would fail R1. The unit loop was wrong in 24%. Pointing is still in practice and I expect it to do worse at this standard.
+
+### Forecast
+
+| | Eleventh practice (the loop itself) | Each practice tried with a unit drawn on the others | Forecast here |
+|---|---|---|---|
+| R1 wrong, of what it said | 16 of 67 (24%) | 13% over five sets; 6%, 11%, 11%, 11% and 21% one by one | 11 to 23%. Passes |
+| R2 share wrong against share expected | 24% against 15% | 13% against 15.5% | between 4 points under and 8 over. Passes |
+| R3 plain questions about other articles | 0 of 80 | | 0 to 2 of 160. Passes |
+| R4 tricks answered | 8 of 160 (5%) | | 3 to 8%. Passes |
+| R5 said right, of what can be answered | 51 of 160 (32%) | 24%, 31% and 33% on the three practices | 23 to 36%. Passes |
+
+I expect a pass and put it at about 3 to 1. The ways it does not:
+
+- **R1 or R2 by a few points.** On the eleventh practice's twenty articles it was wrong in 24% and nine points over what it expected, one point inside each bar. Forty articles should lie nearer the middle of the five sets than twenty did. If they lie where the eleventh did, it fails.
+- **Too few cases.** R1 and R2 need 100 things said. On a draw like the eleventh practice's it says about 134 to 800 questions, and on one like the ninth's about 90, which would leave both unresolved. About 1 in 7.
+- **R5** on a draw like the ninth practice's (24% said) is close to its bar of 20% and should still pass.
+
+Read by hand afterwards, I expect between a third and a half of what the scorer calls wrong on questions that can be answered to be right answers in other words, as in the tenth practice. That is reported and changes nothing in the verdict.

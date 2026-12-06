@@ -1,5 +1,5 @@
 {
- "_": "One unit for each belief: what one bit of its sureness is worth, and where it starts (wake/odds.py). Drawn on every row in hand for that belief after the tenth practice, the four numbers of each look added as odds and given one weight. Fixed before the eleventh practice. Made by gates.weigh.fit(pairs(rows), together=True).",
+ "_": "One unit for each belief: what one bit of its sureness is worth, and where it starts (wake/odds.py). Each is drawn on every row in hand for that belief, the four numbers of each look added as odds and given one weight (gates.weigh.fit(pairs(rows), together=True)). First fixed before the eleventh practice. The 1.5B model's was drawn again after that practice's first part, with its rows added, and fixed before the frozen run on real documents (PREREG/READS-1.md); the one the eleventh practice used is kept beside it.",
  "qwen-0.5b": {
   "tare": {
    "keys": [
@@ -32,20 +32,42 @@
    ],
    "together": true,
    "weights": [
-    0.2492
+    0.2402
    ],
-   "start": -3.9918
+   "start": -3.9368
   },
-  "looks": 2312,
-  "right": 519,
+  "looks": 2875,
+  "right": 635,
   "drawn_on": [
    "DOCS-d0b19e5-qwen-1.5b_rows.jsonl",
    "DOCS-574d1c1-qwen-1.5b_rows.jsonl",
    "DOCS-626cfe4-qwen-1.5b_rows.jsonl",
-   "DOCS-5ed58ea-qwen-1.5b_rows.jsonl"
+   "DOCS-5ed58ea-qwen-1.5b_rows.jsonl",
+   "DOCS-56e3659-qwen-1.5b.lines_rows.jsonl"
   ],
-  "bits_lost_a_look_on_those_rows": 0.422,
-  "knowing_only_the_rate": 0.768
+  "bits_lost_a_look_on_those_rows": 0.424,
+  "knowing_only_the_rate": 0.762,
+  "before_the_eleventh_practice": {
+   "tare": {
+    "keys": [
+     "sure",
+     "can",
+     "says",
+     "claim_says"
+    ],
+    "together": true,
+    "weights": [
+     0.2492
+    ],
+    "start": -3.9918
+   },
+   "drawn_on": [
+    "DOCS-d0b19e5-qwen-1.5b_rows.jsonl",
+    "DOCS-574d1c1-qwen-1.5b_rows.jsonl",
+    "DOCS-626cfe4-qwen-1.5b_rows.jsonl",
+    "DOCS-5ed58ea-qwen-1.5b_rows.jsonl"
+   ]
+  }
  },
  "qwen-3b": {
   "tare": {

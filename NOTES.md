@@ -1216,3 +1216,48 @@ Asking for "words of your own" changed little, as forecast (29% wrong against 31
 **Tried beside it, with no machine time, and it failed.** If the start of a unit belongs to the world and the scale to the model, the start might be found from the observer's own unmarked looks, by the old method for a changed share of right cases (Saerens and others, 2002). On rows in hand, with the mix changed on purpose (only questions that can be answered; three to one), it made every case worse: it took the missing tricks to mean it was right more often, and at 3 in 4 said 83 right and 22 wrong where it expected 8. The unit as drawn said 49 and 3 where it expected 8. When the mix changes, the wrong cases change in kind, so it is not only a change of share. What does hold: a unit drawn where near twins are thick errs on the safe side where they are thin. An observer cannot find its start from unmarked looks. It needs cases it knows the answer to, and it can make those.
 
 **What follows.** The step is built ([wake/unit.py](wake/unit.py)) and is in the eleventh practice's second part, in the loop, on new articles and in the towns.
+
+## 2026-12-06 (later): eleventh practice, first part (commit 56e3659): the unit in the loop itself, on articles nothing had touched
+
+Forecast: [PREREG/PRACTICE-11.md](PREREG/PRACTICE-11.md). Records: `RESULT/practice/DOCS-56e3659-*`, `WEIGH-56e3659-*`, `LIFE-56e3659-*`. Twenty articles that no practice had used (checked against every earlier draw this time), 320 questions and 80 plain ones, the same for every arm. The loop itself now says a reading at the chance asked for.
+
+**Real documents**, by the scorer:
+
+| | 1.5B, lines | 1.5B, unit | 0.5B, unit |
+|---|---|---|---|
+| said right, of 160 that can be answered (forecast 28 to 42%, 28 to 42%, 8 to 20%) | 60 (38%) | 51 (32%) | 13 (8%) |
+| wrong, of what it said (12 to 26%, 8 to 22%, at most 25%) | 21 of 81 (26%) | **16 of 67 (24%)** | **8 of 21 (38%)** |
+| wrong, against what the unit expected (within 5, within 4) | | **16 against 10.0** | **8 against 3.7** |
+| said something to a plain question about another article (at most 2 of 80) | 0 | 0 | 0 |
+
+- The unit arm said fewer wrong things than the lines arm, as forecast (16 against 21), and 9 fewer right ones where I said no more than 8.
+- Replayed on the lines arm's rows the unit orders right looks above wrong at 0.903 and loses 0.435 bits a look (forecast 0.90 or more, 0.45 or less).
+- **Two misses for the unit, both by a little and both the same way: it was surer than it should have been on these articles.** Asked for 3 in 4 it was wrong 24 times in 100 where it expected 15. Asked for 4 in 5 and 9 in 10 the counts were what it expected (7 against 6.1, 1 against 1.2). I thought reading on to the next page might be the cause, and it is not: counted afterwards on the lines arm's rows, with no reading on, the same unit gives 52 right and 14 wrong.
+- **The 0.5B model's unit did not carry.** Drawn on one practice's rows, it said 13 right and 8 wrong on new articles. Inside that one practice, half against half, it had looked honest (23 and 2). "Each belief in its own unit" stands for the 1.5B model, which has five sets of rows behind its unit. For the 0.5B model it has now failed its first test on new articles.
+
+Is the unit broken, or was this an unlucky draw? Each of the five sets of rows the 1.5B model has, tried with a unit drawn on the other four, asked for 3 in 4:
+
+| tried on | right, wrong | expected wrong |
+|---|---|---|
+| dev articles, first set | 46, 4 | 7.4 |
+| dev articles, second set | 48, 6 | 8.2 |
+| ninth practice | 39, 5 | 7.1 |
+| tenth practice | 50, 6 | 9.2 |
+| eleventh practice | 52, 14 | 9.9 |
+| all five | 235, 35 (13%) | 41.8 (15.5%) |
+
+Over all five it is a little cautious. The eleventh is the worst of the five and the only one over. That is what I go on, and it was worked out after seeing the result, so it is a reading and not a test.
+
+**A life in four towns** (both sets of kinds, a present of 2,000 characters, as in the frozen runs):
+
+| | lines (forecast) | lines | unit (forecast) | unit |
+|---|---|---|---|---|
+| facts met for the first time, said right, of 48 | 44 to 48 | 46 | 41 to 48 | 47 |
+| wrong, of everything said as known | at most 3 | 3 of 586 | at most 3 | 0 of 588 |
+| files away, same question, right, of 48 | 43 to 48 | 46 | within 4 of the lines | 46 |
+| a changed value corrected, of 16 | 14 to 16 | 15 | 13 to 16 | 16 |
+| never met: could not tell, of 24 | 23 or 24 | 24 | 23 or 24 | 24 |
+
+Every forecast for the towns held. With the unit the life was at least as good as with the lines, and nothing was said wrongly. As forecast, the unit is cautious there: of 199 readings it said at 3 in 4 or more, all 199 were right, where its chances added up to about 14 wrong. A start drawn where one look in five is right is too low for a world where nearly every look is. It cost four readings.
+
+**What follows.** The condition I wrote for not freezing (more than 25% wrong) was not met, and the condition for calling it held was missed by two points. The lines it would replace did worse on the same questions (26% wrong, which would fail the frozen bar). So the unit loop is put forward for the frozen run on real documents, with its unit drawn again on every row now in hand, and with a forecast that says plainly where it could fail ([PREREG/READS-1.md](PREREG/READS-1.md)).
