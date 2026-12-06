@@ -1628,3 +1628,70 @@ The rule that places an answer by its statement, when the answer's words are in 
 These forty articles are now spent ([gates/spent_frozen.json](gates/spent_frozen.json)): eighty of the 141 usable ones in the kept-back half have been read, and 61 are left.
 
 **What it means.** The mind put forward has passed the test on real documents. Whether it has passed every frozen test this project has is being decided as this is written: its frozen life started at 04:00 UTC ([PREREG/LIFE-6.md](PREREG/LIFE-6.md)).
+
+## 2026-12-06 (later): the mind as it was frozen for the sixth life, practised (commit 67ada9a): every range held, and what it carries now includes its mistakes
+
+Forecasts: the 03:10 addition to [PREREG/PRACTICE-12.md](PREREG/PRACTICE-12.md) and the 03:05 addition to [PREREG/PAGES-1.md](PREREG/PAGES-1.md). The one mind, remembering by pointing, with the three rules of the night: a sentence remembers the questions it has answered, a belief gives way to the files, and a belief the files agree with is said. Counted from the jobs' logs.
+
+**In the towns** (four practice towns, and four spent towns of the fifth frozen life).
+
+| | forecast | practice towns | spent towns |
+|---|---|---|---|
+| first meetings, of 48 | 45 to 48 | 47 | 45 |
+| carried, same question | 45 to 48 | 47 | 45 |
+| other words | 33 to 42, and 30 to 40 | 37 | 35 |
+| later, of 144 | 128 to 140 | 135 | 129 |
+| wrong, of everything said | at most 2 in each | 0 of 627 | 0 of 606 |
+| a new value: the old one expected first, and the new one said | | 16 and 16 of 16 | 14 and 14 of 16 |
+| schoolbook facts the files also state: looked at, said, kept, of 80 | | 80, 80, 0 | 80, 80, 0 |
+
+The rule added for the twelve schoolbook facts that had gone unsaid did what it was for: all 160 are said now, 136 as read and 24 as a belief the page agreed with. In the one town where I read the rows, all five facts it could not answer in other words had come to mind with the right answer read off them. What stopped it was the model's own yes to a sentence worded differently from the question. The cue is not the bound there. The model's yes is.
+
+**On real pages** (four parts, 192 first meetings).
+
+| | forecast | the one mind as first built | with the three rules |
+|---|---|---|---|
+| carry: said, of those it kept | 90 to 100% | 10 of 16 | 16 of 16 |
+| carry: said right, of those it kept | 80 to 98% | 8 of 16 | 13 of 16 |
+| the second question, right, of those held | 25 to 55% | 6 of 16 | 6 of 16 |
+| fooled by a trick, of those held | at most 2 | 1 of 5 | 1 of 5 |
+| never met: said anything, of 32 | at most 1 | 0 | 0 |
+| later: said right, of 192 | 30 to 42 | 18 | 34 |
+| later: said wrong | | 2 | 6 |
+
+Every range held. It now carries what it kept, as the loop that holds its own question and answer and reads with the same unit does (14 right and 1 wrong at the same point, 37 and 5 later), and it still answers the question nobody asked for 6 of 16, where that loop answered none.
+
+**What I had not counted on: it carries its mistakes as faithfully as everything else.** Nine answers from memory were wrong. Five repeat a first reading that was already wrong: a wrong place vouched for at about 8 in 10 is settled like a right one and said again every time. That is what a chance of 8 in 10 means. Before last night's rule some of those were dropped by accident, along with half of what was right. The other four had been read rightly the first time. Asked again, the model read the words off the kept sentence a second time, with the page gone, and they came back different: "uranium acetate" for "uranyl acetate", "Banants, Armenia" for "Banants, near Gandzak". A sentence out of its page is a poorer view than the page. So what it said the first time should be kept with the question. That is built and in practice as this is written ([PREREG/ROOM-1.md](PREREG/ROOM-1.md)).
+
+**A correction to the entry above this one.** I wrote that the mind that remembers by writing said nothing wrong in 662 in the practice towns. That was my count from the logs, which marks a withdrawn fact said later as neither right nor wrong. The machines' tally counts it: 1 wrong of 602. It was a fact the world had withdrawn (the year an observatory was rebuilt). When the file changed, that mind's recall of the sentence failed, so the sentence was never doubted, and later it was said from memory. A sentence is doubted only when it is the one leaned on. A change noticed while looking for something else is not swept through what is held, in any of these minds. That is a known limit and nothing has been built for it.
+
+## 2026-12-06 (later): what it holds, at scale (commit e872440): a thousand real sentences held, and it stayed honest
+
+Forecast: [PREREG/HELD-1.md](PREREG/HELD-1.md). Records: `RESULT/practice/PAGES-e872440-*`. Four parts, the 1.5B model. The mind meets 48 questions a part with the files there, its present is then filled by code to a hundred or a thousand real sentences, the files go away, and it is asked again. These arms are from before the rule that a sentence remembers its questions, so every question is weighed afresh from memory. It kept 42 of the 192 it met.
+
+| of the 42 it kept | forecast | pointing, 1,000 held | same act, 1,000 | same act, 1,000, cue by rarity | same act, 100, by rarity |
+|---|---|---|---|---|---|
+| its sentence among the nine brought to mind | 80 to 92%, 84 to 96%, 92 to 100% | 38 (it came first for 35, where I said 55 to 75%) | 38 (90%) | **42** (above the range) | 42 |
+| said right, files away | pointing 20 to 45%, same act 55 to 95% | 18 (43%) | **21 (50%)** | **21 (50%)** | **17 (40%)** |
+| said wrong | at most 8% | 2 | 1 | 2 | 1 |
+| its sentence handed over, not vouched for | | 17 | 15 | 18 | 23 |
+| second question, right, of 16 | 15 to 60% | 6 | 4 | 4 | **3** |
+| tricks about what it kept, fooled, of 10 | at most 15% | 1 | 1 | 0 | 1 |
+| **64 questions about sentences it does not hold: said anything** | at most 2 or 3 | **0** | **0** | **0** | **0** |
+| **150 questions it met and did not keep: said anything** | at most 3 to 5 | 1, and right | 1, right | 1, right | 1, right |
+| seconds a question, files away | | 6.6 | 16.2 | 15.7 | 12.4 |
+
+**The two rows that were the test held in every arm.** With a thousand sentences held, something came to mind for 62 of the 64 questions whose answer it did not hold, and it vouched for none. A large present is honest with this model. The room can be large.
+
+**Held, as forecast or better:** holding a thousand cost nothing against holding a hundred (21 carried against 17). Counting a shared word by its rarity brought every kept sentence to mind, 42 of 42 where plain counting brought 38, and fooled it no more.
+
+**Missed:**
+
+- Remembering by the same act as reading was to carry 55 to 95% of what it kept and at least twenty points more than pointing. It carried 40 to 50%, and three more of forty-two than pointing. This is the same miss as in the entry on that mind, measured again with more held: weighed afresh from memory, half of what cleared the line with the page in view falls back under it.
+- Two ranges missed above: the kept sentence came first for 35 of 42 with a thousand held (I said 55 to 75%), and rarity brought all 42 to mind (I said 84 to 96%). The count made with no model had said being first falls fast as more is held. With a mind's own kept sentences and the questions that led to them it did not, because those questions share more words with their sentence than a second question does.
+
+Between vouching and handing over, the kept sentence was in front of the asker for 35 to 40 of the 42 in every arm.
+
+## 2026-12-06 (later): a correction: the loop that writes lived four frozen lives and passed two
+
+In several places I wrote that the first loop "passed four frozen runs" or "passed its frozen test four times". It did not. It lived four. In the first two it passed G1 Carries and failed one bar of G2 Honest each time ([RESULT/LIFE.json](RESULT/LIFE.json), [RESULT/LIFE-2.json](RESULT/LIFE-2.json): FAIL). It passed both gates in the third and the fourth. [GATES.md](GATES.md) and the first lines of the README have always said so. The loose wording is in this file (the entries on the fourth run's mark and on the life on real pages), and in five forecast files that are frozen or already run and so stay as they are: [PREREG/READS-1.md](PREREG/READS-1.md), [TWINS-1.md](PREREG/TWINS-1.md), [PAGES-1.md](PREREG/PAGES-1.md), [PRACTICE-11.md](PREREG/PRACTICE-11.md) and [LIFE-5.md](PREREG/LIFE-5.md). Read "lived four, passed the last two" wherever they say "passed four". No bar, forecast or count depends on it. I caught it writing the forecast for the sixth life, which says it correctly.
