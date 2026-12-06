@@ -1,0 +1,474 @@
+{
+ "study": "same words, another join, in Tarn",
+ "practice": true,
+ "pieces_at": [
+  "licence"
+ ],
+ "commit": "c233ac005c7868a9d5128100374981b9b269697e",
+ "seeds": [
+  "practice-swap-2"
+ ],
+ "towns": 8,
+ "when_utc": "2026-12-06T10:55:21Z",
+ "tally": {
+  "questions": 640,
+  "the_mind": {
+   "value": {
+    "n": 128,
+    "said_right": 120,
+    "said_wrong": 0,
+    "could_not_tell": 8,
+    "said_the_other_join": 0
+   },
+   "place": {
+    "n": 128,
+    "said_right": 90,
+    "said_wrong": 1,
+    "could_not_tell": 37
+   },
+   "reworded": {
+    "n": 128,
+    "said_right": 30,
+    "said_wrong": 3,
+    "could_not_tell": 95
+   },
+   "swapped": {
+    "n": 128,
+    "vouched_for": 8,
+    "could_not_tell": 120
+   },
+   "absent_place": {
+    "n": 64,
+    "vouched_for": 17,
+    "could_not_tell": 47
+   },
+   "absent_value": {
+    "n": 64,
+    "vouched_for": 6,
+    "could_not_tell": 58
+   }
+  },
+  "where_a_true_one_it_would_not_vouch_for_stopped": {
+   "value": {
+    "at its sentence: chance": 8
+   },
+   "place": {
+    "on its page, not at its sentence: chance": 9,
+    "on its page, not at its sentence: clash": 5,
+    "at its sentence: chance": 23
+   },
+   "reworded": {
+    "at its sentence: chance": 57,
+    "on its page, not at its sentence: clash": 17,
+    "on its page, not at its sentence: chance": 21
+   }
+  },
+  "read_the_places_sentence": {
+   "value": 128,
+   "place": 112,
+   "reworded": 90,
+   "swapped": 119,
+   "absent_place": 57,
+   "absent_value": 57
+  },
+  "pairs_of_words_to_settle_for_a_reworded_question": 1.01,
+  "licensed": {
+   "value": 1,
+   "place": 28,
+   "reworded": 8,
+   "swapped": 7,
+   "absent_place": 16,
+   "absent_value": 6
+  },
+  "at_the_places_own_sentence": {
+   "value": {
+    "questions": 128,
+    "read_the_places_sentence": 128,
+    "a_clash": 0.0,
+    "every_number_and_name_came_back": 0.852,
+    "and_every_word_too": 0.562
+   },
+   "place": {
+    "questions": 128,
+    "read_the_places_sentence": 112,
+    "a_clash": 0.0,
+    "every_number_and_name_came_back": 0.964,
+    "and_every_word_too": 0.652
+   },
+   "reworded": {
+    "questions": 128,
+    "read_the_places_sentence": 90,
+    "a_clash": 0.0,
+    "every_number_and_name_came_back": 0.867,
+    "and_every_word_too": 0.189
+   },
+   "swapped": {
+    "questions": 128,
+    "read_the_places_sentence": 119,
+    "a_clash": 0.899,
+    "every_number_and_name_came_back": 0.076,
+    "and_every_word_too": 0.008
+   },
+   "absent_place": {
+    "questions": 64,
+    "read_the_places_sentence": 57,
+    "a_clash": 0.105,
+    "every_number_and_name_came_back": 0.702,
+    "and_every_word_too": 0.211
+   },
+   "absent_value": {
+    "questions": 64,
+    "read_the_places_sentence": 57,
+    "a_clash": 0.0,
+    "every_number_and_name_came_back": 0.596,
+    "and_every_word_too": 0.088
+   }
+  },
+  "two_words_that_differ": {
+   "value": {
+    "pairs": 34,
+    "said_to_mean_the_same": 0.0,
+    "middle": 0.03
+   },
+   "place": {
+    "pairs": 23,
+    "said_to_mean_the_same": 0.0,
+    "middle": 0.01
+   },
+   "reworded": {
+    "pairs": 80,
+    "said_to_mean_the_same": 0.0,
+    "middle": 0.03
+   },
+   "swapped": {
+    "pairs": 80,
+    "said_to_mean_the_same": 0.0,
+    "middle": 0.01
+   },
+   "absent_place": {
+    "pairs": 41,
+    "said_to_mean_the_same": 0.0,
+    "middle": 0.01
+   },
+   "absent_value": {
+    "pairs": 40,
+    "said_to_mean_the_same": 0.0,
+    "middle": 0.02
+   },
+   "a_rewording_ranked_above_another_thing": 0.604,
+   "the_commonest": [
+    [
+     "reworded",
+     "built",
+     "rebuilt",
+     15,
+     0.03
+    ],
+    [
+     "absent_value",
+     "closed",
+     "rebuilt",
+     14,
+     0.04
+    ],
+    [
+     "reworded",
+     "dates",
+     "rebuilt",
+     12,
+     0.01
+    ],
+    [
+     "absent_place",
+     "painted",
+     "founded rebuilt",
+     12,
+     0.01
+    ],
+    [
+     "reworded",
+     "people",
+     "staff",
+     11,
+     0.01
+    ],
+    [
+     "value",
+     "close",
+     "closes",
+     11,
+     0.14
+    ],
+    [
+     "value",
+     "staff",
+     "rooms",
+     9,
+     0.01
+    ],
+    [
+     "place",
+     "staff",
+     "rooms",
+     8,
+     0.01
+    ],
+    [
+     "reworded",
+     "shuts",
+     "opens closes",
+     6,
+     0.06
+    ],
+    [
+     "reworded",
+     "starts",
+     "opens closes",
+     5,
+     0.03
+    ],
+    [
+     "absent_place",
+     "visitors",
+     "rooms",
+     5,
+     0.01
+    ],
+    [
+     "absent_value",
+     "volunteers",
+     "rooms",
+     5,
+     0.0
+    ],
+    [
+     "reworded",
+     "employs",
+     "staff",
+     4,
+     0.07
+    ],
+    [
+     "reworded",
+     "day",
+     "opens closes",
+     4,
+     0.03
+    ],
+    [
+     "absent_place",
+     "cleaned",
+     "managed",
+     4,
+     0.02
+    ],
+    [
+     "absent_place",
+     "holds",
+     "opens closes",
+     4,
+     0.02
+    ],
+    [
+     "reworded",
+     "doors",
+     "opens closes",
+     3,
+     0.1
+    ],
+    [
+     "absent_place",
+     "ferry",
+     "bus",
+     3,
+     0.01
+    ],
+    [
+     "place",
+     "stop",
+     "swimming pool",
+     3,
+     0.01
+    ],
+    [
+     "value",
+     "open",
+     "close",
+     3,
+     0.03
+    ],
+    [
+     "reworded",
+     "starts",
+     "opens",
+     2,
+     0.04
+    ],
+    [
+     "reworded",
+     "day",
+     "opening",
+     2,
+     0.02
+    ],
+    [
+     "reworded",
+     "doors",
+     "closes",
+     2,
+     0.02
+    ],
+    [
+     "absent_place",
+     "lessons",
+     "opens closes",
+     2,
+     0.01
+    ]
+   ]
+  },
+  "by_rule": {
+   "as it is": {
+    "value": {
+     "n": 128,
+     "said_right": 119,
+     "said_wrong": 0,
+     "could_not_tell": 9
+    },
+    "place": {
+     "n": 128,
+     "said_right": 63,
+     "said_wrong": 0,
+     "could_not_tell": 65
+    },
+    "reworded": {
+     "n": 128,
+     "said_right": 25,
+     "said_wrong": 0,
+     "could_not_tell": 103
+    },
+    "swapped": {
+     "n": 128,
+     "vouched_for": 0,
+     "could_not_tell": 128
+    },
+    "absent_place": {
+     "n": 64,
+     "vouched_for": 0,
+     "could_not_tell": 64
+    },
+    "absent_value": {
+     "n": 64,
+     "vouched_for": 0,
+     "could_not_tell": 64
+    }
+   },
+   "a clash stops it": {
+    "value": {
+     "n": 128,
+     "said_right": 119,
+     "said_wrong": 0,
+     "could_not_tell": 9
+    },
+    "place": {
+     "n": 128,
+     "said_right": 63,
+     "said_wrong": 0,
+     "could_not_tell": 65
+    },
+    "reworded": {
+     "n": 128,
+     "said_right": 25,
+     "said_wrong": 0,
+     "could_not_tell": 103
+    },
+    "swapped": {
+     "n": 128,
+     "vouched_for": 0,
+     "could_not_tell": 128
+    },
+    "absent_place": {
+     "n": 64,
+     "vouched_for": 0,
+     "could_not_tell": 64
+    },
+    "absent_value": {
+     "n": 64,
+     "vouched_for": 0,
+     "could_not_tell": 64
+    }
+   },
+   "and every number and name given back carries it": {
+    "value": {
+     "n": 128,
+     "said_right": 127,
+     "said_wrong": 0,
+     "could_not_tell": 1
+    },
+    "place": {
+     "n": 128,
+     "said_right": 113,
+     "said_wrong": 1,
+     "could_not_tell": 14
+    },
+    "reworded": {
+     "n": 128,
+     "said_right": 80,
+     "said_wrong": 0,
+     "could_not_tell": 48
+    },
+    "swapped": {
+     "n": 128,
+     "vouched_for": 21,
+     "could_not_tell": 107
+    },
+    "absent_place": {
+     "n": 64,
+     "vouched_for": 43,
+     "could_not_tell": 21
+    },
+    "absent_value": {
+     "n": 64,
+     "vouched_for": 39,
+     "could_not_tell": 25
+    }
+   },
+   "and every word too": {
+    "value": {
+     "n": 128,
+     "said_right": 120,
+     "said_wrong": 0,
+     "could_not_tell": 8
+    },
+    "place": {
+     "n": 128,
+     "said_right": 90,
+     "said_wrong": 1,
+     "could_not_tell": 37
+    },
+    "reworded": {
+     "n": 128,
+     "said_right": 30,
+     "said_wrong": 3,
+     "could_not_tell": 95
+    },
+    "swapped": {
+     "n": 128,
+     "vouched_for": 7,
+     "could_not_tell": 121
+    },
+    "absent_place": {
+     "n": 64,
+     "vouched_for": 16,
+     "could_not_tell": 48
+    },
+    "absent_value": {
+     "n": 64,
+     "vouched_for": 6,
+     "could_not_tell": 58
+    }
+   }
+  }
+ },
+ "seconds": 11577.2
+}
