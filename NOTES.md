@@ -1515,3 +1515,41 @@ What this is. The unit says what one bit of the model's sureness is worth. It ca
 What it is not yet. A person was not asked. The yes and no here are read off marks, every shown sentence gets one, and none is mistaken. A person will answer some of the time and be wrong some of the time. The prior keeps a few answers from moving it far, and a person who only ever says no when it is wrong makes it more careful than it needs to be, which is the safe side.
 
 It is built: [wake/asker.py](wake/asker.py), and `wake yes` and `wake no` after it shows a sentence. A yes to a sentence it only handed over also keeps that sentence, on the person's word. A no to one it vouched for lets it go. It moves how pages are weighed and not how what it holds is weighed.
+
+## 2026-12-06 (later): a life on real pages (commit a85a158): the towns were hiding a trade
+
+Forecast: [PREREG/PAGES-1.md](PREREG/PAGES-1.md). Code: [gates/pages.py](gates/pages.py). Records: `RESULT/practice/PAGES-a85a158-*` (the counts below are from the sixteen jobs' logs; the step that writes the record lost a race and was run again). The twelfth practice's twenty articles in four parts. A fact is one real sentence with a first question, a second question about another thing in it, and a trick. 192 first questions, all of which have answers. The 1.5B model, a present of 2,000 characters, nothing from belief alone.
+
+| | forecast: lines, unit, points, one | lines | unit | points | one |
+|---|---|---|---|---|---|
+| holds | | its question and answer | its question and answer | the sentence | the sentence |
+| meet: said right, of 192 | **50 to 80**, 50 to 78, 25 to 50, 48 to 78 | **82** | 51 | 41 | 51 |
+| kept | | 72 | 42 | 38 | 42 |
+| carry (first 96): said right, of those it kept | **85 to 100%**, 85 to 100%, 65 to 95%, 45 to 80% | **26 of 31 (84%)** | 14 of 16 | 11 of 17 | 8 of 16 |
+| other: the second question, right, of those whose sentence it held | at most 10%, at most 10%, 25 to 55%, 25 to 55% | 1 of 31 | 0 of 16 | 6 of 17 | 6 of 16 |
+| twin: fooled, of those held | at most 3 each | 0 of 9 | 0 of 5 | 0 of 5 | 1 of 5 |
+| never: said anything, of 32 | at most 1 each | 0 | 0 | 0 | 0 |
+| later: said right, of 192 | 40 to 70, **40 to 68**, 15 to 40, 18 to 45 | 62 | **37** | 25 | 18 |
+| later: let go by then, of what it kept | none, none, at most 15%, **15 to 40%** | 1 of 72 | none | none | **2 of 42** |
+
+Twenty-four of twenty-eight ranges held. The four misses are small or kind: the loop with the lines said two more than my top figure and carried a point under my bottom one, the unit loop was three under later, and the one mind let go of far less than I feared because it kept less than I thought it would.
+
+**What I said plainly, and what came back.**
+
+- *The second question is where the sentence pays.* It does. The two minds that hold the world's sentence answered a question nobody had asked them for 6 of 17 and 6 of 16 sentences. The two that hold their own answers managed 1 of 31 and 0 of 16.
+- *The one mind carries less than I would like.* Half of what it kept, where the mind that holds its own answer carried 14 of 16.
+- *On questions it was asked, holding answers beats holding sentences on real pages, and on questions it was not asked it is the other way round.* That is what came back. The towns hid this. In a town every mind carries nearly everything, a sentence is shorter than a question with its answer, and each sentence answers one question.
+- *No mind says anything about a sentence it never met.* None did, in 128 tries.
+
+**Two things I had not forecast.**
+
+- The loop that passed four frozen lives is the best of the four here on what it was asked: 82 right first meetings, 62 later. It says more because its hand-drawn lines are looser than the unit, and here every question has an answer, so looser costs nothing. On the mix the frozen reading run asks, where half are tricks, the same lines were wrong in a quarter of what they said. Which loop is better depends on who is asking. That is what [the asker's bits](PREREG/ASKER-1.md) are for.
+- Most of what any mind got wrong with the files away it had got wrong with them there. It kept a wrong reading and carried it faithfully.
+
+**The fifth mind, which remembers by the same act as it reads** (commit b6d3254, forecast added to PAGES-1 at 02:08). I said it would carry 80 to 100% of what it kept. In the two parts finished when I looked it carried 5 of 10, and 9 of 22 later. **Missed, by a long way.** It is no better than pointing.
+
+Why. A reading is let in only if all four of its numbers are near one. Weighed again from memory, with other statements in view and a little noise in each number, a reading that cleared the line at 76 in 100 comes out at 70. What is chosen for clearing a line falls back under it when measured again. Nothing was wrong with how it remembered. Weighing the same thing twice does this.
+
+The two minds that hold their own question and answer do not suffer it, because they hold the question. Asked it again they decide nothing.
+
+**So a sentence now remembers the questions it has answered** (commit c730c86): the asker's words, with the chance it had when the page was in front of it. The same question again is settled, and the words are read off the sentence. One word different and it is weighed afresh. It still holds nothing in its own words. This is in practice now, in the towns and on these pages.
