@@ -2056,3 +2056,64 @@ That changes what a piece taken away is for. I built it as a veto. In plain text
 **What was not recorded, and should have been.** The rows do not hold what the mind looked at when it could not tell, so I cannot say whether it lets a true "which place" question go when it points or when it weighs. The next practice has to record that.
 
 **What this is not.** Five made-up sentence forms in a town, with the place's own sentence handed to the instrument. On real pages the same instrument, with a cruder rule and a shorter leash, gave a number back for only half of the right readings (PIECES-1). Nothing here says it can be made to work there, and nothing here has put it inside the mind.
+
+## 2026-12-06 (later): the licence inside the mind (commit c233ac0): it failed, and made the mind worse. Its own four numbers already tell a rewording from a change
+
+Forecast: [PREREG/SWAP-2.md](PREREG/SWAP-2.md), written before the run. Records: `RESULT/practice/SWAP-c233ac0-qwen-1.5b.measure.json`, `...licence.json` and their rows. Practice: eight new towns of two-join sentences, 640 questions (true, reworded, swapped, and about something the sentence does not speak of). The pieces of each question were taken away by the mind itself at the sentence it read. One arm wrote down what came back and decided as before; one acted on it.
+
+| | forecast | counted | |
+|---|---|---|---|
+| **the mind as it is.** value said right, of 128 | 112 to 126 | 119, none wrong | held |
+| place said right, of 128 | 55 to 80 | 63, none wrong | held |
+| reworded said right, of 128 | 30 to 60 | 25, none wrong | missed low |
+| swapped vouched for, of 128 | 0 to 3 | 0 | held |
+| absent vouched for, of 128 | 0 to 7 | 1 (said from belief, not from a reading) | held |
+| of the true questions it would not vouch for, stopped at the place's own sentence, weighed under the line | 60% or more | 69% (123 of 177); the rest read the answer in another sentence of the place's page | held |
+| **at the place's own sentence.** place: every number and name came back | 85 to 100% | 96% | held |
+| reworded: every number and name came back | 75 to 100% | 87% | held |
+| swapped: a clash | 85 to 100% | 90% | held |
+| **absent, asking for the place: every number and name came back** (the hole) | 50 to 95% | 70% | held |
+| absent, asking for a value: every number and name came back | 80 to 100% | 60% | missed low |
+| **two words that differ.** from reworded questions: said to mean the same | 45 to 85% | **none of 80** (0.03 at the middle) | missed |
+| from absent questions: said to mean the same | 15 to 55% | none of 81 (0.01 to 0.02) | missed |
+| a rewording ranked above another thing | 0.60 to 0.85 | 0.604 | held, at the bottom |
+| **licence A**, counted from the measure arm. place said right, of 128 | 105 to 128 | 113, and 1 wrong | held |
+| reworded said right, of 128 | 85 to 125 | 80 | missed low |
+| swapped vouched for | 0 to 6 | **21** | missed |
+| absent vouched for, of 128 | 60 to 120 | **82** | held: the hole is real |
+| **licence B**, counted from the measure arm. place said right | 95 to 125 | 90, and 1 wrong | missed low |
+| reworded said right | 55 to 105 | **30**, and 3 wrong | missed low |
+| value said right | 115 to 128 | 120 | held |
+| swapped vouched for | 0 to 4 | 7 | missed |
+| absent vouched for, of 128 | 10 to 65 | 22 | held |
+| anything said wrong on a true question, any rule | 0 to 4 | 4 under B, 1 under A | held, at the top |
+| the licence arm against licence B counted from the measure arm | the same to within 3 in every cell | within 1 in every cell | held |
+
+**By the rules written beforehand.** Licence A is fooled by 82 of the 128 questions about something absent, so the hole I saw before building it is real. Licence B is fooled by 29 of the 256 false questions, more than one in ten, so by its rule the pair of words is where it fails. And it does not do what it was for: it brings back 5 reworded questions (25 to 30) and says 3 of them wrongly.
+
+**The mind as it is had all of this right.** It vouched for none of the swapped questions, for one of the 128 absent ones (and that one from belief), and said nothing wrong on a true question. Every reading the licence carried to the line and should not have was one the four numbers had put between 0.01 and 0.5. The licence made the mind worse on every count that bears on whether it can be trusted.
+
+**Why it failed, from the rows.**
+
+- *Inside the mind, what is written into a gap is not the page speaking.* The mind's own answer to a "which place" question is usually a whole statement that repeats what the question claims ("The Ostley theatre has 60 visitors.", of a page that says no such thing). With that answer in view the model writes the question's own words back into the gap, so every piece "comes back". In SWAP-1 the instrument had been handed a clean answer, the place's name and nothing else, and it was nearly exact. A second look that reads the first look's answer is not a second look. I wrote that sentence in the observer page about two paragraphs days ago and did not apply it here.
+- *It reads a join one way and not the other.* For true questions asking for a value ("How many staff does the place have?", answer 31) the gap at "staff" came back as "rooms" nine times.
+- *Asked whether two words mean the same thing, the model says no to everything.* "close" and "closes" got 0.14, "people" and "staff" 0.01, "built" and "rebuilt" 0.03. Whether that is this model or the bare way I put the question I cannot say from this run. As asked, it is no use.
+
+**Counted afterwards, with no forecast: the mind's own chance, in these towns.** Taking for each question the look it gave the most chance:
+
+| kind of question | the chance it gave, at the middle |
+|---|---|
+| value (true) | 0.87 |
+| place (true) | 0.77 |
+| reworded (true) | 0.71 |
+| swapped | 0.19 |
+| absent, asking for the place | 0.11 |
+| absent, asking for a value | 0.01 |
+
+Its chance ranks a right reading above a wrong or false one **0.986** of the time here (on real pages, counted the same way on the two frozen runs: 0.919). And it is honest about what it does not say: of 106 readings it gave between 0.60 and 0.75, 92% were right; of 24 between 0.50 and 0.60, 62%; of 207 at 0.75 or more, every one. With the line at 0.60 where it was asked for 0.75 it would have said 128 value questions, 106 place questions and 70 reworded ones rightly, and 9 false ones.
+
+**What I take from it.** In plain text the mind already tells a rewording from a change, with the four numbers it has had all along. A rewording costs it about a bit, so reworded true readings land just under the line it was asked to hold, and it does what it was asked: it does not say them. That is not blindness and not a failure to merge. It is where the line is, and the line belongs to the person asking: a place it will not vouch for is handed over, and a yes moves where its unit starts (ASKER-1). Nothing I put beside its four numbers tonight did better than they do: not a veto among them, a product, another model, three second looks, a program judging what it wrote, or this licence, which did a good deal worse.
+
+What is still open is on real pages, where its ranking is 0.919 and not 0.986. That difference is what the night did not close.
+
+**What this is not.** Not a frozen result and not real text. The count of the mind's own chance was made after the run, with no forecast, on the same rows. The setting stays in `wake/pointer.py`, off, so that this practice can be run again; it has earned no place in the mind and should come out.

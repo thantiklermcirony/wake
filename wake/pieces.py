@@ -14,7 +14,9 @@ another thing, and both are just two words that differ. For those the two
 words are set side by side and one question is put about them alone.
 
 Tried in practice only (gates/pieces.py, gates/swap.py; PREREG/PIECES-1.md,
-SWAP-1.md, SWAP-2.md). The mind uses it only when asked to, with
+SWAP-1.md, SWAP-2.md), and it has not earned a place: handed a clean answer in a
+town it is nearly exact; on real pages it failed by its rule; inside the mind,
+as a licence, it made the mind worse. The mind uses it only when asked to, with
 point={"pieces": "measure"} (take the pieces away and write down what came
 back; decide as before) or "licence" (see wake/pointer.py).
 """

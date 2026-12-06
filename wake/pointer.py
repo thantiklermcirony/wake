@@ -71,6 +71,9 @@ on it: if a number or a name came back as the sentence's other one, the
 reading is not vouched for, however sure the four numbers were; and if every
 piece came back (a word may come back as other words that mean the same), a
 reading under the line is carried to the line and vouched for there.
+Tried in eight towns (PREREG/SWAP-2.md) and it made the mind worse: it
+vouched for 29 of 256 false questions where the mind without it vouched for
+one. It is kept only so that practice can be run again. Do not turn it on.
 
 Where this has been in a frozen run. The mind that points lived the fifth
 frozen life and passed. With `read: written` and the unit, the one mind
