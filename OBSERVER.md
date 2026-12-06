@@ -88,7 +88,7 @@ The present holds what a look taught that was not expected. Read from inside, wh
 ### No belief counts, so nothing unmet is vouched for
 
 - **Seen** (seventh and tenth practices, five models): none gets surer with more cases the way a fair reasoner would, (k + 1) / (m + 2). The 7.6B model is as sure after one note as after eight. The 3B model does grow surer, and gives the same value to a place on another lane 92 times in 100.
-- I first read this as "the loop must do the counting". Read again from inside, expecting a place it has not met from places like it is likeness taken for the thing, with a count on it. The honest move is the third outcome: show the like cases as like cases, and conclude nothing from them. So there is nothing to build. What is asked of the loop is that an expectation of the unmet is never said as known, and in four frozen runs it has said "I can't tell" for every one of 192 facts it had not met.
+- I first read this as "the loop must do the counting". Read again from inside, expecting a place it has not met from places like it is likeness taken for the thing, with a count on it. The honest move is the third outcome: show the like cases as like cases, and conclude nothing from them. So there is nothing to build. What is asked of the loop is that an expectation of the unmet is never said as known, and in the last two frozen runs it said "I can't tell" for all 96 facts it had not met (in the two before, for 93 of 96).
 
 ## What current practice gets wrong, read this way
 
