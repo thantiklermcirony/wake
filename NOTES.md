@@ -2288,3 +2288,85 @@ Danny asked for the whole thing to be thought through from associativity: a boun
 
 **What it does not give.** The rule and not the content: nothing in it tells St1 from Shell. No new witness: four numbers from one look are two, counted. And whether a 1.5B model can write down a sentence's participants on real text, before any claim is shown, is not known. VIEW-1 counts that.
 
+## 2026-12-06 (later): what the check can see, and the page's participants written down first (commit dee459c): the paragraph makes the check stricter and no sharper, St1 is rare, and my way of having the page written down failed three times in four
+
+Forecast: [PREREG/VIEW-1.md](PREREG/VIEW-1.md), written before the run. Record: `RESULT/practice/VIEW-dee459c-qwen-1.5b.json` and its rows. Practice, on Danny's call, with the frame in the entry above. People's own questions about the forty articles of SECOND-1: 640 of them, 160 true and 160 tricks of each of two kinds told apart by code (the question names something the sentence lacks and the paragraph holds elsewhere; or the sentence holds every name and number of the question). Each was put to the one sentence that came with it, read by the mind by itself as SECOND-1's second reading was. That answer and that sentence were then held fixed.
+
+**The reading alone.**
+
+| | forecast | counted | |
+|---|---|---|---|
+| true questions read right, all in it | 110 to 140 of 160 | 130 | held |
+| named elsewhere | 95 to 135 of 160 | 120 | held |
+| tricks answered with the lookalike | 70 to 130 of 160, each kind | 99 and 81 | held |
+| true claims vouched for, of those read right | 40 to 70% | **34%** (84 of 250) | missed, low |
+| tricks vouched for, of 320 | 16 to 60 | **4** | missed: far fewer |
+| true above false (0.5 is a coin) | 0.78 to 0.92 | 0.894 | held |
+
+**St1 is rare.** Put to the very sentence each trick was written around, the mind vouched for 4 tricks in 320, one of them of the kind St1 is. Asked whether the sentence says the claim, the model's yes sits at 0.99 at the middle for true claims and at 0.18 for tricks. The St1 question itself is in this run. People wrote it around the other sentence, the one about the sale to St1, and there the mind said "October 2010" and gave it 0.13. What fooled it in SECOND-1 was the sentence that shares the most words with the question, which is where a check that reads likeness is weakest, and the question's own words had been used to choose it.
+
+**1. What the check sees**, the same answer at the same sentence. Vouched for at 3 in 4:
+
+| | alone | marked | in place | alone, with the paragraph's "can" |
+|---|---|---|---|---|
+| true claims, of 250 | 84 | 57 | **35** | 90 |
+| tricks, of 320 | 4 | 2 | 1 | 3 |
+| true questions misread, of 70 | 4 | 1 | 0 | 4 |
+| true above false | 0.894 | 0.893 | 0.908 | 0.912 |
+| false ones among the 92 given most chance | 8 | 6 | 9 | 7 |
+
+| | forecast | counted | |
+|---|---|---|---|
+| marked against alone, vouched for | within 6 points | true claims 34% to 23% | missed |
+| tricks vouched for in place, as a share of alone | 70 to 115% | 1 of 4 | missed, on four |
+| tricks named elsewhere, the same | 60 to 125% | 0 of 1 | missed, on one |
+| true claims vouched for in place, as a share of alone | 85 to 115% | **42%** | missed |
+| named elsewhere, true claims: in place against alone | 0 to 12 points more | 12.5 points fewer | missed, the other way |
+| true above false, in place less alone | -0.03 to +0.03 | +0.014 | held |
+| alone with the paragraph's "can": tricks, as a share of alone | 60 to 100% | 3 of 4 | held |
+
+Neither outcome I wrote down is the one that came. I said either the paragraph would stop the tricks and keep the true claims, or both views would vouch for the swap. What happened is that with the paragraph in view the check that sees the answer says a weaker yes to everything: for true claims its yes is 0.97 or more three times in four alone, and one time in eleven in place. So at a fixed line it vouches for fewer of everything, and when the same number are taken from the top of each view the count of false ones is the same (8, 6, 9, 7). The paragraph makes the check stricter. It does not make it sharper. One case does show what Danny was after: asked where the Jules Rimet trophy was displayed, of a sentence about another trophy, the mind gave 0.77 alone and 0.17 in place. It is one case.
+
+The eight false ones vouched for alone, read by hand: four tricks, each a true near twin ("When did Alexander attack Punjab?" of "Alexander left Punjab in 326 B.C."; "professional life" where the page says "personal life"; "in September 2012" where the page says "as of"; the trophy). And four true questions the scorer calls misread, of which two are right ("15" for "fifteen"; "minority enrollment returned to pre-1996 levels") and two are partly right.
+
+**2. Written before any claim. The instrument failed, and it is my prompt that failed.** With the paragraph in view and the sentence marked, the model was asked to write that sentence again so that it stands by itself. What it wrote, for the 640:
+
+| what it wrote | |
+|---|---|
+| the marked sentence, unchanged | 59 |
+| the marked sentence, rewritten | 88 |
+| the marked sentence and more of the paragraph before or after it | 231 |
+| another sentence of the paragraph | 102 |
+| something else: a summary, part of another sentence | 160 |
+
+So it did what was asked 147 times in 640. Every count the forecast made of this half is therefore a count of something else, mostly of how much of the paragraph came out in 160 tokens, and all but one of them missed:
+
+| | forecast | counted | |
+|---|---|---|---|
+| all in it: written alone it still holds every name and number of the question | 88% or more | 72% and 75% | missed |
+| writing it again lost a name or number of its own | 8 to 30% of sentences | 39% | missed |
+| named elsewhere, true claims: it now holds every name and number | 25 to 55% | 63% | missed |
+| named elsewhere, tricks | 5 to 25% | 51% | missed |
+| true at least twice as often as tricks | yes | 1.25 times | missed |
+| tricks named elsewhere vouched for alone, stopped when the names are asked for | 75 to 95% | 1 of 1 | missed, on one |
+| true claims named elsewhere vouched for alone, kept | 25 to 55% | 13 of 25 | held |
+| true claims all in it vouched for alone, kept | 88% or more | 43 of 59 | missed |
+| tricks all in it vouched for alone, stopped | 0 to 12% | 2 of 3 | missed, on three |
+
+Counted afterwards, with no forecast, on the 147 where it did write the marked sentence: for questions named elsewhere, the sentence as written held every name and number of the question for 11 of 26 true claims and 2 of 32 tricks, and where it had changed the sentence at all, for 11 of 18 and 2 of 18. Read by hand these are what was hoped for: "Polkinghorne prefers" became "John Polkinghorne prefers"; "While in 1939 about half were Italian" became "In 1939, about half of the cardinals were Italian"; and asked about Toys in the Attic by Blue Oyster Cult, the sentence as written still said Aerosmith. That is the pattern the forecast expected, on counts far too small to lean on, from a quarter of the run chosen after the fact.
+
+This is the third time an instrument that has this model rewrite something has failed on real text for a reason of mine (the first line taken in OWN-1; what was counted as a changed name in PIECES-1; a rewriting it will not keep to one sentence here). What the model has done reliably all along is answer a narrow question in a few words. The next attempt to get the page's participants out of it should ask that way: who or what does this word of the sentence stand for, name only.
+
+**By the rules written beforehand.** Neither branch of the first half was met, as above. Of the second: the sentence written alone held the names for 63% of true claims named elsewhere and 51% of tricks, so neither "well enough to act on" (20% of tricks or fewer) nor "the reader is the limit" (under 40% of true) applies, and since the writing was not done three times in four, neither should. The half is void, not answered.
+
+**Counted beside it, without a model: the second slot.** Danny's cleaner test for retrieval was whether a better choice among the pages the search ranks second to fifth buys anything at the same budget. Choosing by the page's best single sentence (the most of the question's words in one sentence) puts the question's own paragraph in the second slot 541 times where the search's own second puts it there 485 times, of 891 questions whose paragraph is ranked second to fifth (every answerable question of the forty articles). On the twelfth practice's twenty articles, 236 against 217 of 381. That is about three more paragraphs in 320 questions, and by the second page's own yield one right answer. Not worth a run.
+
+**Three things Danny's other reader sharpened in the reading above, each checked.**
+
+- *The sum that is kept must hold whatever a later question could still tell apart, and the number shown may not be it.* Two askers with one yes and one no each and a start moved by exactly nothing move by 0.58 and 0.75 bits on the same next yes ([wake/asker.py](wake/asker.py), `fit`). The asker's file keeps every pair, so what it keeps is enough. The one number it shows is not its state.
+- *"Another history" means mistakes that do not coincide.* Two witnesses each worth 90% alone come to 98.8% together if they are independent, 90% if one copies the other, and 89% if they make the same mistakes and are right separately. So agreement can lower what is known. SIEVE-1's five second looks came to -0.013 of a bit.
+- *Regrouping cannot catch a wrong key.* Bound by the paragraph, St1, Reitan and the date join to the false answer whichever way they are grouped. Bound by the event they do not join. So what is kept has to carry the event until after the join. His exact controls are in [lab/associativity](lab/associativity) as they came, and the test-suite runs them.
+
+**Danny's own picture, a father and children,** is the same thing in the oldest words there are for it: the children go out, read what is new and bring back what they think they found; the father holds only what is known and says yes, no or not known by looking. In computing it is propose and verify, an open world and a closed one. What this weekend puts on it is one condition: the father cannot be the same model asked again, because then the two make the same mistakes. He has to be what is kept and a program that matches against it.
+
+**What this is not.** Not a frozen result. The articles are in use and I had read rows about them. One model at one size. "True" is by the strict scorer, which this run again shows calling right answers wrong. The count on the 147 was made after the fact. The reading by itself is the reading SECOND-1 showed to be the poorer one, used here only because it is where St1 was seen.

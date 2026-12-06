@@ -1,0 +1,49 @@
+{
+  "event_binding": {
+    "typed_shell_reitan": [
+      "2007-08-27"
+    ],
+    "typed_st1_reitan": [],
+    "source_only_st1_reitan": [
+      "2007-08-27"
+    ],
+    "both_joins_associative": true
+  },
+  "pairwise_evidence": {
+    "every_pair_has_a_witness": true,
+    "a_single_event_has_all_three": false
+  },
+  "prefix_and_reusable_blocks": {
+    "function_triples_checked": 64,
+    "prefix_state_classes": 2,
+    "reusable_block_classes": 4,
+    "identity_after_set_one": 1,
+    "reset_after_set_one": 0
+  },
+  "revision_order": {
+    "final_source_version": 2,
+    "read_then_revise_current": false,
+    "revise_then_read_current": true
+  },
+  "early_pruning": {
+    "tested_top_k": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "exact_merge_survives_all": true,
+    "pruned_left_grouping_loses_witness_in_all": true
+  },
+  "information": {
+    "positive_reading_posterior": "9/10",
+    "reading_and_exact_copy_posterior": "9/10",
+    "two_independent_positive_readings_posterior": "81/82",
+    "xor_information_bits": {
+      "either_reading": 0,
+      "both_readings": 1
+    }
+  }
+}
