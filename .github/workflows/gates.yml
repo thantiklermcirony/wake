@@ -755,16 +755,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 3, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
         mind:
-          # first run (a6e8962): the one mind and the mind that points, each with the glance.
-          # now: the mind put forward for the frozen runs, which remembers by the same act as it reads
-          # (c730c86 ran the mind that also remembers by writing: tag qwen-1.5b.same)
-          - {tag: qwen-1.5b.one, args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b"}
+          # first runs (a6e8962, 67ada9a): four towns of the fifth frozen life (seed 7629cfef..., towns 0, 1, 3, 7),
+          # lived again by the one mind as it was built.
+          # now (PREREG/LEAST-1.md, the addition): all eight towns of the sixth frozen life, lived again by
+          # the one mind with its room counted in full and keeping the least that brings it back
+          - {tag: qwen-1.5b.least, args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --keep least"}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      SPENT_SEED: 7629cfef39b1f0433ec46ed3987c31a5ecf28a2c    # the fifth frozen life (RESULT/LIFE-5.json)
+      SPENT_SEED: 01212871d8dd781ab5e72fc34b990b833827cb38    # the sixth frozen life (RESULT/LIFE-6.json)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -48,3 +48,22 @@ In the towns I expect nearly every sentence to stand alone, and on real pages ab
 - **Towns later comes back above 100 with nothing wrong, and real pages carry no less than ROOM-1:** the question is what the sentence alone would lose, and a mind can tell from inside when to keep it. That is the candidate for a frozen life with an honest room.
 - **Real pages carry less than 12:** weighing a sentence alone at the moment it is kept does not foretell weighing it later among everything else held. Then the test has to be made among what is held, or the question is kept always.
 - **Towns later stays low:** sentences there do not stand alone by this test though they are remembered by pointing 47 times in 48, and the rows will say which half of the test refuses them.
+
+## Added 6 December, 05:28 UTC: the sixth frozen life's own eight towns, lived again. Written before this run
+
+The first run is in ([NOTES.md](../NOTES.md)): every range above held, and in the four practice towns the count after its present was full came back from 55 to 131 of 144 with the room counted in full.
+
+Those four towns are the ones this mind has been practised in all week. The eight towns of the sixth frozen life are spent (their rows have been read) and this mind was not built in them. There the mind as frozen, with its room counting only sentences, met 92 of 96, carried 92, found 64 in other words, corrected 31 of 32, said 257 of 288 rightly after its present was full, and said nothing wrong in 1,212. The same eight towns now, with the room counted in full and the least kept (`[life-again]`, arm `qwen-1.5b.least`). Practice: spent towns can test nothing as a gate.
+
+| | the sixth frozen life (room counting sentences only) | forecast |
+|---|---|---|
+| first meetings, of 96 | 92 | 90 to 94 |
+| carried, same question | 92 | 87 to 93 |
+| other words (the frozen bar is 58) | 64 | 58 to 68 |
+| a new value: the old one expected first | 31 of 32 | 28 to 32 |
+| the new value said, at the change and afterwards | 31 and 31 | 28 to 32 each |
+| still so, said afterwards | 39 of 40 | 34 to 40 |
+| later, of 288 | 257 | **235 to 262** |
+| wrong, of everything said | 0 of 1,212 | at most 3 |
+
+If this holds, the pass of the sixth life survives an honest room, in practice. Then the next frozen life is this mind with this rule, and "stays small" can be put to it. The cells to watch are the ones a sentence standing alone could lose: carried, and said afterwards. The one loss in the first run was a reworded sentence after a change.
