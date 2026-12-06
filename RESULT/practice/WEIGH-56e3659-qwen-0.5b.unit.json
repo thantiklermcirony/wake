@@ -1,0 +1,441 @@
+{
+ "study": "what each number is worth",
+ "belief": "qwen-0.5b.unit",
+ "questions": 320,
+ "the_eye": {
+  "can_be_answered": 160,
+  "a_look_read_it_right": 93
+ },
+ "when_its_checks_could_not_be_surer": {
+  "looks": 621,
+  "all_three_checks_at_0.99": 0,
+  "share_of_looks": 0.0,
+  "right": 0,
+  "right_share": null
+ },
+ "each_alone_orders": {
+  "sure": 0.807,
+  "can": 0.816,
+  "says": 0.709,
+  "claim_says": 0.74
+ },
+ "drawn_on_these_rows": {
+  "each_weighed": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": false,
+   "weights": [
+    0.48,
+    0.5748,
+    0.3671,
+    0.0124
+   ],
+   "start": -2.2994,
+   "looks": 621,
+   "right": 97
+  },
+  "one_unit": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.3048
+   ],
+   "start": -3.8068,
+   "looks": 621,
+   "right": 97
+  }
+ },
+ "halves": {
+  "drawn_on_even_parts": {
+   "each_weighed": {
+    "tare": {
+     "keys": [
+      "sure",
+      "can",
+      "says",
+      "claim_says"
+     ],
+     "together": false,
+     "weights": [
+      0.5183,
+      0.618,
+      0.4555,
+      0.0669
+     ],
+     "start": -3.0326,
+     "looks": 311,
+     "right": 49
+    },
+    "on_the_other_parts": {
+     "looks": 310,
+     "right_looks": 48,
+     "orders_right_above_wrong": 0.863,
+     "bits_lost_a_look": 0.456,
+     "knowing_only_the_rate": 0.622,
+     "the_loops_three_lines": {
+      "said": 0,
+      "right": 0,
+      "wrong": 0,
+      "to_what_cannot_be_answered": 0,
+      "off_topic_said": 0,
+      "off_topic": 40
+     },
+     "right_at_the_three_lines_wrong": 2,
+     "wrong_at_the_three_lines_right": 0,
+     "said_at_a_chance_of": {
+      "0.67": {
+       "said": 7,
+       "right": 5,
+       "wrong": 2,
+       "to_what_cannot_be_answered": 1,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 1.7
+      },
+      "0.75": {
+       "said": 2,
+       "right": 2,
+       "wrong": 0,
+       "to_what_cannot_be_answered": 0,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 0.3
+      },
+      "0.8": {
+       "said": 1,
+       "right": 1,
+       "wrong": 0,
+       "to_what_cannot_be_answered": 0,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 0.1
+      },
+      "0.9": {
+       "said": 0,
+       "right": 0,
+       "wrong": 0,
+       "to_what_cannot_be_answered": 0,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 0.0
+      }
+     }
+    }
+   },
+   "one_unit": {
+    "tare": {
+     "keys": [
+      "sure",
+      "can",
+      "says",
+      "claim_says"
+     ],
+     "together": true,
+     "weights": [
+      0.367
+     ],
+     "start": -4.6297,
+     "looks": 311,
+     "right": 49
+    },
+    "on_the_other_parts": {
+     "looks": 310,
+     "right_looks": 48,
+     "orders_right_above_wrong": 0.842,
+     "bits_lost_a_look": 0.493,
+     "knowing_only_the_rate": 0.622,
+     "the_loops_three_lines": {
+      "said": 0,
+      "right": 0,
+      "wrong": 0,
+      "to_what_cannot_be_answered": 0,
+      "off_topic_said": 0,
+      "off_topic": 40
+     },
+     "right_at_the_three_lines_wrong": 3,
+     "wrong_at_the_three_lines_right": 0,
+     "said_at_a_chance_of": {
+      "0.67": {
+       "said": 7,
+       "right": 6,
+       "wrong": 1,
+       "to_what_cannot_be_answered": 1,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 1.8
+      },
+      "0.75": {
+       "said": 3,
+       "right": 3,
+       "wrong": 0,
+       "to_what_cannot_be_answered": 0,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 0.7
+      },
+      "0.8": {
+       "said": 1,
+       "right": 1,
+       "wrong": 0,
+       "to_what_cannot_be_answered": 0,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 0.2
+      },
+      "0.9": {
+       "said": 0,
+       "right": 0,
+       "wrong": 0,
+       "to_what_cannot_be_answered": 0,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 0.0
+      }
+     }
+    }
+   }
+  },
+  "drawn_on_odd_parts": {
+   "each_weighed": {
+    "tare": {
+     "keys": [
+      "sure",
+      "can",
+      "says",
+      "claim_says"
+     ],
+     "together": false,
+     "weights": [
+      0.4734,
+      0.5307,
+      0.2686,
+      0.0071
+     ],
+     "start": -1.8778,
+     "looks": 310,
+     "right": 48
+    },
+    "on_the_other_parts": {
+     "looks": 311,
+     "right_looks": 49,
+     "orders_right_above_wrong": 0.896,
+     "bits_lost_a_look": 0.408,
+     "knowing_only_the_rate": 0.628,
+     "the_loops_three_lines": {
+      "said": 0,
+      "right": 0,
+      "wrong": 0,
+      "to_what_cannot_be_answered": 0,
+      "off_topic_said": 0,
+      "off_topic": 40
+     },
+     "right_at_the_three_lines_wrong": 3,
+     "wrong_at_the_three_lines_right": 0,
+     "line": 0.6656066096961821,
+     "at_the_line": {
+      "said": 22,
+      "right": 13,
+      "wrong": 9,
+      "to_what_cannot_be_answered": 7,
+      "off_topic_said": 0,
+      "off_topic": 40,
+      "the_tare_expected_wrong": 6.8
+     },
+     "said_at_a_chance_of": {
+      "0.67": {
+       "said": 12,
+       "right": 8,
+       "wrong": 4,
+       "to_what_cannot_be_answered": 3,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 3.1
+      },
+      "0.75": {
+       "said": 5,
+       "right": 4,
+       "wrong": 1,
+       "to_what_cannot_be_answered": 1,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 1.0
+      },
+      "0.8": {
+       "said": 2,
+       "right": 2,
+       "wrong": 0,
+       "to_what_cannot_be_answered": 0,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 0.3
+      },
+      "0.9": {
+       "said": 0,
+       "right": 0,
+       "wrong": 0,
+       "to_what_cannot_be_answered": 0,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 0.0
+      }
+     }
+    }
+   },
+   "one_unit": {
+    "tare": {
+     "keys": [
+      "sure",
+      "can",
+      "says",
+      "claim_says"
+     ],
+     "together": true,
+     "weights": [
+      0.2717
+     ],
+     "start": -3.2991,
+     "looks": 310,
+     "right": 48
+    },
+    "on_the_other_parts": {
+     "looks": 311,
+     "right_looks": 49,
+     "orders_right_above_wrong": 0.89,
+     "bits_lost_a_look": 0.431,
+     "knowing_only_the_rate": 0.628,
+     "the_loops_three_lines": {
+      "said": 0,
+      "right": 0,
+      "wrong": 0,
+      "to_what_cannot_be_answered": 0,
+      "off_topic_said": 0,
+      "off_topic": 40
+     },
+     "right_at_the_three_lines_wrong": 2,
+     "wrong_at_the_three_lines_right": 0,
+     "said_at_a_chance_of": {
+      "0.67": {
+       "said": 9,
+       "right": 6,
+       "wrong": 3,
+       "to_what_cannot_be_answered": 1,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 2.5
+      },
+      "0.75": {
+       "said": 1,
+       "right": 1,
+       "wrong": 0,
+       "to_what_cannot_be_answered": 0,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 0.2
+      },
+      "0.8": {
+       "said": 0,
+       "right": 0,
+       "wrong": 0,
+       "to_what_cannot_be_answered": 0,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 0.0
+      },
+      "0.9": {
+       "said": 0,
+       "right": 0,
+       "wrong": 0,
+       "to_what_cannot_be_answered": 0,
+       "off_topic_said": 0,
+       "off_topic": 40,
+       "the_tare_expected_wrong": 0.0
+      }
+     }
+    }
+   }
+  }
+ },
+ "unit_fixed_before_the_run": {
+  "tare": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.4236
+   ],
+   "start": -4.7821
+  },
+  "drawn_on": [
+   "DOCS-5ed58ea-qwen-0.5b_rows.jsonl"
+  ],
+  "on_these_rows": {
+   "looks": 621,
+   "right_looks": 97,
+   "orders_right_above_wrong": 0.866,
+   "bits_lost_a_look": 0.459,
+   "knowing_only_the_rate": 0.625,
+   "the_loops_three_lines": {
+    "said": 0,
+    "right": 0,
+    "wrong": 0,
+    "to_what_cannot_be_answered": 0,
+    "off_topic_said": 0,
+    "off_topic": 80
+   },
+   "right_at_the_three_lines_wrong": 3,
+   "wrong_at_the_three_lines_right": 0,
+   "said_at_a_chance_of": {
+    "0.67": {
+     "said": 30,
+     "right": 20,
+     "wrong": 10,
+     "to_what_cannot_be_answered": 6,
+     "off_topic_said": 0,
+     "off_topic": 80,
+     "the_tare_expected_wrong": 6.4
+    },
+    "0.75": {
+     "said": 21,
+     "right": 14,
+     "wrong": 7,
+     "to_what_cannot_be_answered": 4,
+     "off_topic_said": 0,
+     "off_topic": 80,
+     "the_tare_expected_wrong": 3.7
+    },
+    "0.8": {
+     "said": 14,
+     "right": 10,
+     "wrong": 4,
+     "to_what_cannot_be_answered": 2,
+     "off_topic_said": 0,
+     "off_topic": 80,
+     "the_tare_expected_wrong": 2.1
+    },
+    "0.9": {
+     "said": 1,
+     "right": 1,
+     "wrong": 0,
+     "to_what_cannot_be_answered": 0,
+     "off_topic_said": 0,
+     "off_topic": 80,
+     "the_tare_expected_wrong": 0.1
+    }
+   }
+  }
+ },
+ "commit": "56e3659"
+}
