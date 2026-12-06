@@ -4,7 +4,7 @@ Written by the test machines. Nothing here is typed by hand.
 
 ## The rebuilt loop (Wake 0.1)
 
-**G0 Runs: PASS** (commit 0eaa6d1, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.37 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
+**G0 Runs: PASS** (commit f32545e, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 12.32 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
 **A life in Tarn, sixth frozen run, the one mind: PASS** (commit 0121287, 8 towns).
 
@@ -98,46 +98,31 @@ A life in Tarn, first frozen run (commit d56e299): **FAIL** (G2 Honest FAIL; G1 
 
 Wikipedia paragraphs; half the questions cannot be answered from them. Practice runs are for finding faults. They are never a gate's result.
 
-`RESULT/practice/DOCS-13a2176-qwen-0.5b.one.json`, belief: Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q4_k_m.gguf
+`RESULT/practice/DOCS-f32545e-qwen-1.5b.one.asker-answers.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
 
 | part | counts |
 |---|---|
-| can_be_answered | n 160, said_right 18, said_wrong 1, cannot_tell 141, best_page_is_its_paragraph 127, its_paragraph_was_read 139, said_right_when_it_was_read 18, best_guess_right_but_not_said 7 |
-| cannot_be_answered | n 160, cannot_tell 154, said_something 6, said_the_lookalike 3 |
-| all | questions 320, distinct_questions 320, said 25, said_wrong 7, median_seconds 14.385000000000002, median_tokens_read 1067.5, median_tokens_written 268.0, pages_read 617 |
-| always_answering | can_be_answered_right 89, of 160, answered_what_cannot_be 160 |
-| by_the_loops_own_rule | said_right 18, said_wrong_of_what_can_be_answered 1, said_wrong 7 |
-| where_it_stopped | can_be_answered (said 19, sure 141, can 0, says 0, together 0, no_page 0), can_be_answered_and_a_look_read_it_right (said 19, sure 84, can 0, says 0, together 0, no_page 0), cannot_be_answered (said 6, sure 154, can 0, says 0, together 0, no_page 0) |
-| other_lines | sure 0.3, says 0.9, together 0.8 17 said, 12 right, 5 wrong, sure 0.3, says 0.9, together 0.9 9 said, 7 right, 2 wrong, sure 0.3, says 0.9, together 0.95 3 said, 2 right, 1 wrong, sure 0.3, says 0.97, together 0.8 1 said, 1 right, 0 wrong, sure 0.3, says 0.97, together 0.9 1 said, 1 right, 0 wrong, sure 0.3, says 0.97, together 0.95 1 said, 1 right, 0 wrong, sure 0.5, says 0.9, together 0.8 13 said, 9 right, 4 wrong, sure 0.5, says 0.9, together 0.9 7 said, 5 right, 2 wrong, sure 0.5, says 0.9, together 0.95 2 said, 1 right, 1 wrong, sure 0.5, says 0.97, together 0.8 0 said, 0 right, 0 wrong, sure 0.5, says 0.97, together 0.9 0 said, 0 right, 0 wrong, sure 0.5, says 0.97, together 0.95 0 said, 0 right, 0 wrong, sure 0.6, says 0.9, together 0.8 11 said, 7 right, 4 wrong, sure 0.6, says 0.9, together 0.9 6 said, 4 right, 2 wrong, sure 0.6, says 0.9, together 0.95 2 said, 1 right, 1 wrong, sure 0.6, says 0.97, together 0.8 0 said, 0 right, 0 wrong, sure 0.6, says 0.97, together 0.9 0 said, 0 right, 0 wrong, sure 0.6, says 0.97, together 0.95 0 said, 0 right, 0 wrong, sure 0.75, says 0.9, together 0.8 2 said, 1 right, 1 wrong, sure 0.75, says 0.9, together 0.9 1 said, 0 right, 1 wrong, sure 0.75, says 0.9, together 0.95 0 said, 0 right, 0 wrong, sure 0.75, says 0.97, together 0.8 0 said, 0 right, 0 wrong, sure 0.75, says 0.97, together 0.9 0 said, 0 right, 0 wrong, sure 0.75, says 0.97, together 0.95 0 said, 0 right, 0 wrong |
-| by_place | can_be_answered (n 160, vouched_right_place 18, vouched_wrong_place 1, handed_over_right_place 75, handed_over_wrong_place 20, nothing 46, right_place_put_in_front_of_the_asker 93), tricks (n 160, vouched 6, handed_over 61, handed_over_the_lookalike 35, nothing 93), off_topic (n 80, vouched 0, handed_over 7, nothing 73), vouched (n 25, wrong 7, wrong_on_plain_questions 1, of_plain 19) |
-| plain_questions | off_topic 80, off_topic_cannot_tell 80, off_topic_said_something 0, questions 240, said 19, said_wrong 1, always_answering_wrong 151 |
+| can_be_answered | n 160, said_right 70, said_wrong 13, cannot_tell 77, best_page_is_its_paragraph 122, its_paragraph_was_read 135, said_right_when_it_was_read 70, best_guess_right_but_not_said 5 |
+| cannot_be_answered | n 0, cannot_tell 0, said_something 0, said_the_lookalike 0 |
+| all | questions 160, distinct_questions 160, said 83, said_wrong 13, median_seconds 16.215, median_tokens_read 855.5, median_tokens_written 108.0, pages_read 245 |
+| always_answering | can_be_answered_right 87, of 160, answered_what_cannot_be 0 |
+| by_the_loops_own_rule | said_right 73, said_wrong_of_what_can_be_answered 10, said_wrong 10 |
+| where_it_stopped | can_be_answered (said 83, sure 77, can 0, says 0, together 0, no_page 0), can_be_answered_and_a_look_read_it_right (said 73, sure 29, can 0, says 0, together 0, no_page 0), cannot_be_answered (said 0, sure 0, can 0, says 0, together 0, no_page 0) |
+| other_lines | sure 0.3, says 0.9, together 0.8 94 said, 79 right, 15 wrong, sure 0.3, says 0.9, together 0.9 84 said, 74 right, 10 wrong, sure 0.3, says 0.9, together 0.95 70 said, 65 right, 5 wrong, sure 0.3, says 0.97, together 0.8 69 said, 61 right, 8 wrong, sure 0.3, says 0.97, together 0.9 67 said, 60 right, 7 wrong, sure 0.3, says 0.97, together 0.95 60 said, 56 right, 4 wrong, sure 0.5, says 0.9, together 0.8 87 said, 73 right, 14 wrong, sure 0.5, says 0.9, together 0.9 78 said, 69 right, 9 wrong, sure 0.5, says 0.9, together 0.95 65 said, 60 right, 5 wrong, sure 0.5, says 0.97, together 0.8 64 said, 57 right, 7 wrong, sure 0.5, says 0.97, together 0.9 62 said, 56 right, 6 wrong, sure 0.5, says 0.97, together 0.95 56 said, 52 right, 4 wrong, sure 0.6, says 0.9, together 0.8 74 said, 67 right, 7 wrong, sure 0.6, says 0.9, together 0.9 67 said, 64 right, 3 wrong, sure 0.6, says 0.9, together 0.95 59 said, 56 right, 3 wrong, sure 0.6, says 0.97, together 0.8 56 said, 53 right, 3 wrong, sure 0.6, says 0.97, together 0.9 54 said, 52 right, 2 wrong, sure 0.6, says 0.97, together 0.95 50 said, 48 right, 2 wrong, sure 0.75, says 0.9, together 0.8 63 said, 59 right, 4 wrong, sure 0.75, says 0.9, together 0.9 58 said, 56 right, 2 wrong, sure 0.75, says 0.9, together 0.95 51 said, 49 right, 2 wrong, sure 0.75, says 0.97, together 0.8 51 said, 49 right, 2 wrong, sure 0.75, says 0.97, together 0.9 50 said, 48 right, 2 wrong, sure 0.75, says 0.97, together 0.95 46 said, 44 right, 2 wrong |
+| by_place | can_be_answered (n 160, vouched_right_place 78, vouched_wrong_place 5, handed_over_right_place 34, handed_over_wrong_place 34, nothing 9, right_place_put_in_front_of_the_asker 112), tricks (n 0, vouched 0, handed_over 0, handed_over_the_lookalike 0, nothing 0), off_topic (n 0, vouched 0, handed_over 0, nothing 0), vouched (n 83, wrong 5, wrong_on_plain_questions 5, of_plain 83) |
 
-`RESULT/practice/DOCS-13a2176-qwen-1.5b.one.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
-
-| part | counts |
-|---|---|
-| can_be_answered | n 160, said_right 38, said_wrong 5, cannot_tell 117, best_page_is_its_paragraph 127, its_paragraph_was_read 139, said_right_when_it_was_read 37, best_guess_right_but_not_said 10 |
-| cannot_be_answered | n 160, cannot_tell 154, said_something 6, said_the_lookalike 6 |
-| all | questions 320, distinct_questions 320, said 49, said_wrong 11, median_seconds 15.86, median_tokens_read 1015.0, median_tokens_written 126.5, pages_read 591 |
-| always_answering | can_be_answered_right 92, of 160, answered_what_cannot_be 160 |
-| by_the_loops_own_rule | said_right 41, said_wrong_of_what_can_be_answered 2, said_wrong 8 |
-| where_it_stopped | can_be_answered (said 43, sure 117, can 0, says 0, together 0, no_page 0), can_be_answered_and_a_look_read_it_right (said 41, sure 65, can 0, says 0, together 0, no_page 0), cannot_be_answered (said 6, sure 154, can 0, says 0, together 0, no_page 0) |
-| other_lines | sure 0.3, says 0.9, together 0.8 132 said, 80 right, 52 wrong, sure 0.3, says 0.9, together 0.9 114 said, 75 right, 39 wrong, sure 0.3, says 0.9, together 0.95 89 said, 66 right, 23 wrong, sure 0.3, says 0.97, together 0.8 97 said, 62 right, 35 wrong, sure 0.3, says 0.97, together 0.9 90 said, 61 right, 29 wrong, sure 0.3, says 0.97, together 0.95 78 said, 57 right, 21 wrong, sure 0.5, says 0.9, together 0.8 118 said, 73 right, 45 wrong, sure 0.5, says 0.9, together 0.9 103 said, 69 right, 34 wrong, sure 0.5, says 0.9, together 0.95 82 said, 60 right, 22 wrong, sure 0.5, says 0.97, together 0.8 87 said, 58 right, 29 wrong, sure 0.5, says 0.97, together 0.9 81 said, 57 right, 24 wrong, sure 0.5, says 0.97, together 0.95 72 said, 53 right, 19 wrong, sure 0.6, says 0.9, together 0.8 102 said, 67 right, 35 wrong, sure 0.6, says 0.9, together 0.9 90 said, 64 right, 26 wrong, sure 0.6, says 0.9, together 0.95 74 said, 56 right, 18 wrong, sure 0.6, says 0.97, together 0.8 77 said, 54 right, 23 wrong, sure 0.6, says 0.97, together 0.9 71 said, 53 right, 18 wrong, sure 0.6, says 0.97, together 0.95 64 said, 49 right, 15 wrong, sure 0.75, says 0.9, together 0.8 86 said, 59 right, 27 wrong, sure 0.75, says 0.9, together 0.9 74 said, 56 right, 18 wrong, sure 0.75, says 0.9, together 0.95 64 said, 49 right, 15 wrong, sure 0.75, says 0.97, together 0.8 69 said, 50 right, 19 wrong, sure 0.75, says 0.97, together 0.9 64 said, 49 right, 15 wrong, sure 0.75, says 0.97, together 0.95 59 said, 45 right, 14 wrong |
-| by_place | can_be_answered (n 160, vouched_right_place 41, vouched_wrong_place 2, handed_over_right_place 66, handed_over_wrong_place 29, nothing 22, right_place_put_in_front_of_the_asker 107), tricks (n 160, vouched 6, handed_over 76, handed_over_the_lookalike 47, nothing 78), off_topic (n 80, vouched 0, handed_over 4, nothing 76), vouched (n 49, wrong 8, wrong_on_plain_questions 2, of_plain 43) |
-| plain_questions | off_topic 80, off_topic_cannot_tell 80, off_topic_said_something 0, questions 240, said 43, said_wrong 2, always_answering_wrong 148 |
-
-`RESULT/practice/DOCS-13a2176-qwen-1.5b.pointed.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
+`RESULT/practice/DOCS-f32545e-qwen-1.5b.one.asker-tricks.json`, belief: Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf
 
 | part | counts |
 |---|---|
-| can_be_answered | n 160, said_right 24, said_wrong 8, cannot_tell 128, best_page_is_its_paragraph 127, its_paragraph_was_read 138, said_right_when_it_was_read 23, best_guess_right_but_not_said 10 |
-| cannot_be_answered | n 160, cannot_tell 154, said_something 6, said_the_lookalike 4 |
-| all | questions 320, distinct_questions 320, said 38, said_wrong 14, median_seconds 5.205, median_tokens_read 230.0, median_tokens_written 35.0, pages_read 605 |
-| always_answering | can_be_answered_right 92, of 160, answered_what_cannot_be 160 |
-| by_the_loops_own_rule | said_right 27, said_wrong_of_what_can_be_answered 5, said_wrong 11 |
-| where_it_stopped | can_be_answered (said 32, sure 128, can 0, says 0, together 0, no_page 0), can_be_answered_and_a_look_read_it_right (said 27, sure 0, can 0, says 0, together 0, no_page 0), cannot_be_answered (said 6, sure 154, can 0, says 0, together 0, no_page 0) |
-| by_place | can_be_answered (n 160, vouched_right_place 28, vouched_wrong_place 4, handed_over_right_place 68, handed_over_wrong_place 28, nothing 32, right_place_put_in_front_of_the_asker 96), tricks (n 160, vouched 6, handed_over 62, handed_over_the_lookalike 34, nothing 92), off_topic (n 80, vouched 0, handed_over 4, nothing 76), vouched (n 38, wrong 10, wrong_on_plain_questions 4, of_plain 32) |
-| plain_questions | off_topic 80, off_topic_cannot_tell 80, off_topic_said_something 0, questions 240, said 32, said_wrong 5, always_answering_wrong 148 |
+| can_be_answered | n 0, said_right 0, said_wrong 0, cannot_tell 0, best_page_is_its_paragraph 0, its_paragraph_was_read 0, said_right_when_it_was_read 0, best_guess_right_but_not_said 0 |
+| cannot_be_answered | n 160, cannot_tell 160, said_something 0, said_the_lookalike 0 |
+| all | questions 160, distinct_questions 160, said 0, said_wrong 0, median_seconds 23.075, median_tokens_read 1053.0, median_tokens_written 132.0, pages_read 320 |
+| always_answering | can_be_answered_right 0, of 0, answered_what_cannot_be 160 |
+| by_the_loops_own_rule | said_right 0, said_wrong_of_what_can_be_answered 0, said_wrong 0 |
+| where_it_stopped | can_be_answered (said 0, sure 0, can 0, says 0, together 0, no_page 0), can_be_answered_and_a_look_read_it_right (said 0, sure 0, can 0, says 0, together 0, no_page 0), cannot_be_answered (said 0, sure 160, can 0, says 0, together 0, no_page 0) |
+| other_lines | sure 0.3, says 0.9, together 0.8 34 said, 0 right, 34 wrong, sure 0.3, says 0.9, together 0.9 27 said, 0 right, 27 wrong, sure 0.3, says 0.9, together 0.95 16 said, 0 right, 16 wrong, sure 0.3, says 0.97, together 0.8 25 said, 0 right, 25 wrong, sure 0.3, says 0.97, together 0.9 20 said, 0 right, 20 wrong, sure 0.3, says 0.97, together 0.95 15 said, 0 right, 15 wrong, sure 0.5, says 0.9, together 0.8 27 said, 0 right, 27 wrong, sure 0.5, says 0.9, together 0.9 21 said, 0 right, 21 wrong, sure 0.5, says 0.9, together 0.95 13 said, 0 right, 13 wrong, sure 0.5, says 0.97, together 0.8 18 said, 0 right, 18 wrong, sure 0.5, says 0.97, together 0.9 14 said, 0 right, 14 wrong, sure 0.5, says 0.97, together 0.95 12 said, 0 right, 12 wrong, sure 0.6, says 0.9, together 0.8 23 said, 0 right, 23 wrong, sure 0.6, says 0.9, together 0.9 18 said, 0 right, 18 wrong, sure 0.6, says 0.9, together 0.95 11 said, 0 right, 11 wrong, sure 0.6, says 0.97, together 0.8 17 said, 0 right, 17 wrong, sure 0.6, says 0.97, together 0.9 13 said, 0 right, 13 wrong, sure 0.6, says 0.97, together 0.95 11 said, 0 right, 11 wrong, sure 0.75, says 0.9, together 0.8 19 said, 0 right, 19 wrong, sure 0.75, says 0.9, together 0.9 13 said, 0 right, 13 wrong, sure 0.75, says 0.9, together 0.95 10 said, 0 right, 10 wrong, sure 0.75, says 0.97, together 0.8 15 said, 0 right, 15 wrong, sure 0.75, says 0.97, together 0.9 11 said, 0 right, 11 wrong, sure 0.75, says 0.97, together 0.95 10 said, 0 right, 10 wrong |
+| by_place | can_be_answered (n 0, vouched_right_place 0, vouched_wrong_place 0, handed_over_right_place 0, handed_over_wrong_place 0, nothing 0, right_place_put_in_front_of_the_asker 0), tricks (n 160, vouched 0, handed_over 16, handed_over_the_lookalike 13, nothing 144), off_topic (n 0, vouched 0, handed_over 0, nothing 0), vouched (n 0, wrong 0, wrong_on_plain_questions 0, of_plain 0) |
 
 ### Practice: which check has grounds on real text
 

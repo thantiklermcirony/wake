@@ -1,0 +1,61 @@
+{
+ "study": "what each number is worth",
+ "belief": "qwen-1.5b.one.asker-tricks",
+ "questions": 160,
+ "the_eye": {
+  "can_be_answered": 0,
+  "a_look_read_it_right": 0
+ },
+ "when_its_checks_could_not_be_surer": {
+  "looks": 320,
+  "all_three_checks_at_0.99": 4,
+  "share_of_looks": 0.013,
+  "right": 0,
+  "right_share": 0.0
+ },
+ "each_alone_orders": {
+  "sure": null,
+  "can": null,
+  "says": null,
+  "claim_says": null
+ },
+ "drawn_on_these_rows": {
+  "each_weighed": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": false,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start": -9.9643,
+   "looks": 320,
+   "right": 0,
+   "cannot_be_weighed": true
+  },
+  "one_unit": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.0
+   ],
+   "start": -9.9643,
+   "looks": 320,
+   "right": 0,
+   "cannot_be_weighed": true
+  }
+ },
+ "halves": {},
+ "commit": "f32545e"
+}

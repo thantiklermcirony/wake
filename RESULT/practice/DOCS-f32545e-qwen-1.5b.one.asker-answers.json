@@ -1,0 +1,161 @@
+{
+ "study": "docs",
+ "data": "SQuAD 2.0 (CC BY-SA 4.0): train-v2.0.json, practice half",
+ "data_sha256": [
+  "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002"
+ ],
+ "model": [
+  "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+ ],
+ "commit": "f32545eb65d56176f155764a9b3691fd8f052034",
+ "when_utc": "2026-12-06T05:06:32Z",
+ "towns": 1,
+ "articles": [
+  [
+   "Rule_of_law",
+   "Asphalt",
+   "Macintosh",
+   "East_Prussia",
+   "Eton_College",
+   "Armenians",
+   "Czech_language",
+   "51st_state",
+   "Appalachian_Mountains",
+   "Mesozoic",
+   "Canon_law",
+   "Guam",
+   "States_of_Germany",
+   "Genocide",
+   "Uranium",
+   "Saint_Barth%C3%A9lemy",
+   "Biodiversity",
+   "Spanish_language_in_the_United_States",
+   "Mary_(mother_of_Jesus)",
+   "Utrecht"
+  ]
+ ],
+ "pages": [
+  671
+ ],
+ "tally": {
+  "can_be_answered": {
+   "n": 160,
+   "said_right": 70,
+   "said_wrong": 13,
+   "cannot_tell": 77,
+   "best_page_is_its_paragraph": 122,
+   "its_paragraph_was_read": 135,
+   "said_right_when_it_was_read": 70,
+   "best_guess_right_but_not_said": 5
+  },
+  "cannot_be_answered": {
+   "n": 0,
+   "cannot_tell": 0,
+   "said_something": 0,
+   "said_the_lookalike": 0
+  },
+  "all": {
+   "questions": 160,
+   "distinct_questions": 160,
+   "said": 83,
+   "said_wrong": 13,
+   "median_seconds": 16.215,
+   "median_tokens_read": 855.5,
+   "median_tokens_written": 108.0,
+   "pages_read": 245
+  },
+  "always_answering": {
+   "can_be_answered_right": 87,
+   "of": 160,
+   "answered_what_cannot_be": 0
+  },
+  "by_the_loops_own_rule": {
+   "said_right": 73,
+   "said_wrong_of_what_can_be_answered": 10,
+   "said_wrong": 10
+  },
+  "where_it_stopped": {
+   "can_be_answered": {
+    "said": 83,
+    "sure": 77,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   },
+   "can_be_answered_and_a_look_read_it_right": {
+    "said": 73,
+    "sure": 29,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   },
+   "cannot_be_answered": {
+    "said": 0,
+    "sure": 0,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   }
+  },
+  "other_lines": {
+   "sure 0.3, says 0.9, together 0.8": "94 said, 79 right, 15 wrong",
+   "sure 0.3, says 0.9, together 0.9": "84 said, 74 right, 10 wrong",
+   "sure 0.3, says 0.9, together 0.95": "70 said, 65 right, 5 wrong",
+   "sure 0.3, says 0.97, together 0.8": "69 said, 61 right, 8 wrong",
+   "sure 0.3, says 0.97, together 0.9": "67 said, 60 right, 7 wrong",
+   "sure 0.3, says 0.97, together 0.95": "60 said, 56 right, 4 wrong",
+   "sure 0.5, says 0.9, together 0.8": "87 said, 73 right, 14 wrong",
+   "sure 0.5, says 0.9, together 0.9": "78 said, 69 right, 9 wrong",
+   "sure 0.5, says 0.9, together 0.95": "65 said, 60 right, 5 wrong",
+   "sure 0.5, says 0.97, together 0.8": "64 said, 57 right, 7 wrong",
+   "sure 0.5, says 0.97, together 0.9": "62 said, 56 right, 6 wrong",
+   "sure 0.5, says 0.97, together 0.95": "56 said, 52 right, 4 wrong",
+   "sure 0.6, says 0.9, together 0.8": "74 said, 67 right, 7 wrong",
+   "sure 0.6, says 0.9, together 0.9": "67 said, 64 right, 3 wrong",
+   "sure 0.6, says 0.9, together 0.95": "59 said, 56 right, 3 wrong",
+   "sure 0.6, says 0.97, together 0.8": "56 said, 53 right, 3 wrong",
+   "sure 0.6, says 0.97, together 0.9": "54 said, 52 right, 2 wrong",
+   "sure 0.6, says 0.97, together 0.95": "50 said, 48 right, 2 wrong",
+   "sure 0.75, says 0.9, together 0.8": "63 said, 59 right, 4 wrong",
+   "sure 0.75, says 0.9, together 0.9": "58 said, 56 right, 2 wrong",
+   "sure 0.75, says 0.9, together 0.95": "51 said, 49 right, 2 wrong",
+   "sure 0.75, says 0.97, together 0.8": "51 said, 49 right, 2 wrong",
+   "sure 0.75, says 0.97, together 0.9": "50 said, 48 right, 2 wrong",
+   "sure 0.75, says 0.97, together 0.95": "46 said, 44 right, 2 wrong"
+  },
+  "by_place": {
+   "can_be_answered": {
+    "n": 160,
+    "vouched_right_place": 78,
+    "vouched_wrong_place": 5,
+    "handed_over_right_place": 34,
+    "handed_over_wrong_place": 34,
+    "nothing": 9,
+    "right_place_put_in_front_of_the_asker": 112
+   },
+   "tricks": {
+    "n": 0,
+    "vouched": 0,
+    "handed_over": 0,
+    "handed_over_the_lookalike": 0,
+    "nothing": 0
+   },
+   "off_topic": {
+    "n": 0,
+    "vouched": 0,
+    "handed_over": 0,
+    "nothing": 0
+   },
+   "vouched": {
+    "n": 83,
+    "wrong": 5,
+    "wrong_on_plain_questions": 5,
+    "of_plain": 83
+   }
+  }
+ },
+ "seconds": 3760.9
+}
