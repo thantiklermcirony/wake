@@ -4,7 +4,7 @@ Written by the test machines. Nothing here is typed by hand.
 
 ## The rebuilt loop (Wake 0.1)
 
-**G0 Runs: PASS** (commit 8d99dfc, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.02 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
+**G0 Runs: PASS** (commit dee459c, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 8.29 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
 **A life in Tarn, sixth frozen run, the one mind: PASS** (commit 0121287, 8 towns).
 

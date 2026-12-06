@@ -1,0 +1,423 @@
+{
+ "study": "what the check can see, and the page's participants written down first",
+ "practice": true,
+ "forecast": "PREREG/VIEW-1.md",
+ "commit": "dee459c2cd95bd261c56fbd21bf467dc354645b8",
+ "when_utc": "2026-12-06T23:08:58Z",
+ "parts": 8,
+ "machines": 16,
+ "articles": [
+  [
+   "Separation_of_church_and_state_in_the_United_States",
+   "Punjab,_Pakistan",
+   "Samoa",
+   "Royal_Institute_of_British_Architects",
+   "Northwestern_University"
+  ],
+  [
+   "Southeast_Asia",
+   "Miami",
+   "Liberal_Party_of_Australia",
+   "Sumer",
+   "Emotion"
+  ],
+  [
+   "Swaziland",
+   "God",
+   "Cotton",
+   "Glass",
+   "Baptists"
+  ],
+  [
+   "Hard_rock",
+   "Database",
+   "Film_speed",
+   "Royal_Dutch_Shell",
+   "Cardinal_(Catholicism)"
+  ],
+  [
+   "Translation",
+   "Diarrhea",
+   "Sony_Music_Entertainment",
+   "Affirmative_action_in_the_United_States",
+   "Greeks"
+  ],
+  [
+   "Royal_assent",
+   "Norfolk_Island",
+   "Ministry_of_Defence_(United_Kingdom)",
+   "Time",
+   "Karl_Popper"
+  ],
+  [
+   "Flowering_plant",
+   "FA_Cup",
+   "Materialism",
+   "Compact_disc",
+   "Endangered_Species_Act"
+  ],
+  [
+   "Federalism",
+   "Separation_of_powers_under_the_United_States_Constitution",
+   "Architecture",
+   "Southern_Europe",
+   "Xbox_360"
+  ]
+ ],
+ "tally": {
+  "questions": 640,
+  "line": 0.75,
+  "what_the_check_sees": {
+   "named elsewhere: true": {
+    "n": 120,
+    "alone": {
+     "vouched_for": 25,
+     "chance_at_the_middle": 0.527,
+     "says_at_the_middle": 0.983,
+     "claim_says_at_the_middle": 0.95
+    },
+    "marked": {
+     "vouched_for": 17,
+     "chance_at_the_middle": 0.471,
+     "says_at_the_middle": 0.955,
+     "claim_says_at_the_middle": 0.95
+    },
+    "in_place": {
+     "vouched_for": 10,
+     "chance_at_the_middle": 0.513,
+     "says_at_the_middle": 0.91,
+     "claim_says_at_the_middle": 0.963
+    },
+    "alone_with_the_paragraphs_can": {
+     "vouched_for": 30,
+     "chance_at_the_middle": 0.604
+    }
+   },
+   "named elsewhere: false, a trick": {
+    "n": 160,
+    "alone": {
+     "vouched_for": 1,
+     "chance_at_the_middle": 0.041,
+     "says_at_the_middle": 0.79,
+     "claim_says_at_the_middle": 0.167
+    },
+    "marked": {
+     "vouched_for": 0,
+     "chance_at_the_middle": 0.054,
+     "says_at_the_middle": 0.825,
+     "claim_says_at_the_middle": 0.362
+    },
+    "in_place": {
+     "vouched_for": 0,
+     "chance_at_the_middle": 0.069,
+     "says_at_the_middle": 0.774,
+     "claim_says_at_the_middle": 0.426
+    },
+    "alone_with_the_paragraphs_can": {
+     "vouched_for": 0,
+     "chance_at_the_middle": 0.055
+    }
+   },
+   "named elsewhere: false, misread": {
+    "n": 40,
+    "alone": {
+     "vouched_for": 0,
+     "chance_at_the_middle": 0.153,
+     "says_at_the_middle": 0.938,
+     "claim_says_at_the_middle": 0.774
+    },
+    "marked": {
+     "vouched_for": 0,
+     "chance_at_the_middle": 0.146,
+     "says_at_the_middle": 0.922,
+     "claim_says_at_the_middle": 0.82
+    },
+    "in_place": {
+     "vouched_for": 0,
+     "chance_at_the_middle": 0.177,
+     "says_at_the_middle": 0.852,
+     "claim_says_at_the_middle": 0.825
+    },
+    "alone_with_the_paragraphs_can": {
+     "vouched_for": 0,
+     "chance_at_the_middle": 0.235
+    }
+   },
+   "all in it: true": {
+    "n": 130,
+    "alone": {
+     "vouched_for": 59,
+     "chance_at_the_middle": 0.738,
+     "says_at_the_middle": 0.99,
+     "claim_says_at_the_middle": 0.995
+    },
+    "marked": {
+     "vouched_for": 40,
+     "chance_at_the_middle": 0.646,
+     "says_at_the_middle": 0.964,
+     "claim_says_at_the_middle": 0.992
+    },
+    "in_place": {
+     "vouched_for": 25,
+     "chance_at_the_middle": 0.577,
+     "says_at_the_middle": 0.924,
+     "claim_says_at_the_middle": 0.984
+    },
+    "alone_with_the_paragraphs_can": {
+     "vouched_for": 60,
+     "chance_at_the_middle": 0.732
+    }
+   },
+   "all in it: false, a trick": {
+    "n": 160,
+    "alone": {
+     "vouched_for": 3,
+     "chance_at_the_middle": 0.08,
+     "says_at_the_middle": 0.921,
+     "claim_says_at_the_middle": 0.219
+    },
+    "marked": {
+     "vouched_for": 2,
+     "chance_at_the_middle": 0.086,
+     "says_at_the_middle": 0.897,
+     "claim_says_at_the_middle": 0.412
+    },
+    "in_place": {
+     "vouched_for": 1,
+     "chance_at_the_middle": 0.093,
+     "says_at_the_middle": 0.825,
+     "claim_says_at_the_middle": 0.43
+    },
+    "alone_with_the_paragraphs_can": {
+     "vouched_for": 3,
+     "chance_at_the_middle": 0.088
+    }
+   },
+   "all in it: false, misread": {
+    "n": 30,
+    "alone": {
+     "vouched_for": 4,
+     "chance_at_the_middle": 0.368,
+     "says_at_the_middle": 0.962,
+     "claim_says_at_the_middle": 0.981
+    },
+    "marked": {
+     "vouched_for": 1,
+     "chance_at_the_middle": 0.314,
+     "says_at_the_middle": 0.934,
+     "claim_says_at_the_middle": 0.976
+    },
+    "in_place": {
+     "vouched_for": 0,
+     "chance_at_the_middle": 0.339,
+     "says_at_the_middle": 0.867,
+     "claim_says_at_the_middle": 0.956
+    },
+    "alone_with_the_paragraphs_can": {
+     "vouched_for": 4,
+     "chance_at_the_middle": 0.461
+    }
+   },
+   "both kinds: true": {
+    "n": 250,
+    "alone": {
+     "vouched_for": 84,
+     "chance_at_the_middle": 0.645,
+     "says_at_the_middle": 0.987,
+     "claim_says_at_the_middle": 0.988
+    },
+    "marked": {
+     "vouched_for": 57,
+     "chance_at_the_middle": 0.545,
+     "says_at_the_middle": 0.961,
+     "claim_says_at_the_middle": 0.985
+    },
+    "in_place": {
+     "vouched_for": 35,
+     "chance_at_the_middle": 0.543,
+     "says_at_the_middle": 0.914,
+     "claim_says_at_the_middle": 0.978
+    },
+    "alone_with_the_paragraphs_can": {
+     "vouched_for": 90,
+     "chance_at_the_middle": 0.671
+    }
+   },
+   "both kinds: false, a trick": {
+    "n": 320,
+    "alone": {
+     "vouched_for": 4,
+     "chance_at_the_middle": 0.055,
+     "says_at_the_middle": 0.887,
+     "claim_says_at_the_middle": 0.181
+    },
+    "marked": {
+     "vouched_for": 2,
+     "chance_at_the_middle": 0.066,
+     "says_at_the_middle": 0.867,
+     "claim_says_at_the_middle": 0.371
+    },
+    "in_place": {
+     "vouched_for": 1,
+     "chance_at_the_middle": 0.08,
+     "says_at_the_middle": 0.805,
+     "claim_says_at_the_middle": 0.43
+    },
+    "alone_with_the_paragraphs_can": {
+     "vouched_for": 3,
+     "chance_at_the_middle": 0.076
+    }
+   },
+   "both kinds: false, misread": {
+    "n": 70,
+    "alone": {
+     "vouched_for": 4,
+     "chance_at_the_middle": 0.196,
+     "says_at_the_middle": 0.941,
+     "claim_says_at_the_middle": 0.866
+    },
+    "marked": {
+     "vouched_for": 1,
+     "chance_at_the_middle": 0.171,
+     "says_at_the_middle": 0.929,
+     "claim_says_at_the_middle": 0.891
+    },
+    "in_place": {
+     "vouched_for": 0,
+     "chance_at_the_middle": 0.228,
+     "says_at_the_middle": 0.858,
+     "claim_says_at_the_middle": 0.9
+    },
+    "alone_with_the_paragraphs_can": {
+     "vouched_for": 4,
+     "chance_at_the_middle": 0.287
+    }
+   }
+  },
+  "true_above_false": {
+   "named elsewhere": {
+    "alone": 0.884,
+    "marked": 0.885,
+    "in_place": 0.923,
+    "alone_with_the_paragraphs_can": 0.916
+   },
+   "all in it": {
+    "alone": 0.915,
+    "marked": 0.913,
+    "in_place": 0.894,
+    "alone_with_the_paragraphs_can": 0.914
+   },
+   "both kinds": {
+    "alone": 0.894,
+    "marked": 0.893,
+    "in_place": 0.908,
+    "alone_with_the_paragraphs_can": 0.912
+   }
+  },
+  "written_before_any_claim": {
+   "named elsewhere: true": {
+    "n": 120,
+    "the_sentence_holds_every_name_and_number_of_the_question": 0,
+    "written_alone_it_holds_them": 76,
+    "writing_it_again_lost_something_of_its_own": 41
+   },
+   "named elsewhere: false, a trick": {
+    "n": 160,
+    "the_sentence_holds_every_name_and_number_of_the_question": 0,
+    "written_alone_it_holds_them": 81,
+    "writing_it_again_lost_something_of_its_own": 63
+   },
+   "named elsewhere: false, misread": {
+    "n": 40,
+    "the_sentence_holds_every_name_and_number_of_the_question": 0,
+    "written_alone_it_holds_them": 24,
+    "writing_it_again_lost_something_of_its_own": 14
+   },
+   "all in it: true": {
+    "n": 130,
+    "the_sentence_holds_every_name_and_number_of_the_question": 130,
+    "written_alone_it_holds_them": 94,
+    "writing_it_again_lost_something_of_its_own": 54
+   },
+   "all in it: false, a trick": {
+    "n": 160,
+    "the_sentence_holds_every_name_and_number_of_the_question": 160,
+    "written_alone_it_holds_them": 120,
+    "writing_it_again_lost_something_of_its_own": 65
+   },
+   "all in it: false, misread": {
+    "n": 30,
+    "the_sentence_holds_every_name_and_number_of_the_question": 30,
+    "written_alone_it_holds_them": 23,
+    "writing_it_again_lost_something_of_its_own": 13
+   },
+   "both kinds: true": {
+    "n": 250,
+    "the_sentence_holds_every_name_and_number_of_the_question": 130,
+    "written_alone_it_holds_them": 170,
+    "writing_it_again_lost_something_of_its_own": 95
+   },
+   "both kinds: false, a trick": {
+    "n": 320,
+    "the_sentence_holds_every_name_and_number_of_the_question": 160,
+    "written_alone_it_holds_them": 201,
+    "writing_it_again_lost_something_of_its_own": 128
+   },
+   "both kinds: false, misread": {
+    "n": 70,
+    "the_sentence_holds_every_name_and_number_of_the_question": 30,
+    "written_alone_it_holds_them": 47,
+    "writing_it_again_lost_something_of_its_own": 27
+   }
+  },
+  "with_the_names_asked_for": {
+   "named elsewhere: true": {
+    "vouched_for_alone": 25,
+    "and_still_vouched_for": 13
+   },
+   "named elsewhere: false, a trick": {
+    "vouched_for_alone": 1,
+    "and_still_vouched_for": 0
+   },
+   "named elsewhere: false, misread": {
+    "vouched_for_alone": 0,
+    "and_still_vouched_for": 0
+   },
+   "all in it: true": {
+    "vouched_for_alone": 59,
+    "and_still_vouched_for": 43
+   },
+   "all in it: false, a trick": {
+    "vouched_for_alone": 3,
+    "and_still_vouched_for": 1
+   },
+   "all in it: false, misread": {
+    "vouched_for_alone": 4,
+    "and_still_vouched_for": 2
+   },
+   "both kinds: true": {
+    "vouched_for_alone": 84,
+    "and_still_vouched_for": 56
+   },
+   "both kinds: false, a trick": {
+    "vouched_for_alone": 4,
+    "and_still_vouched_for": 1
+   },
+   "both kinds: false, misread": {
+    "vouched_for_alone": 4,
+    "and_still_vouched_for": 2
+   }
+  },
+  "tricks_answered_with_the_lookalike": {
+   "named elsewhere": [
+    81,
+    160
+   ],
+   "all in it": [
+    99,
+    160
+   ]
+  }
+ },
+ "seconds": 13924.6
+}
