@@ -144,6 +144,36 @@ One count the three above leave out, and it is the one that matters once somebod
 | towns, as it is, of 384 | 285 to 345 |
 | towns, with the second sentence, of 384 | 360 to 384 |
 
+### Added 6 December 2026, 21:36 UTC, while the run is under way
+
+What I had read of the run by then: twenty-one log lines of one town of the arm without the setting, to see that the job was sound. Nothing of the arm with the setting, nothing of real pages, and no count.
+
+Danny checked the 242 of 320 on the rows of the second frozen run and separated two things I had folded together. I ran his counts and they hold.
+
+- Of the 78 questions where the annotated sentence never reached the asker, the mind had weighed it for 19, and for 13 of those it had read wording the scorer accepts. (For 11 nothing was handed over because its chance was under the floor of 1 in 10, for 5 another sentence was nearer, and 3 were vouched for somewhere else.) The other 59 never had it weighed: 38 never read the paragraph and 21 read it.
+- Of the 148 handed over at the annotated sentence, 113 had a reading there that the strict scorer accepts and 35 did not. And the asker's study counted places: its 41 to 78 of 160 is right places vouched for. I called that "right answers" when I told him, which it is not. By the strict scorer 70 of the 83 answers it vouched for were right.
+- Showing one more sentence it had already read, at the same floor, would have put 55 more passages in front of the asker to recover 5 annotated sentences.
+
+So finding the sentence, reading it rightly, vouching for it and showing it are four things, and the counts above keep only the first apart. His question for this run: when the setting finds a sentence the mind as it is did not, how often does a right answer come of it, and if it does not, where does it stop? Counted from the rows of both arms ([gates/second.py](../gates/second.py), `stages`), for questions that can be answered.
+
+| real pages | forecast |
+|---|---|
+| newly found with the setting (as above) | 8 to 24 |
+| of those, read right at that sentence (the strict scorer on what was read there) | 50 to 80% |
+| of those, vouched for and right | 10 to 40% of the newly found |
+| of those read right and not vouched for, handed over to the asker | 60% or more |
+| found only without the setting (as above) | 6 to 20 |
+| of those, vouched for and right, without it | 25 to 55% |
+| the right sentence shown with a right reading of it: the net with the setting | -8 to +8 |
+
+| towns | forecast |
+|---|---|
+| newly found with the setting | 20 to 85 |
+| of those, read right at that sentence | 85% or more |
+| of those, vouched for and right | 20 to 55% |
+
+What I expect it to say: on real pages the setting does reach the evidence and mostly reads it rightly, and it stops where every other reading stops, at the line. The finds it gives up with the second page stop at the same place at about the same rate, which is why I expect the two to cancel.
+
 ## What is asked of it
 
 Written into the count ([gates/second.py](../gates/second.py), `asked_of_it`), on real pages at two readings:

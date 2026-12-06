@@ -256,6 +256,69 @@ def asked_of_it(pages: dict) -> dict:
             "earns_a_frozen_run": bool(more and clean)}
 
 
+# ------------------------------------------------------------------ stage by stage
+# Added while the run was under way (PREREG/SECOND-1.md, the 21:36 addition), on Danny's question:
+# when the setting finds a sentence the mind as it is did not, does a right answer come of it, and
+# if not, where does it stop? Counted from the rows of the two arms, for questions that can be answered.
+STAGES = ("found", "read_right_there", "vouched_for_and_right", "shown", "shown_with_a_right_reading")
+FLOOR = 0.1                 # the least chance at which the nearest place is handed to the asker
+
+
+def stages_of_page(row: dict) -> dict:
+    """How far one question about a real page got: was a reading at the annotated sentence, was
+    what it read there right (by the scorer on the words), was it vouched for and right, and was
+    that sentence put in front of the asker, vouched for or handed over."""
+    from .docs import right
+    want = row.get("answer_sentence")
+    here = lambda x: same_place(x.get("sentence"), want) or same_place(x.get("read_alone"), want)   # noqa: E731
+    at = [x for x in row["looked"] if here(x)]
+    read = any(right(x.get("said") or "", row["golds"]) for x in at)
+    shown = bool(row.get("place_right")) or (not row["resolved"] and bool(row.get("closest_right")))
+    return {"found": bool(at), "read_right_there": read,
+            "vouched_for_and_right": bool(row.get("place_right")) and bool(row["right"]),
+            "shown": shown, "shown_with_a_right_reading": shown and read}
+
+
+def stages_of_town(row: dict) -> dict:
+    """The same for a town's question. The place handed over is worked out as the mind does it:
+    the reading with a place that it gave the most chance, if that is the floor or more."""
+    at = [x for x in row["looks"] if x.get("own_sentence") or x.get("read_its_sentence_alone")]
+    read = any(x.get("right") for x in at)
+    if row["resolved"]:
+        shown = bool(row["its_sentence"])
+    else:
+        placed = [x for x in row["looks"] if x["stopped"] != "no place" and x.get("acted_on") is not None]
+        near = None
+        for x in placed:
+            if near is None or x["acted_on"] > near["acted_on"]:
+                near = x
+        shown = bool(near is not None and near["acted_on"] >= FLOOR and near["own_sentence"])
+    return {"found": bool(at), "read_right_there": read,
+            "vouched_for_and_right": bool(row["resolved"] and row["right"] and row["its_sentence"]),
+            "shown": shown, "shown_with_a_right_reading": shown and read}
+
+
+def stage_by_stage(off: dict, on: dict) -> dict:
+    """`off`, `on`: for each question that can be answered, how far it got in each arm. What the
+    setting newly found and what became of it; what was found only without it and what that was
+    worth; and each stage in all."""
+    ids = [i for i in off if i in on]
+    newly = [i for i in ids if on[i]["found"] and not off[i]["found"]]
+    given_up = [i for i in ids if off[i]["found"] and not on[i]["found"]]
+    out = {"questions": len(ids),
+           "newly_found_with_it": {"n": len(newly), **{k: sum(on[i][k] for i in newly) for k in STAGES[1:]}},
+           "found_only_without_it": {"n": len(given_up), **{k: sum(off[i][k] for i in given_up) for k in STAGES[1:]}},
+           "in_all": {k: {"as_it_is": sum(off[i][k] for i in ids), "with_it": sum(on[i][k] for i in ids),
+                          "with_it_and_not_without": sum(on[i][k] and not off[i][k] for i in ids),
+                          "without_it_and_not_with": sum(off[i][k] and not on[i][k] for i in ids)} for k in STAGES}}
+    n = out["newly_found_with_it"]
+    out["where_the_newly_found_stopped"] = {
+        "misread": n["n"] - n["read_right_there"],
+        "read_right_and_under_the_line": n["read_right_there"] - n["vouched_for_and_right"],
+        "vouched_for_and_right": n["vouched_for_and_right"]}
+    return out
+
+
 def _load(folder: str, pattern: str) -> list:
     return [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(os.path.join(folder, pattern)))]
 
@@ -269,7 +332,30 @@ def main(argv=None) -> int:
                         "second-pages.on (docs_*.json)")
     t.add_argument("--tag", default="qwen-1.5b")
     t.add_argument("--out", required=True)
+    f = sub.add_parser("stages", help="stage by stage, from the rows of a finished run")
+    f.add_argument("--towns", help="SECOND-<commit>-<tag>_towns_rows.jsonl")
+    f.add_argument("--pages-off", help="DOCS-<commit>-second-pages.off_rows.jsonl")
+    f.add_argument("--pages-on", help="DOCS-<commit>-second-pages.on_rows.jsonl")
+    f.add_argument("--out", required=True)
     args = ap.parse_args(argv)
+
+    if args.cmd == "stages":
+        jl = lambda path: [json.loads(line) for line in open(path, encoding="utf-8")]       # noqa: E731
+        out = {"study": "one more sentence of the same page, stage by stage", "practice": True,
+               "forecast": "PREREG/SECOND-1.md, the addition of 21:36 UTC",
+               "when_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        if args.towns:
+            rows = [r for r in jl(args.towns) if r["kind"] in TRUE]
+            arm = lambda a: {f"{r['shard']}|{r['q']}": stages_of_town(r) for r in rows if r["arm"] == a}   # noqa: E731
+            out["towns"] = stage_by_stage(arm("off"), arm("on"))
+        if args.pages_off and args.pages_on:
+            arm = lambda path: {r["id"]: stages_of_page(r) for r in jl(path) if not r["impossible"]}       # noqa: E731
+            out["pages"] = stage_by_stage(arm(args.pages_off), arm(args.pages_on))
+        os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+        with open(args.out, "w", encoding="utf-8") as fh:
+            json.dump(out, fh, indent=1, ensure_ascii=False)
+        print(json.dumps({k: v for k, v in out.items() if k in ("towns", "pages")}, indent=1))
+        return 0
 
     result = {"study": "where the question itself points: one more sentence of the same page", "practice": True,
               "forecast": "PREREG/SECOND-1.md", "commit": os.environ.get("GITHUB_SHA", ""),

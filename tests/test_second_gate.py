@@ -142,3 +142,31 @@ def test_a_town_of_five_sentences_puts_the_two_join_sentence_first_in_the_middle
     # and the towns of the earlier studies are as they were: three sentences, the middle one its own
     old = swap.town("practice-swap-2-0")
     assert all(len(sentences(old["files"][c["source"]])) == 3 and c["at"] == 1 for c in old["cases"])
+
+
+def test_stage_by_stage_follows_a_newly_found_sentence_to_where_it_stops():
+    off = {"0|" + r["q"]: second.stages_of_town(dict(r, its_sentence=bool(r["resolved"]))) for r in OFF if r["kind"] in second.TRUE}
+    on = {"0|" + r["q"]: second.stages_of_town(dict(r, its_sentence=bool(r["resolved"]))) for r in ON if r["kind"] in second.TRUE}
+    # q5 as the rows above have it: found alone at 0.6, under the line, and that reading was right
+    on["0|q5"]["read_right_there"] = True
+    s = second.stage_by_stage(off, on)
+    assert s["newly_found_with_it"]["n"] == 2 and s["found_only_without_it"]["n"] == 0        # q1 and q5
+    assert s["newly_found_with_it"]["vouched_for_and_right"] == 1                             # q1
+    assert s["where_the_newly_found_stopped"]["vouched_for_and_right"] == 1
+    assert sum(s["where_the_newly_found_stopped"].values()) == 2
+    assert s["in_all"]["found"] == {"as_it_is": 2, "with_it": 4, "with_it_and_not_without": 2, "without_it_and_not_with": 0}
+    # q3 was vouched for and right on the next page without the setting, and not with it
+    assert s["in_all"]["vouched_for_and_right"]["without_it_and_not_with"] == 1
+
+
+def test_a_real_page_is_followed_by_the_strict_scorer_on_what_was_read_at_the_sentence():
+    want = "The treaty was signed in 1648 at Osnabruck."
+    base = {"id": "a1", "impossible": False, "golds": ["1648"], "answer_sentence": want, "right": False,
+            "resolved": False, "place_right": False, "closest_right": True}
+    read = dict(base, looked=[{"sentence": "It ended the war.", "said": "the war"},
+                              {"sentence": want, "read_alone": want, "second": True, "said": "in 1648"}])
+    st = second.stages_of_page(read)
+    assert st == {"found": True, "read_right_there": True, "vouched_for_and_right": False,
+                  "shown": True, "shown_with_a_right_reading": True}
+    missed = dict(base, closest_right=False, looked=[{"sentence": "It ended the war.", "said": "1648"}])
+    assert second.stages_of_page(missed)["found"] is False and second.stages_of_page(missed)["read_right_there"] is False
