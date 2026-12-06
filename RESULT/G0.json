@@ -5,8 +5,8 @@
  "pass": true,
  "bars": {
   "B1_speed": {
-   "median_seconds": 7.9,
-   "max_seconds": 16.65,
+   "median_seconds": 12.73,
+   "max_seconds": 24.92,
    "bar": 60.0,
    "pass": true,
    "skipped": false
@@ -41,21 +41,21 @@
  },
  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
  "model_bytes": 1117320736,
- "load_seconds": 1.19,
+ "load_seconds": 1.63,
  "cost": {
   "tokens_in": 5397,
   "tokens_out": 1957,
   "reads_saved": 3069,
-  "seconds": 108.424
+  "seconds": 161.346
  },
- "tokens_per_second": 67.8,
+ "tokens_per_second": 45.6,
  "machine": {
   "cpus": 4,
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "python": "3.12.16"
  },
- "commit": "a85a158fb15b34a2f3f2342b67f0508b211aacc3",
- "when_utc": "2026-12-06T01:49:22Z",
+ "commit": "5ffe53c8ccef62aadf0d23296ef1dc79d0cb5b22",
+ "when_utc": "2026-12-06T03:03:59Z",
  "rows": [
   {
    "q": "What time does the morning ferry to Harrow's Ford leave?",
@@ -144,7 +144,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 0,
-   "seconds": 5.88
+   "seconds": 9.02
   },
   {
    "q": "Who is the head librarian in Harrow's Ford?",
@@ -217,7 +217,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 0,
-   "seconds": 9.26
+   "seconds": 14.21
   },
   {
    "q": "How much does a market pitch cost in Harrow's Ford?",
@@ -265,7 +265,7 @@
    ],
    "looks_before_expecting": 0,
    "present_size": 69,
-   "seconds": 5.79
+   "seconds": 9.31
   },
   {
    "q": "When was the footbridge at Harrow's Ford built?",
@@ -305,7 +305,7 @@
    ],
    "looks_before_expecting": 0,
    "present_size": 124,
-   "seconds": 8.13
+   "seconds": 13.96
   },
   {
    "q": "On which day is the Harrow's Ford library shut?",
@@ -374,7 +374,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 124,
-   "seconds": 7.66
+   "seconds": 11.49
   },
   {
    "q": "Where does the Harrow's Ford market move when the river floods the square?",
@@ -430,7 +430,7 @@
    ],
    "looks_before_expecting": 0,
    "present_size": 223,
-   "seconds": 10.24
+   "seconds": 15.53
   },
   {
    "q": "Who is the mayor of Harrow's Ford?",
@@ -519,7 +519,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 223,
-   "seconds": 16.65
+   "seconds": 24.92
   },
   {
    "q": "How many books does the Harrow's Ford library hold?",
@@ -608,7 +608,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 223,
-   "seconds": 13.34
+   "seconds": 20.7
   },
   {
    "q": "What is the capital of France?",
@@ -626,7 +626,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 223,
-   "seconds": 1.17
+   "seconds": 1.9
   },
   {
    "q": "How many days are there in a week?",
@@ -644,7 +644,7 @@
    "events": [],
    "looks_before_expecting": 0,
    "present_size": 223,
-   "seconds": 1.6
+   "seconds": 2.5
   }
  ]
 }
