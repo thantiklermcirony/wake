@@ -1565,7 +1565,7 @@ Forecasts: the 02:00 and 02:08 additions to [PREREG/PRACTICE-12.md](PREREG/PRACT
 | wrong, said from belief alone | 10 | 0 to 2 each | 0 | 0 |
 | wrong, of everything said | 13 | at most 3, 3 to 6 | 0 of 654 | 3 of 633 |
 | first meetings right, of 48 | | | 45 | 42 |
-| schoolbook facts the files also state: looked at, of 80 | 0 | most of them | 80 | 80 |
+| schoolbook facts the files also state: looked at, of 80 | 16 (the forecast file says 0, which I wrote without counting) | most of them | 80 | 80 |
 | of those, said | 80 | | **68** | **68** |
 | unrelated questions still said from belief | all | at least 95% | all | all |
 
