@@ -2117,3 +2117,29 @@ Its chance ranks a right reading above a wrong or false one **0.986** of the tim
 What is still open is on real pages, where its ranking is 0.919 and not 0.986. That difference is what the night did not close.
 
 **What this is not.** Not a frozen result and not real text. The count of the mind's own chance was made after the run, with no forecast, on the same rows. The setting stays in `wake/pointer.py`, off, so that this practice can be run again; it has earned no place in the mind and should come out.
+
+## 2026-12-06 (later): a correction to the entry above, from Danny's reading of the rows. The 0.986 ranked only readings that were already at the right sentence
+
+I wrote that in plain text the mind's four numbers already tell a rewording from a change, and that what it refuses it refuses because of where the line is. Danny read the pushed rows and found what that averaged away. His counts, which I ran against the rows and which hold:
+
+- Pair each reworded true question with the false question that uses the same name or number in another role. The mind ranks the true one higher in **108 of 128** pairs. My 0.986 set right readings against wrong and false ones. A true question whose answering sentence was never weighed has no right reading, so it was not among the right ones at all. It measured the verifier where the right sentence had already been found, and I read it as the mind.
+- In **17 of the 20** pairs it gets the wrong way round, it reached the right page and never weighed the sentence that answers. Where both readings were at that sentence the true one won 77 of 80 (83 of 86 by my matching of sentences).
+- Rewording costs 0.86 of a bit at the middle against the matched literal question by his count, so that part of what I wrote stands.
+- The line is not the cure. At 0.60 it releases 97 right and 9 wrong in the towns. On the two frozen runs on real documents it releases 91 right and 43 wrong by his replay (96 to 100 right and 36 or 37 wrong by mine, depending on which readings are counted). Among the questions newly released in READS-2 that can be answered, 46 of 48 were right where the sentence was the annotated one and 1 of 5 where it was another (48 of 50 and 2 of 6 by my replay; the same pattern), and 12 that cannot be answered came through as well.
+
+**The mechanism, in the rows.** A page is read by writing an answer, and the sentence weighed is the sentence that answer was read in. Asked "Which place employs 52 people?" with the page in view, the mind wrote "Tarn", the name of the town, which stands in the sentences either side of the one that matters. So it weighed a sentence about the town. 54 of the 256 true "which place" and reworded questions never had the answering sentence weighed: 49 from a wrong first answer and 5 from a right answer placed in another sentence. No line reaches those.
+
+**Where the questions that can be answered went on real pages** (the two frozen runs, 640 questions; counted now from their rows and the paragraphs of their spent articles, with no forecast):
+
+| | questions | |
+|---|---|---|
+| said right | 194 | 30% |
+| said wrong | 17 | 3% |
+| at the annotated sentence, read right, under the line | 252 | 39% |
+| at the annotated sentence, read wrong, under the line | 56 | 9% |
+| its paragraph read, the annotated sentence never weighed | 45 | 7% |
+| its paragraph never read | 76 | 12% |
+
+So the loss Danny found in the towns is on real pages too, and there it is the small one. Finding the paragraph loses more, and the largest by far is still a right reading at the right sentence that is not vouched for.
+
+**What is run next, on his call** ([PREREG/SECOND-1.md](PREREG/SECOND-1.md)): the line held at 3 in 4, the licence off, and one more sentence of the same page, chosen from the question and the page with the first answer hidden, read alone with the same verifier in place of the next page. Towns with the answering sentence first, in the middle and last, and forty articles no practice has read. Three counts kept apart: found the right sentence, gave the right answer, vouched for a false one. My forecast is that it cures the towns and comes out level on real pages.

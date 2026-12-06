@@ -34,6 +34,10 @@ as the sentence's other one.
 
     python -m gates.swap run --model M --seed S --shard 0 --out out/swap-qwen-1.5b/swap_0.json
     python -m gates.swap tally --shards out/swap-qwen-1.5b --out RESULT/practice/SWAP-<commit>-qwen-1.5b.json
+
+With `--second off|on` (PREREG/SECOND-1.md) the same questions are asked in towns whose
+pages are five sentences, the two-join sentence standing first, in the middle or last, and
+every look of the mind is kept. Those towns are counted by gates/second.py.
 """
 from __future__ import annotations
 
@@ -100,8 +104,30 @@ FORMS = [
 ]
 
 
-def town(seed: str, places: int = PLACES) -> dict:
-    """The files of the town, and every question with what is right for it."""
+# A page of five sentences (PREREG/SECOND-1.md). Four say nothing any question here asks about.
+# Three of them name the town, as a page about a place does, and a first answer can be drawn to
+# them: asked "which place", the mind has written "Tarn" (SWAP-2, read afterwards).
+ABOUT = "{it} is one of the older institutions of the town of Tarn."
+ASIDES = ["People in Tarn speak well of it.",
+          "It stands a short walk from the market square.",
+          "Children from the villages come by in the spring.",
+          "It was in the news when the river flooded.",
+          "Nobody in Tarn remembers the town without it."]
+WHERE = (0, 2, 4)           # where the two-join sentence can stand among the five: first, middle, last
+
+
+def page_of(seed: str, first: str, name: str, sentence: str, at: int) -> str:
+    """Five sentences, with the one that holds the two joins at place `at`."""
+    asides = tarn._order(seed, ("asides", first), ASIDES)[:3]
+    rest = [ABOUT.format(it="It" if at == 0 else f"The {name}")] + asides
+    return " ".join(rest[:at] + [sentence] + rest[at:])
+
+
+def town(seed: str, places: int = PLACES, turn: int | None = None) -> dict:
+    """The files of the town, and every question with what is right for it.
+    `turn`: a page is five sentences, and the sentence with the two joins stands first, in the
+    middle or last. The places take the three in turn, starting `turn` along, so that towns
+    made with turns 0, 1, 2, ... put every kind of sentence in every place about as often."""
     used, files, cases = set(), {}, []
 
     def draw(form, first, which):
@@ -119,8 +145,10 @@ def town(seed: str, places: int = PLACES) -> dict:
         (a, gold_a), (b, gold_b) = draw(form, first, "a"), draw(form, first, "b")
         sentence = form["sentence"].format(e=name, a=a, b=b)
         source = f"{first.lower()}.txt"
-        files[source] = " ".join([f"The {name} is one of the older institutions of the town of Tarn.",
-                                  sentence, "People in Tarn speak well of it."])
+        at = WHERE[(n + turn) % len(WHERE)] if turn is not None else 1
+        files[source] = page_of(seed, first, name, sentence, at) if turn is not None else " ".join(
+            [f"The {name} is one of the older institutions of the town of Tarn.",
+             sentence, "People in Tarn speak well of it."])
         here = [[first.lower()]]
         f = lambda t: t.format(e=name, a=a, b=b)                                  # noqa: E731
         qs = [
@@ -140,7 +168,8 @@ def town(seed: str, places: int = PLACES) -> dict:
             dict(kind="swapped", q=f(form["swapped"][1]), gold=None, answer=f"The {name}",
                  asked=b, page=gold_a, place=here),
         ]
-        cases.append({"place": name, "form": form["key"], "source": source, "sentence": sentence, "questions": qs})
+        cases.append({"place": name, "form": form["key"], "source": source, "sentence": sentence,
+                      "at": at, "questions": qs})
     return {"files": files, "cases": cases}
 
 
@@ -161,12 +190,14 @@ def _look(look: dict, case: dict, gold) -> dict:
     """One look of the mind's, as the record keeps it."""
     at = look.get("pointed") or {}
     back = look.get("gave_back")
-    out = {"own_page": look.get("source") == case["source"],
-           "own_sentence": bool(look.get("sentence")) and (look["sentence"] in case["sentence"]
-                                                           or case["sentence"] in look["sentence"]),
+    its = lambda x: bool(x) and (x in case["sentence"] or case["sentence"] in x)   # noqa: E731
+    out = {"own_page": look.get("source") == case["source"], "own_sentence": its(look.get("sentence")),
            "said": look.get("said"), "right": tarn.has(look.get("said"), gold) if gold else None,
            "chance": look.get("chance"), "acted_on": at.get("chance"), "stopped": look.get("stopped"),
-           "licensed": bool(at.get("licensed"))}
+           "licensed": bool(at.get("licensed")), "can": look.get("can"), "second": bool(look.get("second"))}
+    if look.get("second"):
+        # the sentence it read alone: was it the place's own, whether or not an answer was placed in it?
+        out["read_its_sentence_alone"] = its(look.get("read_alone"))
     if back is not None:
         out["gave_back"] = {k: back[k] for k in ("clash", "typed", "typed_kept", "licence_a", "licence_b", "words_differ")}
         out["gave_back"]["pieces"] = [[x["text"], x["kind"], x["wrote"][:60], x["came"]] for x in back["pieces"]]
@@ -174,25 +205,39 @@ def _look(look: dict, case: dict, gold) -> dict:
 
 
 def run_shard(belief, seed: str, shard: int, mind=Wake, wake_kwargs: dict | None = None,
-              standard: float = 0.75, places: int = PLACES, pieces_at: str = "probe", log=print) -> dict:
+              standard: float = 0.75, places: int = PLACES, pieces_at: str = "probe",
+              second: bool | None = None, log=print) -> dict:
     """`pieces_at`: "probe" hands the place's own sentence to the instrument, beside what the mind
     does (SWAP-1). "measure" and "licence" are settings of the mind itself (wake/pointer.py): the
-    pieces are taken away at whatever sentence the mind read, and every look is kept."""
-    t = town(f"{seed}-{shard}", places)
+    pieces are taken away at whatever sentence the mind read, and every look is kept.
+
+    `second` (PREREG/SECOND-1.md): the pages are five sentences with the two-join sentence first,
+    in the middle or last, no piece is taken away, and every look is kept. False: the mind as it
+    is. True: with `point={"second": True}`, one more sentence of the same page in place of the
+    next page."""
+    t = town(f"{seed}-{shard}", places, turn=shard if second is not None else None)
     folder = tempfile.mkdtemp(prefix="tarn-swap-")
     tarn.write(folder, t["files"])
     world = World()
     world.add_folder(folder)
     kw = dict(wake_kwargs or {})
-    if pieces_at != "probe":
+    if second is not None:
+        pieces_at = "none"
+        if second:
+            kw["point"] = dict(kw.get("point") or {}, second=True)
+    elif pieces_at != "probe":
         kw["point"] = dict(kw.get("point") or {}, pieces=pieces_at)
     rows, t0, clock = [], time.time(), 1_000_000.0
     for case in t["cases"]:
         for q in case["questions"]:
             clock += 60.0
+            c0 = belief.cost()
             # nothing held: every question is a first meeting, with the files there
             r = mind(belief, world, Present(room=10 ** 6), standard=standard, **kw).ask(q["q"], now=clock)
-            row = {"kind": q["kind"], "form": case["form"], "place": case["place"], "q": q["q"],
+            c1 = belief.cost()
+            row = {"kind": q["kind"], "form": case["form"], "place": case["place"], "at": case["at"], "q": q["q"],
+                   # what the mind read and wrote for this question, in tokens
+                   "tokens": {k: c1[k] - c0.get(k, 0) for k in ("tokens_in", "tokens_out") if k in c1},
                    "said": r.said, "sure": r.sure, "resolved": bool(r.resolved), "grounds": r.grounds,
                    "its_sentence": bool(r.sentence) and (r.sentence in case["sentence"] or case["sentence"] in r.sentence),
                    "right": tarn.has(r.said, q["gold"]) if q["gold"] else None,
@@ -214,13 +259,15 @@ def run_shard(belief, seed: str, shard: int, mind=Wake, wake_kwargs: dict | None
                 own = next((x for x in row["looks"] if x["own_sentence"]), None)
                 shown = "no look at its sentence" if own is None else (
                     f"chance {own['chance']:.2f} stopped={own['stopped']} licensed={own['licensed']} "
+                    f"{'(the second sentence) ' if own['second'] else ''}"
                     + (" ".join(f"{x[0]}->{x[2][:24]!r}:{x[3][:3]}" for x in own["gave_back"]["pieces"])
                        + f" differ={own['gave_back']['words_differ']}" if own.get("gave_back") else ""))
             rows.append(row)
             log(f"[{time.time() - t0:6.0f}s] {q['kind']:12s} {'SAID' if r.resolved else 'cant'} {r.sure:.2f} {r.said!r} "
                 f":: {q['q']} || {shown}"[:360])
-    return {"seed": seed, "shard": shard, "standard": standard, "pieces_at": pieces_at, "rows": rows,
-            "sentences": [c["sentence"] for c in t["cases"]], "seconds": round(time.time() - t0, 1)}
+    return {"seed": seed, "shard": shard, "standard": standard, "pieces_at": pieces_at, "second": second,
+            "rows": rows, "sentences": [c["sentence"] for c in t["cases"]], "pages": t["files"],
+            "seconds": round(time.time() - t0, 1)}
 
 
 RULES = {
@@ -347,6 +394,10 @@ def main(argv=None) -> int:
     r.add_argument("--pieces", choices=("probe", "measure", "licence"), default="probe",
                    help="probe: the instrument is handed the place's own sentence (SWAP-1). measure, licence: "
                         "settings of the mind itself, at the sentence it read (SWAP-2)")
+    r.add_argument("--second", choices=("off", "on"), default=None,
+                   help="PREREG/SECOND-1.md: pages of five sentences with the two-join sentence first, in the "
+                        "middle or last. off: the mind as it is. on: one more sentence of the same page, "
+                        "chosen from the question and the page alone, in place of the next page")
     r.add_argument("--out", required=True)
     t = sub.add_parser("tally")
     t.add_argument("--shards", required=True)
@@ -366,6 +417,7 @@ def main(argv=None) -> int:
                         "hand_over": entry.get("hand_over", 0.1)}, "tare": unit}
         res = run_shard(LlamaBelief(args.model), args.seed, args.shard, mind=Pointer, wake_kwargs=kw,
                         standard=args.standard, places=args.places, pieces_at=args.pieces,
+                        second=None if args.second is None else args.second == "on",
                         log=lambda s: print(s, flush=True))
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as fh:

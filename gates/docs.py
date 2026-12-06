@@ -160,6 +160,10 @@ def places(articles: list, questions: list) -> list:
         if known and "answer_start" in known[0]:
             q["answer"] = known[0]["text"]
             q["answer_sentence"] = sentence_holding(context, known[0]["answer_start"])
+            # which of its paragraph's sentences that is, and of how many
+            cut = [x.strip() for x in _SENTENCE_END.split(context) if x.strip()]
+            if q["answer_sentence"] in cut:
+                q["answer_sentence_at"] = [cut.index(q["answer_sentence"]), len(cut)]
     return questions
 
 
@@ -228,6 +232,7 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
         # (for a trick, the lookalike's sentence: nothing said from it can be right)
         want = q.get("answer_sentence")
         row["answer_sentence"] = want
+        row["answer_sentence_at"], row["its_paragraph"] = q.get("answer_sentence_at"), q["source"]
         # what the loop spent on this question, in tokens read and written (the always-answering
         # reading beside it is not counted)
         row["tokens"] = {k: c1.get(k, 0) - c0.get(k, 0) for k in ("tokens_in", "tokens_out") if k in c1}
@@ -447,6 +452,13 @@ def main(argv=None) -> int:
     r.add_argument("--asker", action="store_true",
                    help="after each sentence it shows, tell it yes or no, as a person could (the one mind only)")
     r.add_argument("--standard", type=float, default=None, help="the chance it must have before it says so")
+    r.add_argument("--second", action="store_true",
+                   help="the one mind with point={'second': True}: when a reading is not vouched for, the sentence "
+                        "the question itself points at on the same page is read alone, in place of the next page "
+                        "(PREREG/SECOND-1.md)")
+    r.add_argument("--skip-in-use", action="store_true",
+                   help="with --skip: leave out the articles a practice is still using for paired runs as well, "
+                        "so that every article drawn is one no practice has read")
     r.add_argument("--hand-over", type=float, default=0.1,
                    help="the least chance at which the nearest place is still handed to the asker")
     r.add_argument("--out", required=True)
@@ -495,6 +507,8 @@ def main(argv=None) -> int:
                 kw["point"]["read"] = "written"
                 if args.recall == "written":
                     kw["point"]["recall"] = "written"
+                if args.second:
+                    kw["point"]["second"] = True
                 mind = Pointer
         elif args.tares:
             # written and checked as before, with the lines replaced by a chance: the belief's unit
@@ -505,7 +519,10 @@ def main(argv=None) -> int:
         skip = ()
         if args.skip:
             with open(args.skip, encoding="utf-8") as fh:
-                skip = json.load(fh)["titles"]
+                seen = json.load(fh)
+            skip = list(seen["titles"])
+            if args.skip_in_use:
+                skip += [t for k, v in seen.get("in_use", {}).items() if k != "_" for t in v]
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
                         args.articles, args.per_article, log=lambda s: print(s, flush=True),
                         wake_kwargs=kw or None, off_topic=args.off_topic, half=args.half, skip=skip,

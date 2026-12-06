@@ -75,6 +75,19 @@ Tried in eight towns (PREREG/SWAP-2.md) and it made the mind worse: it
 vouched for 29 of 256 false questions where the mind without it vouched for
 one. It is kept only so that practice can be run again. Do not turn it on.
 
+And one that is being tried (PREREG/SECOND-1.md), off unless asked for:
+`point={"second": True}`. A page read by writing is weighed at the sentence
+its answer was read in. The first answer can be drawn to the wrong part of a
+page (asked "which place", it wrote the name of the town), and the sentence
+that answers the question is then never weighed. With this setting, when a
+reading is not vouched for, the question is asked where it points on the same
+page, as a place is chosen anywhere else: by the words it shares with a
+sentence, and among several by the belief pointing. The answer just read is
+not shown to the choice or to the reading. If that is a sentence other than
+the one just weighed, it is read by itself, in place of the next page. If it
+is the same sentence, there is nothing more here and the next page is read as
+before. The four numbers and the line are as they were.
+
 Where this has been in a frozen run. The mind that points lived the fifth
 frozen life and passed. With `read: written` and the unit, the one mind
 passed the second frozen run on real documents (PREREG/READS-2.md) and the
@@ -90,7 +103,7 @@ import math
 import time
 
 from .mind import (ANSWERS, CAN, CHANGED, EXPECTED, KEPT, LET_GO, MOST, STILL_SO,
-                   Answer, Wake, sentence_of, sentences, shares)
+                   Answer, Wake, sentence_of, sentences, shared, shares)
 from .odds import chance, real
 from .pieces import given_back
 from .belief import Said
@@ -155,6 +168,39 @@ class Pointer(Wake):
               "chance": look["chance"] if look["sentence"] else 0.0, "read": "written"}
         look["pointed"] = at
         return read, look, at
+
+    def _other_place(self, question: str, page, taken: str | None) -> str | None:
+        """Where the question itself points on a page, if that is not where it has just been.
+
+        A page read by writing is weighed at the sentence its answer was read in (`taken`). A
+        wrong answer is read in the wrong sentence, and the one that answers the question is then
+        never weighed (PREREG/SECOND-1.md). So the place is chosen once more as a place is chosen
+        anywhere else, from the question and the page alone: the sentences sharing the most of the
+        question's words, and among several the belief pointing. The answer just read is not shown
+        and plays no part.
+
+        None: the question points nowhere else on this page. Either nothing here has a word of
+        it, or the one sentence with the most of its words is the one already weighed."""
+        sents = sentences(page.text)
+        if len(sents) < 2:
+            return None                             # a page of one sentence has been read whole
+        pick = self.point.get("pick", "words")
+        if pick == "point":
+            chosen = shares(self.belief, question, sents)
+            at = max(range(len(sents)), key=lambda i: chosen["share"][i])
+            return None if sents[at] == taken else sents[at]
+        words = shared(question, sents)
+        top = max(words)
+        if top == 0:
+            return None
+        tied = [i for i, n in enumerate(words) if n == top and sents[i] != taken]
+        if not tied:
+            return None
+        at = tied[0]
+        if len(tied) > 1 and pick == "words+point":
+            chosen = shares(self.belief, question, [sents[i] for i in tied])
+            at = tied[max(range(len(tied)), key=lambda i: chosen["share"][i])]
+        return sents[at]
 
     # ------------------------------------------------- what it holds
     def _weigh(self, question: str, sentence: str, source: str, share: float | None) -> tuple:
@@ -306,6 +352,8 @@ class Pointer(Wake):
         before, pages, settled, found, nearest = said, [], None, None, None
         if world is not None and looks > 0 and (doubt or not enough):
             for page in world.pages(question, first=list(lean.where) if doubt else (), most=looks):
+                if len(res.looked) >= looks:
+                    break                               # every reading it was given has been made
                 if not self.belief.fits(self.view(question, page), self.words + 16):
                     continue
                 pages.append(page)
@@ -320,29 +368,44 @@ class Pointer(Wake):
                     break
                 if self.point.get("read") == "written":
                     # written, weighed with the unit, and the sentence it was read in is the place
-                    read, look, at = self._written(question, page)
-                    res.looked.append(look)
-                    clash = False
-                    if self.point.get("pieces") and at["at"] is not None:
-                        # each piece of the question taken away and written back from that sentence
-                        # (wake/pieces.py). "measure" writes it down and decides as before.
-                        back = look["gave_back"] = given_back(self.belief, self._under, question,
-                                                              look["sentence"], read.text)
-                        if self.point["pieces"] == "licence":
-                            if back["clash"]:
-                                # the sentence gave another number or name back: not this join
-                                clash, at["chance_read"], at["chance"] = True, at["chance"], 0.0
-                            elif back["licence_b"] and at["chance"] < standard:
-                                # every piece came back: the same join in other words. It is carried
-                                # to the line and no further.
-                                at["licensed"], at["chance_read"], at["chance"] = True, at["chance"], standard
-                    if at["at"] is not None and (nearest is None or at["chance"] > nearest[0]["chance"]):
-                        nearest = (at, page)
-                    if at["at"] is None or at["chance"] < standard:
+                    passage, second = page, False
+                    while True:
+                        read, look, at = self._written(question, passage)
+                        if second:
+                            # another sentence of the page just read, with nothing else in view
+                            look["second"], look["read_alone"] = True, passage.text
+                        res.looked.append(look)
+                        clash = False
+                        if self.point.get("pieces") and at["at"] is not None:
+                            # each piece of the question taken away and written back from that
+                            # sentence (wake/pieces.py). "measure" writes it down and decides as before.
+                            back = look["gave_back"] = given_back(self.belief, self._under, question,
+                                                                  look["sentence"], read.text)
+                            if self.point["pieces"] == "licence":
+                                if back["clash"]:
+                                    # the sentence gave another number or name back: not this join
+                                    clash, at["chance_read"], at["chance"] = True, at["chance"], 0.0
+                                elif back["licence_b"] and at["chance"] < standard:
+                                    # every piece came back: the same join in other words. It is
+                                    # carried to the line and no further.
+                                    at["licensed"], at["chance_read"], at["chance"] = True, at["chance"], standard
+                        if at["at"] is not None and (nearest is None or at["chance"] > nearest[0]["chance"]):
+                            nearest = (at, page)
+                        if at["at"] is not None and at["chance"] >= standard:
+                            settled, said, found = page, read, at
+                            break
                         look["stopped"] = ("clash" if clash else "chance") if at["at"] is not None else "no place"
-                        continue
-                    settled, said, found = page, read, at
-                    break
+                        other = None
+                        if self.point.get("second") and not second and len(res.looked) < looks:
+                            # where the question itself points on this page, if that is somewhere
+                            # else: read by itself, in place of the next page.
+                            other = self._other_place(question, page, look["sentence"])
+                        if other is None:
+                            break
+                        passage, second = Passage(page.id, page.source, other), True
+                    if settled is not None:
+                        break
+                    continue
                 at = self._point(question, page)
                 look = {"source": page.source, "said": "", "sure": 0.0, "p": 0.0, "others": [],
                         "says": None, "sentence": at["sentence"], "stopped": None, "pointed": at}
