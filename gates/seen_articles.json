@@ -126,5 +126,30 @@
   "Virgil",
   "Washington_University_in_St._Louis",
   "Yale_University"
- ]
+ ],
+ "in_use": {
+  "_": "Articles a practice is still using for paired runs. They are NOT new to anything: every study of the twelfth practice, the asker's studies, the life on real pages (PAGES-1), HELD-1, ROOM-1 and LEAST-1 have read them. They are kept out of `titles` only because `titles` is what a run leaves out when it draws, and the same draw (seed practice-12) has to be made again for a later mind to be compared on the same pages. Before calling any article new, check it against `titles` and against this list. When the paired runs are over, move them into `titles`.",
+  "practice-12": [
+   "Rule_of_law",
+   "Asphalt",
+   "Macintosh",
+   "East_Prussia",
+   "Eton_College",
+   "Armenians",
+   "Czech_language",
+   "51st_state",
+   "Appalachian_Mountains",
+   "Mesozoic",
+   "Canon_law",
+   "Guam",
+   "States_of_Germany",
+   "Genocide",
+   "Uranium",
+   "Saint_Barth%C3%A9lemy",
+   "Biodiversity",
+   "Spanish_language_in_the_United_States",
+   "Mary_(mother_of_Jesus)",
+   "Utrecht"
+  ]
+ }
 }
