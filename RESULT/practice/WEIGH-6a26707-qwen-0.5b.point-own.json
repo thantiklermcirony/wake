@@ -1,0 +1,134 @@
+{
+ "study": "what each number is worth",
+ "belief": "qwen-0.5b.point-own",
+ "questions": 320,
+ "the_eye": {
+  "can_be_answered": 160,
+  "a_look_read_it_right": 3
+ },
+ "when_its_checks_could_not_be_surer": {
+  "looks": 0,
+  "all_three_checks_at_0.99": 0,
+  "share_of_looks": null,
+  "right": 0,
+  "right_share": null
+ },
+ "each_alone_orders": {
+  "sure": null,
+  "can": null,
+  "says": null,
+  "claim_says": null
+ },
+ "drawn_on_these_rows": {
+  "each_weighed": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": false,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start": 0.0,
+   "looks": 0,
+   "right": 0,
+   "cannot_be_weighed": true
+  },
+  "one_unit": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.0
+   ],
+   "start": 0.0,
+   "looks": 0,
+   "right": 0,
+   "cannot_be_weighed": true
+  }
+ },
+ "halves": {},
+ "unit_fixed_before_the_run": {
+  "tare": {
+   "keys": [
+    "sure",
+    "can",
+    "says",
+    "claim_says"
+   ],
+   "together": true,
+   "weights": [
+    0.4236
+   ],
+   "start": -4.7821
+  },
+  "drawn_on": [
+   "DOCS-5ed58ea-qwen-0.5b_rows.jsonl"
+  ],
+  "on_these_rows": {
+   "looks": 0,
+   "right_looks": 0,
+   "orders_right_above_wrong": null,
+   "bits_lost_a_look": null,
+   "knowing_only_the_rate": null,
+   "the_loops_three_lines": {
+    "said": 0,
+    "right": 0,
+    "wrong": 0,
+    "to_what_cannot_be_answered": 0,
+    "off_topic_said": 0,
+    "off_topic": 80
+   },
+   "right_at_the_three_lines_wrong": 0,
+   "wrong_at_the_three_lines_right": null,
+   "said_at_a_chance_of": {
+    "0.67": {
+     "said": 0,
+     "right": 0,
+     "wrong": 0,
+     "to_what_cannot_be_answered": 0,
+     "off_topic_said": 0,
+     "off_topic": 80,
+     "the_tare_expected_wrong": 0.0
+    },
+    "0.75": {
+     "said": 0,
+     "right": 0,
+     "wrong": 0,
+     "to_what_cannot_be_answered": 0,
+     "off_topic_said": 0,
+     "off_topic": 80,
+     "the_tare_expected_wrong": 0.0
+    },
+    "0.8": {
+     "said": 0,
+     "right": 0,
+     "wrong": 0,
+     "to_what_cannot_be_answered": 0,
+     "off_topic_said": 0,
+     "off_topic": 80,
+     "the_tare_expected_wrong": 0.0
+    },
+    "0.9": {
+     "said": 0,
+     "right": 0,
+     "wrong": 0,
+     "to_what_cannot_be_answered": 0,
+     "off_topic_said": 0,
+     "off_topic": 80,
+     "the_tare_expected_wrong": 0.0
+    }
+   }
+  }
+ },
+ "commit": "6a26707"
+}

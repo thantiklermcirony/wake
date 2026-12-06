@@ -1,0 +1,153 @@
+{
+ "study": "docs",
+ "data": "SQuAD 2.0 (CC BY-SA 4.0): train-v2.0.json, practice half",
+ "data_sha256": [
+  "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002"
+ ],
+ "model": [
+  "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+ ],
+ "commit": "6a26707ed8a19dca016cd712e978044d24396558",
+ "when_utc": "2026-12-06T01:10:30Z",
+ "towns": 4,
+ "articles": [
+  [
+   "Neoclassical_architecture",
+   "Heresy",
+   "Textual_criticism",
+   "Virgil",
+   "Literature"
+  ],
+  [
+   "Geography_of_the_United_States",
+   "Incandescent_light_bulb",
+   "High-definition_television",
+   "San_Diego",
+   "Alaska"
+  ],
+  [
+   "Washington_University_in_St._Louis",
+   "Central_African_Republic",
+   "Poultry",
+   "Freemasonry",
+   "Internet_service_provider"
+  ],
+  [
+   "University",
+   "Gymnastics",
+   "Department_store",
+   "Kievan_Rus%27",
+   "Predation"
+  ]
+ ],
+ "pages": [
+  142,
+  216,
+  158,
+  183
+ ],
+ "tally": {
+  "can_be_answered": {
+   "n": 160,
+   "said_right": 22,
+   "said_wrong": 10,
+   "cannot_tell": 128,
+   "best_page_is_its_paragraph": 130,
+   "its_paragraph_was_read": 143,
+   "said_right_when_it_was_read": 22,
+   "best_guess_right_but_not_said": 13
+  },
+  "cannot_be_answered": {
+   "n": 160,
+   "cannot_tell": 157,
+   "said_something": 3,
+   "said_the_lookalike": 2
+  },
+  "all": {
+   "questions": 320,
+   "distinct_questions": 320,
+   "said": 35,
+   "said_wrong": 13,
+   "median_seconds": 10.315000000000001,
+   "median_tokens_read": 628.0,
+   "median_tokens_written": 33.0,
+   "pages_read": 608
+  },
+  "always_answering": {
+   "can_be_answered_right": 100,
+   "of": 160,
+   "answered_what_cannot_be": 160
+  },
+  "by_the_loops_own_rule": {
+   "said_right": 25,
+   "said_wrong_of_what_can_be_answered": 7,
+   "said_wrong": 10
+  },
+  "where_it_stopped": {
+   "can_be_answered": {
+    "said": 32,
+    "sure": 128,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   },
+   "can_be_answered_and_a_look_read_it_right": {
+    "said": 25,
+    "sure": 0,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   },
+   "cannot_be_answered": {
+    "said": 3,
+    "sure": 157,
+    "can": 0,
+    "says": 0,
+    "together": 0,
+    "no_page": 0
+   }
+  },
+  "by_place": {
+   "can_be_answered": {
+    "n": 160,
+    "vouched_right_place": 28,
+    "vouched_wrong_place": 4,
+    "handed_over_right_place": 47,
+    "handed_over_wrong_place": 24,
+    "nothing": 57,
+    "right_place_put_in_front_of_the_asker": 75
+   },
+   "tricks": {
+    "n": 160,
+    "vouched": 3,
+    "handed_over": 43,
+    "handed_over_the_lookalike": 20,
+    "nothing": 114
+   },
+   "off_topic": {
+    "n": 80,
+    "vouched": 0,
+    "handed_over": 4,
+    "nothing": 76
+   },
+   "vouched": {
+    "n": 35,
+    "wrong": 7,
+    "wrong_on_plain_questions": 4,
+    "of_plain": 32
+   }
+  },
+  "plain_questions": {
+   "off_topic": 80,
+   "off_topic_cannot_tell": 80,
+   "off_topic_said_something": 0,
+   "questions": 240,
+   "said": 32,
+   "said_wrong": 7,
+   "always_answering_wrong": 140
+  }
+ },
+ "seconds": 7199.4
+}
