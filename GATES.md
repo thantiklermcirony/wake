@@ -102,6 +102,7 @@ Eight of ten forecast ranges held and two were missed on the good side, each nar
 
 ## Later gates — proposed, not frozen
 
+- **A life on real pages, with the room counted in full.** The frozen form of the practice in [PREREG/PAGES-1.md](PREREG/PAGES-1.md), on articles of the kept-back half (61 are left). It comes before the others: "stays small" for the one mind, and everything about what a mind remembers of real documents, is practice until this exists.
 - **G4 A life from surprises.** Long histories from outside this project (LongMemEval): a bounded present against keeping everything.
 - **G5 Stays free.** An early planted error should not lock in.
 - **G6 Pays for looking.** Fewer tokens read at the same honesty than always reading.
