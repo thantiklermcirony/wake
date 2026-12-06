@@ -1,0 +1,74 @@
+# Forecast for the twelfth practice: one mind
+
+Written before the run, in the commit that starts it. Practice: nothing here is a bar or a gate's result.
+
+## What is new
+
+Two things were found this week and never put together.
+
+- **On real pages, writing vouches for more.** An answer written and weighed by its four numbers is said more often than a sentence pointed at and weighed by one yes: 51 right answers against 30 on the same questions, at about the same share wrong (eleventh practice, [NOTES.md](../NOTES.md)).
+- **In a life, the world's own sentences hold more.** Counted now from the eleventh practice's rows: late in the life, with the files away, the two minds that write had let go of 45 and 46 of the 144 facts they were asked about. The mind that points had let go of 12. Of what each still held, each said nearly all (95 of 99, 94 of 98, 130 of 132). So the gap between them was room and not remembering: 33 sentences fit where 25 questions with their answers did.
+
+And one thing seen while putting them together. **Writing an answer is a way of pointing.** The words of a question alone find the answer's sentence for 61 of 80 questions when the right page is in hand (the pointing study). The answer the model expects once it has read the page, laid against the page, finds the sentence it was read in. So the expectation is the cue, the world's sentence is the answer and the thing worth keeping, and the four numbers say how far to trust it.
+
+The mind that does this is `Pointer(point={"read": "written", ...}, tare=unit)` in [wake/pointer.py](../wake/pointer.py):
+
+1. A page of the world is read by writing an answer and weighing its four numbers with the belief's unit, as the loop in the frozen run on real documents does.
+2. What it says has to be at a sentence of the page. An answer whose words are in no sentence has no place, and nothing is said.
+3. Not sure enough, it hands over the nearest sentence for the asker to read, when the chance of that place is at least 1 in 10.
+4. What it keeps is the world's sentence. What it holds it remembers by pointing, as the mind in the fifth frozen life does.
+
+## What I had seen when this was written
+
+- Everything of the eleventh practice. The rule in 2 was written first, for the reason that a mind which keeps sentences has nothing to keep without one. Counted on the eleventh's rows afterwards: of the 67 readings its unit arm said, 3 had no sentence, and all 3 were wrong.
+- On the same rows, this mind would have vouched at the right sentence for 54 of the 160 questions that can be answered and handed the right sentence over for 64 more: 118 of 160. Pointing by words put it there for 96. For the 0.5B model the counts are 16 and 85: 101 of 160. These were counted after the fact on rows I had read. They are what the forecast leans on. They are not a result.
+- No verdict of either frozen run in flight ([READS-1](READS-1.md), [LIFE-5](LIFE-5.md)), and nothing of their rows. Three of the eight parts of the first had finished; I had not opened them.
+
+## The run
+
+**Reading.** Twenty articles of the practice half that nothing has read (seed `practice-12`; the 57 used so far are left out by [gates/seen_articles.json](../gates/seen_articles.json)). 320 questions, half of them written as tricks, and 80 plain questions about other articles. Sure enough at 0.75, at most two pages. The units and tares are the ones fixed before the frozen runs.
+
+| arm | belief | how it reads |
+|---|---|---|
+| qwen-1.5b.one | 1.5B | one mind, as above |
+| qwen-0.5b.one | 0.5B | the same, in its own unit |
+| qwen-1.5b.pointed | 1.5B | pointing by words, one yes at the place (the eleventh practice's arm), on the same questions |
+
+**A life.** The eleventh practice's four towns (seed `practice-11`, towns 10 to 13), so that it stands beside the three minds already on record there. The 1.5B model, one mind.
+
+## Forecast: reading
+
+| | 1.5B, one mind | 0.5B, one mind | 1.5B, pointed |
+|---|---|---|---|
+| vouched for, of 400 questions | 55 to 80 | 12 to 32 | 30 to 50 |
+| wrong, of what it vouched for (by the scorer) | 14 to 27% | 25 to 50% | 15 to 35% |
+| the right sentence in front of the asker, vouched for or handed over, of 160 that can be answered | 105 to 125 | 85 to 110 | 85 to 105 |
+| tricks vouched for, of 160 | 4 to 14 | 2 to 10 | 3 to 12 |
+| tricks where a sentence is handed over | 40 to 70 | 50 to 80 | |
+| plain questions about other articles where anything is put forward, of 80 | at most 4 | 2 to 10 | at most 6 |
+
+- The one mind puts the right sentence in front of the asker for at least 10 more questions than pointing by words does, with the same model.
+- Replayed from the one mind's rows as the unit loop would have run (the first look at the chance, place or no place): it would have said 0 to 6 readings that have no sentence, and at most 1 of those is right.
+- Wrong among what the 1.5B vouched for, against what its own chances expected: within 6. In the eleventh practice it was 16 against 10.
+
+## Forecast: a life
+
+| | the mind that points (eleventh) | one mind, forecast |
+|---|---|---|
+| first meetings said right, of 48 | 45 | 45 to 48 |
+| wrong, of everything said as known | 0 of 611 | at most 2 |
+| files away, same question, right, of 48 | 45 | 44 to 48 |
+| files away, other words, right, of 48 | 36 | 33 to 42 |
+| a changed value corrected, of 16 | 15 | 13 to 16 |
+| facts never met: could not tell, of 24 | 24 | 23 or 24 |
+| later, with its present full, right, of 144 | 130 | 122 to 138 |
+| every frozen bar met on these four towns | yes | yes |
+
+- It reads more slowly than the mind that points (17 to 19 seconds a look against 10), because it writes.
+- Where it differs from the unit arm of the eleventh practice (47 of 48 first meetings, 94 of 144 later) the difference is in the last row: it should hold what that mind let go.
+
+## What it is for
+
+- If it matches the mind that points in the life and the unit loop on pages, there is one mind and not two, and it goes to frozen runs of its own on both gates, bars unchanged. It then becomes what `wake ask` runs.
+- If it falls short of either on a frozen bar, the two stay apart and the record says what broke.
+- The row I care most about is the third of the reading table. A small model that cannot be trusted to vouch may still be worth having if it puts the right sentence in front of the person two times in three and says nothing when there is nothing. A person reading that sentence has a history the model lacks. That is the one way across a horizon that this project has found.

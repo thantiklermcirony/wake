@@ -30,6 +30,17 @@ can be made up and two places cannot be mixed.
 Remembering and reading are the same act here. The present is a short page
 in the world's own words, and it is read the way any page is.
 
+One setting changes how a page of the world is read, and nothing else:
+`point={"read": "written", ...}` with the belief's unit given as `tare`. The
+mind then reads a page as the loop in wake/mind.py does with a unit: it
+writes an answer, takes its four numbers, and says the reading at the chance
+asked for. What it keeps is still the world's own sentence, the one the
+answer was read in, found by code. If the words of its answer are in no
+sentence of the page there is no place to keep and nothing is said. On real
+pages four numbers vouch for more than one yes does (eleventh practice), and
+a present of sentences holds more than a present of questions and answers.
+This puts the two together. What it holds it still remembers by pointing.
+
 When the file a statement came from has changed, the mind looks again, and
 if the same sentence is still there it is still so, by the words alone.
 
@@ -42,7 +53,7 @@ import math
 import time
 
 from .mind import (ANSWERS, CAN, CHANGED, EXPECTED, KEPT, LET_GO, MOST, STILL_SO,
-                   Answer, Wake, sentences, shares)
+                   Answer, Wake, sentence_of, sentences, shares)
 from .odds import chance, real
 from .same import same_for
 from .world import Passage
@@ -55,7 +66,27 @@ class Pointer(Wake):
         point = dict(point)
         point.setdefault("pick", "words+point")
         point.setdefault("witnesses", tuple(point["tare"]["keys"]))
+        if point.get("read") == "written" and not kw.get("tare"):
+            raise ValueError("to read a page by writing, the mind needs the belief's unit (tare=...)")
         super().__init__(belief, world, present, point=point, **kw)
+
+    def _written(self, question: str, page) -> tuple:
+        """A page read by writing an answer and weighing its four numbers with the belief's
+        unit (as wake/mind.py does), and the sentence the answer was read in. Returns
+        (what it read, a look for the record, the place as `_point` would give it)."""
+        read = self.belief.expect(self.view(question, page), self.words)
+        look = {"source": page.source, "said": read.text, "sure": read.sure, "p": read.p,
+                "others": [[t, p] for t, p in read.others], "says": None, "stopped": None,
+                "sentence": sentence_of(question, read.text, page.text)}
+        look.update(self.angles(question, read.text, page.source, look["sentence"], page.text,
+                                every=True))
+        look["bits"] = real(look, self.tare)
+        look["chance"] = chance(look["bits"])
+        at = {"n": None, "at": 0 if look["sentence"] else None, "sentence": look["sentence"],
+              "witnesses": {k: look[k] for k in self.tare["keys"]}, "bits": look["bits"],
+              "chance": look["chance"] if look["sentence"] else 0.0, "read": "written"}
+        look["pointed"] = at
+        return read, look, at
 
     # ------------------------------------------------- what it holds
     def _weigh(self, question: str, sentence: str, source: str, share: float | None) -> tuple:
@@ -155,6 +186,17 @@ class Pointer(Wake):
                                        "p": 1.0, "others": [], "says": None,
                                        "sentence": lean.sentence, "stopped": None, "pointed": found})
                     settled = page
+                    break
+                if self.point.get("read") == "written":
+                    # written, weighed with the unit, and the sentence it was read in is the place
+                    read, look, at = self._written(question, page)
+                    res.looked.append(look)
+                    if at["at"] is not None and (nearest is None or at["chance"] > nearest[0]["chance"]):
+                        nearest = (at, page)
+                    if at["at"] is None or at["chance"] < standard:
+                        look["stopped"] = "chance" if at["at"] is not None else "no place"
+                        continue
+                    settled, said, found = page, read, at
                     break
                 at = self._point(question, page)
                 look = {"source": page.source, "said": "", "sure": 0.0, "p": 0.0, "others": [],

@@ -300,6 +300,11 @@ def main(argv=None) -> int:
     r.add_argument("--own-unit", type=int, default=0,
                    help="with --point: the belief draws its own unit on the town's pages, from this "
                         "many questions it makes itself (wake/unit.py), in place of a tare from a file")
+    r.add_argument("--read", choices=("pointed", "written"), default="pointed",
+                   help="with --point: how a page of the world is read. written: an answer is written and "
+                        "weighed with the belief's unit (--units, --unit); the sentence is still what is kept")
+    r.add_argument("--units", default="gates/units.json", help="a file of units, one for each belief")
+    r.add_argument("--unit", default=None, help="which belief's unit to use with --read written")
     r.add_argument("--out", required=True)
     j = sub.add_parser("judge")
     j.add_argument("--shards", required=True)
@@ -325,6 +330,10 @@ def main(argv=None) -> int:
             kw = {"point": {"pick": args.point, "tare": entry["tare"],
                             "witnesses": tuple(entry.get("witnesses") or entry["tare"]["keys"]),
                             "hand_over": entry.get("hand_over", 0.1)}}
+            if args.read == "written":
+                with open(args.units, encoding="utf-8") as fh:
+                    kw["tare"] = json.load(fh)[args.unit]["tare"]
+                kw["point"]["read"] = "written"
             mind = Pointer
         elif args.tares:
             # the loop that writes and checks, with its lines for a page replaced by a chance
@@ -335,6 +344,8 @@ def main(argv=None) -> int:
                         log=lambda s: print(s, flush=True), wake_kwargs=kw, mind=mind,
                         own_unit=args.own_unit)
         res["mind"] = ("points, with a unit it drew for itself" if args.point and args.own_unit else
+                       "reads a page by writing and weighing, keeps the sentence, remembers by pointing"
+                       if args.point and args.read == "written" else
                        "points" if args.point else
                        "writes, and says a reading at the chance asked for" if args.tares else
                        "writes and checks")

@@ -308,3 +308,86 @@ def test_the_present_is_a_page_in_the_worlds_words_and_stays_in_its_room():
     assert p.cued("What is the capital of France?") == []
     gone = p.fit(now=2000.0)
     assert [x.sentence for x in gone] == ["The mayor is Ada Marsh."] and p.size() <= 60
+
+
+# ---- one mind: a page read by writing and weighing, the sentence kept, remembered by pointing
+UNIT = {"keys": ["sure", "can", "says", "claim_says"], "together": True, "weights": [0.24], "start": -3.84}
+
+
+def written(b, w=None, present=None):
+    return Pointer(b, w if w is not None else world(), present if present is not None else Present(),
+                   point={"tare": TARE, "read": "written"}, tare=UNIT)
+
+
+def test_to_read_by_writing_it_needs_the_beliefs_unit():
+    import pytest
+    with pytest.raises(ValueError):
+        Pointer(belief(), world(), Present(), point={"tare": TARE, "read": "written"})
+
+
+def test_a_page_read_by_writing_is_weighed_by_its_four_numbers_and_the_sentence_is_what_it_keeps():
+    b = belief()
+    m = written(b)
+    r = m.ask(Q, now=1000.0)
+    look = r.looked[0]
+    assert all(look[k] is not None for k in ("sure", "can", "says", "claim_says"))
+    assert look["pointed"]["read"] == "written" and 0.78 < look["chance"] < 0.83
+    assert r.resolved and r.grounds == "read" and r.said == "8:05" and r.sure == look["chance"]
+    assert r.sentence == SENTENCE and r.source == "harrow.txt" and r.closest is None
+    # it wrote its answer with the whole page in view; what it holds is the world's sentence, not its answer
+    line = m.present.lines[0]
+    assert (line.q, line.a, line.sentence) == ("", "", SENTENCE) and line.chance == look["chance"]
+    assert [e["type"] for e in r.events] == [KEPT] and r.events[0]["sentence"] == SENTENCE
+
+
+def test_what_it_read_by_writing_it_remembers_by_pointing():
+    b = belief()
+    m = written(b)
+    m.ask(Q, now=1000.0)
+    asked = len(b.seen)
+    again = Pointer(b, None, m.present, point=m.point, tare=UNIT).ask(Q, now=2000.0)
+    assert again.resolved and again.grounds == "present" and again.said == "8:05" and again.looked == []
+    assert again.leaned == SENTENCE and again.note_checks[0]["passes"]
+    shown = [x[-1]["content"] for x in b.seen[asked:]]
+    assert all(SENTENCE in c and "Ada Marsh" not in c for c in shown)
+
+
+def test_an_answer_whose_words_are_in_no_sentence_has_no_place_and_is_not_said():
+    # it reads the page and writes an answer the page does not hold
+    b = belief(reads={Q: [("leaves at 8:05", "noon", 0.96)]})
+    m = written(b)
+    r = m.ask(Q, now=1000.0)
+    assert not r.resolved and r.grounds == "none" and r.sentence is None and r.closest is None
+    assert r.looked[0]["stopped"] == "no place" and r.looked[0]["sentence"] is None
+    assert m.present.lines == []
+
+
+def test_not_sure_enough_of_what_it_wrote_it_hands_over_the_place_it_read_it_in():
+    b = belief(cans={Q: 0.5})                       # the page is thought only half likely to hold an answer
+    m = written(b)
+    r = m.ask(Q, now=1000.0)
+    assert not r.resolved and r.looked[0]["stopped"] == "chance" and 0.5 < r.looked[0]["chance"] < 0.65
+    assert r.closest == {"source": "harrow.txt", "sentence": SENTENCE, "chance": r.looked[0]["chance"]}
+    assert m.present.lines == []
+    easy = written(belief(cans={Q: 0.5})).ask(Q, standard=0.55, now=1000.0)
+    assert easy.resolved and easy.said == "8:05" and easy.sentence == SENTENCE
+
+
+def test_read_by_writing_a_changed_file_is_still_so_by_the_words_or_corrected():
+    b = belief(reads={Q: [("leaves at 8:05", "8:05", 0.96), ("leaves at 9:40", "9:40", 0.96)]})
+    w = world()
+    m = written(b, w)
+    m.ask(Q, now=1000.0)
+    w.add_text("harrow.txt", PAGE + " The baker is Tom Reed.")          # the file changed, the sentence did not
+    still = m.ask(Q, now=2000.0)
+    assert still.resolved and still.in_doubt and still.looked[0]["pointed"].get("still_there")
+    assert [e["type"] for e in still.events] == [STILL_SO]
+    w.add_text("harrow.txt", PAGE.replace("8:05", "9:40"))              # now the world says otherwise
+    new = m.ask(Q, now=3000.0)
+    assert new.first == "8:05" and new.in_doubt and new.resolved and new.said == "9:40"
+    assert [e["type"] for e in new.events] == [CHANGED] and new.events[0]["was"] == "8:05"
+    assert [x.sentence for x in m.present.lines] == ["The ferry leaves at 9:40 each morning."]
+    w.add_text("harrow.txt", "Harrow's Ford is a river town. The mayor is Ada Marsh.")
+    gone = m.ask(Q, now=4000.0)                                         # and now it says nothing of it
+    assert gone.in_doubt and not gone.resolved and [e["type"] for e in gone.events] == [LET_GO]
+    assert m.present.lines == []

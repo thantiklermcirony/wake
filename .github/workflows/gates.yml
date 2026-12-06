@@ -414,7 +414,8 @@ jobs:
     if: >
       github.event_name != 'pull_request' &&
       (contains(github.event.head_commit.message, '[read-written]') ||
-      contains(github.event.head_commit.message, '[read-pointed]'))
+      contains(github.event.head_commit.message, '[read-pointed]') ||
+      contains(github.event.head_commit.message, '[read-one]'))
     strategy:
       fail-fast: false
       matrix:
@@ -445,10 +446,22 @@ jobs:
              args: "--point words --witnesses yes --own-unit 40"}
           - {tag: qwen-0.5b.point-own, when: "[read-pointed]", repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
              args: "--point words --witnesses yes --own-unit 40"}
+          # one mind (wake/pointer.py with read=written): a page is read by writing an answer and
+          # weighing its four numbers with the unit; it is said only at a sentence of the page, and
+          # the nearest sentence is handed over when it is not sure. Beside it, pointing by words on
+          # the same questions, for how often the right sentence reaches the asker either way.
+          - {tag: qwen-1.5b.one, when: "[read-one]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+             args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b"}
+          - {tag: qwen-0.5b.one, when: "[read-one]", repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+             args: "--point words --tares gates/point_tares.json --tag qwen-0.5b.words --read written --unit qwen-0.5b"}
+          - {tag: qwen-1.5b.pointed, when: "[read-one]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+             args: "--point words --tares gates/point_tares.json --tag qwen-1.5b.words"}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
-      READING_SEED: practice-11
+      # practice-11 until the eleventh practice's articles were added to gates/seen_articles.json;
+      # practice-12 from the twelfth on. With the list as it stands, each draws articles nothing has read.
+      READING_SEED: practice-12
       MINE: ${{ contains(github.event.head_commit.message, matrix.arm.when) }}
     steps:
       - uses: actions/checkout@v4
@@ -509,7 +522,8 @@ jobs:
       github.event_name != 'pull_request' &&
       (contains(github.event.head_commit.message, '[life-written]') ||
       contains(github.event.head_commit.message, '[life-pointed]') ||
-      contains(github.event.head_commit.message, '[life-own]'))
+      contains(github.event.head_commit.message, '[life-own]') ||
+      contains(github.event.head_commit.message, '[life-one]'))
     strategy:
       fail-fast: false
       matrix:
@@ -523,6 +537,10 @@ jobs:
           # the mind that points, with a unit it draws for itself on the town's pages before it lives
           - {tag: qwen-1.5b.points-own, when: "[life-own]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
              args: "--point words+point --own-unit 40"}
+          # one mind: a page is read by writing and weighing with the unit (as `unit` does), the
+          # world's sentence is what it keeps and what it remembers by pointing (as `points` does)
+          - {tag: qwen-1.5b.one, when: "[life-one]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+             args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b"}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:

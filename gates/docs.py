@@ -171,7 +171,8 @@ def same_place(a: str | None, b: str | None) -> bool:
 
 def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
               per_article: int = 16, log=print, wake_kwargs: dict | None = None,
-              off_topic: int = 0, half: str | None = None, skip=(), own_unit: int = 0) -> dict:
+              off_topic: int = 0, half: str | None = None, skip=(), own_unit: int = 0,
+              mind=Wake) -> dict:
     articles, questions = sample(data, seed, shard, n_articles, per_article, off_topic, half, skip)
     places(articles, questions)
     world = World()
@@ -193,7 +194,7 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
     rows, t0 = [], time.time()
     for q in questions:
         c0 = belief.cost()
-        r = Wake(belief, world, Present(), **kw).ask(q["q"])
+        r = mind(belief, world, Present(), **kw).ask(q["q"])
         c1 = belief.cost()
         b = Wake(belief, world, Present(), standard=2.0, looks=1, grounded=False,
                  believe=False).ask(q["q"])
@@ -410,6 +411,12 @@ def main(argv=None) -> int:
     r.add_argument("--own-unit", type=int, default=0,
                    help="with --point: let the belief draw its own unit on the pages, from this many "
                         "questions it makes itself (wake/unit.py), in place of a tare from a file")
+    r.add_argument("--read", choices=("pointed", "written"), default="pointed",
+                   help="with --point and --tares: the one mind (wake/pointer.py). written: a page is read by "
+                        "writing an answer and weighing it with the belief's unit (--units, --unit); what "
+                        "it says must be at a sentence, and the nearest sentence is handed over otherwise")
+    r.add_argument("--units", default="gates/units.json", help="a file of units, one for each belief")
+    r.add_argument("--unit", default=None, help="which belief's unit to use with --read written")
     r.add_argument("--standard", type=float, default=None, help="the chance it must have before it says so")
     r.add_argument("--hand-over", type=float, default=0.1,
                    help="the least chance at which the nearest place is still handed to the asker")
@@ -441,6 +448,7 @@ def main(argv=None) -> int:
         with open(args.data, "rb") as fh:
             blob = fh.read()
         kw = {"measure": True} if args.measure_all else {}
+        mind = Wake
         if args.point:
             entry = {}
             if args.tares and not args.own_unit:
@@ -451,6 +459,12 @@ def main(argv=None) -> int:
             names = entry.get("witnesses") or (tare["keys"] if tare else args.witnesses.split(","))
             kw["point"] = {"pick": args.point, "witnesses": tuple(names), "tare": tare,
                            "hand_over": entry.get("hand_over", args.hand_over)}
+            if args.read == "written":
+                from wake.pointer import Pointer
+                with open(args.units, encoding="utf-8") as fh:
+                    kw["tare"] = json.load(fh)[args.unit]["tare"]
+                kw["point"]["read"] = "written"
+                mind = Pointer
         elif args.tares:
             # written and checked as before, with the lines replaced by a chance: the belief's unit
             with open(args.tares, encoding="utf-8") as fh:
@@ -464,9 +478,11 @@ def main(argv=None) -> int:
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
                         args.articles, args.per_article, log=lambda s: print(s, flush=True),
                         wake_kwargs=kw or None, off_topic=args.off_topic, half=args.half, skip=skip,
-                        own_unit=args.own_unit)
+                        own_unit=args.own_unit, mind=mind)
         res["articles_left_out"] = len(skip)
-        res["reading"] = kw.get("point") or (
+        res["reading"] = ({"one mind: written, weighed with the unit, said only at a sentence": kw["tare"],
+                           "what it holds is weighed by": kw["point"]} if mind is not Wake else None) or \
+            kw.get("point") or (
             {"written, and said at the chance asked for": kw["tare"]} if kw.get("tare") else
             "written and checked three ways")
         res["data_sha256"] = hashlib.sha256(blob).hexdigest()
