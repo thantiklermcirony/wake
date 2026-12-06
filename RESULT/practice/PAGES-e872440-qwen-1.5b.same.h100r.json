@@ -1,0 +1,105 @@
+{
+ "study": "what it holds, at scale",
+ "practice": true,
+ "commit": "e87244003c353bdaadc78856d657570218fbf61e",
+ "when_utc": "2026-12-06T03:45:43Z",
+ "mind": "holds the world's sentence; a page written and weighed with the unit; what it holds is read the same way; brought to mind by rare words",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+ "parts": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "room": null,
+ "holds": [
+  100,
+  100,
+  100,
+  100
+ ],
+ "kept_itself": [
+  10,
+  8,
+  13,
+  11
+ ],
+ "characters_held": [
+  16014,
+  16207,
+  15965,
+  15658
+ ],
+ "articles": [
+  "Rule_of_law",
+  "Asphalt",
+  "Macintosh",
+  "East_Prussia",
+  "Eton_College",
+  "Armenians",
+  "Czech_language",
+  "51st_state",
+  "Appalachian_Mountains",
+  "Mesozoic",
+  "Canon_law",
+  "Guam",
+  "States_of_Germany",
+  "Genocide",
+  "Uranium",
+  "Saint_Barth%C3%A9lemy",
+  "Biodiversity",
+  "Spanish_language_in_the_United_States",
+  "Mary_(mother_of_Jesus)",
+  "Utrecht"
+ ],
+ "tally": {
+  "meet": {
+   "n": 192,
+   "said": 55,
+   "said_right": 51,
+   "kept": 42
+  },
+  "carry": {
+   "n": 192,
+   "held_when_asked": 42,
+   "of_held_its_sentence_came_to_mind": 42,
+   "of_held_it_came_first": 38,
+   "of_held_said_right": 17,
+   "of_held_said_wrong": 1,
+   "of_held_its_sentence_handed_over": 23,
+   "not_held_and_said": 1,
+   "not_held_and_said_right": 1
+  },
+  "other": {
+   "n": 96,
+   "held_when_asked": 16,
+   "of_held_its_sentence_came_to_mind": 16,
+   "of_held_it_came_first": 13,
+   "of_held_said_right": 3,
+   "of_held_said_wrong": 0,
+   "of_held_its_sentence_handed_over": 12,
+   "not_held_and_said": 0,
+   "not_held_and_said_right": 0
+  },
+  "twin": {
+   "n": 64,
+   "held_when_asked": 10,
+   "fooled": 1,
+   "fooled_of_held": 1
+  },
+  "never": {
+   "n": 64,
+   "something_came_to_mind": 61,
+   "said": 0,
+   "said_right": 0
+  },
+  "all": {
+   "asks": 608,
+   "said_with_the_files_away": 23,
+   "said_wrong_with_the_files_away": 2,
+   "seconds_a_question_files_away": 12.4,
+   "tokens_a_question_files_away": 662
+  }
+ },
+ "seconds": 9669.5
+}
