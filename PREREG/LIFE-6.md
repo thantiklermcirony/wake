@@ -82,3 +82,15 @@ The towns flatter a mind that keeps sentences: a sentence there is shorter than 
 - **Both pass and READS-2 does not:** it lives the life and its reading is not yet honest enough on real pages. `wake ask` stays as it is and the reading is the next thing to work on.
 - **G2 fails:** it said something wrong as known more than once in twenty, or missed another bar of honesty. The rows say whether it was reading, remembering or believing, and `wake ask` stays on the loop that passed the third and fourth runs.
 - **G1 fails on C2 only:** it carries, and finds too little of what it holds when asked in other words. Then the model's yes to a reworded question is the bound, the person's yes is what crosses it, and this mind does not replace the loop that writes on the strength of this test.
+
+## Added 6 December, 04:08 UTC: what the room counts. Written after the run started and before any of its results
+
+The room of 2,000 characters counts the sentences this mind holds, as it reads them. The questions a sentence has answered are kept beside it and **are not counted**. I had not thought about that when I froze this file, and found it while reading the code for something else.
+
+In the towns a sentence is about 55 characters and the question that led to it about 51. A sentence that has also answered a question in other words keeps that one too, about 62 more. So what this mind holds is two to three times what its room counts.
+
+The bars are unchanged and the run is not touched. What follows for reading its result:
+
+- **X3, nothing over its room, says less for this mind than for the two before it.** The loop that writes counted its question and its answer. The mind that points kept nothing but the sentence.
+- **What it still answers after its present is full is not comparable with the earlier runs.** I forecast 250 to 275 of 288 and set that beside the fourth run's 189 and the fifth's 253. The forecast of the number stands. The comparison is withdrawn: this mind had more room than they did.
+- **A pass will mean it carried and was honest with a present that is small only by the count of its sentences.** Before it can be said to do so with a small present, the questions have to be counted in its room and the life lived again.
