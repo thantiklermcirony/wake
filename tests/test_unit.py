@@ -47,6 +47,12 @@ def test_the_mind_draws_its_own_unit_from_questions_and_near_twins_it_makes():
     # unit it draws makes that yes worth what it was right, which is well short of sure
     assert 0.2 < chance(real({"yes": 0.97}, t)) < 0.8
     assert chance(real({"yes": 0.04}, t)) < 0.05
+    # and what that means with no guess about what will be asked: its own two rates
+    at = got["at_each_standard"]["0.75"]
+    assert set(at) == {"right place", "its near twin", "its page gone", "another sentence or page"}
+    assert at["right place"].endswith(f"of {got['right']}") and at["its near twin"].split(" of ")[1] != "0"
+    # the stand-in cannot tell its near twins from the real thing, so at 3 in 4 it vouches for neither
+    assert at["right place"].startswith("0 of") and at["its near twin"].startswith("0 of")
 
 
 def test_a_belief_that_writes_no_question_draws_no_unit():
