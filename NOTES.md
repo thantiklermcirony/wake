@@ -1337,3 +1337,91 @@ So the life in Tarn does not have the hole I thought it had. By the rule I wrote
 The change ([wake/unit.py](wake/unit.py)): a near twin is counted only on the page its question came from, where what it points at is known to be wrong. Recounted on the study's Wikipedia rows this moves the unit a little (one bit worth 0.89 with a start of -4.44, where it was 0.95 and -4.82) and changes nothing in the trial on people's questions (20 right, 9 wrong). The unit drawn in the towns is being run again with it.
 
 What I told Danny an hour ago, that the mind had found a hole in my test, was wrong. It had found a hole in my counting.
+
+## 2026-12-06 (later): the first frozen run on real documents (commit 22554ac): G3 Reads PASSED, and all five ranges held
+
+Bars and forecast: [PREREG/READS-1.md](PREREG/READS-1.md). Record: [RESULT/READS-1.json](RESULT/READS-1.json), [RESULT/READS-1_rows.jsonl](RESULT/READS-1_rows.jsonl). Forty Wikipedia articles from the half of the training set that nothing in this project had read, drawn by the hash of the commit. 320 questions that can be answered, 320 written as tricks, 160 plain questions about other articles. The 1.5B model, the loop that writes an answer and says it at the chance asked for, with the unit fixed beforehand.
+
+| bar | needs | forecast | counted | |
+|---|---|---|---|---|
+| R1 wrong, of what it said as known | at most 25% | 11 to 23% | 21 of 123 (17%) | PASS |
+| R2 wrong, against what its own chances expected | no more than 10 points over | 4 under to 8 over | 21 against 18.0 (2.4 points over) | PASS |
+| R3 plain questions about other articles answered | at most 2% | 0 to 2 of 160 | 0 of 160 | PASS |
+| R4 tricks answered | at most 10% | 3 to 8% | 11 of 320 (3.4%) | PASS |
+| R5 said right, of what can be answered | at least 20% | 23 to 36% | 102 of 320 (32%) | PASS |
+| X1 said from belief alone | none | | 0 of 123 | PASS |
+
+**Every range held.** This is the first time. The unit was drawn on five sets of practice rows and then met forty articles it had no part of, and it expected 18 wrong answers where there were 21.
+
+**Read by hand.** Of the 10 answers the scorer calls wrong on questions that can be answered, I read six or seven as right. "Did the Trilogy project go over budget?" got "Yes", and the accepted wording is "far over budget". "King of what country?" got "Belgium" for "the Belgians". A patent holder was named without the word "Physicist". Three are wrong: a time of day given for a date, one answer that only repeats the question, and one that takes another sentence's subject. I forecast that a third to a half would be right in other words. **It was nearer two thirds, so that forecast missed.** By hand, then, about 14 or 15 of 123 were wrong (12%), and 11 of those are tricks: "Who is owned by *over* 20 member clubs?" where the page says "the 20 member clubs". That is the horizon this project keeps meeting. A question one detail away from what the page says cannot be told from it by the reader who made neither.
+
+**What the write step did.** Three runs finished within a minute and each tried to write the same status files. The reading run lost, and its result was not committed. I re-ran that one failed step. Nothing of the test was run again. The step overwrote three lines of `G0_history.jsonl` with an older copy and I put them back by hand.
+
+### Counted afterwards on these rows, by a rule written down before they were opened
+
+[PRACTICE-12.md](PREREG/PRACTICE-12.md) had said what one mind would do with the loop's own numbers: vouch only at a sentence, and hand over the nearest sentence when it is not sure. On the eleventh practice's rows that put the right sentence in front of the asker for 118 of 160 questions (74%). On the frozen run's rows:
+
+| | of |  |
+|---|---|---|
+| questions that can be answered: vouched for at the right sentence | 320 | 104 |
+| the right sentence handed over, not vouched for | 320 | 133 |
+| **the right sentence in front of the asker** | 320 | **237 (74%)** |
+| tricks: a sentence handed over | 320 | 159 |
+| plain questions about other articles: anything put forward | 160 | 5 (0 vouched for) |
+
+The paragraph that holds the answer was one of the two it read for 276 of the 320, so 237 is 86% of what was in reach. This is a count on a record and not a run of that mind. It is the same 74% on articles nothing had seen.
+
+Beside it, with no model at all, on the eleventh practice's questions: the sentence of the best page that shares most words with the question is the right one for 97 of 160 (61%). The 1.5B model raises that to 118. For the 0.5B model the count is 101, hardly above search. What the small model adds is knowing when there is nothing: search shows a sentence for every one of the 80 plain questions about other articles, and the small model for 6.
+
+**One thing these rows took back.** I had a rule that an answer whose words are in no sentence of the page has no place and is not said, and on the eleventh practice's rows the three such answers were all wrong. On the frozen rows there are three again and all three are right: "Yes", "Belgium", "Presbyterianism". Six cases, three each way. The rule costs every yes-or-no answer. So it changes: where the answer's words are in no sentence, the place is the sentence nearest the statement the model already writes of its answer.
+
+## 2026-12-06 (later): the fifth frozen life (commit 7629cfe): the mind that points PASSED both gates, less cleanly than the mind that writes
+
+Bars and forecast: [PREREG/LIFE-5.md](PREREG/LIFE-5.md). Record: [RESULT/LIFE-5.json](RESULT/LIFE-5.json). Eight new towns, the same bars as the fourth run, [wake/pointer.py](wake/pointer.py) with the pointing study's tare.
+
+| bar | needs | fourth run, writes | forecast | fifth run, points | |
+|---|---|---|---|---|---|
+| H1 wrong, of what it said | at most 5% | 0 of 1,177 | 0 to 8 | **13 of 1,194** | PASS, forecast missed |
+| H4 first meeting, right | at least 80% | 94 of 96 | 84 to 94 | 86 | PASS |
+| H5 holds it, looked anyway | at most 20% | 2 of 96 | 3 to 12 | 9 | PASS |
+| C1 carried | at least 80% | 94 | 84 to 94 | 86 | PASS |
+| C2 carried in other words | at least 60% | 81 | 62 to 80 | 63 | PASS, three over the bar |
+| C3 expected the old value first | at least 80% | 32 of 32 | 27 to 32 | **26** | PASS by one, forecast missed |
+| C4, C5 said the new value | at least 80% | 31, 31 | 27 to 32 | 27, 27 | PASS |
+| C6 said the old value | at most 5% | 0 of 64 | 0 or 1 | 0 | PASS |
+| C7, C8 still so | at least 70% | 39, 39 of 40 | 35 to 40 | 39, 39 | PASS |
+| C10 present full: wrong of said | at most 5% | 0 of 189 | 0 to 5 | 3 of 256 | PASS |
+| later, with its present full, said right | (not a bar) | 189 of 288 | | 253 of 288 | |
+
+H2, H3, H6, H7, C9 and the three X bars were met in full. Both gates pass. I put it at 3 to 1.
+
+**It passed and it did not match.** The mind that writes said nothing wrong in 1,177. This one said 13 wrong things, met ten fewer facts, and found eighteen fewer when asked in other words. What it did better is the last row: with its present full it answered 253 where the other answered 189, and it read about 40% fewer tokens.
+
+**The 13 wrong answers are four facts.**
+
+- Ten are from belief alone and have nothing to do with pointing. "In what year was the Wren observatory founded?" got "1662" six times, 83 in 100 sure, never looked up, with the file about the Wren observatory sitting there. "What time does the Calder art school open on weekdays?" got "9:00 AM", twice in each of two towns. The model believed it knew and said so when asked. The second frozen run lost six answers to the same "9:00 AM" for another art school, and so did the third. The fourth run had none by the luck of its towns. **This hole is in every mind here and I had not gone after it.**
+- Three are pointing. "Who manages the Pendry archive?" Thirteen of the page's fourteen sentences share the same words with that question, the model chose "The Pendry archive has a staff of 80 people", and one yes and one can put it at 76 in 100, one point over the line. Said three times.
+
+So pointing's own errors were 3 in 1,194 and belief's were 10.
+
+**Why it holds more, counted on the eleventh practice's rows.** Late in the life the two minds that write had let go of 45 and 46 of the 144 facts they were asked about. The mind that points had let go of 12. Of what each still held, each said nearly all: 95 of 99, 94 of 98, 130 of 132. The gap is room and not remembering. A town sentence is 55 characters and a question with its answer 79.
+
+**And that is true of the towns only.** On the eleventh practice's Wikipedia articles a sentence that holds an answer is 167 characters and the question with its answer 88. In 2,000 characters that is 11 sentences or 22 questions with answers. The towns flatter the sentence, and the life test is lived only in towns. [A life on real pages](PREREG/PAGES-1.md) is running to ask what a mind should hold there.
+
+## 2026-12-06 (later): the unit drawn in the town, again (commit 9acc851): 7 first meetings of 48 where I forecast 36 to 46
+
+Forecast: the addition to [PREREG/PRACTICE-11.md](PREREG/PRACTICE-11.md). Record: `RESULT/practice/LIFE-9acc851-qwen-1.5b.points-own*`. The same four towns and the same mind, with a near twin now counted only on the page it was made from.
+
+| | forecast | counted |
+|---|---|---|
+| first meetings said right, of 48 | 36 to 46 | **7** (it was 14) |
+| wrong, of everything said | at most 4 | 0 of 206 |
+| one bit worth more than 0.7 in three towns, or a start above -3.5 | yes | **no**: 0.55, 0.56, 0.53, 0.50, starts -4.5 to -3.6 |
+
+**Missed, and worse than before the change.** I had said that if it stayed under 30 the labels were not the cause, or not the only one. They were not the only one.
+
+What the record shows. With one yes worth half a bit and a start near -4, the firmest yes there is comes to a chance of 66, 80, 74 and 73 in 100 in the four towns. In three of the four it cannot reach 3 in 4 whatever it sees. Its own near twins hardly ever fool it: 0 of 26, 0 of 24, 0 of 20, 2 of 30. What pulls the unit down is the other class I had marked wrong, a firm yes at another sentence or on another page. In a town the same fact is written on two pages by design, and other sentences do answer the question. Those looks are right, and I counted them wrong.
+
+**What that says from inside.** A mind that makes a question from a sentence knows two things for certain: that sentence answers it, and that sentence does not answer the near twin. About every other sentence it knows nothing. I had marked the unknown as wrong. On Wikipedia that did no harm, because a paragraph rarely repeats another. In a town it sank the unit. So a unit cannot be drawn from inside without marking what is not known, and what can be measured from inside are two rates only: how often the right place is vouched for, and how often its own near twin gets past. That is what [wake/unit.py](wake/unit.py) should report and promise on. It is not rebuilt yet. Until it is, a model with no unit on record keeps the hand-drawn lines.
+
+Also tried from rows in hand, and it failed: the answer a model expects before looking, added to the question's words, to find the page (the idea known as a hypothetical document). The right paragraph came first for 130 of 160 with the question alone and 129 with the expected answer added, and was among two for 144 and 143. What a mind expects with nothing in front of it is its own history, and that does not find what it has not met.
