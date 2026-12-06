@@ -171,7 +171,7 @@ def same_place(a: str | None, b: str | None) -> bool:
 
 def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
               per_article: int = 16, log=print, wake_kwargs: dict | None = None,
-              off_topic: int = 0, half: str | None = None, skip=()) -> dict:
+              off_topic: int = 0, half: str | None = None, skip=(), own_unit: int = 0) -> dict:
     articles, questions = sample(data, seed, shard, n_articles, per_article, off_topic, half, skip)
     places(articles, questions)
     world = World()
@@ -179,6 +179,17 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
         for i, p in enumerate(a["paragraphs"]):
             world.add_text(f"{a['title']}#{i}", p["context"])
     kw = dict(believe=False, **(wake_kwargs or {}))
+    drawn = None
+    if own_unit and kw.get("point"):
+        # the belief draws its own unit on these very pages, with nobody's marks (wake/unit.py),
+        # before it is asked anything. The questions it is then asked are people's.
+        from wake.unit import own_unit as draw_own
+        point = dict(kw["point"])
+        drawn = draw_own(belief, world, point.get("pick", "words"), point.get("witnesses") or ("yes",),
+                         n=own_unit, seed=f"{seed}-{shard}", log=lambda s: log(f"[its own unit] {s}"))
+        point["tare"] = drawn["tare"]
+        kw["point"] = point
+        log(f"[its own unit] {drawn}")
     rows, t0 = [], time.time()
     for q in questions:
         c0 = belief.cost()
@@ -219,7 +230,7 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
             f"looks={len(r.looked)} {r.said[:40]!r} | always: {b.said[:30]!r} :: {q['q'][:70]}")
     return {"seed": seed, "shard": shard, "articles": [a["title"] for a in articles],
             "pages": len(world.passages), "rows": rows, "cost": belief.cost(),
-            "seconds": round(time.time() - t0, 1)}
+            "its_own_unit": drawn, "seconds": round(time.time() - t0, 1)}
 
 
 def _stopped(r: dict) -> str:
@@ -396,6 +407,9 @@ def main(argv=None) -> int:
     r.add_argument("--witnesses", default="yes,can", help="what is asked about the place pointed at")
     r.add_argument("--tares", default=None, help="a file of tares for pointing, by belief")
     r.add_argument("--tag", default=None, help="which belief's tare to use")
+    r.add_argument("--own-unit", type=int, default=0,
+                   help="with --point: let the belief draw its own unit on the pages, from this many "
+                        "questions it makes itself (wake/unit.py), in place of a tare from a file")
     r.add_argument("--standard", type=float, default=None, help="the chance it must have before it says so")
     r.add_argument("--hand-over", type=float, default=0.1,
                    help="the least chance at which the nearest place is still handed to the asker")
@@ -429,7 +443,7 @@ def main(argv=None) -> int:
         kw = {"measure": True} if args.measure_all else {}
         if args.point:
             entry = {}
-            if args.tares:
+            if args.tares and not args.own_unit:
                 with open(args.tares, encoding="utf-8") as fh:
                     entry = json.load(fh).get(args.tag or "", {})
             tare = entry.get("tare")
@@ -449,7 +463,8 @@ def main(argv=None) -> int:
                 skip = json.load(fh)["titles"]
         res = run_shard(LlamaBelief(args.model), json.loads(blob), args.seed, args.shard,
                         args.articles, args.per_article, log=lambda s: print(s, flush=True),
-                        wake_kwargs=kw or None, off_topic=args.off_topic, half=args.half, skip=skip)
+                        wake_kwargs=kw or None, off_topic=args.off_topic, half=args.half, skip=skip,
+                        own_unit=args.own_unit)
         res["articles_left_out"] = len(skip)
         res["reading"] = kw.get("point") or (
             {"written, and said at the chance asked for": kw["tare"]} if kw.get("tare") else

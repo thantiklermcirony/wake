@@ -52,6 +52,8 @@ import time
 from wake import World
 from wake.mind import ANSWERS, sentences, shared, shares
 from wake.same import key
+from wake.unit import question_in           # (the first run, commit 579c1e1, took the first line only
+                                            # and lost four in ten of the 1.5B model's questions: NOTES.md)
 
 from . import docs
 from .parts import _ask
@@ -80,24 +82,6 @@ def choose(articles: list, seed: str, per_article: int) -> list:
         for i, s in sorted(pool, key=lambda x: _h(seed, a["title"], "which", x[0]))[:per_article]:
             out.append({"title": a["title"], "source": f"{a['title']}#{i}", "sentence": s})
     return out
-
-
-def question_in(text: str) -> str:
-    """The question in what a belief wrote when asked for one: the first line that has a
-    question mark, without anything it put in front ("This passage answers the question:"),
-    and without quotation marks or asterisks around it. Empty if it wrote none.
-
-    (The first run of this study, commit 579c1e1, took the first line only and kept what
-    was in front. Four in ten of the 1.5B model's questions were lost to that, because it
-    often writes the question on a second line. NOTES.md.)"""
-    for line in text.splitlines():
-        if "?" not in line:
-            continue
-        q = line.split("?")[0]
-        if ": " in q and len(q.rsplit(": ", 1)[1].split()) >= 3:
-            q = q.rsplit(": ", 1)[1]
-        return q.strip(" \t\"'*_`“”‘’") + "?"
-    return ""
 
 
 def write(belief, sentence: str, tail: str = WRITE) -> str:

@@ -98,6 +98,18 @@ class ScriptedBelief(Belief):
             v = parse(messages)
             text = f"{v['question']} {v['answer']}"
             return Said(text=text, tokens=text.split())
+        content = messages[-1]["content"]
+        if content.rstrip().endswith("Write one question that this answers."):
+            # asked to make a question from a sentence: the one it would read an answer to there
+            for q, texts in self.reads.items():
+                if any(text in content for text, _said, _p in texts):
+                    return Said(text=q, tokens=q.split())
+            return Said(text="", tokens=[])
+        if "Change one detail of this question" in content:
+            # its near twin: the same question about a place there is no such thing as
+            q = content.split("Question: ", 1)[1].splitlines()[0]
+            text = " ".join(q.rstrip("?").split()[:-1] + ["Zennorwick?"])
+            return Said(text=text, tokens=text.split())
         text, p = self._would_say(messages)
         return Said(text=text, tokens=text.split(), logprob=math.log(p), p=p)
 

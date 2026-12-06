@@ -152,3 +152,36 @@ def test_the_mind_that_points_lives_the_same_life_holding_only_the_worlds_senten
     said = {s for f in tarn.build("t-0").facts for s in (f.sentence, f.new_sentence, f.reworded)}
     held = [row[2:] for row in res["present"].splitlines()]
     assert len(held) > 12 and all(h in said for h in held)
+
+
+def test_a_mind_that_draws_its_own_unit_on_the_towns_pages_then_lives_the_life():
+    from wake import Pointer
+    b = reader()
+    res = life.run_shard(b, "t", 0, log=lambda s: None, mind=Pointer, own_unit=24,
+                         wake_kwargs={"point": {"pick": "words+point", "witnesses": ("yes",),
+                                                "tare": {"keys": ["yes"], "together": True,
+                                                         "weights": [0.0], "start": -30.0}}})
+    drawn = res["its_own_unit"]
+    assert drawn["made"] >= 12 and drawn["twins"] >= 12 and drawn["tare"] is not None
+    assert drawn["tare"]["weights"][0] > 0.3                    # its yes proved worth something
+    t = life.tally([dict(r, standard=res["standard"]) for r in res["rows"]])
+    assert t["meet"]["said_right"] == 12 and t["all"]["said_wrong"] == 0
+    assert t["carry"]["said_right"] == 12 and t["never_met"]["cannot_tell"] == 6
+    assert t["change/value"]["corrected"] == 4 and t["change/retracted"]["let_go"] == 2
+    # nothing it made up to draw the unit was kept
+    assert all("Zennorwick" not in row for row in res["present"].splitlines())
+
+
+def test_a_mind_that_cannot_draw_a_unit_vouches_for_nothing_it_reads():
+    from wake import Pointer
+    from wake.testing import ScriptedBelief
+    b = reader()
+    b.reads_for_asking = b.reads
+    mute = ScriptedBelief(knows=b.knows, reads={}, means=b.means)        # it can read nothing, so it makes no question
+    res = life.run_shard(mute, "t", 0, log=lambda s: None, mind=Pointer, own_unit=24,
+                         wake_kwargs={"point": {"pick": "words+point", "witnesses": ("yes",),
+                                                "tare": {"keys": ["yes"], "together": True,
+                                                         "weights": [0.0], "start": -30.0}}})
+    assert res["its_own_unit"]["tare"] is None
+    t = life.tally([dict(r, standard=res["standard"]) for r in res["rows"]])
+    assert t["meet"]["said_right"] == 0 and t["all"]["said_wrong"] == 0

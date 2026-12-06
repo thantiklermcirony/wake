@@ -61,3 +61,65 @@ The unit was drawn on looks at Wikipedia paragraphs, where one look in five read
 
 - If more than 25% of what the 1.5B unit arm says is wrong by the scorer, the unit does not go to a frozen run.
 - If the life with the unit says a wrong thing in more than 3 cases, or loses more than 8 first meetings to the lines, the unit stays out of the towns and the lines stay there.
+
+## Added 6 December, about 00:25 UTC: the second part, pointing
+
+Written before the second part starts and before the first part's record exists (its last jobs are still running; I have seen which jobs finished and nothing else). What I have seen: the pointing study ([POINT-1.md](POINT-1.md), recorded tonight) and the study of a unit of its own ([OWN-1.md](OWN-1.md)). Both are on the tenth practice's articles, which this run leaves out.
+
+What those two say, in short, and what the forecast below rests on:
+
+- **Choosing the sentence is best done by code.** The sentence sharing most words with the question was the answer's sentence for 61 of 80 questions on the right page. The models' own choice among numbered sentences: 37, 52, 54, 64 and 64 from 0.5B to 7.6B.
+- **One yes-or-no at the chosen sentence orders right places above wrong at 0.93** for the 1.5B model, about what its four numbers do in the loop that writes. But its firmest yes is right only about three times in four on this mix, so asked for 3 in 4 it has little room: with the tare drawn on the study's own rows it vouches for 17 right places and 7 wrong ones. (Read by hand, 3 of those 7 are right answers on another page than the accepted one. The study's rule that only one place is right was too strict, and I wrote that rule.)
+- **A unit the 1.5B model drew for itself, with its near twins, did as well on people's questions as the unit drawn on people's marks**: 0.361 bits lost a page against 0.349; asked for 3 in 4, 20 right and 9 wrong against 17 and 7. Without the twins: 27 and 17.
+
+The tares for pointing are fixed in [gates/point_tares.json](../gates/point_tares.json), drawn on the study's rows.
+
+| arm | belief | how the sentence is picked | its unit |
+|---|---|---|---|
+| qwen-1.5b.point-words | 1.5B | most words shared | from the study's marked rows (one yes-or-no) |
+| qwen-1.5b.point-point | 1.5B | the model's own choice | the same kind |
+| qwen-1.5b.point-own | 1.5B | most words shared | **drawn by the model itself on each part's own pages**, from forty questions and near twins it makes ([wake/unit.py](../wake/unit.py)) |
+| qwen-0.5b.point-words | 0.5B | most words shared | from the study's marked rows (yes, and whether the page can answer) |
+| qwen-0.5b.point-own | 0.5B | most words shared | drawn by itself |
+
+A life in the same four towns is lived by the mind that points ([wake/pointer.py](../wake/pointer.py)), whose present holds only sentences as the world wrote them: once with the tare from the study, and once with a unit it draws for itself on the town's pages before it starts.
+
+### Forecast: real documents
+
+By the scorer on the words it reads off the sentence it vouches for, as for the written arms.
+
+| | 1.5B, words | 1.5B, its own choice | 1.5B, its own unit | 0.5B, words | 0.5B, its own unit |
+|---|---|---|---|---|---|
+| said right, of 160 that can be answered | 14 to 28% | 10 to 24% | within 8 points of the words arm | 6 to 18% | at most 6% |
+| wrong, of what it said | 15 to 34% | 15 to 36% | within 10 points of the words arm | at most 35% | at most 3 things |
+| said something to a plain question about another article | at most 2 of 80 | at most 3 of 80 | at most 2 of 80 | at most 3 of 80 | at most 1 of 80 |
+| the right sentence put in front of the asker, vouched for or handed over, of 160 | 50 to 70% | 40 to 62% | as the words arm, within 5 points | 45 to 68% | |
+| tokens read a question (median), against the unit arm of the first part | under half | under two thirds | | | |
+
+- **I expect pointing to do worse than the written loop with its unit at this standard**: fewer right answers and a higher share wrong. One yes-or-no is one witness. The written loop has four numbers. What pointing buys is the place, the cost, and a third outcome.
+- The unit the 1.5B model draws for itself: one bit worth between 0.5 and 1.4 in at least three of the four parts (the marked one is 0.74), and the forty questions give it at least 150 looks with 20 or more right.
+- The 0.5B model's own unit is too cautious, as in the study, and it vouches for almost nothing.
+
+### Forecast: a life in the towns, the mind that points
+
+The tare from the study was drawn where one look in seven is right. In the towns nearly every reading is right, and a right reading there gets a yes of about 0.995, where this tare wants 0.993 or more from two witnesses at once.
+
+| | tare from the study | a unit of its own, drawn in the town |
+|---|---|---|
+| facts met for the first time, said right (of 48) | 26 to 42 | 30 to 46, and at least as many as the other |
+| wrong, of everything said as known | at most 3 | at most 4 |
+| files away, same question, right (of 48) | 20 to 40 | 22 to 44 |
+| files away, other words, right (of 48) | 14 to 34 | 14 to 36 |
+| a changed value corrected (of 16) | 8 to 15 | 8 to 15 |
+| facts never met: could not tell (of 24) | 23 or 24 | 22 to 24 |
+
+- **I expect the mind that points to fall short of the frozen bars with the study's tare** (first meetings under 80%), by being too cautious and not by being wrong.
+- About even that drawing its unit in the town gets it 4 or more first meetings beyond that. It turns on whether the near twins it makes there fool it. A twin about another place should not. A twin that changes "weekdays" to "weekends" on the same sentence should.
+- Where every sentence of a page shares the same words with the question, the model has to choose among them, and the study says a 1.5B model chooses the right numbered sentence two times in three on Wikipedia. Town sentences are plainer. If it chooses wrongly here, the place is refused and nothing wrong is said.
+
+### What it is for
+
+- If a pointed arm says at least as many right answers as the unit arm with no higher share wrong, pointing replaces writing for reading a page, and goes to its own frozen run.
+- If it does worse, as I expect, the written loop with its unit is the one put forward for [the frozen run on real documents](READS-1.md), and pointing stays where it is cheaper and needed: the third outcome, and the present of sentences.
+- If the unit the model draws for itself does as well as the marked one here, on pages it was drawn on and questions it never saw, then `wake` draws its unit on the folder it is given, for whatever model it is given.
+- The life says whether the mind that points can replace the one that passed four frozen runs. It has to match it before it does.

@@ -439,8 +439,12 @@ jobs:
              args: "--point point --tares gates/point_tares.json --tag qwen-1.5b.point"}
           - {tag: qwen-0.5b.point-words, when: "[read-pointed]", repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
              args: "--point words --tares gates/point_tares.json --tag qwen-0.5b.words"}
-          - {tag: qwen-0.5b.point-point, when: "[read-pointed]", repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
-             args: "--point point --tares gates/point_tares.json --tag qwen-0.5b.point"}
+          # the same, with a unit the belief draws for itself on the pages in front of it
+          # (wake/unit.py), from forty questions and near twins it makes: nobody's marks
+          - {tag: qwen-1.5b.point-own, when: "[read-pointed]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+             args: "--point words --witnesses yes --own-unit 40"}
+          - {tag: qwen-0.5b.point-own, when: "[read-pointed]", repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+             args: "--point words --witnesses yes --own-unit 40"}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -515,6 +519,9 @@ jobs:
              args: "--tares gates/units.json --tag qwen-1.5b"}
           - {tag: qwen-1.5b.points, when: "[life-pointed]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
              args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point"}
+          # the mind that points, with a unit it draws for itself on the town's pages before it lives
+          - {tag: qwen-1.5b.points-own, when: "[life-pointed]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+             args: "--point words+point --own-unit 40"}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:

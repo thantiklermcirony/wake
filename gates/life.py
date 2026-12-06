@@ -44,7 +44,7 @@ SAYS = 0.97          # how firmly a check must say yes, as in the loop
 
 def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
               standard: float = 0.75, room: int = 1500, never: int = 6, extra: int = 24,
-              log=print, wake_kwargs: dict | None = None, mind=Wake) -> dict:
+              log=print, wake_kwargs: dict | None = None, mind=Wake, own_unit: int = 0) -> dict:
     town = tarn.build(f"{seed}-{shard}")
     plan = tarn.plan(town, n_facts, sets)
     spare = [town.fact(i) for i in tarn._order(town.seed, "spare", [f.id for f in town.facts])
@@ -56,6 +56,19 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
     world.add_folder(folder)
     present = Present(room=room)
     kw = dict(standard=standard, **(wake_kwargs or {}))
+    drawn = None
+    if own_unit and kw.get("point") is not None:
+        # before it lives: the belief draws its own unit on the town's pages, with nobody's marks
+        # (wake/unit.py). Nothing of this is kept in its present.
+        from wake.unit import own_unit as draw_own
+        point = dict(kw["point"])
+        drawn = draw_own(belief, world, point.get("pick", "words+point"),
+                         point.get("witnesses") or ("yes",), n=own_unit, seed=f"{seed}-{shard}")
+        log(f"[its own unit] {drawn}")
+        # a unit that could not be drawn vouches for nothing: no number of bits is enough
+        point["tare"] = drawn["tare"] or {"keys": list(drawn["witnesses"]), "together": True,
+                                          "weights": [0.0], "start": -30.0}
+        kw["point"] = point
     here, away = mind(belief, world, present, **kw), mind(belief, None, present, **kw)
     rows, t0, clock = [], time.time(), [1_000_000.0]
 
@@ -128,6 +141,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
         ask(Wake(belief, world, Present(), **search), "S", f.question, town.after(f)["gold"],
             f, old=f.gold)
     return {"seed": seed, "shard": shard, "sets": sets, "standard": standard, "room": room,
+            "its_own_unit": drawn,
             "rows": rows, "present": present.text(), "cost": belief.cost(),
             "seconds": round(time.time() - t0, 1),
             "world_chars": sum(len(t) for t in town.files.values())}
@@ -283,6 +297,9 @@ def main(argv=None) -> int:
                    help="live the life with the mind that points (wake/pointer.py), picking this way")
     r.add_argument("--tares", default=None, help="a file of tares for pointing, by belief and way of picking")
     r.add_argument("--tag", default=None, help="which entry of that file to use")
+    r.add_argument("--own-unit", type=int, default=0,
+                   help="with --point: the belief draws its own unit on the town's pages, from this "
+                        "many questions it makes itself (wake/unit.py), in place of a tare from a file")
     r.add_argument("--out", required=True)
     j = sub.add_parser("judge")
     j.add_argument("--shards", required=True)
@@ -295,7 +312,13 @@ def main(argv=None) -> int:
     if args.cmd == "run":
         from wake.belief import LlamaBelief
         kw, mind = None, Wake
-        if args.point:
+        if args.point and args.own_unit:
+            from wake.pointer import Pointer
+            # the tare here only stands in until its own is drawn, inside the run
+            kw = {"point": {"pick": args.point, "witnesses": ("yes",), "hand_over": 0.1,
+                            "tare": {"keys": ["yes"], "together": True, "weights": [0.0], "start": -30.0}}}
+            mind = Pointer
+        elif args.point:
             from wake.pointer import Pointer
             with open(args.tares, encoding="utf-8") as fh:
                 entry = json.load(fh)[args.tag]
@@ -309,8 +332,10 @@ def main(argv=None) -> int:
                 kw = {"tare": json.load(fh)[args.tag]["tare"]}
         res = run_shard(LlamaBelief(args.model), args.seed, args.shard, args.facts, args.sets,
                         standard=args.standard, room=args.room, extra=args.extra,
-                        log=lambda s: print(s, flush=True), wake_kwargs=kw, mind=mind)
-        res["mind"] = ("points" if args.point else
+                        log=lambda s: print(s, flush=True), wake_kwargs=kw, mind=mind,
+                        own_unit=args.own_unit)
+        res["mind"] = ("points, with a unit it drew for itself" if args.point and args.own_unit else
+                       "points" if args.point else
                        "writes, and says a reading at the chance asked for" if args.tares else
                        "writes and checks")
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
