@@ -123,3 +123,18 @@ The tare from the study was drawn where one look in seven is right. In the towns
 - If it does worse, as I expect, the written loop with its unit is the one put forward for [the frozen run on real documents](READS-1.md), and pointing stays where it is cheaper and needed: the third outcome, and the present of sentences.
 - If the unit the model draws for itself does as well as the marked one here, on pages it was drawn on and questions it never saw, then `wake` draws its unit on the folder it is given, for whatever model it is given.
 - The life says whether the mind that points can replace the one that passed four frozen runs. It has to match it before it does.
+
+## Added 6 December, about 01:20 UTC: the unit drawn in the town, again, with a near twin counted only where it was made
+
+Written before this run. What I have seen: the second part's records, in which the mind that points with a unit of its own said 14 of 48 first meetings and nothing wrong; and, from the logs of the finished jobs of the near-twins study ([TWINS-1.md](TWINS-1.md)), that the same mind with the study's tare was fooled by none of 192 twins made by code, and the loop that writes by 4.
+
+So the near twins the model made for itself in the towns cannot have been what fooled it. Asked to change one detail of a question about one place, it will often name another place, and in a town another place has an answer to the same question on its own page. I counted every such look as wrong. That was a mistake in [wake/unit.py](../wake/unit.py), and I had even written it down as something that would happen "now and then". In a town it happens most of the time.
+
+The change: a twin is counted only on the page its question was made from, where what it points at is known to be wrong. On Wikipedia this changes almost nothing (recounted on the study's rows: one bit worth 0.89 with a start of -4.44 where it was 0.95 and -4.82, and the same 20 right and 9 wrong on people's questions).
+
+The same four towns, the same mind, the same forty sentences.
+
+- First meetings said right: 36 to 46 of 48 (it was 14).
+- Wrong, of everything said as known: at most 4.
+- The units: one bit worth more than 0.7 in at least three of the four towns (they were 0.52 to 0.59), or a start above -3.5.
+- If it is still under 30 first meetings, the labels were not the cause, or not the only one, and what it wrote is on record this time to be read.

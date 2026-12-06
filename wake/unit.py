@@ -11,8 +11,9 @@ pages, and it can ask itself:
             point at is right.
     twin    it changes one detail of its own question, so that the question
             asks about something else. The page is still there, and is now
-            a near twin of an answer. Nothing it can point at is counted
-            right.
+            a near twin of an answer. What it points at on that page is
+            counted wrong. (Other pages are not counted for a twin: the
+            changed question may well have a true answer somewhere else.)
 
 On each page it would look at, it points as it does when it reads
 (wake/mind.py, `_point`) and what it says about the place is kept beside
@@ -140,7 +141,13 @@ def own_unit(belief, world, pick: str = "words", witnesses=("yes",), n: int = 40
         if twin and len(key(twin)) >= 2 and key(twin) != key(q):
             twins += 1
             it["twin"] = twin
-            it["twin_seen"] = see("its near twin", twin, world.pages(twin, most=looks), None, None)
+            # A twin is counted only where it was made: on the page its question came from.
+            # There the place it points at is known to be wrong. On any other page the changed
+            # question may have a true answer (in a town, another place's opening time), and
+            # counting that as wrong taught the mind its yes was worth nothing (NOTES.md).
+            it["twin_seen"] = see("its near twin", twin,
+                                  [p for p in world.pages(twin, most=looks) if p.source == page.source],
+                                  None, None)
         wrote.append(it)
         if log is not None:
             log(f"made {made}: {q[:70]}")

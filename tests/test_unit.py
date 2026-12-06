@@ -68,3 +68,14 @@ def test_the_question_is_found_in_whatever_was_written_around_it():
     assert question_in("This passage answers the question:\n**What are the seasonal rhythms of reindeer?**") == \
         "What are the seasonal rhythms of reindeer?"
     assert question_in("No question here.") == ""
+
+
+def test_a_twin_is_counted_only_on_the_page_its_question_came_from():
+    b = Maker()
+    got = own_unit(b, world(), "words", ("yes",), n=18, seed="s")
+    for it in got["what_it_made"]:
+        made_on = {x["source"] for x in it["here"] if x["right"]}
+        for x in it.get("twin_seen", []):
+            assert not x["right"]
+            # every twin look is on the page the question was made from (when that page was looked at)
+            assert not made_on or x["source"] in made_on

@@ -508,7 +508,8 @@ jobs:
     if: >
       github.event_name != 'pull_request' &&
       (contains(github.event.head_commit.message, '[life-written]') ||
-      contains(github.event.head_commit.message, '[life-pointed]'))
+      contains(github.event.head_commit.message, '[life-pointed]') ||
+      contains(github.event.head_commit.message, '[life-own]'))
     strategy:
       fail-fast: false
       matrix:
@@ -520,7 +521,7 @@ jobs:
           - {tag: qwen-1.5b.points, when: "[life-pointed]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
              args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point"}
           # the mind that points, with a unit it draws for itself on the town's pages before it lives
-          - {tag: qwen-1.5b.points-own, when: "[life-pointed]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+          - {tag: qwen-1.5b.points-own, when: "[life-own]", repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
              args: "--point words+point --own-unit 40"}
     runs-on: ubuntu-latest
     timeout-minutes: 150
