@@ -747,6 +747,52 @@ jobs:
           name: sieve-qwen-1.5b-shard-${{ matrix.shard }}
           path: out/
 
+  # Does the page give the question back, whichever piece is taken away? (PREREG/PIECES-1.md)
+  # The same looks as the job above. Each number, name and content word of the question is left
+  # out in turn and the model writes what belongs there; what it writes is compared by code.
+  pieces-practice:
+    name: practice, each piece taken away in turn (${{ matrix.shard }})
+    needs: [unit, machinery]
+    if: >
+      github.event_name != 'pull_request' &&
+      contains(github.event.head_commit.message, '[pieces]')
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-gates.txt
+      - name: Install
+        run: |
+          python -m pip install -r requirements-gates.txt
+          python -m pip install -e ".[dev]"
+      - name: Cache the model file
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: model-${{ env.MODEL_REPO }}-${{ env.MODEL_PATTERN }}
+      - name: Fetch the model
+        id: model
+        run: python -m gates.fetch_model --repo "$MODEL_REPO" --pattern "$MODEL_PATTERN" --dir models
+      - name: Take each piece of the question away in turn, on the looks of the two frozen runs on real documents
+        run: >
+          python -m gates.pieces run
+          --model "${{ steps.model.outputs.path }}"
+          --rows RESULT/READS-1_rows.jsonl RESULT/READS-2_rows.jsonl
+          --shard ${{ matrix.shard }} --of 16
+          --out out/pieces-qwen-1.5b/pieces_${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pieces-qwen-1.5b-shard-${{ matrix.shard }}
+          path: out/
+
   # The newcomer's path, on the three kinds of machine people have: install, fetch a model,
   # point it at a folder, ask, and answer its "was that it?". Nothing is judged but that each
   # step runs and says something. The small model (0.4 GB) is fetched by `wake setup` itself,
@@ -1040,7 +1086,7 @@ jobs:
 
   practice-tally:
     name: practice, counted
-    needs: [sure, life-practice, docs-practice, parts-practice, ahead-practice, point-practice, docs-point, life-minds, own-practice, twins-practice, pages-practice, life-again, asker-practice, sieve-practice]
+    needs: [sure, life-practice, docs-practice, parts-practice, ahead-practice, point-practice, docs-point, life-minds, own-practice, twins-practice, pages-practice, life-again, asker-practice, sieve-practice, pieces-practice]
     if: >
       always() && (needs.sure.result == 'success' || needs.sure.result == 'failure' ||
       needs.ahead-practice.result == 'success' || needs.ahead-practice.result == 'failure' ||
@@ -1053,6 +1099,7 @@ jobs:
       needs.life-again.result == 'success' || needs.life-again.result == 'failure' ||
       needs.asker-practice.result == 'success' || needs.asker-practice.result == 'failure' ||
       needs.sieve-practice.result == 'success' || needs.sieve-practice.result == 'failure' ||
+      needs.pieces-practice.result == 'success' || needs.pieces-practice.result == 'failure' ||
       needs.life-practice.result == 'success' || needs.life-practice.result == 'failure' ||
       needs.docs-practice.result == 'success' || needs.docs-practice.result == 'failure' ||
       needs.parts-practice.result == 'success' || needs.parts-practice.result == 'failure')
@@ -1130,6 +1177,12 @@ jobs:
           pattern: sieve-*-shard-*
           path: out
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: pieces-*-shard-*
+          path: out
+          merge-multiple: true
       - name: Count (for information only)
         run: |
           mkdir -p RESULT/practice
@@ -1163,6 +1216,11 @@ jobs:
             if ls "$d"pages_*.json >/dev/null 2>&1; then
               python -m gates.pages tally --shards "$d" \
                 --out "RESULT/practice/PAGES-${GITHUB_SHA::7}-${tag#pages-}.json" > /dev/null
+            fi
+            if ls "$d"pieces_*.json >/dev/null 2>&1; then
+              # each piece of the question taken away in turn, on looks of finished frozen runs
+              python -m gates.pieces tally --shards "$d" \
+                --out "RESULT/practice/PIECES-${GITHUB_SHA::7}-${tag#pieces-}.json" > /dev/null
             fi
             if ls "$d"sieve_*.json >/dev/null 2>&1; then
               # a second look from somewhere else, at looks of finished frozen runs
