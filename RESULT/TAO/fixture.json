@@ -2,8 +2,8 @@
  "experiment": "TAO fixture",
  "shows_what_it_must": true,
  "differences": [],
- "commit": "7629cfef39b1f0433ec46ed3987c31a5ecf28a2c",
- "when_utc": "2026-12-06T01:17:04Z",
+ "commit": "9acc851b6ed59a370a2afae0ef1c820d6600ae15",
+ "when_utc": "2026-12-06T01:21:51Z",
  "cases": {
   "Y_75_one": {
    "asked": "Y, to 75%, one look",

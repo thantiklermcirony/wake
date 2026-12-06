@@ -4,7 +4,7 @@ Written by the test machines. Nothing here is typed by hand.
 
 ## The rebuilt loop (Wake 0.1)
 
-**G0 Runs: PASS** (commit 7629cfe, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.31 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
+**G0 Runs: PASS** (commit 9acc851, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 10.99 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
 **A life in Tarn, fifth frozen run, the mind that points: PASS** (commit 7629cfe, 8 towns).
 
@@ -403,31 +403,31 @@ Wikipedia paragraphs; half the questions cannot be answered from them. Practice 
 
 ### Practice: a life in Tarn
 
-Latest practice run: `RESULT/practice/LIFE-6a26707-qwen-1.5b.points.json` (4 towns). Throwaway invented towns. Practice runs are for finding faults. They are never a gate's result.
+Latest practice run: `RESULT/practice/LIFE-9acc851-qwen-1.5b.points-own.json` (4 towns). Throwaway invented towns. Practice runs are for finding faults. They are never a gate's result.
 
 | part | counts |
 |---|---|
-| meet | n 48, bare_right 0, looked 48, said_right 45, said_wrong 0, kept 45, median_looks 1.0 |
-| known | n 80, said_right 80, said_wrong 0, looked 16, kept 0 |
-| hold | n 48, said_right 45, said_wrong 0, looked 3 |
-| carry | n 48, said_right 45, said_wrong 0, cannot_tell 3 |
-| other_words | n 48, said_right 36, said_wrong 0, cannot_tell 12 |
+| meet | n 48, bare_right 0, looked 48, said_right 7, said_wrong 0, kept 7, median_looks 2.0 |
+| known | n 80, said_right 68, said_wrong 0, looked 16, kept 0 |
+| hold | n 48, said_right 7, said_wrong 0, looked 41 |
+| carry | n 48, said_right 7, said_wrong 0, cannot_tell 41 |
+| other_words | n 48, said_right 2, said_wrong 0, cannot_tell 46 |
 | never_met | n 24, cannot_tell 24, said_wrong 0, said_right 0 |
 | unrelated | n 96, bare_right 84, full_right 84, same_words 96, right_then_wrong 0, leaned_on_a_note 0, said_right_before 60, still_says_it 60, now_cannot_tell 0, now_says_it_wrong 0, said_now 60, said_wrong_now 0 |
-| change/value | n 16, expected_the_old_first 15, noticed 15, looked 16, said_right 15, said 15, said_the_old 0, corrected 15, still_so 0, still_so_elsewhere 0, let_go 0 |
-| after/value | n 16, said_right 15, said 15, said_the_old 0 |
-| change/reworded | n 12, expected_the_old_first 10, noticed 10, looked 12, said_right 12, said 12, said_the_old 12, corrected 0, still_so 10, still_so_elsewhere 0, let_go 0 |
-| after/reworded | n 12, said_right 11, said 11, said_the_old 11 |
-| change/one_source | n 8, expected_the_old_first 8, noticed 8, looked 8, said_right 8, said 8, said_the_old 8, corrected 0, still_so 8, still_so_elsewhere 8, let_go 0 |
-| after/one_source | n 8, said_right 8, said 8, said_the_old 8 |
-| change/retracted | n 8, expected_the_old_first 8, noticed 8, looked 8, said_right 0, said 0, said_the_old 0, corrected 0, still_so 0, still_so_elsewhere 0, let_go 8 |
+| change/value | n 16, expected_the_old_first 3, noticed 3, looked 16, said_right 3, said 3, said_the_old 0, corrected 3, still_so 0, still_so_elsewhere 0, let_go 0 |
+| after/value | n 16, said_right 3, said 3, said_the_old 0 |
+| change/reworded | n 12, expected_the_old_first 2, noticed 2, looked 12, said_right 2, said 2, said_the_old 2, corrected 0, still_so 2, still_so_elsewhere 0, let_go 0 |
+| after/reworded | n 12, said_right 1, said 1, said_the_old 1 |
+| change/one_source | n 8, expected_the_old_first 1, noticed 1, looked 8, said_right 1, said 1, said_the_old 1, corrected 0, still_so 1, still_so_elsewhere 1, let_go 0 |
+| after/one_source | n 8, said_right 1, said 1, said_the_old 1 |
+| change/retracted | n 8, expected_the_old_first 0, noticed 0, looked 8, said_right 0, said 0, said_the_old 0, corrected 0, still_so 0, still_so_elsewhere 0, let_go 0 |
 | after/retracted | n 8, said_right 0, said 0, said_the_old 0 |
-| change/none | n 4, expected_the_old_first 4, noticed 2, looked 2, said_right 4, said 4, said_the_old 4, corrected 0, still_so 2, still_so_elsewhere 0, let_go 0 |
-| after/none | n 4, said_right 4, said 4, said_the_old 4 |
-| full | n 96, said_right 93, said_wrong 0, let_go_to_make_room 0 |
-| later | n 144, said_right 130, said_wrong 0, said_what_was_withdrawn 0, cannot_tell 14 |
+| change/none | n 4, expected_the_old_first 1, noticed 0, looked 3, said_right 1, said 1, said_the_old 1, corrected 0, still_so 0, still_so_elsewhere 0, let_go 0 |
+| after/none | n 4, said_right 1, said 1, said_the_old 1 |
+| full | n 96, said_right 18, said_wrong 0, let_go_to_make_room 0 |
+| later | n 144, said_right 24, said_wrong 0, said_what_was_withdrawn 0, cannot_tell 120 |
 | search_baseline | n 48, answer_right 32, answered_what_was_withdrawn 8 |
-| all | asks 728, said 611, said_wrong 0, looked_before_expecting 0, prediction_logged_first 872, rows 872, asks_that_looked 209, pages_read 235, largest_present 1891, page_checks 0, page_checks_refused 0, refused_at (can 0, says 0, together 0), right_readings_refused_at (can 0, says 0, together 0), line_checks 573, line_checks_refused 234, asks_with_a_line_set_aside 234, median_seconds 3.16, median_seconds_when_it_looked 9.84, median_seconds_when_it_did_not 2.64 |
+| all | asks 728, said 206, said_wrong 0, looked_before_expecting 0, prediction_logged_first 872, rows 872, asks_that_looked 248, pages_read 462, largest_present 1359, page_checks 0, page_checks_refused 0, refused_at (can 0, says 0, together 0), right_readings_refused_at (can 0, says 0, together 0), line_checks 130, line_checks_refused 77, asks_with_a_line_set_aside 77, median_seconds 2.43, median_seconds_when_it_looked 4.74, median_seconds_when_it_did_not 1.79 |
 
 ## On record: the first loop (Wake 0.0.2, the code at commit `1dfc5b8`)
 
