@@ -1,0 +1,97 @@
+{
+ "study": "a life on real pages",
+ "practice": true,
+ "commit": "a85a158fb15b34a2f3f2342b67f0508b211aacc3",
+ "when_utc": "2026-12-06T02:37:57Z",
+ "mind": "holds its question and answer; a page written and checked against three lines",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+ "parts": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "room": 2000,
+ "articles": [
+  "Rule_of_law",
+  "Asphalt",
+  "Macintosh",
+  "East_Prussia",
+  "Eton_College",
+  "Armenians",
+  "Czech_language",
+  "51st_state",
+  "Appalachian_Mountains",
+  "Mesozoic",
+  "Canon_law",
+  "Guam",
+  "States_of_Germany",
+  "Genocide",
+  "Uranium",
+  "Saint_Barth%C3%A9lemy",
+  "Biodiversity",
+  "Spanish_language_in_the_United_States",
+  "Mary_(mother_of_Jesus)",
+  "Utrecht"
+ ],
+ "tally": {
+  "meet": {
+   "n": 192,
+   "said": 90,
+   "said_right": 82,
+   "said_at_the_right_sentence": 82,
+   "kept": 72,
+   "said_and_not_kept": 18,
+   "nearest_sentence_handed_over": 0
+  },
+  "carry": {
+   "n": 96,
+   "kept_when_met": 31,
+   "said_right": 26,
+   "said_wrong": 5,
+   "cannot_tell_though_kept": 0
+  },
+  "other": {
+   "n": 96,
+   "its_sentence_was_kept": 31,
+   "held_when_asked": 31,
+   "said_right": 1,
+   "said_wrong": 2,
+   "said_right_of_held": 1,
+   "said_wrong_of_held": 2,
+   "said_though_nothing_was_held": 0
+  },
+  "twin": {
+   "n": 32,
+   "held_when_asked": 9,
+   "fooled": 0,
+   "fooled_of_held": 0
+  },
+  "never": {
+   "n": 32,
+   "said": 0,
+   "said_right": 0
+  },
+  "later": {
+   "n": 192,
+   "kept_when_met": 72,
+   "held_when_asked": 71,
+   "said_right": 62,
+   "said_wrong": 9,
+   "said_right_of_held": 62,
+   "let_go_by_then": 1
+  },
+  "all": {
+   "asks": 640,
+   "said": 195,
+   "said_wrong_with_the_files_there": 8,
+   "said_wrong_with_the_files_away": 16,
+   "largest_present": 1885,
+   "lines_held_at_the_end": 17.75,
+   "seconds_a_question_files_there": 16.7,
+   "seconds_a_question_files_away": 4.1,
+   "tokens_a_question": 349
+  }
+ },
+ "seconds": 5032.7
+}
