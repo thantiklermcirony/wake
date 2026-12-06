@@ -1787,3 +1787,30 @@ By the strict scorer, which compares wordings, 13 of the 83 answers it vouched f
 With the right sentence either vouched for or handed over, it was in front of this asker for 112 of 160 questions.
 
 Still not done: a person. Every yes and no here was read off marks. And an asker who changes, from questions that have answers to traps or back, has not been tried: every yes and no counts the same however old it is.
+
+## 2026-12-06 (later): keep the least that brings it back (commit 5d919fc): with the room counted in full, the towns came back from 55 to 131, and real pages held more
+
+Forecast: [PREREG/LEAST-1.md](PREREG/LEAST-1.md), written before the run. Practice. Off unless asked for, so this is not what `wake ask` runs. At the moment the mind keeps something, with the page still there, it does once what remembering would do later: weighs the sentence alone, reads the words off it, and sees whether the same answer comes back. If it does, the sentence is kept alone. If not, the question and the answer are kept with it. Counted from the jobs' logs.
+
+| | always the question, room counted (ROOM-1) | forecast | the least that brings it back | |
+|---|---|---|---|---|
+| towns: first meetings, of 48 | 47 | 45 to 48 | 47 | held |
+| towns: carried, same question | 47 | 44 to 48 | 47 | held |
+| towns: other words | 37 | 33 to 40 | 37 | held |
+| towns: a new value expected as the old one first, and said | 16 and 16 | 14 to 16 each | 16 and 16 | held |
+| towns: **later, of 144** | 55 | **105 to 133** | **131** | held |
+| towns: wrong, of everything said | 0 of 547 | at most 2 | 0 of 622 | held |
+| real pages: carried, said right, of 96 | 15, and 2 wrong | 12 to 16, at most 3 wrong | 15, and 2 wrong | held |
+| real pages: held at the end, of 192 | 29 | 30 to 38 | **34** | held |
+| real pages: later, said right | 28, and 1 wrong | 26 to 34, at most 3 wrong | **31**, and 3 wrong | held |
+| real pages: a wrong answer from memory whose first reading was right | 0 | 0 or 1 | 0 | held |
+| real pages: the second question, right, of those held | 6 of 16 | 25 to 55% | 6 of 16 | held |
+| real pages: never met, said | 0 of 32 | 0 or 1 | 0 | held |
+
+**Every range held.** With its room counted in full, the mind that keeps the least answers 131 of 144 in the towns once its present is full. Always keeping the question gave 55. The first loop, which keeps its own question and answer, gives 95. The count of an uncounted room had been 135. So nearly all of what the honest count took away comes back, and it comes back by the mind finding out for itself, one fact at a time, that in the towns a sentence is enough.
+
+On real pages, where a sentence alone brings back half, it kept the question where it was needed, held 34 where it had held 29, and carried the same 15.
+
+**What it cost.** One fact in the towns. A sentence the files had reworded stood alone when it was tested, at the change, and with the files away the mind could not bring it back: 39 right after the change where there had been 40. Tested alone a sentence has no rivals. Remembered later it has to be picked from among the others like it, and this one was not. That is the outcome the forecast file names as the way this could fail, seen once in 48. And the three wrong answers later on real pages are the same kind as before: a first reading that was already wrong, kept and repeated. With more room, more of those are still held.
+
+**What it means.** The question is what the sentence alone would lose, and a mind can tell from inside when that is. This is the candidate for the next frozen life, with the room counted in full. It has had one practice, in towns the rest of this mind has been practised in many times, so it is not frozen tonight.
