@@ -305,13 +305,15 @@ def main(argv=None) -> int:
         return 0
 
     if args.cmd == "status":
-        world, present = World.load(world_path), Present(present_path)
-        print(f"home     {home()}")
-        print(f"world    {len(world.passages)} pages")
-        print(f"present  {len(present.lines)} lines, {present.size()} of {present.room} characters")
         model = model_path()
         which = (os.environ.get("WAKE_MIND") or MIND).lower()
         entry = unit_for(model)
+        # the room is the room of the mind that will answer: without a unit that is the first loop
+        room = ROOM.get(which if (which != "one" or entry is not None) else "lines", 1500)
+        world, present = World.load(world_path), Present(present_path, room=room)
+        print(f"home     {home()}")
+        print(f"world    {len(world.passages)} pages")
+        print(f"present  {len(present.lines)} lines, {present.size()} of {present.room} characters")
         print(f"model    {model or 'none yet: run wake setup'}")
         print(f"mind     {which}" + ("" if which != "one" else
                                    f", with the unit on record for {entry['name']} ({entry['tested']})" if entry
@@ -335,7 +337,10 @@ def main(argv=None) -> int:
         belief = LlamaBelief(args.model, n_ctx=args.ctx)
         world = World.load(world_path)
         which = (os.environ.get("WAKE_MIND") or MIND).lower()
-        present = Present(present_path, room=ROOM.get(which, 1500))
+        # without a unit for this model the first loop answers, and it reads all it holds at every
+        # question, so it gets the first loop's small room
+        one = which == "one" and unit_for(args.model) is not None
+        present = Present(present_path, room=ROOM["one" if one else "lines"])
         wake, note = mind_for(belief, world, present, args.model, args.only_files, which)
         before = dict(world.stamps)
         result = wake.ask(args.question, standard=args.sure, looks=args.looks)
