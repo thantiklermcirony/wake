@@ -1823,3 +1823,23 @@ On real pages, where a sentence alone brings back half, it kept the question whe
 - **A newcomer's first five minutes ran with it on Linux, macOS and Windows** (the `newcomer` job, with no setting of which mind): install, `wake setup` with the 0.4 GB model, `wake add`, three questions, `wake yes`, `wake present`, `wake status`. With that smaller model it does not vouch for the market fee. It hands over the sentence at 44 in 100, is told yes, and keeps it. That run showed `wake status` printing the first loop's room for the one mind, which is mended.
 
 In the command line the one mind's room is 30,000 characters, not the 2,000 of the towns. What it holds there is bounded by honesty and not by room: with a thousand real sentences held it vouched for nothing it did not hold ([PREREG/HELD-1.md](PREREG/HELD-1.md)).
+
+## 2026-12-06 (later): the sixth frozen life's own eight towns, lived again with the room counted in full (commit 076da21): the same to within one
+
+Forecast: the addition to [PREREG/LEAST-1.md](PREREG/LEAST-1.md), written before the run. Practice: these towns are spent. The one mind with everything it keeps counted in its room and the least kept, in the eight towns where the mind as frozen had counted only its sentences. Counted from the jobs' logs.
+
+| | the sixth frozen life (room counting sentences only) | forecast | lived again, room counted in full | |
+|---|---|---|---|---|
+| first meetings, of 96 | 92 | 90 to 94 | 92 | held |
+| carried, same question | 92 | 87 to 93 | 92 | held |
+| other words (the frozen bar is 58) | 64 | 58 to 68 | 64 | held |
+| a new value: the old one expected first | 31 of 32 | 28 to 32 | 30 | held |
+| said after the change, of 96 (a new value, still so, and nothing changed) | 78 | 28 to 32 and 34 to 40 for its parts | 78 | held |
+| later, of 288 | 257 | 235 to 262 | **256** | held |
+| wrong, of everything said | 0 of 1,212 | at most 3 | 0 of 1,211 | held |
+
+Every range held, and every count is within one of what the frozen run gave. So in practice, what the sixth life showed does not depend on the room it was not counting: with the count in full and the question kept only where the sentence alone would lose the answer, the same mind in the same towns answers 256 of 288 once its present is full where it had answered 257.
+
+In these eight towns no sentence that stood alone when tested was lost afterwards. The one such loss in the practice towns stays the only one seen, in 144 chances.
+
+**What this is not.** It is not a frozen result. The towns had been lived, and their rows read, before this mind met them. What it earns is the next frozen life: this mind, this rule, eight new towns, the room counted in full. Its forecast is drafted and it has not been started. The eight hours this night was given ended at 05:47 UTC and this run landed at 05:59.
