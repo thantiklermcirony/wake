@@ -81,7 +81,7 @@ FILL = ("Some words of the question are left out, where the line is. Write the w
 COPY = ("Write the question again so that it agrees with what you have just read. Keep every word "
         "that already agrees, and change only the words that do not. Give the question only.")
 
-_TOKEN = re.compile(r"\d[\d,.]*\d(?:['’]?[a-z]{1,2})?|\d(?:['’]?[a-z]{1,2})?|[^\W\d_]+(?:[-'’][^\W\d_]+)*")
+_TOKEN = re.compile(r"\d[\d,.:]*\d(?:['’]?[a-z]{1,2})?|\d(?:['’]?[a-z]{1,2})?|[^\W\d_]+(?:[-'’][^\W\d_]+)*")
 
 
 def _kind(text: str, first: bool) -> str | None:
@@ -171,6 +171,62 @@ def verdict(piece: dict, wrote: str, said: str = "") -> str:
             return "kept"                                  # "US" and "United States"
         capitals = [w for w in re.findall(r"[^\W\d_]+", wrote) if w[0].isupper() and w.lower() not in STOP | PRONOUNS]
         return "changed" if capitals else "unlike"
+    return "unlike"
+
+
+def _values(text) -> set:
+    """Numbers as whole things: 9:15 is one value, not a 9 and a 15."""
+    return {re.sub(r"\D", "", m) for m in re.findall(r"\d[\d,.:]*\d|\d", text or "")}
+
+
+def _near(a: str, b: str) -> bool:
+    """The same word but for one letter (a misspelt name)."""
+    a, b = a.lower(), b.lower()
+    if a == b:
+        return True
+    if min(len(a), len(b)) < 4 or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    short, long_ = sorted((a, b), key=len)
+    return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
+
+
+def came_back(piece: dict, wrote: str, question: str, sentence: str, said: str = "") -> str:
+    """What came back when a piece was taken away: the second rule, fixed after PIECES-1 and
+    before it was used on anything (PREREG/SWAP-1.md). It knows that a whole statement may be
+    written where a few words were asked for. A piece is KEPT if it is anywhere in what was
+    written. It is CHANGED only if it is not, and what was written holds another number, or
+    another name, that the sentence has and that neither the question nor the answer has: the
+    page's own other value. Anything else is unlike (other words) or silent (nothing new)."""
+    wrote = (wrote or "").strip().strip("_ .\"'“”")
+    theirs = _stems(wrote) - STOP - PRONOUNS
+    words_of = lambda t: re.findall(r"[^\W\d_]+", t or "")                 # noqa: E731
+    if piece["kind"] == "number":
+        back = _values(wrote)
+        if _values(piece["text"]) & back:
+            return "kept"
+        if (back - _values(question) - _values(said)) & _values(sentence):
+            return "changed"
+        return "silent" if not theirs and not back else "unlike"
+    mine = words_of(piece["text"])
+    if piece["kind"] == "name":
+        last = mine[-1]
+        if any(_near(last, w) for w in words_of(wrote)):
+            return "kept"
+        short, long_ = sorted((piece["text"], wrote), key=len)
+        if len(short) > 1 and short.isupper() and short == _initials(long_):
+            return "kept"
+        taken = {w.lower() for w in words_of(question) + words_of(said)}
+        there = {w.lower() for w in words_of(sentence)}
+        new = [w for w in words_of(wrote) if w[0].isupper() and w.lower() not in STOP | PRONOUNS | taken
+               and w.lower() in there]
+        if new:
+            return "changed"
+    elif (_stems(piece["text"]) - STOP) & theirs:
+        return "kept"
+    if not theirs or theirs <= (_stems(said) - STOP):
+        return "silent"
     return "unlike"
 
 
