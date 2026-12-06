@@ -64,7 +64,7 @@ def run_shard(belief, seed: str, shard: int, n_facts: int = 12, sets: str = "A",
         point = dict(kw["point"])
         drawn = draw_own(belief, world, point.get("pick", "words+point"),
                          point.get("witnesses") or ("yes",), n=own_unit, seed=f"{seed}-{shard}")
-        log(f"[its own unit] {drawn}")
+        log(f"[its own unit] { {k: v for k, v in drawn.items() if k != 'what_it_made'} }")
         # a unit that could not be drawn vouches for nothing: no number of bits is enough
         point["tare"] = drawn["tare"] or {"keys": list(drawn["witnesses"]), "together": True,
                                           "weights": [0.0], "start": -30.0}

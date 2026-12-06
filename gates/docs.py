@@ -189,7 +189,7 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5,
                          n=own_unit, seed=f"{seed}-{shard}", log=lambda s: log(f"[its own unit] {s}"))
         point["tare"] = drawn["tare"]
         kw["point"] = point
-        log(f"[its own unit] {drawn}")
+        log(f"[its own unit] { {k: v for k, v in drawn.items() if k != 'what_it_made'} }")
     rows, t0 = [], time.time()
     for q in questions:
         c0 = belief.cost()

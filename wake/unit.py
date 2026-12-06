@@ -111,9 +111,10 @@ def own_unit(belief, world, pick: str = "words", witnesses=("yes",), n: int = 40
     """The unit this belief draws for itself on these pages. Returns
     {"tare": ... or None, "made": questions made, "twins": ..., "looks": ..., "right": ...}."""
     mind = Wake(belief, world, Present(), point={"pick": pick, "witnesses": tuple(witnesses)})
-    pairs, kinds, made, twins = [], [], 0, 0
+    pairs, kinds, made, twins, wrote = [], [], 0, 0, []
 
-    def see(kind: str, question: str, pages: list, source, sentence) -> None:
+    def see(kind: str, question: str, pages: list, source, sentence) -> list:
+        said = []
         for page in pages:
             at = mind._point(question, page)
             if at["at"] is None or any(k not in at["witnesses"] for k in witnesses):
@@ -121,6 +122,9 @@ def own_unit(belief, world, pick: str = "words", witnesses=("yes",), n: int = 40
             right = bool(sentence) and page.source == source and at["sentence"] == sentence
             pairs.append((at["witnesses"], right))
             kinds.append("right place" if right else kind)
+            said.append({"source": page.source, "sentence": at["sentence"], "right": right,
+                         **{k: round(v, 4) for k, v in at["witnesses"].items()}})
+        return said
 
     for page, sentence in choose(world, n, seed):
         q = question_in(belief.expect(mind._under(sentence, WRITE), 48, others=False).text)
@@ -128,19 +132,25 @@ def own_unit(belief, world, pick: str = "words", witnesses=("yes",), n: int = 40
             continue
         made += 1
         ranked = world.pages(q, most=looks + 4)
-        see("another sentence or page", q, ranked[:looks], page.source, sentence)                   # here
-        see("its page gone", q, [p for p in ranked if p.source != page.source][:looks], None, None)  # gone
+        it = {"from": sentence, "question": q,
+              "here": see("another sentence or page", q, ranked[:looks], page.source, sentence)}
+        see("its page gone", q, [p for p in ranked if p.source != page.source][:looks], None, None)
         twin = question_in(belief.expect(mind._under("", f"Question: {q}\n{TWIN}"), 48,
                                          others=False).text)
         if twin and len(key(twin)) >= 2 and key(twin) != key(q):
             twins += 1
-            see("its near twin", twin, world.pages(twin, most=looks), None, None)
+            it["twin"] = twin
+            it["twin_seen"] = see("its near twin", twin, world.pages(twin, most=looks), None, None)
+        wrote.append(it)
         if log is not None:
             log(f"made {made}: {q[:70]}")
     tare = draw(pairs, witnesses)
     return {"tare": tare, "made": made, "twins": twins, "looks": len(pairs),
             "right": sum(1 for _, ok in pairs if ok), "pick": pick, "witnesses": list(witnesses),
-            "in_view_at_most": MOST, "at_each_standard": rates(pairs, kinds, tare)}
+            "in_view_at_most": MOST, "at_each_standard": rates(pairs, kinds, tare),
+            # what it wrote and what it then said, so that a person can read whether its near
+            # twins were near twins (in the towns, the first time, nobody could: NOTES.md)
+            "what_it_made": wrote}
 
 
 def rates(pairs: list, kinds: list, tare: dict | None, standards=(0.67, 0.75, 0.9)) -> dict:
