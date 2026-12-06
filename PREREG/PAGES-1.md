@@ -84,3 +84,28 @@ The worry written above is that the one mind lets a sentence in on four numbers 
 - It carries more of what it kept than the one mind does, by 15 points or more.
 - It is slower with the files away: five things asked of the model for each thing remembered, where pointing asks three.
 - If it is fooled by more tricks than the one mind, that is the cost of seeing several statements at once, and the count will show it.
+
+## Added 6 December, about 03:05 UTC: the fifth mind missed, and why; the sentence now remembers what it was asked
+
+Written before this run. What I have seen: the whole of the first run from the logs of its sixteen jobs (in [NOTES.md](../NOTES.md) once the machines have written the record), and two of the four parts of the fifth mind, the one that remembers by the same act as it reads.
+
+**The fifth mind's forecast missed.** I said it would carry 80 to 100% of what it kept. In two parts it carried 5 of 10, and later 9 of 22. No better than pointing.
+
+Why, as far as the logs show. To be let in, a reading needs all four of its numbers near one. A sentence that got in at 76 in 100 with the page in front of the mind is weighed again from memory, with other things in view and a little noise in each number, and comes out at 70. What was chosen for clearing a line falls back under it when measured again. That is not a fault in how it remembers. It is what weighing the same thing twice does, and I should have seen it.
+
+The two minds that hold their own question and answer do not have this, because they hold the question. Asked it again, they are not deciding anything.
+
+**So the sentence now remembers the questions it has answered** ([wake/present.py](../wake/present.py), `asked`; [wake/pointer.py](../wake/pointer.py)). It still holds nothing in its own words: the sentence is the world's and the question is the asker's. Asked that very question again, the place is settled already, at the chance it had with the page in front of it, and all the model does is read the words off the sentence. One word different and it is weighed afresh as before.
+
+The same mind otherwise, with the glance and the rule that a belief the files agree with is said. Arm `qwen-1.5b.same` again, token `[pages-same]`.
+
+| | fifth mind as it was, two parts | forecast now, four parts |
+|---|---|---|
+| carry: said, of those it kept | 5 of 10 | 90 to 100% |
+| carry: said right, of those it kept (a wrong reading kept is carried wrong) | | 80 to 98% |
+| other: the second question, said right, of those whose sentence it held | 2 of 10 | 20 to 50% |
+| twin: fooled, of those whose sentence it held | 0 of 3 | at most 2 |
+| never: said anything, of 32 | 0 of 16 | at most 1 |
+| later: said right, of 192 | 9 of 96 | 30 to 42 |
+
+If it carries nine in ten of what it kept and still answers a fifth or more of the questions nobody asked, the trade the first run found is gone: it carries like a mind that holds answers and it holds what they cannot.

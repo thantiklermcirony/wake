@@ -14,6 +14,7 @@ one of them answers it is settled at the statement.
 from __future__ import annotations
 
 import json
+import re
 import math
 import os
 import time
@@ -22,6 +23,12 @@ from dataclasses import dataclass, field, asdict
 from .same import key, value
 
 DAY = 86400.0
+
+
+def as_asked(question: str) -> str:
+    """A question as it was asked, less its case, spacing and marks. Two questions are the same
+    question only if this is the same: one word different and it is weighed afresh."""
+    return " ".join(re.findall(r"[^\W_]+", (question or "").lower()))
 
 
 def _cue(text: str) -> set:
@@ -43,6 +50,9 @@ class Line:
                                 # only this: no question, no answer of its own wording)
     chance: float = 0.0         # how sure I was of the place when I read it
     seen: int = 1               # how many times I have met it in the world
+    asked: dict = field(default_factory=dict)   # the questions this sentence has answered, each with how
+                                # sure I was that it did. The asker's words, as they were asked: the
+                                # sentence is the world's, and so is the question.
 
     def text(self) -> str:
         return f"- {self.q} {self.a}" if self.q else f"- {self.sentence}"
@@ -130,8 +140,9 @@ class Present:
         return line
 
     def hold(self, sentence: str, source: str | None, stamp, bits: float,
-             now: float | None = None, chance: float = 0.0) -> Line:
-        """Keep a statement as the world put it. Held already, it has been met again."""
+             now: float | None = None, chance: float = 0.0, question: str | None = None) -> Line:
+        """Keep a statement as the world put it. Held already, it has been met again.
+        `question`: what was asked that it answered, kept with it."""
         now = time.time() if now is None else now
         for x in self.lines:
             if not x.q and x.sentence == sentence:
@@ -140,11 +151,21 @@ class Present:
                 x.bits, x.chance = max(x.bits, bits), max(x.chance, chance)
                 x.met = x.last = now
                 x.seen += 1
+                if question:
+                    x.asked[as_asked(question)] = max(x.asked.get(as_asked(question), 0.0), chance)
                 return x
         line = Line(q="", a="", where={source: stamp} if source else {}, bits=bits, met=now,
-                    last=now, sentence=sentence, chance=chance)
+                    last=now, sentence=sentence, chance=chance,
+                    asked={as_asked(question): chance} if question else {})
         self.lines.append(line)
         return line
+
+    def answered(self, question: str):
+        """The statement that has answered this very question before, if it holds one: the one
+        it was surest of, and then the one met most lately."""
+        key = as_asked(question)
+        had = [x for x in self.lines if x.sentence and key in x.asked]
+        return max(had, key=lambda x: (x.asked[key], x.met)) if had else None
 
     def let_go(self, line: Line) -> None:
         self.lines = [x for x in self.lines if x is not line]

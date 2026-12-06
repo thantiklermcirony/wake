@@ -8,8 +8,8 @@ reads alike:
     of these few statements, which answers the question, or none?
 
     1. I hold statements: sentences as the world put them, where I read
-       them, how sure I was of each, and how many times I have met it.
-       Nothing I hold is in my own words.
+       them, how sure I was of each, how many times I have met it, and the
+       questions it has answered. Nothing I hold is in my own words.
     2. I want to know something. The statements I hold that share words with
        the question come to mind. If one of them answers it, I say what it
        says. If none does, I say what I expect from belief alone.
@@ -73,6 +73,7 @@ import time
 from .mind import (ANSWERS, CAN, CHANGED, EXPECTED, KEPT, LET_GO, MOST, STILL_SO,
                    Answer, Wake, sentence_of, sentences, shares)
 from .odds import chance, real
+from .present import as_asked
 from .same import key, same_for, value
 from .world import Passage
 
@@ -150,6 +151,19 @@ class Pointer(Wake):
 
     def _recall(self, question: str, standard: float, res: Answer) -> tuple:
         """Does a statement it holds answer the question? Returns (line, what it says, chance)."""
+        # Has it been asked this very question, and answered it from a statement it still holds?
+        # Then that is settled already: it was sure of the place with the page in front of it, which
+        # is the best view it will ever have. Weighing it again from memory can only lose it. (On real
+        # pages a mind that weighed afresh each time carried half of what it had kept: NOTES.md.)
+        before = self.present.answered(question)
+        if before is not None and before.asked[as_asked(question)] >= standard:
+            sure = before.asked[as_asked(question)]
+            source = next(iter(before.where), "notes")
+            res.note_checks.append({"sentence": before.sentence, "in_view": 1, "asked_before": True,
+                                    "chance": sure, "passes": True})
+            read = self.belief.expect(self.view(question, Passage("held", source, before.sentence)),
+                                      self.words)
+            return before, read, sure
         cued = self.present.cued(question, MOST)
         if not cued:                                # nothing it holds is like the question:
             return None, None, 0.0                  # nothing comes to mind, and the model is not asked
@@ -345,17 +359,20 @@ class Pointer(Wake):
                 lean.met = lean.last = now
                 lean.seen += 1
                 lean.sentence, lean.chance = found["sentence"], max(lean.chance, found["chance"])
+                lean.asked[as_asked(question)] = max(lean.asked.get(as_asked(question), 0.0), found["chance"])
                 res.events.append({"type": STILL_SO, "q": question, "a": said.text, "source": src,
                                    "sentence": lean.sentence, "was_in_doubt": doubt, "moved": moved})
             elif doubt:
                 was, old = before.text, lean.sentence
                 lean.where, lean.bits = {src: stamp}, max(res.bits, 0.0)
                 lean.sentence, lean.chance, lean.seen = found["sentence"], found["chance"], 1
+                lean.asked = {as_asked(question): found["chance"]}     # what the old words answered is gone with them
                 lean.met = lean.last = now
                 res.events.append({"type": CHANGED, "q": question, "was": was, "a": said.text,
                                    "source": src, "sentence": lean.sentence, "was_sentence": old})
             elif res.bits >= self.keep_bits:
-                line = present.hold(found["sentence"], src, stamp, res.bits, now, found["chance"])
+                line = present.hold(found["sentence"], src, stamp, res.bits, now, found["chance"],
+                                    question=question)
                 res.events.append({"type": KEPT, "q": question, "a": said.text, "source": src,
                                    "sentence": line.sentence, "bits": res.bits})
             else:
@@ -368,6 +385,8 @@ class Pointer(Wake):
         elif lean is not None and res.resolved:
             lean.used += 1
             lean.last = now
+            # it answered this from a statement it holds: that question is now one the statement has answered
+            lean.asked[as_asked(question)] = max(lean.asked.get(as_asked(question), 0.0), sure)
         for line in present.fit(now):
             res.events.append({"type": LET_GO, "q": "", "a": "", "sentence": line.sentence,
                                "why": "to make room"})

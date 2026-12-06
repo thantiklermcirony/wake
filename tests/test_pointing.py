@@ -168,11 +168,24 @@ def test_with_the_files_away_it_reads_the_statement_it_holds_as_it_would_a_page(
     again = away(m).ask(Q, now=2000.0)
     assert again.resolved and again.grounds == "present" and again.said == "8:05" and again.looked == []
     assert again.first == "8:05" and again.sentence == SENTENCE and again.leaned == SENTENCE
-    assert again.note_checks[0]["passes"] and again.note_checks[0]["in_view"] == 1
-    # all the model saw was that one sentence: asked whether it answers, then read for the words
+    # it has been asked this very question and answered it from this sentence: that is settled, and
+    # all the model does is read the words off that one sentence
+    assert again.note_checks[0]["passes"] and again.note_checks[0]["asked_before"]
     shown = [x[-1]["content"] for x in b.seen[asked:]]
+    assert len(shown) == 1 and SENTENCE in shown[0] and "Ada Marsh" not in shown[0]
+    assert m.present.lines[0].used == 1 and list(m.present.lines[0].asked) == ["when does the ferry leave"]
+    # in other words it is weighed afresh at the statement: asked whether it answers, then read
+    b2 = belief(means={OTHER: Q})
+    m2 = mind(b2)
+    m2.ask(Q, now=1000.0)
+    asked = len(b2.seen)
+    other = away(m2).ask(OTHER, now=2000.0)
+    assert other.resolved and other.grounds == "present" and not other.note_checks[0].get("asked_before")
+    shown = [x[-1]["content"] for x in b2.seen[asked:]]
     assert len(shown) >= 2 and all(SENTENCE in c and "Ada Marsh" not in c for c in shown)
-    assert m.present.lines[0].used == 1
+    # and having answered it once in those words, that too is settled
+    assert set(m2.present.lines[0].asked) == {"when does the ferry leave", "what time is the ferry s departure"}
+    assert away(m2).ask(OTHER, now=3000.0).note_checks[0]["asked_before"]
 
 
 def test_another_wording_is_settled_at_the_statement_it_holds():
@@ -467,11 +480,11 @@ def test_to_remember_by_writing_it_needs_the_unit_too():
 
 
 def test_what_it_holds_is_read_as_a_page_is_and_weighed_with_the_same_unit():
-    b = belief()
+    b = belief(means={OTHER: Q})
     m = both(b)
     m.ask(Q, now=1000.0)
     asked = len(b.seen)
-    again = Pointer(b, None, m.present, point=m.point, tare=UNIT).ask(Q, now=2000.0)
+    again = Pointer(b, None, m.present, point=m.point, tare=UNIT).ask(OTHER, now=2000.0)   # in other words
     assert again.resolved and again.grounds == "present" and again.said == "8:05" and again.looked == []
     note = again.note_checks[0]
     assert note["sentence"] == SENTENCE and note["passes"] and note["said"] == "8:05"
@@ -502,10 +515,17 @@ def test_remembering_by_writing_two_statements_about_one_thing_are_told_apart_by
     assert m.ask(Q, now=1000.0).said == "8:05" and m.ask(where, now=1100.0).said == "the east pier"
     assert len(m.present.lines) == 2
     gone = Pointer(b, None, m.present, point=m.point, tare=UNIT)
-    a, c = gone.ask(where, now=2000.0), gone.ask(Q, now=2100.0)
+    a, c = gone.ask(where, now=2000.0), gone.ask(Q, now=2100.0)         # the very questions: settled already
     assert a.grounds == "present" and a.said == "the east pier" and a.leaned == "The ferry leaves from the east pier."
     assert c.grounds == "present" and c.said == "8:05" and c.leaned == SENTENCE
-    assert a.note_checks[0]["in_view"] == 2
+    assert a.note_checks[0]["asked_before"] and c.note_checks[0]["asked_before"]
+    # asked in other words, both statements come to mind and the answer it writes picks the place
+    place, time_ = "From where does the ferry leave?", "At what time does the ferry leave?"
+    b.means.update({place: where, time_: Q})
+    a, c = gone.ask(place, now=3000.0), gone.ask(time_, now=3100.0)
+    assert a.said == "the east pier" and a.leaned == "The ferry leaves from the east pier."
+    assert c.said == "8:05" and c.leaned == SENTENCE
+    assert a.note_checks[0]["in_view"] == 2 and not a.note_checks[0].get("asked_before")
 
 
 # ---- the asker's bits: a yes or no from the person moves where the unit starts, for pages
@@ -552,11 +572,11 @@ def test_the_askers_word_does_not_move_how_it_weighs_what_it_holds():
     asker = Asker()
     for _ in range(6):
         asker.heard(0.0, True)
-    b = belief()
+    b = belief(means={OTHER: Q})
     m = Pointer(b, world(), Present(), point={"tare": TARE, "read": "written", "recall": "written"}, tare=UNIT,
                 asker=asker)
     m.ask(Q, now=1000.0)
-    again = Pointer(b, None, m.present, point=m.point, tare=UNIT, asker=asker).ask(Q, now=2000.0)
+    again = Pointer(b, None, m.present, point=m.point, tare=UNIT, asker=asker).ask(OTHER, now=2000.0)
     assert again.grounds == "present" and 0.78 < again.note_checks[0]["chance"] < 0.83     # the unit's own count
 
 
@@ -571,3 +591,45 @@ def test_not_sure_of_what_it_read_but_it_says_the_same_as_what_it_believed_so_it
     b = belief(knows={Q: ("9:00", 0.9)}, cans={Q: 0.5})
     r = written(b).ask(Q, now=1000.0)
     assert not r.resolved and r.closest["sentence"] == SENTENCE
+
+
+# ---- a sentence remembers the questions it has answered
+def test_the_same_question_is_settled_by_having_been_answered_and_a_near_twin_is_not():
+    b = belief(means={"when does the ferry leave ?": Q})
+    m = both(b)
+    first = m.ask(Q, now=1000.0)
+    line = m.present.lines[0]
+    assert line.asked == {"when does the ferry leave": first.sure} and line.q == "" and line.a == ""
+    gone = Pointer(b, None, m.present, point=m.point, tare=UNIT)
+    calls = b.calls
+    again = gone.ask("when does the ferry leave ?", now=2000.0)         # the same question, typed a little differently
+    assert again.resolved and again.grounds == "present" and again.said == "8:05" and again.sure == first.sure
+    assert b.calls - calls <= 2                                         # read off the sentence, and what it expects
+    twin = gone.ask(BACK, now=3000.0)                                   # one word different: weighed afresh
+    assert not twin.resolved and not twin.note_checks[0].get("asked_before") and not twin.note_checks[0]["passes"]
+    assert "when does the ferry return" not in line.asked
+
+
+def test_asked_for_more_than_it_was_sure_of_then_it_weighs_again():
+    b = belief()
+    m = both(b)
+    m.ask(Q, now=1000.0)                                                # sure at about 8 in 10
+    gone = Pointer(b, None, m.present, point=m.point, tare=UNIT)
+    r = gone.ask(Q, standard=0.95, now=2000.0)
+    assert not r.resolved and not r.note_checks[0].get("asked_before") and r.note_checks[0]["chance"] < 0.95
+
+
+def test_when_the_world_changes_what_the_old_words_answered_goes_with_them():
+    where = "Where does the ferry leave from?"
+    b = belief(reads={Q: [("leaves at 8:05", "8:05", 0.96), ("leaves at 9:40", "9:40", 0.96)],
+                      where: [("from the east pier", "the east pier", 0.96)]},
+               knows={Q: ("9:00", 0.2), where: ("the quay", 0.2)})
+    w = world("The ferry leaves at 8:05 from the east pier. The mayor is Ada Marsh.")
+    m = both(b, w)
+    m.ask(Q, now=1000.0)
+    m.ask(where, now=1100.0)
+    assert set(m.present.lines[0].asked) == {"when does the ferry leave", "where does the ferry leave from"}
+    w.add_text("harrow.txt", "The ferry leaves at 9:40 each morning. The mayor is Ada Marsh.")
+    r = m.ask(Q, now=2000.0)
+    assert r.said == "9:40" and [e["type"] for e in r.events] == [CHANGED]
+    assert set(m.present.lines[0].asked) == {"when does the ferry leave"}     # the pier is no longer in what it holds

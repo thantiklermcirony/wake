@@ -172,8 +172,9 @@ def told(yes: bool) -> str:
     out = []
     held = next((x for x in present.lines if x.sentence and x.sentence == last["sentence"]), None)
     if yes and held is None and last["kind"] == "handed over":
+        # the sentence, and the question it answers, on the person's word: asked again, it is settled
         present.hold(last["sentence"], last["source"], last.get("stamp", ""), last.get("surprise", 3.0),
-                     time.time(), 0.99)
+                     time.time(), 0.99, question=last.get("question"))
         present.fit(time.time())
         present.save()
         out.append("Kept, on your word.")

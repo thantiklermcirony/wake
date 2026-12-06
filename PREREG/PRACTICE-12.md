@@ -138,3 +138,22 @@ One thing those logs showed that I had not forecast. With the glance, the mind r
 | both: a wrong belief said because a reading it was not sure of said the same | none |
 
 If the last row is not none, the new rule is the hole it was meant to close, turned round, and it comes out again before anything is frozen.
+
+## Added 6 December, about 03:05 UTC: the mind put forward again, now that a sentence remembers what it was asked
+
+Written before this run. The run announced at 02:43 was stopped before it began: the life on real pages showed that the mind it would have practised carries half of what it keeps there ([PAGES-1.md](PAGES-1.md), added at the same time as this). What I have seen since 02:43: all eight spent towns lived with the glance (the one mind: nothing wrong in 654 things said, where the fifth frozen life had 13 in those towns; the mind that points: 3, the same pointing error as before, and no belief said wrongly); three of the four practice towns for the one mind with the glance (nothing wrong in 502); and one practice town for the mind that remembers as it reads (12 first meetings, 11 carried, 7 of 12 in other words, nothing wrong).
+
+The mind put forward is now: one act and one unit for a page and for what it holds; the world's sentence kept, with the questions it has answered; the same question settled from memory; the nearest sentence handed over; a belief giving way to the files unless they say nothing or say the same. The eleventh practice's four towns (`[life-same]`) and the four spent towns of the fifth frozen life (`[life-again]`).
+
+| | forecast |
+|---|---|
+| practice towns: first meetings right, of 48 | 45 to 48 |
+| practice towns: files away, same question, of 48 | 45 to 48, and no fewer than first meetings less one |
+| practice towns: files away, other words, of 48 | 32 to 42 (lowered from 38 to 45: the one town seen gave 7 of 12) |
+| practice towns: later, with its present full, of 144 | 128 to 140 |
+| spent towns: first meetings, same question, other words, of 48 | 44 to 48, 43 to 48, 30 to 42 |
+| both: wrong, of everything said | at most 2 each |
+| both: schoolbook facts the files also state, said right, of 80 | 74 to 80 |
+| both: a wrong belief said because an unsure reading said the same | none |
+
+If these hold it goes to the sixth frozen life as it stands.

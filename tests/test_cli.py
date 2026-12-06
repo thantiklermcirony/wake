@@ -134,6 +134,7 @@ def test_yes_and_no_are_kept_and_change_what_it_holds(tmp_path, monkeypatch, cap
     assert "Kept, on your word." in out and "Of 1 sentences I have shown you, you said yes to 1." in out
     p = Present(str(home / "present.jsonl"))
     assert [x.sentence for x in p.lines] == [last["sentence"]] and p.lines[0].where == {"ferry.txt": "s1"}
+    assert p.lines[0].asked == {"when does the ferry leave": 0.99}        # asked again, it is settled
     assert not os.path.exists(home / "last.json") and Asker(str(home / "asker.json")).said() == (1, 1)
     # a no to something it had vouched for and kept lets it go
     json.dump(dict(last, kind="vouched", bits=2.5), open(home / "last.json", "w"))
