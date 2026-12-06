@@ -1843,3 +1843,67 @@ Every range held, and every count is within one of what the frozen run gave. So 
 In these eight towns no sentence that stood alone when tested was lost afterwards. The one such loss in the practice towns stays the only one seen, in 144 chances.
 
 **What this is not.** It is not a frozen result. The towns had been lived, and their rows read, before this mind met them. What it earns is the next frozen life: this mind, this rule, eight new towns, the room counted in full. Its forecast is drafted and it has not been started. The eight hours this night was given ended at 05:47 UTC and this run landed at 05:59.
+
+## 2026-12-06 (later): how many witnesses are its four numbers? Two, and no rule over the same look makes a third (counted on finished runs; no model run)
+
+Count: `python -m gates.witnesses` ([gates/witnesses.py](gates/witnesses.py)); record `RESULT/practice/WITNESSES.json`. The rows are those of the two finished frozen runs on real documents (READS-1 and READS-2, whose articles are spent): 2,993 looks that have all four numbers, 516 of them read right, so 0.663 bits to know about a look. Nothing unseen was read and no model was run.
+
+**How the forecasts were kept.** Each forecast below was written before its count, in the working log of the night and not in this repository. That is weaker than a forecast committed first: a reader has my word for the order. They are given as written. Where the count on record differs from the first count I made that night (which took the bits with a looser ceiling than the loop's own), both are given.
+
+The mind adds four numbers about a reading, as odds, into one chance. The question was how many witnesses that is, and whether any rule a program can apply to the same look tells it more than the plain sum.
+
+| | forecast | counted | |
+|---|---|---|---|
+| how alike the four are (mean correlation of pairs, in bits) | 0.3 to 0.7 | 0.57 (the three yes-or-no checks 0.70 to 0.80 with each other; its own sureness 0.34 to 0.46 with them) | held |
+| witnesses in effect, of 4 | 1.5 to 2.5 | **1.93** | held |
+| the weight a fit gives the mean of the four | 0.8 to 1.1 | 0.97, start -4.01 (the unit, found again) | held |
+| right readings it would not vouch for: within 2 bits under its line | at least 60% | 58% (the first count gave 67%) | missed, narrowly |
+| wrong readings it vouched for: within 1.5 bits over its line | at least 70% | 80% | held |
+| a number in the question that the vouched sentence lacks: tricks caught, of 17 | 3 to 6 | 2 (and 2 of 198 right ones flagged) | missed |
+| the gap to the best different answer it considered: alike to its sureness | above 0.8 | 0.87 | held |
+| that gap, added to the mean of four | +0.005 to +0.03 bits a look | +0.005 (the first count gave +0.003) | at the bottom |
+| the weakest of the four, alone (a veto) | 0.27 to 0.31 | 0.277 | held |
+| the weakest, added to the mean | +0.002 to +0.015 | **+0.0015** | missed low |
+| the strongest, alone | 0.20 to 0.27 | 0.260 | held |
+| two witnesses and their product (a coincidence), over the two | +0.002 to +0.02 | **+0.0014** | missed low |
+| words of the question the sentence lacks: alike to the mean of four | -0.1 to -0.4 | -0.62 | missed: far more alike |
+| the same, alone | 0.02 to 0.08 | 0.141 | above |
+| the same, added to the mean | +0.01 to +0.04 | **+0.003** | missed low |
+| among what it vouched for, wrong ones leave more of the question over than right ones | by 0.05 or more | 0.35 to 0.42 against 0.23 | held |
+| looks with a broken bond (two neighbouring words of the question, both in the sentence, apart there) | 4 to 12% | 11.5% | held |
+| broken bonds: alike to the mean of four | -0.10 to +0.15 | +0.27 | missed |
+| broken bonds, added to the mean | +0.001 to +0.010 | **+0.0001** | missed low |
+| broken bonds among the vouched: right ones against tricks | 4 to 12% against 10 to 25% | 28% against 29% | missed: no difference |
+
+What the numbers are worth, in bits a look of the 0.663 there are to know: the best single number 0.253; the mean of four 0.319; each given its own weight 0.322; its own sureness and the mean of the three checks, two numbers, 0.322. So the four are two witnesses, and the plain sum already has what they know.
+
+Sliding the line does not separate either. At the line it asked for, it vouched for 198 right readings, 13 wrong ones and 17 tricks. One bit lower: 299, 25 and 43. Two bits lower: 384, 50 and 84. Right and wrong come through together.
+
+**Another model is not another witness.** On the tenth practice's pages (commit 5ed58ea, five beliefs shown the same page for the same question):
+
+| second belief, beside the 1.5B model | forecast | looks shared | how alike the two are | what the second adds, bits a look |
+|---|---|---|---|---|
+| phi-3.5-mini (another family) | alike 0.4 to 0.65; adds 0.04 to 0.10 over the better one | 344 | **0.82** | +0.016 (missed on both) |
+| Qwen 0.5B | same family: alike at least 0.05 more than the other family | 724 | 0.69 | +0.006 |
+| Qwen 3B | the same | 703 | 0.80 | +0.028 |
+| Qwen 7B | the same | 351 | 0.81 | +0.063 (+0.027 over the 7B alone) |
+
+The other family is as alike to the 1.5B model as its own larger siblings are, so the forecast that family would matter was wrong. On the 342 looks that three beliefs share, with 0.643 bits to know: the 1.5B model's best single number gives 0.323 (forecast 0.25 to 0.30: above), its four 0.375 (0.36 to 0.38: held), with phi-3.5-mini 0.392 (0.38 to 0.40: held), with the 7B model 0.440 (0.42 to 0.44: held), with both 0.440 (0.43 to 0.46: held). Where the 1.5B model is most sure and wrong, the other family's sureness sits at its 78th percentile (forecast: 80th or higher; the first count gave 82). Matched more strictly, on looks where both beliefs settled on the same sentence, the second adds more (+0.057 for phi-3.5-mini on 218 looks, +0.090 for the 7B on 234) and they are as alike (0.85, 0.82); both matchings are in the record.
+
+**What I take from it.** A weakest link, a product, a count of what is left over and a count of what stands apart are four different rules for combining what one look gave, and together they add less than a hundredth of a bit. A second model reading the same page adds two to six hundredths while about 0.27 are missing. The horizon here belongs to the text both read, and to the place the reader stands when it reads. How the numbers are combined is not what is short.
+
+**The 34 wrong ones it vouched for, read one by one** (my reading, one reader, not a count by rule; 17 marked wrong on questions that have an answer and 17 tricks, by the runs' own marking of the row):
+
+- 12 of the 17 with an answer look right in substance and were lost on marking: a sentence where a name was wanted, "Belgium" where the key says "the Belgians", "1912" from a sentence that says 1912 where the key says "1911-12", and two where the key itself looks wrong.
+- 7 are a one-word clash in the same place: "regional" asked where the page says "national", "Emperor" where it says "prince", "the 15th century" for 1519, 1929 for 1930, "over 20" for "the 20", "The Man Godfrey" for "My Man Godfrey", "sometimes" for "typically".
+- 3 are the same words in different connections: "19 buses" asked of a sentence with "19 routes, 53 buses"; "the Tyrrhenian Gulf" of "the Gulf of Palermo in the Tyrrhenian Sea"; a cause asked for where the sentence gives it as the effect.
+- 7 are tricks where I think a careful person would have answered as the mind did ("the homestead laws" for "the Homestead Acts", the year "all channels" could be watched online).
+- 5 are other slips: a time of day given for a date, a general statement given where examples were asked, the wrong part of the right sentence taken as the name, and two I could not class.
+
+So of the 34, about a third are not errors of reading, about a third (the clashes and the connections) are differences that sit at one place and that a second look aimed at that place could see, and a fifth are differences only the person asking could settle.
+
+**A reading, not yet tested: what living things do about "the same, or only like it".** Copying by fit alone gets about one letter in a hundred thousand wrong. Living cells do not get below that by fitting harder. They check again from somewhere else: a second site shaped for the look-alike that destroys what fits it (the double sieve, Fersht 1977), a second step that forgets the first and tests again (kinetic proofreading, Hopfield 1974), a scan for the place where a pair does not sit flat, with the older strand taken as the one to trust (mismatch repair). Each check multiplies the one before because it stands somewhere the first did not. And how much can be held depends on it: without proofreading a genome cannot keep more letters than about one over its error rate (Eigen 1971), which is why the viruses that do not proofread are small. Chemistry met the same thing in the 1820s as isomers: the same atoms with different bonds are a different substance, so what a thing is lies in its connections and a count of its parts cannot tell. Bookkeeping met it in 1494: enter everything twice from opposite sides, and the imbalance shows where the error is.
+
+Read that way, this mind has the template (the world's sentence, kept), the one-way step (settle at the best view and carry the settlement) and the stored background (the asker's start). It does not have the second sieve. The counts above say where a second sieve cannot stand: at the same look. The next practice tries it standing somewhere else: reading back from the answer without the question in view, and judging only what differs. Its forecast is to be written as PREREG/SIEVE-1.md before it runs.
+
+**What this is not.** It is not a gate and it changes nothing the mind does. The rows had been read before. The forecasts were kept in a private log. The reading of the 34 is one reader's, and the paragraph on living things is an analogy that has earned nothing yet.

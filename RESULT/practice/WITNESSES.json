@@ -1,0 +1,215 @@
+{
+ "what": "how many witnesses the mind's four numbers are; counted on finished runs, no model run",
+ "rows": [
+  "READS-1_rows.jsonl",
+  "READS-2_rows.jsonl"
+ ],
+ "looks": 2993,
+ "read_right": 516,
+ "bits_to_know_a_look": 0.663,
+ "alike": {
+  "each_pair": {
+   "sure~can": 0.46,
+   "sure~says": 0.41,
+   "sure~claim_says": 0.34,
+   "can~says": 0.8,
+   "can~claim_says": 0.7,
+   "says~claim_says": 0.71
+  },
+  "mean_of_pairs": 0.57,
+  "witnesses_in_effect": 1.93,
+  "of": 4
+ },
+ "worth": {
+  "each_alone": {
+   "sure": 0.159,
+   "can": 0.253,
+   "says": 0.225,
+   "claim_says": 0.23
+  },
+  "each_alone_weight": {
+   "sure": 0.62,
+   "can": 0.6,
+   "says": 0.83,
+   "claim_says": 0.47
+  },
+  "mean_of_four": 0.319,
+  "mean_of_four_weight_and_start": [
+   0.97,
+   -4.01
+  ],
+  "each_its_own_weight": 0.322,
+  "sure_and_mean_of_three": 0.322,
+  "weakest_alone": 0.277,
+  "strongest_alone": 0.26,
+  "weakest_adds_to_mean": 0.0015,
+  "product_adds_to_the_two": 0.0014,
+  "which_is_weakest": {
+   "sure": 0.36,
+   "can": 0.23,
+   "says": 0.02,
+   "claim_says": 0.39
+  }
+ },
+ "margin": {
+  "alike_to_mean_of_four": 0.65,
+  "alone": 0.157,
+  "adds_to_mean": 0.005,
+  "alike_to_sure": 0.87
+ },
+ "leftover": {
+  "alike_to_mean_of_four": -0.62,
+  "alone": 0.141,
+  "adds_to_mean": 0.0026,
+  "mean_when_read_right": 0.36,
+  "mean_when_not": 0.73
+ },
+ "bonds": {
+  "alike_to_mean_of_four": 0.27,
+  "alone": 0.021,
+  "adds_to_mean": 0.0001,
+  "share_of_looks": 0.115
+ },
+ "line": {
+  "standard": 0.75,
+  "in_bits": 1.585,
+  "vouched": {
+   "right": 198,
+   "wrong_answerable": 13,
+   "trick": 17
+  },
+  "right_not_vouched_median_bits_under": 1.63,
+  "right_not_vouched_within_2_bits": 0.58,
+  "wrong_vouched_median_bits_over": 0.71,
+  "wrong_vouched_within_1.5_bits": 0.8,
+  "sliding_the_line": {
+   "0_bits_lower": {
+    "right": 198,
+    "wrong_answerable": 13,
+    "trick": 17
+   },
+   "1_bits_lower": {
+    "right": 299,
+    "wrong_answerable": 25,
+    "trick": 43
+   },
+   "2_bits_lower": {
+    "right": 384,
+    "wrong_answerable": 50,
+    "trick": 84
+   }
+  },
+  "by_code_among_the_vouched": {
+   "right": {
+    "looks": 198,
+    "mean_share_left_over": 0.23,
+    "nothing_left_over": 0.33,
+    "a_broken_bond": 0.28,
+    "a_number_missing": 2
+   },
+   "wrong_answerable": {
+    "looks": 13,
+    "mean_share_left_over": 0.42,
+    "nothing_left_over": 0.23,
+    "a_broken_bond": 0.23,
+    "a_number_missing": 0
+   },
+   "trick": {
+    "looks": 17,
+    "mean_share_left_over": 0.35,
+    "nothing_left_over": 0.06,
+    "a_broken_bond": 0.29,
+    "a_number_missing": 2
+   }
+  }
+ },
+ "other_beliefs": {
+  "rows": "DOCS-5ed58ea",
+  "same_page_for_the_same_question": {
+   "mine": "qwen-1.5b",
+   "pairs": {
+    "qwen-0.5b": {
+     "looks_shared": 724,
+     "alike": 0.69,
+     "mine_alone": 0.361,
+     "theirs_alone": 0.222,
+     "second_adds": 0.006
+    },
+    "phi-3.5-mini": {
+     "looks_shared": 344,
+     "alike": 0.82,
+     "mine_alone": 0.381,
+     "theirs_alone": 0.323,
+     "second_adds": 0.016
+    },
+    "qwen-3b": {
+     "looks_shared": 703,
+     "alike": 0.8,
+     "mine_alone": 0.379,
+     "theirs_alone": 0.353,
+     "second_adds": 0.028
+    },
+    "qwen-7b": {
+     "looks_shared": 351,
+     "alike": 0.81,
+     "mine_alone": 0.371,
+     "theirs_alone": 0.407,
+     "second_adds": 0.063
+    }
+   },
+   "three_on_the_same_looks": {
+    "looks_shared": 342,
+    "bits_to_know_a_look": 0.643,
+    "mine_best_single_number": 0.323,
+    "mine_four": 0.375,
+    "with_phi-3.5-mini": 0.392,
+    "with_qwen-7b": 0.44,
+    "with_both": 0.44,
+    "where_mine_is_most_sure_and_wrong_phi-3.5-mini_sits_at_percentile": 78.0
+   }
+  },
+  "same_sentence_of_it": {
+   "mine": "qwen-1.5b",
+   "pairs": {
+    "qwen-0.5b": {
+     "looks_shared": 433,
+     "alike": 0.77,
+     "mine_alone": 0.447,
+     "theirs_alone": 0.303,
+     "second_adds": 0.01
+    },
+    "phi-3.5-mini": {
+     "looks_shared": 218,
+     "alike": 0.85,
+     "mine_alone": 0.427,
+     "theirs_alone": 0.447,
+     "second_adds": 0.057
+    },
+    "qwen-3b": {
+     "looks_shared": 446,
+     "alike": 0.84,
+     "mine_alone": 0.447,
+     "theirs_alone": 0.439,
+     "second_adds": 0.037
+    },
+    "qwen-7b": {
+     "looks_shared": 234,
+     "alike": 0.82,
+     "mine_alone": 0.408,
+     "theirs_alone": 0.473,
+     "second_adds": 0.09
+    }
+   },
+   "three_on_the_same_looks": {
+    "looks_shared": 189,
+    "bits_to_know_a_look": 0.834,
+    "mine_best_single_number": 0.36,
+    "mine_four": 0.426,
+    "with_phi-3.5-mini": 0.483,
+    "with_qwen-7b": 0.526,
+    "with_both": 0.537,
+    "where_mine_is_most_sure_and_wrong_phi-3.5-mini_sits_at_percentile": 71.0
+   }
+  }
+ }
+}
