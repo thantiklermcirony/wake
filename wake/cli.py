@@ -36,7 +36,12 @@ from .world import World
 
 
 MIND = "lines"         # what `wake ask` runs unless WAKE_MIND says otherwise (see the note above)
-ROOM = {"lines": 1500, "one": 1500}     # characters the present may hold, for each mind
+# Characters the present may hold, for each mind. The loop with the lines reads everything it holds
+# at every question, so its room is small. The one mind puts at most nine statements in front of the
+# model whatever it holds, and in practice with a thousand real sentences held (160,000 characters)
+# it said something to 2 of 268 questions whose answer it did not hold (PREREG/HELD-1.md, NOTES.md).
+# Its room is set well inside that.
+ROOM = {"lines": 1500, "one": 30000}
 
 
 def unit_for(model: str | None) -> dict | None:
