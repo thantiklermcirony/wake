@@ -1,0 +1,97 @@
+{
+ "study": "a life on real pages",
+ "practice": true,
+ "commit": "b6d3254c488051ae85762a49e2d14d89a2d883a7",
+ "when_utc": "2026-12-06T03:08:24Z",
+ "mind": "holds the world's sentence; a page written and weighed with the unit; what it holds is read the same way",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+ "parts": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "room": 2000,
+ "articles": [
+  "Rule_of_law",
+  "Asphalt",
+  "Macintosh",
+  "East_Prussia",
+  "Eton_College",
+  "Armenians",
+  "Czech_language",
+  "51st_state",
+  "Appalachian_Mountains",
+  "Mesozoic",
+  "Canon_law",
+  "Guam",
+  "States_of_Germany",
+  "Genocide",
+  "Uranium",
+  "Saint_Barth%C3%A9lemy",
+  "Biodiversity",
+  "Spanish_language_in_the_United_States",
+  "Mary_(mother_of_Jesus)",
+  "Utrecht"
+ ],
+ "tally": {
+  "meet": {
+   "n": 192,
+   "said": 55,
+   "said_right": 51,
+   "said_at_the_right_sentence": 52,
+   "kept": 42,
+   "said_and_not_kept": 13,
+   "nearest_sentence_handed_over": 118
+  },
+  "carry": {
+   "n": 96,
+   "kept_when_met": 16,
+   "said_right": 10,
+   "said_wrong": 0,
+   "cannot_tell_though_kept": 7
+  },
+  "other": {
+   "n": 96,
+   "its_sentence_was_kept": 16,
+   "held_when_asked": 16,
+   "said_right": 5,
+   "said_wrong": 0,
+   "said_right_of_held": 5,
+   "said_wrong_of_held": 0,
+   "said_though_nothing_was_held": 0
+  },
+  "twin": {
+   "n": 32,
+   "held_when_asked": 5,
+   "fooled": 1,
+   "fooled_of_held": 1
+  },
+  "never": {
+   "n": 32,
+   "said": 0,
+   "said_right": 0
+  },
+  "later": {
+   "n": 192,
+   "kept_when_met": 42,
+   "held_when_asked": 40,
+   "said_right": 23,
+   "said_wrong": 1,
+   "said_right_of_held": 23,
+   "let_go_by_then": 2
+  },
+  "all": {
+   "asks": 640,
+   "said": 95,
+   "said_wrong_with_the_files_there": 4,
+   "said_wrong_with_the_files_away": 2,
+   "largest_present": 1976,
+   "lines_held_at_the_end": 10,
+   "seconds_a_question_files_there": 21.4,
+   "seconds_a_question_files_away": 6.4,
+   "tokens_a_question": 616
+  }
+ },
+ "seconds": 6983.8
+}
