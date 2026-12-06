@@ -1042,7 +1042,8 @@ jobs:
     if: >
       github.event_name != 'pull_request' &&
       (contains(github.event.head_commit.message, '[life]') ||
-      contains(github.event.head_commit.message, '[life-points]') || inputs.gate == 'life')
+      contains(github.event.head_commit.message, '[life-points]') ||
+      contains(github.event.head_commit.message, '[life-6]') || inputs.gate == 'life')
     strategy:
       fail-fast: false
       matrix:
@@ -1053,8 +1054,10 @@ jobs:
       # [life-points]: the life is lived by the mind that points (wake/pointer.py), with the
       # tare from the pointing study, and judged by the same bars (PREREG/LIFE-5.md).
       # [life]: by the loop that writes and checks (PREREG/LIFE-4.md).
-      LIFE_ARGS: ${{ contains(github.event.head_commit.message, '[life-points]') && '--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point' || '' }}
-      LIFE_PREREG: ${{ contains(github.event.head_commit.message, '[life-points]') && 'PREREG/LIFE-5.md' || 'PREREG/LIFE-4.md' }}
+      # [life-6]: by the one mind, which reads a page and what it holds by the same act and glances
+      # at the files before it says what it merely believes (PREREG/LIFE-6.md).
+      LIFE_ARGS: ${{ contains(github.event.head_commit.message, '[life-6]') && '--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --recall written' || contains(github.event.head_commit.message, '[life-points]') && '--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point' || '' }}
+      LIFE_PREREG: ${{ contains(github.event.head_commit.message, '[life-6]') && 'PREREG/LIFE-6.md' || contains(github.event.head_commit.message, '[life-points]') && 'PREREG/LIFE-5.md' || 'PREREG/LIFE-4.md' }}
     steps:
       - uses: actions/checkout@v4
       - name: The bars must be frozen in this commit
@@ -1096,7 +1099,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      LIFE_OUT: ${{ contains(github.event.head_commit.message, '[life-points]') && 'LIFE-5' || 'LIFE-4' }}
+      LIFE_OUT: ${{ contains(github.event.head_commit.message, '[life-6]') && 'LIFE-6' || contains(github.event.head_commit.message, '[life-points]') && 'LIFE-5' || 'LIFE-4' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1133,7 +1136,8 @@ jobs:
     needs: [unit, machinery]
     if: >
       github.event_name != 'pull_request' &&
-      contains(github.event.head_commit.message, '[reads]')
+      (contains(github.event.head_commit.message, '[reads]') ||
+      contains(github.event.head_commit.message, '[reads-2]'))
     strategy:
       fail-fast: false
       matrix:
@@ -1141,11 +1145,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
-      READS_ARGS: "--tares gates/units.json --tag qwen-1.5b"
+      # [reads]: the loop that writes and says a reading at the chance asked for (PREREG/READS-1.md).
+      # [reads-2]: the one mind (PREREG/READS-2.md), on articles of the kept-back half that the
+      # first run did not read (gates/spent_frozen.json). The bars are the same.
+      READS_ARGS: ${{ contains(github.event.head_commit.message, '[reads-2]') && '--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --recall written --skip gates/spent_frozen.json' || '--tares gates/units.json --tag qwen-1.5b' }}
+      READS_PREREG: ${{ contains(github.event.head_commit.message, '[reads-2]') && 'PREREG/READS-2.md' || 'PREREG/READS-1.md' }}
     steps:
       - uses: actions/checkout@v4
       - name: The bars and the unit must be frozen in this commit
-        run: test -f PREREG/READS-1.md && test -f gates/reads_bars.py && test -f gates/units.json
+        run: test -f "$READS_PREREG" && test -f gates/reads_bars.py && test -f gates/units.json && test -f gates/spent_frozen.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -1187,6 +1195,8 @@ jobs:
       always() && (needs.reads.result == 'success' || needs.reads.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      READS_OUT: ${{ contains(github.event.head_commit.message, '[reads-2]') && 'READS-2' || 'READS-1' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1201,14 +1211,14 @@ jobs:
       - name: Judge against the frozen bars
         id: judge
         continue-on-error: true
-        run: python -m gates.reads judge --shards out --parts 8 --out RESULT/READS-1.json
+        run: python -m gates.reads judge --shards out --parts 8 --out "RESULT/$READS_OUT.json"
       - name: Hand the result on
         uses: actions/upload-artifact@v4
         with:
           name: reads-result
           path: |
-            RESULT/READS-1.json
-            RESULT/READS-1_rows.jsonl
+            RESULT/${{ env.READS_OUT }}.json
+            RESULT/${{ env.READS_OUT }}_rows.jsonl
       - name: The job is red unless the gate passed
         if: steps.judge.outcome != 'success'
         run: exit 1
