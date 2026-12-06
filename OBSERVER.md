@@ -42,8 +42,11 @@ A question and its answer are one statement seen from two sides. Whoever wrote t
 
 - **Seen:** with no model at all, the sentence that shares the most words with the question is the answer's sentence 118 times in 160 (chance: 23%). The loop that writes an answer and checks it said 54 of those questions.
 - **Seen:** counting how much of what a model might *write* says the same thing is a floor that falls as answers get longer (0.83 on right answers of one or two words, 0.55 on six or more). A choice among N + 1 has no such floor.
-- **Forecast:** [PREREG/POINT-1.md](PREREG/POINT-1.md). Pointing does about as well as writing and checking for a 1.5B model, at one or two calls a page in place of five, and better for larger ones. The run is in progress.
-- Built, behind a setting, not yet practised: `Wake(point=...)` in [wake/mind.py](wake/mind.py).
+- **Seen** ([PREREG/POINT-1.md](PREREG/POINT-1.md), the pointing study): the place is picked by code. Counting shared words picks the answer's sentence for 61 of 80 questions on the right page. The models' own choice among numbered sentences picks it for 37, 52, 54, 64 and 64, from 0.5B to 7.6B. ~~The model's choice beats words, and by more as it grows.~~ **Struck:** it did not, for any of them.
+- **Seen:** the model is then asked one thing, whether that sentence answers the question, and that one yes orders right places above wrong at 0.93 to 0.95 for the four larger models. That is what the four numbers of the loop that writes do. Nothing else read off the same model added to it.
+- **Seen:** for the 1.5B model, pointing does about as well as writing and checking, as forecast. ~~For larger models it does better.~~ **Struck:** at the loop's own count of wrong it did about half as well.
+- ~~What a near twin leaves unexplained sits in one place, so the largest surprise of a single word tells a true question from a trick better than the total.~~ **Struck:** it did so for none of five models. Read by hand, the most surprising words do include the changed part in 16 of 20 tricks. So a model's surprise finds where a twin differs and cannot say whether the difference matters, because a true question has surprising words too.
+- Built, and in practice now: `Wake(point=...)` in [wake/mind.py](wake/mind.py).
 - **Seen** (tenth practice, by hand): the larger a model, the more freely it words a right answer, and the more of its right answers a scorer that compares wordings calls wrong (6 of 7 for the 3B model, 2 of 2 for the 7.6B). A place has no wording to compare.
 
 ### Being sure has one arithmetic and one unit for each observer
@@ -54,6 +57,8 @@ Shares add as odds, log2(p / (1 - p)), in bits: the same rule by which two speed
 - **Seen:** one number for a model is enough. Giving each of the four numbers its own weight gained 0.004 bits a look.
 - **Seen:** lines drawn for one model mean nothing for another. The 0.5B model read the right answer for 63% of the questions, and under the 1.5B model's lines it said 1 answer in 160. In its own unit, asked for 3 in 4, it said 23 right and 2 wrong.
 - **Seen:** a line can be *promised* from counts alone, or it can be said that none can. Of four lines promised for the 1.5B model, three kept their promise on the new articles and one broke by under a point (15.8 wrong in 100 where 15 was promised); for the 3.8B model none could be promised at 15 wrong in 100, and it was said so beforehand.
+- **Seen, once** ([PREREG/OWN-1.md](PREREG/OWN-1.md)): the unit can be drawn where the observer stands, with nobody's marks. The 1.5B model wrote questions from sentences of its pages, was shown them with the page there and with the page gone, and made a near twin of each by changing one detail. The unit drawn from what it then said was as good on questions people wrote as a unit drawn from people's marks (0.361 bits lost a page against 0.349). Without the near twins it was much too sure. The 0.5B model's own unit came out too cautious: its twins fool it six times in ten.
+- **An observer can find where its horizon is from inside, and cannot cross it from there.** Making near twins and counting how often it is fooled locates the horizon: that is the unit. It sees no further for it: the same yes orders places no better with its own unit than with any other. **Tried and failed:** finding the start from looks it has no answer for (an old method for a changed share of right cases). It needs cases it knows the answer to, and it can make those.
 - None of this is new to the world, and it should not be: fitting one scale to a model's scores is Platt's (1999), adding experts' odds is the logarithmic pool (Bordley 1982; Genest and Zidek 1986), and a line with a guaranteed share wrong is selective prediction (Geifman and El-Yaniv 2017; conformal risk control after them). What the view from inside adds is why it must be so (a ceiling and a fair rule of combination leave exactly one free unit) and that it belongs to the observer, not to a benchmark.
 
 ### Three outcomes, not two
@@ -80,10 +85,10 @@ The present holds what a look taught that was not expected. Read from inside, wh
 
 - **Not yet tested:** that a place met again by another road is worth more than the same place read once, and by how much. If it is, time is how this loop passes the ceiling of its model.
 
-### The loop does the counting
+### No belief counts, so nothing unmet is vouched for
 
-- **Seen** (seventh and tenth practices, five models): none gets surer with more cases the way a fair reasoner would, (k + 1) / (m + 2). The 7.6B model is as sure after one note as after eight. The 3B model does grow surer, and gives the same value to a place on another lane 92 times in 100. So the count is the loop's to make, and it is one more number in the same arithmetic.
-- **Not yet built.**
+- **Seen** (seventh and tenth practices, five models): none gets surer with more cases the way a fair reasoner would, (k + 1) / (m + 2). The 7.6B model is as sure after one note as after eight. The 3B model does grow surer, and gives the same value to a place on another lane 92 times in 100.
+- I first read this as "the loop must do the counting". Read again from inside, expecting a place it has not met from places like it is likeness taken for the thing, with a count on it. The honest move is the third outcome: show the like cases as like cases, and conclude nothing from them. So there is nothing to build. What is asked of the loop is that an expectation of the unmet is never said as known, and in four frozen runs it has said "I can't tell" for every one of 192 facts it had not met.
 
 ## What current practice gets wrong, read this way
 
@@ -95,7 +100,7 @@ The present holds what a look taught that was not expected. Read from inside, wh
 
 ## What would show this page to be wrong
 
-- Pointing does much worse than writing and checking for the model it is meant for (POINT-1 says when it is dropped).
 - ~~A unit fixed beforehand does not carry to new articles.~~ It carried (tenth practice). It has not been tried on another kind of page, or in a frozen run.
 - A larger model of the same family turns out to count, and to tell lanes apart, by itself: then a big enough archive does have a place to stand, and the loop is a convenience. Half of this happened: the 7.6B model tells lanes apart. It does not count.
+- ~~Pointing does much worse than writing and checking for the model it is meant for.~~ It did about as well (the pointing study). Whether the loop that points does is in practice now.
 - A place met twice is worth no more than a place met once.
