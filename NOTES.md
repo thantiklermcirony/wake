@@ -1767,3 +1767,23 @@ So the three wrong answers it still gives from memory are all the same kind: a p
 | the question and the answer, in its own words (the first loop) | about 80 and 90 | nearly all | 1 of 31 |
 
 No one of these is right everywhere, and a mind does not know beforehand whether it is in a town or on a real page. But it can find out, one fact at a time, at the moment it keeps it: weigh the sentence once from memory while the page is still there. If the sentence alone brings the answer back, keep the sentence alone. If it does not, keep the question and the answer with it. And when room is short, let the sentence go first and keep the question, the answer and where it was read: the words stay in the world, one look away. **Keep the least that brings it back.** Not built. If it works, the towns should come back to about 130 of 144 later with the room counted in full, and real pages should hold more than 29 without carrying less.
+
+## 2026-12-06 (later): the asker's bits, live (commit f32545e): told yes or no as it went, the mind did what the count on the record said it would
+
+Forecast: the 03:25 addition to [PREREG/ASKER-1.md](PREREG/ASKER-1.md). Until now the asker's bits were a count on a record: what the mind would have vouched for had it been told. Here the one mind itself was told yes or no after each sentence it showed, vouched for or handed over, by the marks that came with the questions, and carried what it was told to the next question. The twelfth practice's twenty articles, the 1.5B model, 160 questions for each asker, one order. Records: `RESULT/practice/DOCS-f32545e-*`.
+
+| | counted on the record | forecast, live | live | |
+|---|---|---|---|---|
+| answers only: right places vouched for, of 160 | 79.5 (41 with the unit as measured) | 68 to 90 | **78** | held |
+| answers only: wrong places among what it vouched for, against what its chances expected | 8.9 against 8.2 | within 6 | **5 against 7.5** | held |
+| answers only: where the start ends | +2.0 bits | +1.4 to +2.7 | **+2.08** | held |
+| tricks only: vouched for, of 160 | 0.2 (6 with the unit as measured) | at most 3, all in the first thirty | **0** | held |
+| tricks only: where the start ends | -4.7 bits | -3 or lower | **-4.79** | held |
+
+Every range held. The asker whose questions had answers said yes 112 times and no 39. The one who set only traps was shown 16 sentences, said no to all of them, and was never vouched to.
+
+By the strict scorer, which compares wordings, 13 of the 83 answers it vouched for count as wrong where the places say 5. Its chances are about places, and 13 is still within six of what they expected. The gap is the scorer's known one: a right place read in other words.
+
+With the right sentence either vouched for or handed over, it was in front of this asker for 112 of 160 questions.
+
+Still not done: a person. Every yes and no here was read off marks. And an asker who changes, from questions that have answers to traps or back, has not been tried: every yes and no counts the same however old it is.

@@ -106,6 +106,19 @@ What a model merely believes is its own history, and how sure it is of it cannot
 - **Seen:** no line on sureness mends it. "The sun sets in the evening" was said at 78 in 100 and is right. "The art school opens at 9:00 AM" was said at 77 and is wrong. Asked whether it knew, the model said yes to both.
 - So before it says a belief with files in reach, it glances: can a page near the question answer it? If none can, the belief is said as belief. If one can, it reads. If what it reads says the same, two views agree and it is said. If not, the files have the word. **Seen so far** (four spent towns of the fifth frozen life, lived again): nothing wrong in 642 things said.
 
+### Settle at the best view, and carry the settlement
+
+An observer's views of one thing are not equally good. The page in front of it is a better view than a sentence remembered out of its page. The file in reach is a better view than what the model believes. The person looking at the sentence is a better view than the model's yes. So each thing should be settled at the moment the best view of it is there, and what is carried forward is the settlement: the place, the question, the answer, the chance. Not the evidence, to be weighed again from somewhere worse.
+
+Read back, this is what the week's rules have in common, and each was found by a test failing first.
+
+- **Seen:** vouched for with the page in view and weighed again from memory, half of what had cleared the line fell back under it. With the question kept as settled, all of it carried.
+- **Seen:** the words read off the page and read a second time off the sentence alone came back different four times. With the words kept as said, none did.
+- **Seen, frozen:** a belief said without a look, with the file in reach, was ten of thirteen wrong answers. Settled against the file first, none of 144 was wrong.
+- **Seen on records:** a yes or no taken from the asker while the sentence is in front of them moves the start of the unit, and doubled what was vouched for while its count of its own errors stayed true.
+- **In practice now** ([PREREG/LEAST-1.md](PREREG/LEAST-1.md)): what to keep is decided the same way, with the page still there, by doing once what remembering would do later.
+- The other half: **when a better view comes back, settle again.** A file that has changed is looked at again before what was read in it is said (seen, in every frozen life). **Not built:** when a file changes, going through everything held from it. That is what thinking ahead is for a mind like this: not guessing an answer early, which finds nothing ([an answer expected before looking does not find the page](#the-answer-is-a-place-not-a-wording)), but knowing what will have to be asked again when the world moves.
+
 ### A fact is known when it has carried
 
 - **Not yet tested:** that a place met again by another road is worth more than the same place read once, and by how much. If it is, time is how this loop passes the ceiling of its model.
