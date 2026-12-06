@@ -701,7 +701,8 @@ jobs:
         mind:
           # first run (a6e8962): the one mind and the mind that points, each with the glance.
           # now: the mind put forward for the frozen runs, which remembers by the same act as it reads
-          - {tag: qwen-1.5b.same, args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --recall written"}
+          # (c730c86 ran the mind that also remembers by writing: tag qwen-1.5b.same)
+          - {tag: qwen-1.5b.one, args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b"}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
@@ -749,6 +750,7 @@ jobs:
     if: >
       github.event_name != 'pull_request' &&
       (contains(github.event.head_commit.message, '[pages]') ||
+      contains(github.event.head_commit.message, '[pages-one]') ||
       contains(github.event.head_commit.message, '[pages-same]') ||
       contains(github.event.head_commit.message, '[held]'))
     strategy:
@@ -762,7 +764,7 @@ jobs:
           - {tag: qwen-1.5b.unit, when: "[pages]", args: "--tares gates/units.json --tag qwen-1.5b"}
           # what it holds: the world's sentence
           - {tag: qwen-1.5b.points, when: "[pages]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point"}
-          - {tag: qwen-1.5b.one, when: "[pages]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b"}
+          - {tag: qwen-1.5b.one, when: "[pages-one]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b"}
           # the world's sentence, remembered by the same act as a page is read
           - {tag: qwen-1.5b.same, when: "[pages-same]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --recall written"}
           # What it holds, at scale (PREREG/HELD-1.md): it meets its facts, then its present is filled by

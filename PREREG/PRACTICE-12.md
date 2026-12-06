@@ -157,3 +157,22 @@ The mind put forward is now: one act and one unit for a page and for what it hol
 | both: a wrong belief said because an unsure reading said the same | none |
 
 If these hold it goes to the sixth frozen life as it stands.
+
+## Added 6 December, about 03:10 UTC: which way to remember what was asked in other words
+
+Written before this run. What I have seen since 03:05: the whole first run of the mind that remembers by writing, without the rule that a sentence remembers its questions. In the four practice towns: 47 first meetings, 46 carried, 130 of 144 later, nothing wrong in 662, and **30 of 48 in other words, where I had said 38 to 45 and the mind that remembers by pointing found 37.** On real pages it carried 10 of 16 where pointing carried 8, and answered 5 of 16 second questions where pointing answered 6.
+
+So remembering by writing is not the better way to weigh a question it has not been asked before. In the towns it is the worse one, and 30 of 48 is one over the frozen bar. With the same question now settled by the sentence's own record, what is left for either way to do is exactly that: questions in other words, and questions nobody asked. Pointing does those at least as well and asks the model three things where writing asks five.
+
+**So there are two candidates, and this run is the second:** the one mind (a page read by writing and weighed with the unit; what it holds remembered by pointing) with the three rules added tonight: a sentence remembers its questions, a belief gives way to the files, and a belief the files agree with is said. The first candidate, the same with remembering by writing, has been running since 03:04. The same towns and pages for both (`[life-one]`, `[life-again]`, `[pages-one]`).
+
+| | remembers by writing (running) | remembers by pointing (this run) |
+|---|---|---|
+| practice towns: first meetings, same question, later (of 48, 48, 144) | 45 to 48, 45 to 48, 128 to 140 | the same |
+| practice towns: other words, of 48 | 26 to 36 | 33 to 42 |
+| spent towns: other words, of 48 | 24 to 36 | 30 to 40 |
+| real pages: carry, said, of those it kept | 90 to 100% | 90 to 100% |
+| real pages: the second question, right, of those held | 20 to 50% | 25 to 55% |
+| wrong, of everything said, in each set of towns | at most 2 | at most 2 |
+
+Whichever finds more in other words without saying more that is wrong goes to the sixth frozen life. I expect it to be pointing.
