@@ -7,6 +7,15 @@
 
 State lives in ./.wake unless WAKE_HOME is set. The model file is given with
 --model or the WAKE_MODEL environment variable.
+
+Which mind answers. WAKE_MIND=lines is the loop in wake/mind.py with its
+hand-drawn lines, which passed four frozen lives. WAKE_MIND=one is the mind
+in wake/pointer.py: it reads a page by writing an answer and weighing it
+with the model's unit, says it only at a sentence, hands the nearest
+sentence over when it is not sure, keeps the world's sentence, and glances
+at the files before it says what it merely believes. It needs a unit on
+record for the model (wake/units.json) and falls back to the lines without
+one. The default is whichever has passed every frozen test: see MIND below.
 """
 from __future__ import annotations
 
@@ -20,6 +29,48 @@ from dataclasses import asdict
 from .mind import Wake, KEPT, STILL_SO, CHANGED, LET_GO
 from .present import Present
 from .world import World
+
+
+MIND = "lines"         # what `wake ask` runs unless WAKE_MIND says otherwise (see the note above)
+ROOM = {"lines": 1500, "one": 1500}     # characters the present may hold, for each mind
+
+
+def unit_for(model: str | None) -> dict | None:
+    """The numbers on record for a model, found by its file's name: what one bit of its
+    sureness is worth when it reads a page (`unit`) and when it is asked whether one
+    statement answers a question (`holds`). None: nothing is on record for it."""
+    name = os.path.basename(model or "").lower()
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "units.json")
+    try:
+        with open(here, encoding="utf-8") as f:
+            table = json.load(f)["beliefs"]
+    except (OSError, ValueError, KeyError):
+        return None
+    return next((e for e in table if any(k in name for k in e["files"])), None)
+
+
+def mind_for(belief, world, present, model: str | None, only_files: bool = False,
+             which: str | None = None) -> tuple:
+    """The mind that answers, and what to tell the person about it. Returns (mind, note)."""
+    which = (which or os.environ.get("WAKE_MIND") or MIND).lower()
+    entry = unit_for(model) if which == "one" else None
+    if which == "one" and entry is None:
+        note = ("No unit is on record for this model, so I am using lines drawn by hand for another one. "
+                "Take how sure I say I am with care.")
+        return Wake(belief, world, present, believe=not only_files), note
+    if which != "one":
+        return Wake(belief, world, present, believe=not only_files), None
+    from .pointer import Pointer
+    # what it holds in its own words, from the loop with the lines, is not something this mind can
+    # stand on: a statement has to be the world's own sentence
+    old = [x for x in present.lines if not x.sentence]
+    for x in old:
+        present.let_go(x)
+    note = (f"Let go of {len(old)} notes in my own words from an earlier version. I now keep only sentences "
+            f"as the files wrote them.") if old else None
+    point = {"pick": "words+point", "tare": entry["holds"], "read": "written", "hand_over": 0.1}
+    return Pointer(belief, world, present, point=point, tare=entry["unit"],
+                   believe=not only_files), note
 
 
 def home() -> str:
@@ -46,7 +97,11 @@ def render(r) -> str:
                        else f"Read in {r.source}.")
             out.append(f"Before looking I expected: {r.first} ({pct(r.first_sure)} sure).")
         elif r.grounds == "present":
-            out.append("From what I hold. Nothing was read.")
+            out.append(f'From what I hold: "{r.sentence}"' if r.sentence and r.leaned == r.sentence
+                       else "From what I hold. Nothing was read.")
+        elif r.glance:
+            names = ", ".join(dict.fromkeys(g["source"] for g in r.glance))
+            out.append(f"From belief alone. I glanced at {names}: nothing there answers it.")
         else:
             out.append("From belief alone. Nothing was read.")
     elif r.closest:
@@ -67,7 +122,8 @@ def render(r) -> str:
         elif e["type"] == STILL_SO and e["was_in_doubt"]:
             out.append("Where I read it had changed, so I looked again. It is still so.")
         elif e["type"] == LET_GO:
-            out.append(f"Let go: {e['q']} {e['a']}  ({e['why']})")
+            what = f"{e['q']} {e['a']}".strip() or e.get("sentence", "")
+            out.append(f"Let go: {what}  ({e['why']})")
     out.append(f"{r.seconds:.1f}s")
     return "\n".join(out)
 
@@ -115,7 +171,7 @@ def main(argv=None) -> int:
             print("It holds nothing yet.")
         for i, x in enumerate(present.lines, 1):
             when = time.strftime("%Y-%m-%d", time.localtime(x.met))
-            print(f"{i:3d}  {x.q} {x.a}")
+            print(f"{i:3d}  {x.q} {x.a}" if x.q else f"{i:3d}  {x.sentence}")
             print(f"       read in {', '.join(x.where) or 'nowhere'} on {when}; "
                   f"{x.bits:.1f} bits; answered from {x.used} times")
         return 0
@@ -134,12 +190,17 @@ def main(argv=None) -> int:
         from .belief import LlamaBelief
         belief = LlamaBelief(args.model, n_ctx=args.ctx)
         world = World.load(world_path)
-        wake = Wake(belief, world, Present(present_path), believe=not args.only_files)
+        which = (os.environ.get("WAKE_MIND") or MIND).lower()
+        present = Present(present_path, room=ROOM.get(which, 1500))
+        wake, note = mind_for(belief, world, present, args.model, args.only_files, which)
         before = dict(world.stamps)
         result = wake.ask(args.question, standard=args.sure, looks=args.looks)
         if world.stamps != before:
             world.save(world_path)
-        print(json.dumps(asdict(result), indent=1) if args.json else render(result))
+        if args.json:
+            print(json.dumps(asdict(result), indent=1))
+        else:
+            print(render(result) + (f"\n{note}" if note else ""))
         return 0
     return 1
 

@@ -24,6 +24,9 @@ wake = "wake.cli:main"
 [tool.setuptools.packages.find]
 include = ["wake*"]
 
+[tool.setuptools.package-data]
+wake = ["units.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"

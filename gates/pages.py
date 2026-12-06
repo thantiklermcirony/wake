@@ -96,14 +96,14 @@ def _line_of(present, event: dict):
 def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5, facts: int = 24,
               more: int = 24, never: int = 8, twins: int = 8, room: int = 2000,
               standard: float = 0.75, log=print, wake_kwargs: dict | None = None, mind=Wake,
-              half: str | None = None, skip=(), per_article: int = 16) -> dict:
+              half: str | None = None, skip=(), per_article: int = 16, rare: bool = False) -> dict:
     articles, first, later, unmet, tricky = plan(data, seed, shard, n_articles, facts, more, never,
                                                  twins, half, skip, per_article)
     world = World()
     for a in articles:
         for i, p in enumerate(a["paragraphs"]):
             world.add_text(f"{a['title']}#{i}", p["context"])
-    present = Present(room=room)
+    present = Present(room=room, rare=rare)
     kw = dict(standard=standard, believe=False, **(wake_kwargs or {}))
     here, away = mind(belief, world, present, **kw), mind(belief, None, present, **kw)
     rows, t0, clock = [], time.time(), [1_000_000.0]
@@ -228,6 +228,8 @@ def main(argv=None) -> int:
     r.add_argument("--twins", type=int, default=8)
     r.add_argument("--room", type=int, default=2000)
     r.add_argument("--standard", type=float, default=0.75)
+    r.add_argument("--rare", action="store_true",
+                   help="what a question brings to mind: count each shared word by its rarity among what is held")
     r.add_argument("--half", choices=("practice",), default="practice",
                    help="practice only: the frozen half is read by frozen runs and nothing else")
     r.add_argument("--skip", default=None, help="a file of articles to leave out (gates/seen_articles.json)")
@@ -279,8 +281,8 @@ def main(argv=None) -> int:
         res = run_shard(LlamaBelief(args.model), data, args.seed, args.shard, args.articles,
                         args.facts, args.more, args.never, args.twins, args.room, args.standard,
                         log=lambda s: print(s, flush=True), wake_kwargs=kw, mind=mind,
-                        half=args.half, skip=skip)
-        res["mind"] = what
+                        half=args.half, skip=skip, rare=args.rare)
+        res["mind"] = what + ("; brought to mind by rare words" if args.rare else "")
         res["model"] = args.model_name or os.path.basename(args.model)
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as fh:

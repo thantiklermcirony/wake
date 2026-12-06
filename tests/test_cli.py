@@ -51,3 +51,63 @@ def test_it_says_when_the_world_changed_and_when_it_spoke_from_what_it_holds():
     held = Answer(question="q", said="8:05", sure=0.97, resolved=True, standard=0.75,
                   grounds="present")
     assert "From what I hold. Nothing was read." in cli.render(held)
+
+
+# ---- which mind answers, and the units that ship with the program
+def test_the_units_that_ship_are_the_ones_that_were_measured():
+    import json
+    import os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    shipped = json.load(open(os.path.join(root, "wake", "units.json"), encoding="utf-8"))["beliefs"]
+    units = json.load(open(os.path.join(root, "gates", "units.json"), encoding="utf-8"))
+    tares = json.load(open(os.path.join(root, "gates", "point_tares.json"), encoding="utf-8"))
+    assert {e["name"] for e in shipped} >= {"qwen-1.5b", "qwen-0.5b"}
+    for e in shipped:
+        assert e["unit"] == units[e["name"]]["tare"]
+        assert e["holds"] == tares[e["name"] + ".words+point"]["tare"]
+
+
+def test_a_model_is_matched_to_its_unit_by_its_file_name():
+    e = cli.unit_for("/models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf")
+    assert e and e["name"] == "qwen-1.5b" and e["unit"]["keys"] == ["sure", "can", "says", "claim_says"]
+    assert cli.unit_for("models/qwen2.5-0.5b-instruct-q4_k_m.gguf")["name"] == "qwen-0.5b"
+    assert cli.unit_for("some-other-model.gguf") is None and cli.unit_for(None) is None
+
+
+def test_which_mind_answers(monkeypatch):
+    from wake import Wake, World, Present, Pointer
+    from wake.testing import ScriptedBelief
+    monkeypatch.delenv("WAKE_MIND", raising=False)
+    b, w = ScriptedBelief(), World()
+    m, note = cli.mind_for(b, w, Present(), "qwen2.5-1.5b-instruct-q4_k_m.gguf")
+    assert type(m) is (Pointer if cli.MIND == "one" else Wake)
+    m, note = cli.mind_for(b, w, Present(), "qwen2.5-1.5b-instruct-q4_k_m.gguf", which="one")
+    assert type(m) is Pointer and note is None and m.point["read"] == "written" and m.tare["keys"][0] == "sure"
+    m, note = cli.mind_for(b, w, Present(), "unknown.gguf", which="one")
+    assert type(m) is Wake and "No unit is on record" in note
+    m, note = cli.mind_for(b, w, Present(), "qwen2.5-1.5b-instruct-q4_k_m.gguf", which="lines")
+    assert type(m) is Wake and note is None
+    monkeypatch.setenv("WAKE_MIND", "one")
+    assert type(cli.mind_for(b, w, Present(), "qwen2.5-1.5b-instruct-q4_k_m.gguf")[0]) is Pointer
+
+
+def test_the_one_mind_lets_go_of_notes_in_its_own_words():
+    from wake import World, Present
+    from wake.testing import ScriptedBelief
+    p = Present()
+    p.keep("When does the ferry leave?", "8:05", "ferry.txt", "s1", 9.0, 1000.0)
+    p.hold("The mayor is Ada Marsh.", "town.txt", "s1", 5.0, 1000.0, 0.9)
+    _m, note = cli.mind_for(ScriptedBelief(), World(), p, "qwen2.5-1.5b-instruct-q4_k_m.gguf", which="one")
+    assert [x.sentence for x in p.lines] == ["The mayor is Ada Marsh."] and "Let go of 1 notes" in note
+
+
+def test_it_says_what_it_spoke_from_when_that_is_a_sentence_or_a_belief_it_checked():
+    r = Answer(question="q", said="8:05", sure=0.9, resolved=True, standard=0.75, grounds="present",
+               sentence="The ferry leaves at 8:05 each morning.", leaned="The ferry leaves at 8:05 each morning.")
+    assert 'From what I hold: "The ferry leaves at 8:05 each morning."' in cli.render(r)
+    r = Answer(question="q", said="Paris", sure=0.99, resolved=True, standard=0.75, grounds="belief",
+               glance=[{"source": "a.txt", "can": 0.02}, {"source": "b.txt", "can": 0.1}])
+    assert "From belief alone. I glanced at a.txt, b.txt: nothing there answers it." in cli.render(r)
+    r = Answer(question="q", said="x", sure=0.2, resolved=False, standard=0.75,
+               events=[{"type": LET_GO, "q": "", "a": "", "sentence": "The mayor is Ada Marsh.", "why": "to make room"}])
+    assert "Let go: The mayor is Ada Marsh.  (to make room)" in cli.render(r)

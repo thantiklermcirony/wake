@@ -1,0 +1,172 @@
+{
+ "_": "What one bit of a model's sureness has proved worth, for the models this project has measured (q4_k_m files). `unit`: when it reads a page by writing an answer (its four numbers added as odds: wake/odds.py). `holds`: when it is asked whether one statement answers a question. Copied from gates/units.json and gates/point_tares.json, and checked against them by a test. A model matched by none of these has no unit on record, and `wake ask` then falls back to the loop with hand-drawn lines.",
+ "beliefs": [
+  {
+   "name": "qwen-0.5b",
+   "files": [
+    "qwen2.5-0.5b-instruct"
+   ],
+   "unit": {
+    "keys": [
+     "sure",
+     "can",
+     "says",
+     "claim_says"
+    ],
+    "together": true,
+    "weights": [
+     0.4236
+    ],
+    "start": -4.7821
+   },
+   "holds": {
+    "keys": [
+     "yes",
+     "can"
+    ],
+    "together": true,
+    "weights": [
+     0.7177
+    ],
+    "start": -2.2861,
+    "looks": 372,
+    "right": 57
+   },
+   "tested": "practice only"
+  },
+  {
+   "name": "qwen-1.5b",
+   "files": [
+    "qwen2.5-1.5b-instruct"
+   ],
+   "unit": {
+    "keys": [
+     "sure",
+     "can",
+     "says",
+     "claim_says"
+    ],
+    "together": true,
+    "weights": [
+     0.2402
+    ],
+    "start": -3.9368
+   },
+   "holds": {
+    "keys": [
+     "yes",
+     "can"
+    ],
+    "together": true,
+    "weights": [
+     0.3731
+    ],
+    "start": -3.66,
+    "looks": 327,
+    "right": 58
+   },
+   "tested": "frozen: its unit passed the test on real documents (READS-1); its tare for what it holds passed the fifth life (LIFE-5)"
+  },
+  {
+   "name": "qwen-3b",
+   "files": [
+    "qwen2.5-3b-instruct"
+   ],
+   "unit": {
+    "keys": [
+     "sure",
+     "can",
+     "says",
+     "claim_says"
+    ],
+    "together": true,
+    "weights": [
+     0.1312
+    ],
+    "start": -1.6701
+   },
+   "holds": {
+    "keys": [
+     "yes",
+     "share",
+     "can"
+    ],
+    "together": true,
+    "weights": [
+     0.1767
+    ],
+    "start": 0.2208,
+    "looks": 351,
+    "right": 58
+   },
+   "tested": "practice only"
+  },
+  {
+   "name": "qwen-7b",
+   "files": [
+    "qwen2.5-7b-instruct"
+   ],
+   "unit": {
+    "keys": [
+     "sure",
+     "can",
+     "says",
+     "claim_says"
+    ],
+    "together": true,
+    "weights": [
+     0.1306
+    ],
+    "start": -1.8967
+   },
+   "holds": {
+    "keys": [
+     "yes",
+     "share"
+    ],
+    "together": true,
+    "weights": [
+     0.2403
+    ],
+    "start": -1.6131,
+    "looks": 397,
+    "right": 63
+   },
+   "tested": "practice only"
+  },
+  {
+   "name": "phi-3.5-mini",
+   "files": [
+    "phi-3.5-mini-instruct"
+   ],
+   "unit": {
+    "keys": [
+     "sure",
+     "can",
+     "says",
+     "claim_says"
+    ],
+    "together": true,
+    "weights": [
+     0.1387
+    ],
+    "start": -3.4931
+   },
+   "holds": {
+    "keys": [
+     "yes",
+     "share",
+     "can"
+    ],
+    "together": true,
+    "weights": [
+     0.2064
+    ],
+    "start": -4.5528,
+    "looks": 328,
+    "right": 58
+   },
+   "tested": "practice only"
+  }
+ ]
+}
