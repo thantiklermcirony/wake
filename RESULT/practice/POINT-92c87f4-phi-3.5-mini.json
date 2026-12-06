@@ -1,0 +1,159 @@
+{
+ "study": "point",
+ "data": "SQuAD 2.0 (CC BY-SA 4.0)",
+ "seed": [
+  "practice-5ed58ea"
+ ],
+ "model": [
+  "bartowski/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct-Q4_K_M.gguf"
+ ],
+ "commit": "92c87f444daa97c807a999a6b0e789e3e8cb4a27",
+ "when_utc": "2026-12-06T00:12:42Z",
+ "towns": 4,
+ "tally": {
+  "cases": {
+   "can_be_answered": 80,
+   "tricks": 80,
+   "off_topic": 40,
+   "its_own_page_is_one_of_the_two_looks": 73,
+   "median_sentences_a_page": 5,
+   "median_seconds": 95.6
+  },
+  "on_its_own_page_can_be_answered": {
+   "n": 80,
+   "point_picks_the_answers_sentence": 64,
+   "and_gives_it_more_than_none": 63,
+   "asked_picks_the_answers_sentence": 54,
+   "words_pick_the_answers_sentence": 61,
+   "both_pick_it": 46,
+   "both_pick_the_same_wrong_one": 3
+  },
+  "says_none_where_none_is_right": {
+   "tricks_on_their_own_page": "32 of 80",
+   "tricks_pick_is_the_lookalikes_sentence": 50,
+   "another_page": "118 of 180",
+   "off_topic": "74 of 80"
+  },
+  "orders_right_above_wrong": {
+   "point: the share on its pick": 0.914,
+   "point: not none": 0.909,
+   "asked: bits of the question its best sentence accounts for": 0.818,
+   "asked: share of the question accounted for": 0.841,
+   "asked: bits ahead of the next sentence": 0.773,
+   "page: bits of the question the whole page accounts for": 0.78,
+   "yes, at the sentence point picks": 0.919,
+   "point and yes together (their mean)": 0.933,
+   "yes, at the sentence sharing most words (picked by code)": 0.948,
+   "asked: the largest surprise of any one token, at its best sentence (less is better)": 0.632
+  },
+  "answers_sentence_against_the_lookalikes": {
+   "cases": "80 and 80",
+   "point: share on that sentence": 0.788,
+   "point: not none": 0.869,
+   "asked: bits accounted for": 0.649,
+   "asked: fewest bits": 0.666,
+   "asked: the largest surprise of any one token (less is better)": 0.556,
+   "asked: how much of what is left over sits in one token (less is better)": 0.365,
+   "back: fewest bits": 0.653,
+   "back: bits accounted for": 0.627,
+   "yes": 0.896
+  },
+  "through_the_loops_looks": {
+   "point: the share on its pick": {
+    "right_with_at_most_5_wrong": 17,
+    "right_with_at_most_10_wrong": 24,
+    "right_with_at_most_15_wrong": 25,
+    "right_with_at_most_20_wrong": 29
+   },
+   "point and yes together (their mean)": {
+    "right_with_at_most_5_wrong": 20,
+    "right_with_at_most_10_wrong": 23,
+    "right_with_at_most_15_wrong": 39,
+    "right_with_at_most_20_wrong": 47
+   },
+   "asked: bits of the question its best sentence accounts for": {
+    "right_with_at_most_5_wrong": 14,
+    "right_with_at_most_10_wrong": 22,
+    "right_with_at_most_15_wrong": 24,
+    "right_with_at_most_20_wrong": 26
+   },
+   "yes, at the sentence sharing most words (picked by code)": {
+    "right_with_at_most_5_wrong": 0,
+    "right_with_at_most_10_wrong": 15,
+    "right_with_at_most_15_wrong": 45,
+    "right_with_at_most_20_wrong": 46
+   }
+  },
+  "pointing_when_its_pick_has_this_share": {
+   "0.5": "58 right, 70 wrong (47 to tricks, 5 off topic)",
+   "0.67": "57 right, 67 wrong (45 to tricks, 5 off topic)",
+   "0.75": "56 right, 63 wrong (43 to tricks, 3 off topic)",
+   "0.9": "55 right, 53 wrong (39 to tricks, 1 off topic)",
+   "0.97": "52 right, 48 wrong (34 to tricks, 0 off topic)"
+  },
+  "plain_questions_through_the_loops_looks": {
+   "point: the share on its pick": {
+    "right_with_at_most_2_wrong": 17,
+    "right_with_at_most_5_wrong": 24,
+    "right_with_at_most_10_wrong": 38
+   },
+   "point and yes together (their mean)": {
+    "right_with_at_most_2_wrong": 19,
+    "right_with_at_most_5_wrong": 20,
+    "right_with_at_most_10_wrong": 52
+   },
+   "asked: bits of the question its best sentence accounts for": {
+    "right_with_at_most_2_wrong": 24,
+    "right_with_at_most_5_wrong": 26,
+    "right_with_at_most_10_wrong": 30
+   },
+   "yes, at the sentence sharing most words (picked by code)": {
+    "right_with_at_most_2_wrong": 0,
+    "right_with_at_most_5_wrong": 15,
+    "right_with_at_most_10_wrong": 30
+   }
+  },
+  "beside_the_loop": {
+   "all_questions": {
+    "questions": 199,
+    "can_be_answered": 80,
+    "the_loop": {
+     "said": 47,
+     "right": 42,
+     "right_by_the_scorer_alone": 41,
+     "wrong": 5
+    },
+    "point: the share on its pick": {
+     "right_at_the_loops_count_of_wrong": 17
+    },
+    "point and yes together (their mean)": {
+     "right_at_the_loops_count_of_wrong": 20
+    },
+    "yes, at the sentence sharing most words (picked by code)": {
+     "right_at_the_loops_count_of_wrong": 0
+    }
+   },
+   "plain_questions": {
+    "questions": 119,
+    "can_be_answered": 80,
+    "the_loop": {
+     "said": 44,
+     "right": 42,
+     "right_by_the_scorer_alone": 41,
+     "wrong": 2
+    },
+    "point: the share on its pick": {
+     "right_at_the_loops_count_of_wrong": 17
+    },
+    "point and yes together (their mean)": {
+     "right_at_the_loops_count_of_wrong": 19
+    },
+    "yes, at the sentence sharing most words (picked by code)": {
+     "right_at_the_loops_count_of_wrong": 0
+    }
+   }
+  }
+ },
+ "seconds": 19188.0,
+ "loop_rows": "DOCS-5ed58ea-phi-3.5-mini_rows.jsonl"
+}
