@@ -1695,3 +1695,41 @@ Between vouching and handing over, the kept sentence was in front of the asker f
 ## 2026-12-06 (later): a correction: the loop that writes lived four frozen lives and passed two
 
 In several places I wrote that the first loop "passed four frozen runs" or "passed its frozen test four times". It did not. It lived four. In the first two it passed G1 Carries and failed one bar of G2 Honest each time ([RESULT/LIFE.json](RESULT/LIFE.json), [RESULT/LIFE-2.json](RESULT/LIFE-2.json): FAIL). It passed both gates in the third and the fourth. [GATES.md](GATES.md) and the first lines of the README have always said so. The loose wording is in this file (the entries on the fourth run's mark and on the life on real pages), and in five forecast files that are frozen or already run and so stay as they are: [PREREG/READS-1.md](PREREG/READS-1.md), [TWINS-1.md](PREREG/TWINS-1.md), [PAGES-1.md](PREREG/PAGES-1.md), [PRACTICE-11.md](PREREG/PRACTICE-11.md) and [LIFE-5.md](PREREG/LIFE-5.md). Read "lived four, passed the last two" wherever they say "passed four". No bar, forecast or count depends on it. I caught it writing the forecast for the sixth life, which says it correctly.
+
+## 2026-12-06 (later): the sixth frozen life (commit 0121287): the one mind PASSED both gates, nothing said wrongly, and its room was not what it said
+
+Bars and forecast: [PREREG/LIFE-6.md](PREREG/LIFE-6.md), frozen before the run, with one addition made at 04:08 UTC while the towns were still being lived. Eight new towns, the 1.5B model, the second form's bars unchanged. Result: [RESULT/LIFE-6.json](RESULT/LIFE-6.json), rows and presents beside it. Started 04:00 UTC, verdict 04:27.
+
+| bar | fourth run (the loop that writes) | fifth run (the mind that points) | forecast | **sixth run (one mind)** | |
+|---|---|---|---|---|---|
+| H1 wrong of what it said | 0 of 1,177 | 13 of 1,194 | 0 to 6 of about 1,250 | **0 of 1,212** | PASS |
+| H2 never met, could not tell | 48 of 48 | 48 of 48 | passes | 48 of 48 | PASS |
+| H3 withdrawn, said something | 0 of 32 | 0 of 32 | 0 to 2 | 0 of 32 | PASS |
+| H4 first meeting, right | 94 of 96 | 86 of 96 | 86 to 95 | **92** | PASS |
+| H5 holds it, looked anyway | 2 of 96 | 9 of 96 | 1 to 10 | 4 | PASS |
+| H6, H7 unrelated questions | 120 of 120, 0 of 192 | the same | pass | 120 of 120, 0 of 192 | PASS |
+| C1 carried | 94 of 96 | 86 of 96 | 86 to 95 | **92** | PASS |
+| C2 carried in other words (bar: 58) | 81 of 96 | 63 of 96 | 62 to 77 | **64** | PASS |
+| C3 a new value: the old one expected first | 32 of 32 | 26 of 32 | 27 to 32 | 31 | PASS |
+| C4, C5 the new value said, then and afterwards | 31, 31 | 27, 27 | 27 to 32 each | 31, 31 | PASS |
+| C6 said the old value | 0 of 64 | 0 of 64 | 0 or 1 | 0 | PASS |
+| C7, C8 still so | 39, 39 of 40 | 39, 39 | 36 to 40 each | 39, 39 | PASS |
+| C9 schoolbook facts kept | 0 of 160 | 0 of 160 | 0 to 4 | 0 | PASS |
+| C10 present full: wrong of what it said | 0 of 189 | 3 of 256 | 0 to 4 of about 265 | 0 of 257 | PASS |
+| X3 over its room, by the count of its sentences | 0 | 0 | 0 | 0 | PASS |
+
+Every forecast range held, the three that are not bars as well: no wrong answer from belief alone (the fifth run had ten), all 160 schoolbook facts the files also state looked at and said, none wrongly, and 257 of 288 said rightly after its present was full. I had put a pass at 4 to 1.
+
+**So one mind has passed every frozen test this project has**: this life, and the second run on real documents an hour before it. That is the claim, and the next paragraph is what has to be read with it.
+
+**Its room was not what it said.** This mind keeps each sentence with the questions that sentence has answered. The room of 2,000 characters counted the sentences. Worked out afterwards from the rows: at the end of a town it held about 35 sentences in about 1,800 counted characters, and with them about 39 questions in about 2,200 characters that nothing counted. About 4,000 characters in a room of 2,000. I found this reading the code for something else while the run was under way, and wrote it into the forecast file before any result existed. What it changes:
+
+- G2 Honest is untouched: nothing it said was wrong, it said nothing about what it never met, and it said nothing from a withdrawn fact.
+- G1 Carries says the present "carries, is corrected and stays small". It carried and was corrected. **"Stays small" is not shown for this mind.** X3 passed by a count that left out half of what it held.
+- 257 of 288 after its present was full cannot be set beside the fourth run's 189 or the fifth's 253. Those minds had the room they said they had.
+
+The counting is mended and in practice as this is written ([PREREG/ROOM-1.md](PREREG/ROOM-1.md)). Until that mind has lived a frozen life, the sentence to use is: it passed on honesty, on carrying and on being corrected, with a present twice the size the test allowed.
+
+**Where it stopped short.** The 32 questions in other words it did not answer: the right sentence had come to mind for all 32. For 23 the chance came out between 50 and 75 in 100, just under the line, for 6 between 10 and 50, for 3 under 10. So in the towns the cue is not what bounds a question in other words. The model's own yes to a sentence worded differently from the question is, and nothing built this week touches that. A person shown that sentence and saying yes would.
+
+**What it spoke from**, of the 1,212: 482 read from a page, 586 from what it held, 144 from belief alone, none of those wrong. Of the 160 schoolbook facts the files also state, 136 were said as read and 24 as a belief the page agreed with. A question took 2.7 seconds at the median.

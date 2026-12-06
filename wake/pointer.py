@@ -62,8 +62,14 @@ were beliefs said with the file about the very thing lying unread (NOTES.md).
 When the file a statement came from has changed, the mind looks again, and
 if the same sentence is still there it is still so, by the words alone.
 
-Nothing here is in a frozen run. The loop that passed the frozen test is
-wake/mind.py.
+Where this has been in a frozen run. The mind that points lived the fifth
+frozen life and passed. With `read: written` and the unit, the one mind
+passed the second frozen run on real documents (PREREG/READS-2.md) and the
+sixth frozen life (PREREG/LIFE-6.md, commit 0121287). In that life its room
+counted the sentences it kept and not the questions kept with them. Since
+then everything kept is counted, the words it said are kept with each
+question so that the same question is not read twice, and a question
+answered from memory is not kept (PREREG/ROOM-1.md): practised, not frozen.
 """
 from __future__ import annotations
 

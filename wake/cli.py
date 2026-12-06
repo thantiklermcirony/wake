@@ -12,7 +12,7 @@ State lives in ./.wake unless WAKE_HOME is set. The model file is given with
 fetched (kept in ~/.wake, or WAKE_MODELS if that is set).
 
 Which mind answers. WAKE_MIND=lines is the loop in wake/mind.py with its
-hand-drawn lines, which passed four frozen lives. WAKE_MIND=one is the mind
+hand-drawn lines, which lived four frozen lives and passed the last two. WAKE_MIND=one is the mind
 in wake/pointer.py: it reads a page by writing an answer and weighing it
 with the model's unit, says it only at a sentence, hands the nearest
 sentence over when it is not sure, keeps the world's sentence with the
