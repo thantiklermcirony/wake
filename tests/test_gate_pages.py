@@ -83,7 +83,7 @@ def test_a_mind_that_holds_the_worlds_sentence_answers_what_it_was_never_asked()
     assert t["never"] == {"n": 1, "said": 0, "said_right": 0}
     assert t["later"]["said_right"] == 3 and t["later"]["held_when_asked"] == 3
     assert t["all"]["said_wrong_with_the_files_away"] == 0 and t["all"]["said_wrong_with_the_files_there"] == 0
-    assert sorted(x[2:] for x in res["present"].splitlines())[0] in (FERRY, MILL, "The mayor is Ada Marsh.",
+    assert sorted(x[2:] for x in res["present"].splitlines() if x.startswith("- "))[0] in (FERRY, MILL, "The mayor is Ada Marsh.",
                                                                     "The market opens at 7:00 on Saturdays.")
 
 

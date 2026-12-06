@@ -150,14 +150,30 @@ def test_the_mind_that_points_needs_a_tare():
         Pointer(belief(), world(), Present(), point={"pick": "words"})
 
 
-def test_it_keeps_the_worlds_own_sentence_and_nothing_in_its_own_words():
+def test_it_keeps_the_worlds_own_sentence_with_the_question_and_what_it_said():
     m = mind(belief())
     first = m.ask(Q, now=1000.0)
     assert first.resolved and first.grounds == "read" and first.said == "8:05" and first.sentence == SENTENCE
     line = m.present.lines[0]
     assert (line.q, line.a, line.sentence) == ("", "", SENTENCE) and line.chance > 0.75 and line.seen == 1
-    assert m.present.text() == f"- {SENTENCE}" and m.present.size() == len(SENTENCE) + 2
+    assert list(line.asked) == ["when does the ferry leave"] and line.said == {"when does the ferry leave": "8:05"}
+    # and all of it is in its room: the sentence, the question, the words it said
+    kept = f"- {SENTENCE}\n  ? when does the ferry leave > 8:05"
+    assert m.present.text() == kept and m.present.size() == len(kept)
     assert [e["type"] for e in first.events] == [KEPT] and first.events[0]["sentence"] == SENTENCE
+
+
+def test_everything_it_keeps_counts_in_its_room():
+    p = Present(room=120)
+    p.hold(SENTENCE, "harrow.txt", 1, bits=5.0, now=1000.0, chance=0.9, question=Q, said="8:05")
+    alone = p.size()
+    assert alone == len(SENTENCE) + 2 + len("\n  ? when does the ferry leave > 8:05") and p.fit(1000.0) == []
+    p.hold("The mayor is Ada Marsh.", "harrow.txt", 1, bits=4.0, now=1100.0, chance=0.9,
+           question="Who is the mayor?", said="Ada Marsh")
+    assert p.size() > 120                                       # the two sentences alone would have fitted
+    assert len(SENTENCE) + 2 + len("The mayor is Ada Marsh.") + 2 + 1 <= 120
+    gone = p.fit(1100.0)
+    assert len(gone) == 1 and len(p.lines) == 1 and p.size() <= 120
 
 
 def test_with_the_files_away_it_reads_the_statement_it_holds_as_it_would_a_page():
@@ -168,11 +184,10 @@ def test_with_the_files_away_it_reads_the_statement_it_holds_as_it_would_a_page(
     again = away(m).ask(Q, now=2000.0)
     assert again.resolved and again.grounds == "present" and again.said == "8:05" and again.looked == []
     assert again.first == "8:05" and again.sentence == SENTENCE and again.leaned == SENTENCE
-    # it has been asked this very question and answered it from this sentence: that is settled, and
-    # all the model does is read the words off that one sentence
+    # it has been asked this very question and answered it from this sentence: that is settled, it
+    # says what it said then, and the model is not asked anything
     assert again.note_checks[0]["passes"] and again.note_checks[0]["asked_before"]
-    shown = [x[-1]["content"] for x in b.seen[asked:]]
-    assert len(shown) == 1 and SENTENCE in shown[0] and "Ada Marsh" not in shown[0]
+    assert b.seen[asked:] == []
     assert m.present.lines[0].used == 1 and list(m.present.lines[0].asked) == ["when does the ferry leave"]
     # in other words it is weighed afresh at the statement: asked whether it answers, then read
     b2 = belief(means={OTHER: Q})
@@ -183,9 +198,11 @@ def test_with_the_files_away_it_reads_the_statement_it_holds_as_it_would_a_page(
     assert other.resolved and other.grounds == "present" and not other.note_checks[0].get("asked_before")
     shown = [x[-1]["content"] for x in b2.seen[asked:]]
     assert len(shown) >= 2 and all(SENTENCE in c and "Ada Marsh" not in c for c in shown)
-    # and having answered it once in those words, that too is settled
-    assert set(m2.present.lines[0].asked) == {"when does the ferry leave", "what time is the ferry s departure"}
-    assert away(m2).ask(OTHER, now=3000.0).note_checks[0]["asked_before"]
+    # What it answered from memory is not kept as settled: only what it settled with the page in
+    # view is. Asked again it is weighed again, by the same act, and comes out the same.
+    assert set(m2.present.lines[0].asked) == {"when does the ferry leave"}
+    once_more = away(m2).ask(OTHER, now=3000.0)
+    assert once_more.resolved and once_more.said == other.said and not once_more.note_checks[0].get("asked_before")
 
 
 def test_another_wording_is_settled_at_the_statement_it_holds():
@@ -627,9 +644,11 @@ def test_when_the_world_changes_what_the_old_words_answered_goes_with_them():
     w = world("The ferry leaves at 8:05 from the east pier. The mayor is Ada Marsh.")
     m = both(b, w)
     m.ask(Q, now=1000.0)
-    m.ask(where, now=1100.0)
-    assert set(m.present.lines[0].asked) == {"when does the ferry leave", "where does the ferry leave from"}
+    line = m.present.lines[0]
+    line.answers(where, 0.9, "the east pier")                           # as if that too had been settled at the page
+    assert set(line.asked) == {"when does the ferry leave", "where does the ferry leave from"}
     w.add_text("harrow.txt", "The ferry leaves at 9:40 each morning. The mayor is Ada Marsh.")
     r = m.ask(Q, now=2000.0)
     assert r.said == "9:40" and [e["type"] for e in r.events] == [CHANGED]
     assert set(m.present.lines[0].asked) == {"when does the ferry leave"}     # the pier is no longer in what it holds
+    assert m.present.lines[0].said == {"when does the ferry leave": "9:40"}

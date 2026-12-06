@@ -73,6 +73,7 @@ import time
 from .mind import (ANSWERS, CAN, CHANGED, EXPECTED, KEPT, LET_GO, MOST, STILL_SO,
                    Answer, Wake, sentence_of, sentences, shares)
 from .odds import chance, real
+from .belief import Said
 from .present import as_asked
 from .same import key, same_for, value
 from .world import Passage
@@ -161,6 +162,12 @@ class Pointer(Wake):
             source = next(iter(before.where), "notes")
             res.note_checks.append({"sentence": before.sentence, "in_view": 1, "asked_before": True,
                                     "chance": sure, "passes": True})
+            words = before.said.get(as_asked(question))
+            if words:
+                # and it says what it said then. Read a second time, a right answer came back in other
+                # words often enough to be counted wrong on real pages ("uranium acetate" for "uranyl
+                # acetate"). What was said is state: it carries, and the model is not asked.
+                return before, Said(text=words, p=sure), sure
             read = self.belief.expect(self.view(question, Passage("held", source, before.sentence)),
                                       self.words)
             return before, read, sure
@@ -359,20 +366,20 @@ class Pointer(Wake):
                 lean.met = lean.last = now
                 lean.seen += 1
                 lean.sentence, lean.chance = found["sentence"], max(lean.chance, found["chance"])
-                lean.asked[as_asked(question)] = max(lean.asked.get(as_asked(question), 0.0), found["chance"])
+                lean.answers(question, found["chance"], said.text)
                 res.events.append({"type": STILL_SO, "q": question, "a": said.text, "source": src,
                                    "sentence": lean.sentence, "was_in_doubt": doubt, "moved": moved})
             elif doubt:
                 was, old = before.text, lean.sentence
                 lean.where, lean.bits = {src: stamp}, max(res.bits, 0.0)
                 lean.sentence, lean.chance, lean.seen = found["sentence"], found["chance"], 1
-                lean.asked = {as_asked(question): found["chance"]}     # what the old words answered is gone with them
+                lean.answers(question, found["chance"], said.text, only=True)   # what the old words answered is gone with them
                 lean.met = lean.last = now
                 res.events.append({"type": CHANGED, "q": question, "was": was, "a": said.text,
                                    "source": src, "sentence": lean.sentence, "was_sentence": old})
             elif res.bits >= self.keep_bits:
                 line = present.hold(found["sentence"], src, stamp, res.bits, now, found["chance"],
-                                    question=question)
+                                    question=question, said=said.text)
                 res.events.append({"type": KEPT, "q": question, "a": said.text, "source": src,
                                    "sentence": line.sentence, "bits": res.bits})
             else:
@@ -385,8 +392,10 @@ class Pointer(Wake):
         elif lean is not None and res.resolved:
             lean.used += 1
             lean.last = now
-            # it answered this from a statement it holds: that question is now one the statement has answered
-            lean.asked[as_asked(question)] = max(lean.asked.get(as_asked(question), 0.0), sure)
+            # It answered this from a statement it holds. The question is not kept with the statement:
+            # asked again it is weighed again from memory, by the same act and from the same view, and
+            # everything kept has to fit in the room. Only what was settled with the page in view, the
+            # better view, is kept as settled.
         for line in present.fit(now):
             res.events.append({"type": LET_GO, "q": "", "a": "", "sentence": line.sentence,
                                "why": "to make room"})

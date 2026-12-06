@@ -53,9 +53,28 @@ class Line:
     asked: dict = field(default_factory=dict)   # the questions this sentence has answered, each with how
                                 # sure I was that it did. The asker's words, as they were asked: the
                                 # sentence is the world's, and so is the question.
+    said: dict = field(default_factory=dict)    # what I said to each of those questions, in the words I
+                                # said it. Asked the same again, I say the same: it is not read twice.
+
+    def answers(self, question: str, chance: float, said: str | None = None, only: bool = False) -> None:
+        """This sentence has answered this question, this surely, in these words.
+        `only`: the sentence has changed, and what its old words answered is gone with them."""
+        k = as_asked(question)
+        if only:
+            self.asked, self.said = {}, {}
+        self.asked[k] = max(self.asked.get(k, 0.0), chance)
+        if said:
+            self.said[k] = said
 
     def text(self) -> str:
-        return f"- {self.q} {self.a}" if self.q else f"- {self.sentence}"
+        """The line as the mind reads it, and so as its room counts it: everything kept is in it.
+        (Until 6 December 2026 the questions kept with a sentence were left out of the count, and
+        the sixth frozen life was lived that way: PREREG/LIFE-6.md, the addition.)"""
+        if self.q:
+            return f"- {self.q} {self.a}"
+        kept = "".join(f"\n  ? {q}" + (f" > {self.said[q]}" if self.said.get(q) else "")
+                       for q in self.asked)
+        return f"- {self.sentence}{kept}"
 
 
 class Present:
@@ -140,9 +159,11 @@ class Present:
         return line
 
     def hold(self, sentence: str, source: str | None, stamp, bits: float,
-             now: float | None = None, chance: float = 0.0, question: str | None = None) -> Line:
+             now: float | None = None, chance: float = 0.0, question: str | None = None,
+             said: str | None = None) -> Line:
         """Keep a statement as the world put it. Held already, it has been met again.
-        `question`: what was asked that it answered, kept with it."""
+        `question`: what was asked that it answered, kept with it. `said`: the words it was
+        answered in, kept with the question."""
         now = time.time() if now is None else now
         for x in self.lines:
             if not x.q and x.sentence == sentence:
@@ -152,11 +173,12 @@ class Present:
                 x.met = x.last = now
                 x.seen += 1
                 if question:
-                    x.asked[as_asked(question)] = max(x.asked.get(as_asked(question), 0.0), chance)
+                    x.answers(question, chance, said)
                 return x
         line = Line(q="", a="", where={source: stamp} if source else {}, bits=bits, met=now,
-                    last=now, sentence=sentence, chance=chance,
-                    asked={as_asked(question): chance} if question else {})
+                    last=now, sentence=sentence, chance=chance)
+        if question:
+            line.answers(question, chance, said)
         self.lines.append(line)
         return line
 

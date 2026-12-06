@@ -150,7 +150,7 @@ def test_the_mind_that_points_lives_the_same_life_holding_only_the_worlds_senten
     assert a["largest_present"] <= 1500 and t["later"]["said_wrong"] == 0
     # everything it holds is a sentence of the town's own pages, word for word
     said = {s for f in tarn.build("t-0").facts for s in (f.sentence, f.new_sentence, f.reworded)}
-    held = [row[2:] for row in res["present"].splitlines()]
+    held = [row[2:] for row in res["present"].splitlines() if row.startswith("- ")]
     assert len(held) > 12 and all(h in said for h in held)
 
 
@@ -175,7 +175,7 @@ def test_the_one_mind_reads_by_writing_keeps_sentences_and_lives_the_same_life()
     assert looks and all(x["pointed"]["read"] == "written" and x["claim_says"] is not None for x in looks)
     # and everything it holds is still a sentence of the town's own pages, word for word
     said = {s for f in tarn.build("t-0").facts for s in (f.sentence, f.new_sentence, f.reworded)}
-    held = [row[2:] for row in res["present"].splitlines()]
+    held = [row[2:] for row in res["present"].splitlines() if row.startswith("- ")]
     assert len(held) > 12 and all(h in said for h in held)
 
 
