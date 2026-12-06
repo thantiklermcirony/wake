@@ -435,7 +435,7 @@ def witnessed(rows: list, pick: str, loop_rows: list | None = None) -> list:
     return out
 
 
-def tares(rows: list, loop_rows: list | None = None, picks=("words", "point")) -> dict:
+def tares(rows: list, loop_rows: list | None = None, picks=("words", "point", "words+point")) -> dict:
     """For each way of picking, the witnesses to ask and what they are worth (one unit for all of
     them: gates/weigh.py). The set is chosen by drawing the unit on the even parts and losing
     the fewest bits on the odd parts and the other way round; fewer witnesses win a tie."""
