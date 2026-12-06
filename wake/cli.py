@@ -13,11 +13,11 @@ fetched (kept in ~/.wake, or WAKE_MODELS if that is set).
 
 Which mind answers. WAKE_MIND=lines is the loop in wake/mind.py with its
 hand-drawn lines, which passed four frozen lives. WAKE_MIND=one is the mind
-in wake/pointer.py: it reads a page, and what it holds, by writing an
-answer and weighing it with the model's unit, says it only at a sentence,
-hands the nearest sentence over when it is not sure, keeps the world's
-sentence, glances at the files before it says what it merely believes, and
-takes your yes or no into account. It needs a unit on
+in wake/pointer.py: it reads a page by writing an answer and weighing it
+with the model's unit, says it only at a sentence, hands the nearest
+sentence over when it is not sure, keeps the world's sentence with the
+question you asked, glances at the files before it says what it merely
+believes, and takes your yes or no into account. It needs a unit on
 record for the model (wake/units.json) and falls back to the lines without
 one. The default is whichever has passed every frozen test: see MIND below.
 """
@@ -73,8 +73,7 @@ def mind_for(belief, world, present, model: str | None, only_files: bool = False
         present.let_go(x)
     note = (f"Let go of {len(old)} notes in my own words from an earlier version. I now keep only sentences "
             f"as the files wrote them.") if old else None
-    point = {"pick": "words+point", "tare": entry["holds"], "read": "written", "recall": "written",
-             "hand_over": 0.1}
+    point = {"pick": "words+point", "tare": entry["holds"], "read": "written", "hand_over": 0.1}
     asker = Asker(os.path.join(home(), "asker.json"))
     return Pointer(belief, world, present, point=point, tare=entry["unit"], asker=asker,
                    believe=not only_files), note

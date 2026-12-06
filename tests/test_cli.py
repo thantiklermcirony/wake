@@ -83,7 +83,7 @@ def test_which_mind_answers(monkeypatch):
     assert type(m) is (Pointer if cli.MIND == "one" else Wake)
     m, note = cli.mind_for(b, w, Present(), "qwen2.5-1.5b-instruct-q4_k_m.gguf", which="one")
     assert type(m) is Pointer and note is None and m.tare["keys"][0] == "sure"
-    assert m.point["read"] == "written" and m.point["recall"] == "written" and m.asker is not None
+    assert m.point["read"] == "written" and m.point.get("recall") != "written" and m.asker is not None
     m, note = cli.mind_for(b, w, Present(), "unknown.gguf", which="one")
     assert type(m) is Wake and "No unit is on record" in note
     m, note = cli.mind_for(b, w, Present(), "qwen2.5-1.5b-instruct-q4_k_m.gguf", which="lines")
