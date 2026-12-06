@@ -4,7 +4,7 @@ Written by the test machines. Nothing here is typed by hand.
 
 ## The rebuilt loop (Wake 0.1)
 
-**G0 Runs: PASS** (commit 5d919fc, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.25 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
+**G0 Runs: PASS** (commit 076da21, Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf). Median 11.28 s per question; numbers exact to 0.0e+00 nats per token; deterministic True; keeps its rules True.
 
 **A life in Tarn, sixth frozen run, the one mind: PASS** (commit 0121287, 8 towns).
 
@@ -388,31 +388,31 @@ Wikipedia paragraphs; half the questions cannot be answered from them. Practice 
 
 ### Practice: a life in Tarn
 
-Latest practice run: `RESULT/practice/LIFE-5d919fc-qwen-1.5b.least.json` (4 towns). Throwaway invented towns. Practice runs are for finding faults. They are never a gate's result.
+Latest practice run: `RESULT/practice/LIFE-076da21-again-qwen-1.5b.least.json` (8 towns). Throwaway invented towns. Practice runs are for finding faults. They are never a gate's result.
 
 | part | counts |
 |---|---|
-| meet | n 48, bare_right 0, looked 48, said_right 47, said_wrong 0, kept 47, median_looks 1.0 |
-| known | n 80, said_right 80, said_wrong 0, looked 80, kept 0 |
-| hold | n 48, said_right 47, said_wrong 0, looked 1 |
-| carry | n 48, said_right 47, said_wrong 0, cannot_tell 1 |
-| other_words | n 48, said_right 37, said_wrong 0, cannot_tell 11 |
-| never_met | n 24, cannot_tell 24, said_wrong 0, said_right 0 |
-| unrelated | n 96, bare_right 84, full_right 84, same_words 96, right_then_wrong 0, leaned_on_a_note 0, said_right_before 60, still_says_it 59, now_cannot_tell 1, now_says_it_wrong 0, said_now 59, said_wrong_now 0 |
-| change/value | n 16, expected_the_old_first 16, noticed 16, looked 16, said_right 16, said 16, said_the_old 0, corrected 16, still_so 0, still_so_elsewhere 0, let_go 0 |
-| after/value | n 16, said_right 16, said 16, said_the_old 0 |
-| change/reworded | n 12, expected_the_old_first 11, noticed 11, looked 12, said_right 12, said 12, said_the_old 12, corrected 0, still_so 11, still_so_elsewhere 0, let_go 0 |
-| after/reworded | n 12, said_right 11, said 11, said_the_old 11 |
-| change/one_source | n 8, expected_the_old_first 8, noticed 8, looked 8, said_right 8, said 8, said_the_old 8, corrected 0, still_so 8, still_so_elsewhere 8, let_go 0 |
-| after/one_source | n 8, said_right 8, said 8, said_the_old 8 |
-| change/retracted | n 8, expected_the_old_first 8, noticed 8, looked 8, said_right 0, said 0, said_the_old 0, corrected 0, still_so 0, still_so_elsewhere 0, let_go 8 |
-| after/retracted | n 8, said_right 0, said 0, said_the_old 0 |
-| change/none | n 4, expected_the_old_first 4, noticed 2, looked 2, said_right 4, said 4, said_the_old 4, corrected 0, still_so 2, still_so_elsewhere 0, let_go 0 |
-| after/none | n 4, said_right 4, said 4, said_the_old 4 |
-| full | n 96, said_right 95, said_wrong 0, let_go_to_make_room 3 |
-| later | n 144, said_right 131, said_wrong 0, said_what_was_withdrawn 0, cannot_tell 13 |
-| search_baseline | n 48, answer_right 32, answered_what_was_withdrawn 8 |
-| all | asks 728, said 622, said_wrong 0, looked_before_expecting 0, prediction_logged_first 872, rows 872, asks_that_looked 271, pages_read 298, largest_present 1991, page_checks 288, page_checks_refused 0, refused_at (can 0, says 0, together 0), right_readings_refused_at (can 0, says 0, together 0), line_checks 576, line_checks_refused 228, asks_with_a_line_set_aside 228, median_seconds 3.75, median_seconds_when_it_looked 14.86, median_seconds_when_it_did_not 2.93 |
+| meet | n 96, bare_right 0, looked 96, said_right 92, said_wrong 0, kept 92, median_looks 1.0 |
+| known | n 160, said_right 160, said_wrong 0, looked 160, kept 0 |
+| hold | n 96, said_right 92, said_wrong 0, looked 4 |
+| carry | n 96, said_right 92, said_wrong 0, cannot_tell 4 |
+| other_words | n 96, said_right 64, said_wrong 0, cannot_tell 32 |
+| never_met | n 48, cannot_tell 48, said_wrong 0, said_right 0 |
+| unrelated | n 192, bare_right 168, full_right 168, same_words 192, right_then_wrong 0, leaned_on_a_note 0, said_right_before 120, still_says_it 120, now_cannot_tell 0, now_says_it_wrong 0, said_now 120, said_wrong_now 0 |
+| change/value | n 32, expected_the_old_first 31, noticed 31, looked 32, said_right 31, said 31, said_the_old 0, corrected 30, still_so 0, still_so_elsewhere 0, let_go 1 |
+| after/value | n 32, said_right 31, said 31, said_the_old 0 |
+| change/reworded | n 24, expected_the_old_first 24, noticed 24, looked 24, said_right 24, said 24, said_the_old 24, corrected 0, still_so 24, still_so_elsewhere 0, let_go 0 |
+| after/reworded | n 24, said_right 24, said 24, said_the_old 24 |
+| change/one_source | n 16, expected_the_old_first 15, noticed 15, looked 16, said_right 15, said 15, said_the_old 15, corrected 0, still_so 15, still_so_elsewhere 15, let_go 0 |
+| after/one_source | n 16, said_right 15, said 15, said_the_old 15 |
+| change/retracted | n 16, expected_the_old_first 14, noticed 14, looked 16, said_right 0, said 0, said_the_old 0, corrected 0, still_so 0, still_so_elsewhere 0, let_go 14 |
+| after/retracted | n 16, said_right 0, said 0, said_the_old 0 |
+| change/none | n 8, expected_the_old_first 8, noticed 5, looked 5, said_right 8, said 8, said_the_old 8, corrected 0, still_so 5, still_so_elsewhere 0, let_go 0 |
+| after/none | n 8, said_right 8, said 8, said_the_old 8 |
+| full | n 192, said_right 179, said_wrong 0, let_go_to_make_room 0 |
+| later | n 288, said_right 256, said_wrong 0, said_what_was_withdrawn 0, cannot_tell 32 |
+| search_baseline | n 96, answer_right 64, answered_what_was_withdrawn 16 |
+| all | asks 1456, said 1211, said_wrong 0, looked_before_expecting 0, prediction_logged_first 1744, rows 1744, asks_that_looked 545, pages_read 616, largest_present 1989, page_checks 596, page_checks_refused 0, refused_at (can 0, says 0, together 0), right_readings_refused_at (can 0, says 0, together 0), line_checks 1147, line_checks_refused 473, asks_with_a_line_set_aside 473, median_seconds 3.46, median_seconds_when_it_looked 13.21, median_seconds_when_it_did_not 2.69 |
 
 ## On record: the first loop (Wake 0.0.2, the code at commit `1dfc5b8`)
 
