@@ -300,6 +300,8 @@ def main(argv=None) -> int:
         for i, x in enumerate(present.lines, 1):
             when = time.strftime("%Y-%m-%d", time.localtime(x.met))
             print(f"{i:3d}  {x.q} {x.a}" if x.q else f"{i:3d}  {x.sentence}")
+            for q in x.asked:                   # what it keeps with the sentence, and counts in its room
+                print(f"       asked: {q}" + (f" -> {x.said[q]}" if x.said.get(q) else ""))
             print(f"       read in {', '.join(x.where) or 'nowhere'} on {when}; "
                   f"{x.bits:.1f} bits; answered from {x.used} times")
         return 0
