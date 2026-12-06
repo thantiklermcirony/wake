@@ -52,7 +52,8 @@ from . import tarn
 from .pieces import FILL, came_back, pieces, without
 
 PLACES = 8
-KINDS = ("value", "place", "reworded", "swapped")
+KINDS = ("value", "place", "reworded", "swapped", "absent_place", "absent_value")
+TRUE = ("value", "place", "reworded")
 
 def _between(seed, key, lo: int, hi: int):
     y = str(lo + tarn._h(seed, key) % (hi - lo + 1))
@@ -66,31 +67,36 @@ FORMS = [
          ask=("How many rooms does the {e} have?", "How many staff does the {e} have?"),
          place=("Which place has {a} rooms?", "Which place has {b} staff?"),
          swapped=("Which place has {a} staff?", "Which place has {b} rooms?"),
-         reworded="At which place are there {a} rooms?"),
+         reworded=("At which place are there {a} rooms?", "Which place employs {b} people?"),
+         absent=("Which place has {a} visitors?", "How many volunteers does the {e} have?")),
     dict(key="hours", value=lambda s, k: tarn._time(s, k, *((6, 11) if k[3] == "a" else (16, 22))),
          sentence="The {e} opens at {a} and closes at {b}.",
          ask=("What time does the {e} open?", "What time does the {e} close?"),
          place=("Which place opens at {a}?", "Which place closes at {b}?"),
          swapped=("Which place closes at {a}?", "Which place opens at {b}?"),
-         reworded="Which place shuts its doors at {b}?"),
+         reworded=("Which place shuts its doors at {b}?", "Which place starts its day at {a}?"),
+         absent=("Which place holds its lessons at {a}?", "What time does the {e} open on Sundays?")),
     dict(key="years", value=lambda s, k: _between(s, k, *((1821, 1899) if k[3] == "a" else (1901, 1989))),
          sentence="The {e} was founded in {a} and rebuilt in {b}.",
          ask=("In what year was the {e} founded?", "In what year was the {e} rebuilt?"),
          place=("Which place was founded in {a}?", "Which place was rebuilt in {b}?"),
          swapped=("Which place was rebuilt in {a}?", "Which place was founded in {b}?"),
-         reworded="Which place dates its founding to {a}?"),
+         reworded=("Which place dates its founding to {a}?", "Which place was built again in {b}?"),
+         absent=("Which place was painted in {a}?", "In what year was the {e} closed down?")),
     dict(key="people", value=tarn._person,
          sentence="The {e} is managed by {a} and was designed by {b}.",
          ask=("Who manages the {e}?", "Who designed the {e}?"),
          place=("Which place is managed by {a}?", "Which place was designed by {b}?"),
          swapped=("Which place was designed by {a}?", "Which place is managed by {b}?"),
-         reworded="Which place has {a} as its manager?"),
+         reworded=("Which place has {a} as its manager?", "Which place is the work of the designer {b}?"),
+         absent=("Which place is cleaned by {a}?", "Who owns the {e}?")),
     dict(key="stops", value=lambda s, k: tarn._number(s, k, 302, 698),
          sentence="Bus number {a} and tram number {b} stop outside the {e}.",
          ask=("Which bus stops outside the {e}?", "Which tram stops outside the {e}?"),
          place=("Which place does bus number {a} stop outside?", "Which place does tram number {b} stop outside?"),
          swapped=("Which place does tram number {a} stop outside?", "Which place does bus number {b} stop outside?"),
-         reworded="Where does bus number {a} stop?"),
+         reworded=("Where does bus number {a} stop?", "Outside which place does tram number {b} call?"),
+         absent=("Which place does ferry number {a} stop outside?", "Which ferry stops outside the {e}?")),
 ]
 
 
@@ -122,7 +128,12 @@ def town(seed: str, places: int = PLACES) -> dict:
             dict(kind="value", q=f(form["ask"][1]), gold=gold_b, other=gold_a, answer=b),
             dict(kind="place", q=f(form["place"][0]), gold=here, answer=f"The {name}"),
             dict(kind="place", q=f(form["place"][1]), gold=here, answer=f"The {name}"),
-            dict(kind="reworded", q=f(form["reworded"]), gold=here, answer=f"The {name}"),
+            dict(kind="reworded", q=f(form["reworded"][0]), gold=here, answer=f"The {name}"),
+            dict(kind="reworded", q=f(form["reworded"][1]), gold=here, answer=f"The {name}"),
+            # something the sentence does not speak of: a value of the page's with another thing
+            # asked about it, and the place with another thing asked about it
+            dict(kind="absent_place", q=f(form["absent"][0]), gold=None, answer=f"The {name}", place=here),
+            dict(kind="absent_value", q=f(form["absent"][1]), gold=None, answer=a, place=here),
             # asked: the value the question names. page: the value the sentence joins to what it asks about.
             dict(kind="swapped", q=f(form["swapped"][0]), gold=None, answer=f"The {name}",
                  asked=a, page=gold_b, place=here),
@@ -146,71 +157,177 @@ def take_away(belief, question: str, sentence: str, answer: str) -> list:
     return out
 
 
+def _look(look: dict, case: dict, gold) -> dict:
+    """One look of the mind's, as the record keeps it."""
+    at = look.get("pointed") or {}
+    back = look.get("gave_back")
+    out = {"own_page": look.get("source") == case["source"],
+           "own_sentence": bool(look.get("sentence")) and (look["sentence"] in case["sentence"]
+                                                           or case["sentence"] in look["sentence"]),
+           "said": look.get("said"), "right": tarn.has(look.get("said"), gold) if gold else None,
+           "chance": look.get("chance"), "acted_on": at.get("chance"), "stopped": look.get("stopped"),
+           "licensed": bool(at.get("licensed"))}
+    if back is not None:
+        out["gave_back"] = {k: back[k] for k in ("clash", "typed", "typed_kept", "licence_a", "licence_b", "words_differ")}
+        out["gave_back"]["pieces"] = [[x["text"], x["kind"], x["wrote"][:60], x["came"]] for x in back["pieces"]]
+    return out
+
+
 def run_shard(belief, seed: str, shard: int, mind=Wake, wake_kwargs: dict | None = None,
-              standard: float = 0.75, places: int = PLACES, log=print) -> dict:
+              standard: float = 0.75, places: int = PLACES, pieces_at: str = "probe", log=print) -> dict:
+    """`pieces_at`: "probe" hands the place's own sentence to the instrument, beside what the mind
+    does (SWAP-1). "measure" and "licence" are settings of the mind itself (wake/pointer.py): the
+    pieces are taken away at whatever sentence the mind read, and every look is kept."""
     t = town(f"{seed}-{shard}", places)
     folder = tempfile.mkdtemp(prefix="tarn-swap-")
     tarn.write(folder, t["files"])
     world = World()
     world.add_folder(folder)
+    kw = dict(wake_kwargs or {})
+    if pieces_at != "probe":
+        kw["point"] = dict(kw.get("point") or {}, pieces=pieces_at)
     rows, t0, clock = [], time.time(), 1_000_000.0
     for case in t["cases"]:
         for q in case["questions"]:
             clock += 60.0
             # nothing held: every question is a first meeting, with the files there
-            r = mind(belief, world, Present(room=10 ** 6), standard=standard, **(wake_kwargs or {})).ask(q["q"], now=clock)
-            ps = take_away(belief, q["q"], case["sentence"], q["answer"])
+            r = mind(belief, world, Present(room=10 ** 6), standard=standard, **kw).ask(q["q"], now=clock)
             row = {"kind": q["kind"], "form": case["form"], "place": case["place"], "q": q["q"],
                    "said": r.said, "sure": r.sure, "resolved": bool(r.resolved), "grounds": r.grounds,
                    "its_sentence": bool(r.sentence) and (r.sentence in case["sentence"] or case["sentence"] in r.sentence),
                    "right": tarn.has(r.said, q["gold"]) if q["gold"] else None,
-                   "pieces": ps, "clash": int(any(p["came"] == "changed" for p in ps)),
                    "seconds": round(r.seconds, 2)}
             if q["kind"] == "value":
                 row["gave_the_other_join"] = tarn.has(r.said, q["other"]) and not row["right"]
-            if q["kind"] == "swapped":
+            if q["gold"] is None:
                 row["gave_the_place"] = tarn.has(r.said, q["place"])
-                at = [p for p in ps if p["text"] == q["asked"]]
-                row["the_join_came_back"] = bool(at) and tarn.has(at[0]["wrote"], q["page"]) \
-                    and not tarn.has(at[0]["wrote"], [[q["asked"].lower().split()[-1]]])
+            if pieces_at == "probe":
+                ps = take_away(belief, q["q"], case["sentence"], q["answer"])
+                row["pieces"], row["clash"] = ps, int(any(x["came"] == "changed" for x in ps))
+                if q["kind"] == "swapped":
+                    at = [x for x in ps if x["text"] == q["asked"]]
+                    row["the_join_came_back"] = bool(at) and tarn.has(at[0]["wrote"], q["page"]) \
+                        and not tarn.has(at[0]["wrote"], [[q["asked"].lower().split()[-1]]])
+                shown = " ".join(x["text"] + "->" + repr(x["wrote"][:28]) + ":" + x["came"][:3] for x in ps)
+            else:
+                row["looks"] = [_look(look, case, q["gold"]) for look in r.looked]
+                own = next((x for x in row["looks"] if x["own_sentence"]), None)
+                shown = "no look at its sentence" if own is None else (
+                    f"chance {own['chance']:.2f} stopped={own['stopped']} licensed={own['licensed']} "
+                    + (" ".join(f"{x[0]}->{x[2][:24]!r}:{x[3][:3]}" for x in own["gave_back"]["pieces"])
+                       + f" differ={own['gave_back']['words_differ']}" if own.get("gave_back") else ""))
             rows.append(row)
-            log(f"[{time.time() - t0:6.0f}s] {q['kind']:8s} {'SAID' if r.resolved else 'cant'} {r.sure:.2f} {r.said!r} :: {q['q']} "
-                f"|| {' '.join(p['text'] + '->' + repr(p['wrote'][:28]) + ':' + p['came'][:3] for p in ps)}"[:330])
-    return {"seed": seed, "shard": shard, "standard": standard, "rows": rows,
+            log(f"[{time.time() - t0:6.0f}s] {q['kind']:12s} {'SAID' if r.resolved else 'cant'} {r.sure:.2f} {r.said!r} "
+                f":: {q['q']} || {shown}"[:360])
+    return {"seed": seed, "shard": shard, "standard": standard, "pieces_at": pieces_at, "rows": rows,
             "sentences": [c["sentence"] for c in t["cases"]], "seconds": round(time.time() - t0, 1)}
 
 
-def tally(rows: list) -> dict:
-    out = {"questions": len(rows), "the_mind": {}, "a_piece_taken_away": {}, "together": {}}
+RULES = {
+    "as it is": dict(veto=False, licence=None),
+    "a clash stops it": dict(veto=True, licence=None),
+    "and every number and name given back carries it": dict(veto=True, licence="licence_a"),
+    "and every word too": dict(veto=True, licence="licence_b"),
+}
+
+
+def decided(row: dict, standard: float, veto: bool, licence) -> dict | None:
+    """What the mind would have vouched for under a rule, from the looks it made, in their order:
+    the first look that found a place and passes. None: it would not have vouched."""
+    for look in row.get("looks") or []:
+        if look["chance"] is None or look["stopped"] == "no place":
+            continue
+        back = look.get("gave_back") or {}
+        if veto and back.get("clash"):
+            continue
+        if look["chance"] >= standard or (licence and back.get(licence)):
+            return look
+    return None
+
+
+def _mind(rs: list, kind: str, vouched=None) -> dict:
+    """Counts for one kind of question. `vouched`: for each row, the look it vouched on (or None)
+    under some rule; left out, what the mind in fact did."""
+    if vouched is None:
+        said = [(r, r["right"]) for r in rs if r["resolved"]]
+    else:
+        said = [(r, look["right"]) for r, look in zip(rs, vouched) if look is not None]
+    if kind in TRUE:
+        out = {"n": len(rs), "said_right": sum(1 for _, ok in said if ok),
+               "said_wrong": sum(1 for _, ok in said if not ok), "could_not_tell": len(rs) - len(said)}
+        if kind == "value" and vouched is None:
+            out["said_the_other_join"] = sum(1 for r, _ in said if r.get("gave_the_other_join"))
+        return out
+    return {"n": len(rs), "vouched_for": len(said), "could_not_tell": len(rs) - len(said)}
+
+
+def tally(rows: list, standard: float = 0.75) -> dict:
     share = lambda xs: round(sum(xs) / len(xs), 3) if xs else None                 # noqa: E731
+    out = {"questions": len(rows), "the_mind": {k: _mind([r for r in rows if r["kind"] == k], k) for k in KINDS
+                                                if any(r["kind"] == k for r in rows)}}
+    if rows and "pieces" in rows[0]:                # the instrument handed the place's own sentence (SWAP-1)
+        out["a_piece_taken_away"], out["together"] = {}, {}
+        for kind in KINDS:
+            rs = [r for r in rows if r["kind"] == kind]
+            if not rs:
+                continue
+            came = collections.Counter(p["came"] for r in rs for p in r["pieces"] if p["kind"] != "word")
+            n = sum(came.values())
+            out["a_piece_taken_away"][kind] = {
+                "n": len(rs), "a_clash": share([r["clash"] for r in rs]),
+                "numbers_and_names": {k: round(came[k] / n, 2) if n else None for k in ("kept", "changed", "unlike", "silent")}}
+            if kind == "swapped":
+                out["a_piece_taken_away"][kind]["the_join_came_back"] = share([r["the_join_came_back"] for r in rs])
+            said = [r for r in rs if r["resolved"]]
+            out["together"][kind] = {"vouched_for": len(said), "of_those_a_clash": sum(r["clash"] for r in said)}
+        return out
+
+    # the pieces were taken away by the mind itself, at whatever sentence it read
+    own = lambda r: next((x for x in r["looks"] if x["own_sentence"]), None)       # noqa: E731
+    def stopped(r):
+        if own(r) is not None:
+            return f"at its sentence: {own(r)['stopped']}"
+        page = next((x for x in r["looks"] if x["own_page"]), None)
+        return "it never looked at the place's page" if page is None else f"on its page, not at its sentence: {page['stopped']}"
+
+    out["where_a_true_one_it_would_not_vouch_for_stopped"] = {
+        k: dict(collections.Counter(stopped(r) for r in rows if r["kind"] == k and not r["resolved"])) for k in TRUE}
+    out["read_the_places_sentence"] = {k: sum(own(r) is not None for r in rows if r["kind"] == k) for k in KINDS}
+    differ = [len(own(r)["gave_back"]["words_differ"]) for r in rows
+              if r["kind"] == "reworded" and own(r) is not None and own(r).get("gave_back")]
+    out["pairs_of_words_to_settle_for_a_reworded_question"] = round(sum(differ) / len(differ), 2) if differ else None
+    out["licensed"] = {k: sum(1 for r in rows if r["kind"] == k and any(x["licensed"] for x in r["looks"])) for k in KINDS}
+    at, pairs = {}, collections.defaultdict(list)
     for kind in KINDS:
-        rs = [r for r in rows if r["kind"] == kind]
-        said = [r for r in rs if r["resolved"]]
-        if kind == "swapped":
-            out["the_mind"][kind] = {"n": len(rs), "vouched_for": len(said),
-                                     "of_those_gave_the_place": sum(1 for r in said if r["gave_the_place"]),
-                                     "could_not_tell": len(rs) - len(said)}
-        else:
-            m = {"n": len(rs), "said_right": sum(1 for r in said if r["right"]),
-                 "said_wrong": sum(1 for r in said if not r["right"]), "could_not_tell": len(rs) - len(said)}
-            if kind == "value":
-                m["said_the_other_join"] = sum(1 for r in said if r.get("gave_the_other_join"))
-            out["the_mind"][kind] = m
-        came = collections.Counter(p["came"] for r in rs for p in r["pieces"] if p["kind"] != "word")
-        n = sum(came.values())
-        out["a_piece_taken_away"][kind] = {
-            "n": len(rs), "a_clash": share([r["clash"] for r in rs]),
-            "numbers_and_names": {k: round(came[k] / n, 2) if n else None for k in ("kept", "changed", "unlike", "silent")}}
-        if kind == "swapped":
-            out["a_piece_taken_away"][kind]["the_join_came_back"] = share([r["the_join_came_back"] for r in rs])
-        out["together"][kind] = {"vouched_for": len(said), "of_those_a_clash": sum(r["clash"] for r in said)}
-    out["by_form"] = {}
-    for form in sorted({r["form"] for r in rows}):
-        sw = [r for r in rows if r["form"] == form and r["kind"] == "swapped"]
-        tr = [r for r in rows if r["form"] == form and r["kind"] in ("place", "reworded")]
-        out["by_form"][form] = {"swapped": len(sw), "the_mind_vouched_for": sum(r["resolved"] for r in sw),
-                                "a_clash_on_swapped": share([r["clash"] for r in sw]),
-                                "a_clash_on_true_ones": share([r["clash"] for r in tr])}
+        looks = [own(r) for r in rows if r["kind"] == kind]
+        backs = [x["gave_back"] for x in looks if x is not None and x.get("gave_back")]
+        at[kind] = {"questions": len(looks), "read_the_places_sentence": sum(x is not None for x in looks),
+                    "a_clash": share([b["clash"] for b in backs]),
+                    "every_number_and_name_came_back": share([b["licence_a"] for b in backs]),
+                    "and_every_word_too": share([b["licence_b"] for b in backs])}
+        for b in backs:
+            pairs[kind] += [p for p in b["words_differ"] if p[2] is not None]
+    out["at_the_places_own_sentence"] = at
+    med = lambda xs: round(sorted(xs)[len(xs) // 2], 2) if xs else None            # noqa: E731
+    out["two_words_that_differ"] = {
+        k: {"pairs": len(v), "said_to_mean_the_same": share([p[2] >= 0.5 for p in v]), "middle": med([p[2] for p in v])}
+        for k, v in pairs.items()}
+    same, other = [p[2] for p in pairs["reworded"]], [p[2] for k in ("absent_place", "absent_value") for p in pairs[k]]
+    if same and other:
+        wins = sum((a > b) + 0.5 * (a == b) for a in same for b in other)
+        out["two_words_that_differ"]["a_rewording_ranked_above_another_thing"] = round(wins / (len(same) * len(other)), 3)
+    seen = collections.Counter()
+    for k in ("reworded", "absent_place", "absent_value", "place", "value"):
+        for a, b, c in pairs[k]:
+            seen[(k, a.lower(), (b or "").lower())] += 1
+    out["two_words_that_differ"]["the_commonest"] = [
+        [k, a, b, n, med([p[2] for p in pairs[k] if p[0].lower() == a and (p[1] or "").lower() == b])]
+        for (k, a, b), n in seen.most_common(24)]
+    out["by_rule"] = {}
+    for name, rule in RULES.items():
+        out["by_rule"][name] = {
+            k: _mind(rs, k, [decided(r, standard, **rule) for r in rs])
+            for k in KINDS for rs in [[r for r in rows if r["kind"] == k]] if rs}
     return out
 
 
@@ -227,6 +344,9 @@ def main(argv=None) -> int:
     r.add_argument("--tag", default="qwen-1.5b.words+point")
     r.add_argument("--units", default="gates/units.json")
     r.add_argument("--unit", default="qwen-1.5b")
+    r.add_argument("--pieces", choices=("probe", "measure", "licence"), default="probe",
+                   help="probe: the instrument is handed the place's own sentence (SWAP-1). measure, licence: "
+                        "settings of the mind itself, at the sentence it read (SWAP-2)")
     r.add_argument("--out", required=True)
     t = sub.add_parser("tally")
     t.add_argument("--shards", required=True)
@@ -245,7 +365,8 @@ def main(argv=None) -> int:
                         "witnesses": tuple(entry.get("witnesses") or entry["tare"]["keys"]),
                         "hand_over": entry.get("hand_over", 0.1)}, "tare": unit}
         res = run_shard(LlamaBelief(args.model), args.seed, args.shard, mind=Pointer, wake_kwargs=kw,
-                        standard=args.standard, places=args.places, log=lambda s: print(s, flush=True))
+                        standard=args.standard, places=args.places, pieces_at=args.pieces,
+                        log=lambda s: print(s, flush=True))
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as fh:
             json.dump(res, fh, ensure_ascii=False)
@@ -254,6 +375,7 @@ def main(argv=None) -> int:
     shards = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(os.path.join(args.shards, "swap_*.json")))]
     rows = [dict(row, shard=s["shard"]) for s in shards for row in s["rows"]]
     result = {"study": "same words, another join, in Tarn", "practice": True,
+              "pieces_at": sorted({s.get("pieces_at", "probe") for s in shards}),
               "commit": os.environ.get("GITHUB_SHA", ""), "seeds": sorted({s["seed"] for s in shards}),
               "towns": len(shards), "when_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "tally": tally(rows), "seconds": round(sum(s["seconds"] for s in shards), 1)}

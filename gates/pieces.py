@@ -61,90 +61,14 @@ import time
 from wake.mind import Wake
 from wake.odds import bits
 
+from wake.pieces import (FILL, OPENERS, PRONOUNS, STOP, _digits, _initials, _stems, came_back, pieces,  # noqa: F401
+                         stem, without)
+
 from .sieve import _halves, _varying, chosen, most_right
-from .witnesses import STOP, alike, carried, mean, stem, to_know, weights
+from .witnesses import alike, carried, mean, to_know, weights
 
-MOST = 5                # pieces taken away from one question
-GAP = "____"
-JOINS = {"of", "the", "for", "and", "de", "la", "le", "von", "van", "du", "del", "da", "di", "al"}
-ASKS = {"what", "which", "whose"}                   # the word after one of these is the kind of thing asked for
-OPENERS = STOP | {"according", "besides", "along", "aside", "apart", "prior", "following", "despite",
-                  "although", "while", "since", "until", "through", "among", "within", "without",
-                  "because", "due", "per", "like", "unlike", "instead", "rather", "approximately",
-                  "roughly", "besides", "today", "currently", "originally", "typically", "generally"}
-PRONOUNS = {"he", "she", "it", "they", "him", "her", "them", "his", "hers", "its", "their", "theirs",
-            "this", "that", "these", "those", "there", "here", "who", "whom", "which", "what", "one",
-            "none", "nothing", "unknown", "blank", "n", "a", "not", "no", "yes"}
-
-FILL = ("Some words of the question are left out, where the line is. Write the words that belong "
-        "there, going only by what you have just read. Give those words only.")
 COPY = ("Write the question again so that it agrees with what you have just read. Keep every word "
         "that already agrees, and change only the words that do not. Give the question only.")
-
-_TOKEN = re.compile(r"\d[\d,.:]*\d(?:['’]?[a-z]{1,2})?|\d(?:['’]?[a-z]{1,2})?|[^\W\d_]+(?:[-'’][^\W\d_]+)*")
-
-
-def _kind(text: str, first: bool) -> str | None:
-    """number, name, word, or None for a word that carries nothing."""
-    low = text.lower()
-    if text[0].isdigit():
-        return "number"
-    if text[0].isupper() and low not in STOP and not (first and low in OPENERS) and len(text) > 1:
-        return "name"
-    if low in STOP or len(low) < 3:
-        return None
-    return "word"
-
-
-def pieces(question: str, most: int = MOST) -> list:
-    """The pieces of a question that can be taken away, by code: each number, each name
-    (neighbouring capitals are one name, "Gulf of Palermo" too), and the other content
-    words. The word that says what kind of thing is asked for ("what YEAR") is left in.
-    Numbers and names first, then the longest words, at most `most`; in the question's order."""
-    toks = [(m.group(), m.start(), m.end()) for m in _TOKEN.finditer(question or "")]
-    kinds = [_kind(t, i == 0) for i, (t, _, _) in enumerate(toks)]
-    for i, (t, _, _) in enumerate(toks[:-1]):
-        if t.lower() in ASKS and kinds[i + 1] == "word":
-            kinds[i + 1] = None
-    out, i = [], 0
-    while i < len(toks):
-        k = kinds[i]
-        if k is None:
-            i += 1
-            continue
-        j = i
-        if k == "name":                               # run on through neighbouring capitals
-            while True:
-                if j + 1 < len(toks) and kinds[j + 1] == "name" and toks[j + 1][1] - toks[j][2] <= 2:
-                    j += 1
-                elif (j + 2 < len(toks) and toks[j + 1][0].lower() in JOINS and kinds[j + 2] == "name"
-                      and toks[j + 2][1] - toks[j][2] <= len(toks[j + 1][0]) + 2):
-                    j += 2
-                else:
-                    break
-        out.append({"text": question[toks[i][1]:toks[j][2]], "kind": k, "at": [toks[i][1], toks[j][2]]})
-        i = j + 1
-    typed = [p for p in out if p["kind"] != "word"]
-    rest = sorted((p for p in out if p["kind"] == "word"), key=lambda p: -len(p["text"]))
-    keep = (typed + rest)[:most]
-    return sorted(keep, key=lambda p: p["at"][0])
-
-
-def without(question: str, piece: dict) -> str:
-    return question[:piece["at"][0]] + GAP + question[piece["at"][1]:]
-
-
-def _stems(text) -> set:
-    return {stem(w.lower()) for w in re.findall(r"[^\W\d_]+", text or "") if len(w) > 1}
-
-
-def _digits(text) -> set:
-    return {re.sub(r"\D", "", m) for m in re.findall(r"\d[\d,.]*\d|\d", text or "")}
-
-
-def _initials(text) -> str:
-    return "".join(w[0] for w in re.findall(r"[^\W\d_]+", text or "") if w[0].isupper())
-
 
 def verdict(piece: dict, wrote: str, said: str = "") -> str:
     """What came back when a piece was taken away, by code: kept, changed, unlike or silent."""
@@ -171,62 +95,6 @@ def verdict(piece: dict, wrote: str, said: str = "") -> str:
             return "kept"                                  # "US" and "United States"
         capitals = [w for w in re.findall(r"[^\W\d_]+", wrote) if w[0].isupper() and w.lower() not in STOP | PRONOUNS]
         return "changed" if capitals else "unlike"
-    return "unlike"
-
-
-def _values(text) -> set:
-    """Numbers as whole things: 9:15 is one value, not a 9 and a 15."""
-    return {re.sub(r"\D", "", m) for m in re.findall(r"\d[\d,.:]*\d|\d", text or "")}
-
-
-def _near(a: str, b: str) -> bool:
-    """The same word but for one letter (a misspelt name)."""
-    a, b = a.lower(), b.lower()
-    if a == b:
-        return True
-    if min(len(a), len(b)) < 4 or abs(len(a) - len(b)) > 1:
-        return False
-    if len(a) == len(b):
-        return sum(x != y for x, y in zip(a, b)) == 1
-    short, long_ = sorted((a, b), key=len)
-    return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
-
-
-def came_back(piece: dict, wrote: str, question: str, sentence: str, said: str = "") -> str:
-    """What came back when a piece was taken away: the second rule, fixed after PIECES-1 and
-    before it was used on anything (PREREG/SWAP-1.md). It knows that a whole statement may be
-    written where a few words were asked for. A piece is KEPT if it is anywhere in what was
-    written. It is CHANGED only if it is not, and what was written holds another number, or
-    another name, that the sentence has and that neither the question nor the answer has: the
-    page's own other value. Anything else is unlike (other words) or silent (nothing new)."""
-    wrote = (wrote or "").strip().strip("_ .\"'“”")
-    theirs = _stems(wrote) - STOP - PRONOUNS
-    words_of = lambda t: re.findall(r"[^\W\d_]+", t or "")                 # noqa: E731
-    if piece["kind"] == "number":
-        back = _values(wrote)
-        if _values(piece["text"]) & back:
-            return "kept"
-        if (back - _values(question) - _values(said)) & _values(sentence):
-            return "changed"
-        return "silent" if not theirs and not back else "unlike"
-    mine = words_of(piece["text"])
-    if piece["kind"] == "name":
-        last = mine[-1]
-        if any(_near(last, w) for w in words_of(wrote)):
-            return "kept"
-        short, long_ = sorted((piece["text"], wrote), key=len)
-        if len(short) > 1 and short.isupper() and short == _initials(long_):
-            return "kept"
-        taken = {w.lower() for w in words_of(question) + words_of(said)}
-        there = {w.lower() for w in words_of(sentence)}
-        new = [w for w in words_of(wrote) if w[0].isupper() and w.lower() not in STOP | PRONOUNS | taken
-               and w.lower() in there]
-        if new:
-            return "changed"
-    elif (_stems(piece["text"]) - STOP) & theirs:
-        return "kept"
-    if not theirs or theirs <= (_stems(said) - STOP):
-        return "silent"
     return "unlike"
 
 

@@ -46,6 +46,7 @@ import statistics
 import sys
 
 from wake.odds import bits, chance
+from wake.pieces import STOP, stem
 from wake.same import same
 
 from .weigh import KEYS, _solve, load, whole
@@ -54,24 +55,8 @@ LN2 = math.log(2.0)
 STANDARD = 0.75         # the chance both frozen runs asked for before the mind said so
 APART = 3               # content words between two neighbours before their bond counts as broken
 
-# Words that carry no content of their own. Fixed before the first count and not tuned after.
-STOP = set("""a an the of in on at to for from by with and or but is are was were be been being
-do does did has have had how what when where which who whom whose why that this these those it
-its as into than then there their his her he she they them we you your i me my our us not no nor
-so such can could would should may might must will shall many much most more some any each every
-other also only just very about over under between during before after up down out off again
-further both few own same too s t d ll m o re ve y name called known used first one two""".split())
-
-
 def words(text) -> list:
     return re.findall(r"[^\W_]+", (text or "").lower())
-
-
-def stem(word: str) -> str:
-    for end in ("ing", "ed", "es", "s"):
-        if len(word) > 4 and word.endswith(end):
-            return word[:-len(end)]
-    return word
 
 
 def content(text) -> list:

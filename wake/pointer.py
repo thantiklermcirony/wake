@@ -62,6 +62,16 @@ were beliefs said with the file about the very thing lying unread (NOTES.md).
 When the file a statement came from has changed, the mind looks again, and
 if the same sentence is still there it is still so, by the words alone.
 
+One more setting, tried in practice only and off unless asked for:
+`point={"pieces": ...}` (wake/pieces.py). At a sentence it has read an answer
+from, each piece of the question is taken away in turn and written back with
+only that sentence and the answer in view, and a program judges what came
+back. "measure" writes that down and decides as before. "licence" also acts
+on it: if a number or a name came back as the sentence's other one, the
+reading is not vouched for, however sure the four numbers were; and if every
+piece came back (a word may come back as other words that mean the same), a
+reading under the line is carried to the line and vouched for there.
+
 Where this has been in a frozen run. The mind that points lived the fifth
 frozen life and passed. With `read: written` and the unit, the one mind
 passed the second frozen run on real documents (PREREG/READS-2.md) and the
@@ -79,6 +89,7 @@ import time
 from .mind import (ANSWERS, CAN, CHANGED, EXPECTED, KEPT, LET_GO, MOST, STILL_SO,
                    Answer, Wake, sentence_of, sentences, shares)
 from .odds import chance, real
+from .pieces import given_back
 from .belief import Said
 from .present import as_asked
 from .same import key, same_for, value
@@ -308,10 +319,24 @@ class Pointer(Wake):
                     # written, weighed with the unit, and the sentence it was read in is the place
                     read, look, at = self._written(question, page)
                     res.looked.append(look)
+                    clash = False
+                    if self.point.get("pieces") and at["at"] is not None:
+                        # each piece of the question taken away and written back from that sentence
+                        # (wake/pieces.py). "measure" writes it down and decides as before.
+                        back = look["gave_back"] = given_back(self.belief, self._under, question,
+                                                              look["sentence"], read.text)
+                        if self.point["pieces"] == "licence":
+                            if back["clash"]:
+                                # the sentence gave another number or name back: not this join
+                                clash, at["chance_read"], at["chance"] = True, at["chance"], 0.0
+                            elif back["licence_b"] and at["chance"] < standard:
+                                # every piece came back: the same join in other words. It is carried
+                                # to the line and no further.
+                                at["licensed"], at["chance_read"], at["chance"] = True, at["chance"], standard
                     if at["at"] is not None and (nearest is None or at["chance"] > nearest[0]["chance"]):
                         nearest = (at, page)
                     if at["at"] is None or at["chance"] < standard:
-                        look["stopped"] = "chance" if at["at"] is not None else "no place"
+                        look["stopped"] = ("clash" if clash else "chance") if at["at"] is not None else "no place"
                         continue
                     settled, said, found = page, read, at
                     break
