@@ -293,6 +293,12 @@ class Pointer(Wake):
             res.resolved = enough
             res.grounds = ("present" if lean is not None else "belief") if enough else "none"
             res.sentence = lean.sentence if lean is not None and enough else None
+        if not res.resolved and res.closest is None and res.note_checks:
+            # nothing it could look at settled it: the nearest statement it holds, for the asker to read
+            near = max(res.note_checks, key=lambda c: c["chance"])
+            if near.get("sentence") and near["chance"] >= self.point.get("hand_over", 0.1):
+                res.closest = {"source": "what I hold", "sentence": near["sentence"],
+                               "chance": near["chance"]}
         res.said, res.sure = said.text, sure
 
         # 4. fold in what the look taught me.

@@ -707,7 +707,8 @@ jobs:
     if: >
       github.event_name != 'pull_request' &&
       (contains(github.event.head_commit.message, '[pages]') ||
-      contains(github.event.head_commit.message, '[pages-same]'))
+      contains(github.event.head_commit.message, '[pages-same]') ||
+      contains(github.event.head_commit.message, '[held]'))
     strategy:
       fail-fast: false
       matrix:
@@ -722,6 +723,14 @@ jobs:
           - {tag: qwen-1.5b.one, when: "[pages]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b"}
           # the world's sentence, remembered by the same act as a page is read
           - {tag: qwen-1.5b.same, when: "[pages-same]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --recall written"}
+          # What it holds, at scale (PREREG/HELD-1.md): it meets its facts, then its present is filled by
+          # code to a hundred or a thousand real sentences, and it is asked with the files away.
+          #   h1000 / h1000r / h100r   the mind that remembers as it reads; r: rare words count for more as cue
+          #   one.h1000                the mind that remembers by pointing at the first the words bring
+          - {tag: qwen-1.5b.same.h1000, when: "[held]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --recall written --holds 1000 --fill gates/seen_articles.json"}
+          - {tag: qwen-1.5b.same.h1000r, when: "[held]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --recall written --holds 1000 --fill gates/seen_articles.json --rare"}
+          - {tag: qwen-1.5b.same.h100r, when: "[held]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --recall written --holds 100 --fill gates/seen_articles.json --rare"}
+          - {tag: qwen-1.5b.one.h1000, when: "[held]", args: "--point words+point --tares gates/point_tares.json --tag qwen-1.5b.words+point --read written --unit qwen-1.5b --holds 1000 --fill gates/seen_articles.json"}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:

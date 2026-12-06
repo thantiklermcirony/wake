@@ -112,3 +112,26 @@ def test_room_decides_how_much_is_still_held_later():
     assert roomy["later"]["let_go_by_then"] == 0
     assert t["later"]["let_go_by_then"] >= 1 and t["later"]["said_right"] < roomy["later"]["said_right"]
     assert t["all"]["largest_present"] <= 60 + 60          # it may go over by the line just kept, then lets go
+
+
+def test_what_it_holds_at_scale_it_meets_its_facts_then_a_long_lifes_worth_is_laid_in():
+    extra = {"title": "Tolland", "paragraphs": [
+        {"context": "The Tolland bakery opens at 6:00. The Tolland bridge was built in 1901.", "qas": [
+            {"id": "b1", "question": "When does the Tolland bakery open?", "is_impossible": False,
+             "answers": [{"text": "6:00", "answer_start": 30}]},
+            {"id": "b2", "question": "When was the Tolland bridge built?", "is_impossible": False,
+             "answers": [{"text": "1901", "answer_start": 66}]}]}]}
+    data = {"data": DATA["data"] + [extra]}
+    res = pages.run_held(reader(), data, "s", 0, holds=4, n_articles=1, facts=2, never=1, twins=2,
+                         per_article=4, fill=["Tolland"], log=lambda s: None, mind=Pointer,
+                         wake_kwargs={"point": {"tare": TARE, "read": "written", "recall": "written"}, "tare": UNIT})
+    assert res["kept_itself"] == 2 and res["holds"] == 4      # what it kept, and two laid in from the other article
+    t = pages.tally_held(res["rows"])
+    assert t["meet"] == {"n": 2, "said": 2, "said_right": 2, "kept": 2}
+    c = t["carry"]
+    assert c["n"] == 2 and c["held_when_asked"] == 2 and c["of_held_its_sentence_came_to_mind"] == 2
+    assert c["of_held_said_right"] == 2 and c["of_held_said_wrong"] == 0
+    assert t["other"]["n"] >= 1 and t["other"]["of_held_said_right"] == t["other"]["n"]
+    assert t["twin"]["n"] >= 1 and t["twin"]["fooled"] == 0
+    assert t["never"]["n"] == 1 and t["never"]["said"] == 0
+    assert t["all"]["said_wrong_with_the_files_away"] == 0

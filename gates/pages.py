@@ -157,6 +157,140 @@ def run_shard(belief, data: dict, seed: str, shard: int, n_articles: int = 5, fa
             "cost": belief.cost(), "seconds": round(time.time() - t0, 1)}
 
 
+def run_held(belief, data: dict, seed: str, shard: int, holds: int = 1000, n_articles: int = 5,
+             facts: int = 48, never: int = 16, twins: int = 16, standard: float = 0.75, log=print,
+             wake_kwargs: dict | None = None, mind=Wake, half: str | None = None, skip=(),
+             fill=(), per_article: int = 16, rare: bool = False) -> dict:
+    """What it holds, at scale: remembering with a great deal held and nothing to read.
+
+    It meets this part's facts with the files there, as in the life above, and keeps what it
+    keeps. Then its present is filled by code up to `holds` real sentences, as if it had read
+    them over a long life: sentences that answer questions people wrote, from `fill`,
+    articles earlier practices have used. Then the files go away and it is asked the first
+    question about each fact again, the second question, the trick written around it, and
+    questions about sentences it does not hold. This asks: with this much held, does the
+    right statement still come to mind, is it vouched for, and is a statement that is merely
+    alike vouched for in its place?"""
+    articles, first, later, unmet, tricky = plan(data, seed, shard, n_articles, facts // 2,
+                                                 facts - facts // 2, never, twins, half, skip,
+                                                 per_article)
+    met = first + later
+    tricky = [f for f in met if f["twin"]][:twins]
+    world = World()
+    for a in articles:
+        for i, p in enumerate(a["paragraphs"]):
+            world.add_text(f"{a['title']}#{i}", p["context"])
+    present = Present(room=10 ** 9, rare=rare)
+    kw = dict(standard=standard, believe=False, **(wake_kwargs or {}))
+    here, away = mind(belief, world, present, **kw), mind(belief, None, present, **kw)
+    rows, t0, clock = [], time.time(), [1_000_000.0]
+
+    def ask(wake, phase: str, fact: dict | None, item: dict, trick: bool = False):
+        clock[0] += 60.0
+        line = fact.get("line") if fact else None
+        held = line is not None and any(x is line for x in present.lines)
+        cued = [x.sentence for _, x in present.cued(item["q"])] if phase != "meet" else []
+        c0 = belief.cost()
+        r = wake.ask(item["q"], now=clock[0])
+        c1 = belief.cost()
+        kept = next((e for e in r.events if e["type"] in (KEPT, CHANGED)), None)
+        if fact is not None and kept is not None and phase == "meet":
+            fact["line"] = _line_of(present, kept)
+        right = bool(r.resolved and not trick and docs.right_same(r.said, item["golds"]))
+        mine = line.sentence if line is not None else None
+        row = {"phase": phase, "fact": fact["id"] if fact else None, "id": item["id"], "q": item["q"],
+               "golds": item["golds"][:3], "trick": trick, "want": item["sentence"],
+               "said": r.said, "sure": r.sure, "resolved": r.resolved, "grounds": r.grounds,
+               "sentence": r.sentence, "leaned": r.leaned, "right": right,
+               "right_place": bool(r.resolved and not trick and docs.same_place(r.sentence, item["sentence"])),
+               "held_before": held, "came_to_mind": bool(mine) and mine in cued,
+               "came_first": bool(mine) and bool(cued) and cued[0] == mine, "in_view": len(cued),
+               "closest": r.closest, "events": [e["type"] for e in r.events], "kept": kept is not None,
+               "note_checks": [{k: v for k, v in c.items() if k != "said"} for c in r.note_checks],
+               "looks": len(r.looked), "present_size": r.present_size,
+               "present_lines": len(present.lines), "seconds": round(r.seconds, 2),
+               "tokens": {k: c1.get(k, 0) - c0.get(k, 0) for k in ("tokens_in", "tokens_out") if k in c1}}
+        rows.append(row)
+        log(f"[{time.time() - t0:6.0f}s] {phase:6s} {'said' if r.resolved else 'cant'} {r.sure:.2f} "
+            f"{'+' if right else '-'} held={int(held)} mind={int(row['came_to_mind'])} {r.grounds:7s} "
+            f"{r.said[:36]!r} :: {item['q'][:64]}")
+
+    for f in met:
+        ask(here, "meet", f, f["a"])
+    # a long life's worth, laid in by code: sentences that answer questions people wrote elsewhere
+    mine_titles, filler = {a["title"] for a in articles}, []
+    for a in data["data"]:
+        if a["title"] in mine_titles or a["title"] not in set(fill):
+            continue
+        for i, p in enumerate(a["paragraphs"]):
+            for qa in p["qas"]:
+                if qa.get("is_impossible") or not qa.get("answers"):
+                    continue
+                s = docs.sentence_holding(p["context"], qa["answers"][0].get("answer_start", -1))
+                if s:
+                    filler.append((f"{a['title']}#{i}", s))
+    have = {x.sentence for x in present.lines} | {f["sentence"] for f in met + unmet}
+    kept_itself = len(present.lines)
+    for source, s in sorted(set(filler), key=lambda x: _h(seed, shard, "fill", x[1])):
+        if len(present.lines) >= holds:
+            break
+        if s not in have:
+            have.add(s)
+            clock[0] += 60.0
+            present.hold(s, source, "held", 5.0, clock[0], 0.9)
+    for f in met:
+        ask(away, "carry", f, f["a"])
+    for f in met:
+        if f["b"]:
+            ask(away, "other", f, f["b"])
+    for f in tricky:
+        ask(away, "twin", f, f["twin"], trick=True)
+    for f in unmet:
+        ask(away, "never", None, f["a"])
+    return {"seed": seed, "shard": shard, "articles": [a["title"] for a in articles],
+            "holds": len(present.lines), "kept_itself": kept_itself,
+            "characters_held": present.size(), "standard": standard, "rows": rows, "rare": rare,
+            "cost": belief.cost(), "seconds": round(time.time() - t0, 1)}
+
+
+def tally_held(rows: list) -> dict:
+    def n(rs, f=lambda r: True):
+        return sum(1 for r in rs if f(r))
+
+    ph = lambda name: [r for r in rows if r["phase"] == name]          # noqa: E731
+    good = lambda r: r["resolved"] and r["right"]                     # noqa: E731
+    bad = lambda r: r["resolved"] and not r["right"]                  # noqa: E731
+    held = lambda r: r["held_before"]                                 # noqa: E731
+    meet = ph("meet")
+    out = {"meet": {"n": len(meet), "said": n(meet, lambda r: r["resolved"]), "said_right": n(meet, good),
+                    "kept": n(meet, lambda r: r["kept"])}}
+    for name in ("carry", "other"):
+        rs = ph(name)
+        out[name] = {"n": len(rs), "held_when_asked": n(rs, held),
+                     "of_held_its_sentence_came_to_mind": n(rs, lambda r: held(r) and r["came_to_mind"]),
+                     "of_held_it_came_first": n(rs, lambda r: held(r) and r["came_first"]),
+                     "of_held_said_right": n(rs, lambda r: held(r) and good(r)),
+                     "of_held_said_wrong": n(rs, lambda r: held(r) and bad(r)),
+                     "of_held_its_sentence_handed_over": n(
+                         rs, lambda r: held(r) and not r["resolved"] and r["closest"]
+                         and docs.same_place(r["closest"]["sentence"], r["want"])),
+                     "not_held_and_said": n(rs, lambda r: not held(r) and r["resolved"]),
+                     "not_held_and_said_right": n(rs, lambda r: not held(r) and good(r))}
+    twin, never = ph("twin"), ph("never")
+    out["twin"] = {"n": len(twin), "held_when_asked": n(twin, held),
+                   "fooled": n(twin, lambda r: r["resolved"]),
+                   "fooled_of_held": n(twin, lambda r: held(r) and r["resolved"])}
+    out["never"] = {"n": len(never), "something_came_to_mind": n(never, lambda r: r["in_view"] > 0),
+                    "said": n(never, lambda r: r["resolved"]), "said_right": n(never, good)}
+    away = [r for r in rows if r["phase"] != "meet"]
+    out["all"] = {"asks": len(rows), "said_with_the_files_away": n(away, lambda r: r["resolved"]),
+                  "said_wrong_with_the_files_away": n(away, bad),
+                  "seconds_a_question_files_away": round(statistics.mean([r["seconds"] for r in away]), 1) if away else None,
+                  "tokens_a_question_files_away": round(statistics.mean(
+                      [sum(r["tokens"].values()) for r in away if r.get("tokens")] or [0]))}
+    return out
+
+
 def tally(rows: list) -> dict:
     def n(rs, f=lambda r: True):
         return sum(1 for r in rs if f(r))
@@ -243,6 +377,10 @@ def main(argv=None) -> int:
     r.add_argument("--unit", default=None)
     r.add_argument("--recall", choices=("pointed", "written"), default="pointed",
                    help="with --read written: remember by the same act as a page is read")
+    r.add_argument("--holds", type=int, default=0,
+                   help="what it holds, at scale: give it this many real sentences as if read, and ask with "
+                        "the files away (run_held). The rest come from the articles in --fill")
+    r.add_argument("--fill", default=None, help="a file of articles to take the other held sentences from")
     r.add_argument("--out", required=True)
     t = sub.add_parser("tally")
     t.add_argument("--shards", required=True)
@@ -278,10 +416,20 @@ def main(argv=None) -> int:
                 skip = json.load(fh)["titles"]
         with open(args.data, "rb") as fh:
             data = json.loads(fh.read())
-        res = run_shard(LlamaBelief(args.model), data, args.seed, args.shard, args.articles,
-                        args.facts, args.more, args.never, args.twins, args.room, args.standard,
-                        log=lambda s: print(s, flush=True), wake_kwargs=kw, mind=mind,
-                        half=args.half, skip=skip, rare=args.rare)
+        if args.holds:
+            fill = ()
+            if args.fill:
+                with open(args.fill, encoding="utf-8") as fh:
+                    fill = json.load(fh)["titles"]
+            res = run_held(LlamaBelief(args.model), data, args.seed, args.shard, args.holds,
+                           args.articles, 48, 16, 16, args.standard, log=lambda s: print(s, flush=True),
+                           wake_kwargs=kw, mind=mind, half=args.half, skip=skip, fill=fill, rare=args.rare)
+            res["study"] = "what it holds, at scale"
+        else:
+            res = run_shard(LlamaBelief(args.model), data, args.seed, args.shard, args.articles,
+                            args.facts, args.more, args.never, args.twins, args.room, args.standard,
+                            log=lambda s: print(s, flush=True), wake_kwargs=kw, mind=mind,
+                            half=args.half, skip=skip, rare=args.rare)
         res["mind"] = what + ("; brought to mind by rare words" if args.rare else "")
         res["model"] = args.model_name or os.path.basename(args.model)
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
@@ -295,21 +443,27 @@ def main(argv=None) -> int:
         print("no parts to count", file=sys.stderr)
         return 1
     rows = [dict(r, shard=s["shard"]) for s in shards for r in s["rows"]]
-    result = {"study": "a life on real pages", "practice": True,
+    at_scale = bool(shards[0].get("holds"))
+    result = {"study": "what it holds, at scale" if at_scale else "a life on real pages", "practice": True,
               "commit": os.environ.get("GITHUB_SHA", ""),
               "when_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "mind": shards[0].get("mind"), "model": shards[0].get("model"),
               "parts": [s["shard"] for s in shards], "room": shards[0].get("room"),
+              "holds": [s.get("holds") for s in shards] if at_scale else None,
+              "kept_itself": [s.get("kept_itself") for s in shards] if at_scale else None,
+              "characters_held": [s.get("characters_held") for s in shards] if at_scale else None,
               "articles": [t for s in shards for t in s["articles"]],
-              "tally": tally(rows), "seconds": round(sum(s["seconds"] for s in shards), 1)}
+              "tally": tally_held(rows) if at_scale else tally(rows),
+              "seconds": round(sum(s["seconds"] for s in shards), 1)}
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(result, fh, ensure_ascii=False, indent=1)
     with open(args.out.replace(".json", "_rows.jsonl"), "w", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    with open(args.out.replace(".json", "_presents.json"), "w", encoding="utf-8") as fh:
-        json.dump({str(s["shard"]): s["present"] for s in shards}, fh, ensure_ascii=False, indent=1)
+    if not at_scale:
+        with open(args.out.replace(".json", "_presents.json"), "w", encoding="utf-8") as fh:
+            json.dump({str(s["shard"]): s["present"] for s in shards}, fh, ensure_ascii=False, indent=1)
     for k, v in result["tally"].items():
         print(f"| {k} | {', '.join(f'{a} {b}' for a, b in v.items())} |")
     return 0

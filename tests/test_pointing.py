@@ -450,6 +450,8 @@ def test_with_the_files_away_a_belief_is_said_unless_something_it_holds_may_answ
     r = Pointer(b2, None, m2.present, point=m2.point, tare=UNIT).ask(BACK, now=2000.0)
     assert r.note_checks and 0.1 <= r.note_checks[0]["chance"] < 0.75
     assert not r.resolved and r.first == "6:00" and r.grounds == "none"
+    # and the statement that may answer is handed over, as a place on a page would be
+    assert r.closest == {"source": "what I hold", "sentence": SENTENCE, "chance": r.note_checks[0]["chance"]}
 
 
 # ---- remembering by the same act as reading: what comes to mind is a short page, read with the unit
