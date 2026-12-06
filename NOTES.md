@@ -1425,3 +1425,29 @@ What the record shows. With one yes worth half a bit and a start near -4, the fi
 **What that says from inside.** A mind that makes a question from a sentence knows two things for certain: that sentence answers it, and that sentence does not answer the near twin. About every other sentence it knows nothing. I had marked the unknown as wrong. On Wikipedia that did no harm, because a paragraph rarely repeats another. In a town it sank the unit. So a unit cannot be drawn from inside without marking what is not known, and what can be measured from inside are two rates only: how often the right place is vouched for, and how often its own near twin gets past. That is what [wake/unit.py](wake/unit.py) should report and promise on. It is not rebuilt yet. Until it is, a model with no unit on record keeps the hand-drawn lines.
 
 Also tried from rows in hand, and it failed: the answer a model expects before looking, added to the question's words, to find the page (the idea known as a hypothetical document). The right paragraph came first for 130 of 160 with the question alone and 129 with the expected answer added, and was among two for 144 and 143. What a mind expects with nothing in front of it is its own history, and that does not find what it has not met.
+
+## 2026-12-06 (later): how much can a mind hold before likeness stops finding it? Counted with no model
+
+The present has had room for 1,500 or 2,000 characters since the first loop, because that loop reads everything it holds at every question. The mind that points does not. A question brings at most nine statements to mind, by the words they share, and only those are put to the model. So its room is no longer set by what a model can read at once. What sets it, then?
+
+Counted on the 57 practice articles already used: 6,214 sentences, each the place of an answer to a question a person wrote. Hold N of them. Ask a question whose sentence is held. Is that sentence among the nine the question's words bring to mind, and is it the first? ([gates/cue.py](gates/cue.py); no model is run.)
+
+| it holds | characters | its sentence is first | among nine | among nine, a shared word counted by its rarity |
+|---|---|---|---|---|
+| 10 sentences | 1,600 | 94% | 96% | (too few to tell) |
+| 100 | 16,000 | 80% | 92% | 96% |
+| 300 | 47,000 | 76% | 89% | 92% |
+| 1,000 | 158,000 | 69% | 84% | 89% |
+| 3,000 | 474,000 | 63% | 81% | 84% |
+| 6,214 | 982,000 | 53% | 74% | 80% |
+| 100, all from one article | 16,000 | 65% | 86% | 90% |
+
+**What a mind can find among what it holds falls slowly.** A hundred times more held costs about twelve points of finding. The bound on the present is interference between things that are alike, and the room it was given was a hundred times smaller than that bound needs.
+
+Three things follow.
+
+- **The room can grow.** At 2,000 characters a mind holds eleven real sentences. At 30,000 it holds about 180 and still has the right one among nine for nine questions in ten, and a question costs the same to answer, because nine are in view either way.
+- **Being first is not enough, and being among nine is.** The right sentence is first for 69% at a thousand held and among nine for 84%. So what comes to mind should be put in front of the model together, and the answer it writes should pick the place. That is the mind that remembers by the same act as it reads. Pointing at the first by words gives away fifteen points.
+- **A rare word is a better cue than a common one.** Counting each shared word by its bits of rarity among what is held finds five points more at a thousand. `Present(rare=True)` does this. It is off until it has been practised.
+
+The trade between holding a sentence and holding a question with its answer was a trade for room. With room a hundred times larger it is no longer the question. The question is what a mind can find again, and which of what it finds it can vouch for.
