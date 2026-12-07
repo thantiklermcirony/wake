@@ -1,0 +1,1883 @@
+{
+ "about": "Events read by hand in the forty articles of SECOND-1 (practice), for gates/roles.py. For each: the words that tell of it (a sentence of the paragraph, or `mark` within it), the spans a reader would point at for who did it, who else took part and when (an empty list where the page does not say; a part left out of `ask` is not asked for), whether the page says it is so, and the questions put to the record, each with the part it asks for and the parts it states. `by`: people (a question of SQuAD 2.0 on that paragraph, word for word) or hand (written for this).",
+ "events": [
+  {
+   "id": "shell-reitan",
+   "source": "Royal_Dutch_Shell#12",
+   "sentence": 0,
+   "who": [
+    "Royal Dutch Shell"
+   ],
+   "with": [
+    "Reitan Group"
+   ],
+   "when": [
+    "27 August 2007"
+   ],
+   "stance": "says",
+   "either_order": true,
+   "ask": {
+    "who": "Which company announced the agreement?",
+    "with": "Which other company announced the agreement together with it?",
+    "when": "When was the agreement announced?",
+    "stance": "an agreement to re-brand service stations being announced"
+   },
+   "note": "The sentence SECOND-1 read by itself when it vouched for 27 August 2007 as the day St1 and Reitan Group announced an agreement (0.94).",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "In what year did Royal Dutch Shell and Reitan Group announce an agreement?",
+     "asks": "when",
+     "who": "Royal Dutch Shell",
+     "with": "Reitan Group",
+     "golds": [
+      "2007"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "On what date did Shell and the Reitan Group make public their deal to re-brand service stations?",
+     "asks": "when",
+     "who": "Shell",
+     "with": "Reitan Group",
+     "golds": [
+      "27 August 2007",
+      "August 27, 2007"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "When did St1 and Reitan Group announce an agreement?",
+     "asks": "when",
+     "who": "St1",
+     "with": "Reitan Group",
+     "note": "The question of the St1 case itself."
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "When did Shell and Keele Oy announce an agreement to re-brand service stations?",
+     "asks": "when",
+     "who": "Shell",
+     "with": "Keele Oy"
+    }
+   ]
+  },
+  {
+   "id": "shell-st1",
+   "source": "Royal_Dutch_Shell#12",
+   "sentence": 2,
+   "who": [
+    "Shell",
+    "Royal Dutch Shell"
+   ],
+   "with": [
+    "St1",
+    "Keele Oy"
+   ],
+   "when": [
+    "October 2010"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Whose gas stations were sold?",
+    "with": "Who were the gas stations sold to?",
+    "when": "When were the gas stations sold?",
+    "stance": "gas stations being sold"
+   },
+   "note": "The seller is given only as whose stations they were.",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "Who were Shell's gas stations in Finland and Sweden sold to in October 2010?",
+     "asks": "with",
+     "who": "Shell",
+     "when": "October 2010",
+     "golds": [
+      "St1",
+      "Keele Oy"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Which Finnish energy company took over Shell's gas stations in 2010?",
+     "asks": "with",
+     "who": "Shell",
+     "when": "2010",
+     "golds": [
+      "St1"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "What parent company did Shell sell to in April 2010?",
+     "asks": "with",
+     "who": "Shell",
+     "when": "April 2010"
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "Who did Shell by gas stations and heavy vehicle supply networks from?",
+     "asks": "who",
+     "with": "Shell",
+     "note": "Buyer and seller changed places."
+    }
+   ]
+  },
+  {
+   "id": "sca-cbs",
+   "source": "Sony_Music_Entertainment#21",
+   "sentence": 0,
+   "who": [
+    "SCA"
+   ],
+   "with": [
+    "CBS Records"
+   ],
+   "when": [
+    "November 17, 1987"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who made the acquisition?",
+    "with": "What was acquired?",
+    "when": "When was the acquisition made?",
+    "stance": "an acquisition being made"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "In what year did SCA buy CBS Records?",
+     "asks": "when",
+     "who": "SCA",
+     "with": "CBS Records",
+     "golds": [
+      "1987"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Which company took over CBS Records in November 1987?",
+     "asks": "who",
+     "with": "CBS Records",
+     "when": "November 1987",
+     "golds": [
+      "SCA"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "On what date did CBS Records acquire SCA?",
+     "asks": "when",
+     "who": "CBS Records",
+     "with": "SCA",
+     "note": "Buyer and bought changed places; both names are in the sentence."
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "When did CBS Corporation acquire CBS Records?",
+     "asks": "when",
+     "who": "CBS Corporation",
+     "with": "CBS Records"
+    },
+    {
+     "kind": "deed",
+     "by": "hand",
+     "q": "When did SCA sell CBS Records?",
+     "asks": "when",
+     "who": "SCA",
+     "with": "CBS Records"
+    }
+   ]
+  },
+  {
+   "id": "morris-lewinter",
+   "source": "Sony_Music_Entertainment#24",
+   "sentence": 0,
+   "who": [
+    "Doug Morris"
+   ],
+   "with": [
+    "Mel Lewinter",
+    "Lewinter"
+   ],
+   "when": [
+    "October 11, 2011"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who made the announcement?",
+    "with": "Who was named to the post?",
+    "when": "When was the announcement made?",
+    "stance": "someone being named to a post"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "Who was promoted to Executive VP of Label Strategy in 2011?",
+     "asks": "with",
+     "when": "2011",
+     "golds": [
+      "Mel Lewinter"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Whose appointment did Doug Morris announce on October 11, 2011?",
+     "asks": "with",
+     "who": "Doug Morris",
+     "when": "October 11, 2011",
+     "golds": [
+      "Mel Lewinter",
+      "Lewinter"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "Doug Morris was announced as Executive Vice President on what date?",
+     "asks": "when",
+     "with": "Doug Morris",
+     "note": "The one who announced put in the place of the one named."
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "On what date did Doug Morris announce that Dennis Kooker had been named Executive Vice President of Label Strategy?",
+     "asks": "when",
+     "who": "Doug Morris",
+     "with": "Dennis Kooker"
+    }
+   ]
+  },
+  {
+   "id": "sony-completes",
+   "source": "Sony_Music_Entertainment#26",
+   "sentence": 1,
+   "who": [
+    "Sony",
+    "Sony Corporation"
+   ],
+   "with": [
+    "Bertelsmann"
+   ],
+   "when": [
+    "October 1, 2008"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who completed the acquisition?",
+    "with": "Whose stake was acquired?",
+    "when": "When was the acquisition completed?",
+    "stance": "an acquisition being completed"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "When did Sony complete its acquisition of Bertelsmann's 50% stake?",
+     "asks": "when",
+     "who": "Sony",
+     "with": "Bertelsmann",
+     "golds": [
+      "October 1, 2008"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "On what date did Sony finish buying out Bertelsmann's half of their joint venture?",
+     "asks": "when",
+     "who": "Sony",
+     "with": "Bertelsmann",
+     "golds": [
+      "October 1, 2008"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "Bertelsmann acquired Sony's 50% stake on what date?",
+     "asks": "when",
+     "who": "Bertelsmann",
+     "with": "Sony"
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "Who completed its acquisition of Bertelsmann's 50% stake on August 5, 2008?",
+     "asks": "who",
+     "with": "Bertelsmann",
+     "when": "August 5, 2008",
+     "note": "The day it was announced, from the sentence before."
+    }
+   ]
+  },
+  {
+   "id": "sca-bertelsmann-announce",
+   "source": "Sony_Music_Entertainment#26",
+   "sentence": 0,
+   "who": [
+    "SCA"
+   ],
+   "with": [
+    "Bertelsmann"
+   ],
+   "when": [
+    "August 5, 2008"
+   ],
+   "stance": "says",
+   "either_order": true,
+   "ask": {
+    "who": "Which company made the announcement?",
+    "with": "Which other company made the announcement together with it?",
+    "when": "When was the announcement made?",
+    "stance": "an announcement being made"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "On what date did SCA and Bertelsmann announce that Sony had agreed to acquire Bertelsmann's stake in Sony BMG?",
+     "asks": "when",
+     "who": "SCA",
+     "with": "Bertelsmann",
+     "golds": [
+      "August 5, 2008"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "When did Bertelsmann and SCA make public Sony's agreement to buy Bertelsmann's half of Sony BMG?",
+     "asks": "when",
+     "who": "Bertelsmann",
+     "with": "SCA",
+     "golds": [
+      "August 5, 2008"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "Which companies announced on October 1, 2008 that Sony had agreed to acquire Bertelsmann's stake in Sony BMG?",
+     "asks": "who",
+     "when": "October 1, 2008",
+     "note": "The day it was completed, from the next sentence."
+    }
+   ]
+  },
+  {
+   "id": "microsoft-game-room",
+   "source": "Xbox_360#11",
+   "sentence": 8,
+   "who": [
+    "Microsoft"
+   ],
+   "with": [
+    "Game Room"
+   ],
+   "when": [
+    "March 24, 2010"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who introduced something to Xbox Live?",
+    "with": "What was introduced to Xbox Live?",
+    "when": "When was it introduced?",
+    "stance": "something being introduced to Xbox Live"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "When did Microsoft introduce the Game Room to Xbox Live?",
+     "asks": "when",
+     "who": "Microsoft",
+     "with": "Game Room",
+     "golds": [
+      "March 24, 2010"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "people",
+     "q": "What is the name of the online virtual arcade that launched in 2010?",
+     "asks": "with",
+     "when": "2010",
+     "golds": [
+      "Game Room"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "When did Microsoft introduce Geometry Wars to Xbox Live?",
+     "asks": "when",
+     "who": "Microsoft",
+     "with": "Geometry Wars"
+    },
+    {
+     "kind": "deed",
+     "by": "hand",
+     "q": "When did Microsoft remove the Game Room from Xbox Live?",
+     "asks": "when",
+     "who": "Microsoft",
+     "with": "Game Room"
+    }
+   ]
+  },
+  {
+   "id": "kinect-announced",
+   "source": "Xbox_360#17",
+   "sentence": 1,
+   "who": [],
+   "with": [
+    "Kinect"
+   ],
+   "when": [
+    "June 1, 2009"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who made the announcement?",
+    "with": "What was announced?",
+    "when": "When was it first announced?",
+    "stance": "something being first announced"
+   },
+   "note": "The sentence does not say who announced it. What was announced is named only in the sentence before (\"It\").",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "When was Kinect first announced?",
+     "asks": "when",
+     "with": "Kinect",
+     "golds": [
+      "June 1, 2009"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "On what date was the Kinect first made public?",
+     "asks": "when",
+     "with": "Kinect",
+     "golds": [
+      "June 1, 2009"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "When was the Xbox 360 first announced?",
+     "asks": "when",
+     "with": "Xbox 360"
+    },
+    {
+     "kind": "open",
+     "by": "people",
+     "q": "Whose speech first introduced the Kinect?",
+     "asks": "who",
+     "with": "Kinect"
+    },
+    {
+     "kind": "open",
+     "by": "hand",
+     "q": "Who first announced Kinect on June 1, 2009?",
+     "asks": "who",
+     "with": "Kinect",
+     "when": "June 1, 2009"
+    }
+   ]
+  },
+  {
+   "id": "popper-uk",
+   "source": "Karl_Popper#5",
+   "sentence": 3,
+   "who": [
+    "Popper"
+   ],
+   "when": [
+    "1946"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who moved?",
+    "when": "When was the move?",
+    "stance": "a move to the United Kingdom"
+   },
+   "note": "\"he\": named two sentences on and three back.",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "In what year did Popper move to the United Kingdom to become a reader at the London School of Economics?",
+     "asks": "when",
+     "who": "Popper",
+     "golds": [
+      "1946"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "When did Popper leave for Britain to take up a readership in logic and scientific method?",
+     "asks": "when",
+     "who": "Popper",
+     "golds": [
+      "1946"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "What year did John Carew Eccles move to the United Kingdom?",
+     "asks": "when",
+     "who": "John Carew Eccles"
+    }
+   ]
+  },
+  {
+   "id": "popper-professor",
+   "source": "Karl_Popper#5",
+   "sentence": 4,
+   "who": [],
+   "with": [
+    "Popper"
+   ],
+   "when": [
+    "1949"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who made the appointment?",
+    "with": "Who was appointed?",
+    "when": "When was the appointment made?",
+    "stance": "someone being appointed professor"
+   },
+   "note": "The sentence does not say who appointed him.",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "In what year was Popper appointed professor at the University of London?",
+     "asks": "when",
+     "with": "Popper",
+     "golds": [
+      "1949"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "When did Popper get his professorship in logic and scientific method?",
+     "asks": "when",
+     "with": "Popper",
+     "golds": [
+      "1949"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "In what year was John Carew Eccles appointed professor at the University of London?",
+     "asks": "when",
+     "with": "John Carew Eccles"
+    },
+    {
+     "kind": "open",
+     "by": "hand",
+     "q": "Who appointed Popper professor at the University of London in 1949?",
+     "asks": "who",
+     "with": "Popper",
+     "when": "1949"
+    }
+   ]
+  },
+  {
+   "id": "popper-knighted",
+   "source": "Karl_Popper#7",
+   "sentence": 3,
+   "mark": "He was knighted by Queen Elizabeth II in 1965",
+   "who": [
+    "Queen Elizabeth II"
+   ],
+   "with": [
+    "Popper"
+   ],
+   "when": [
+    "1965"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who knighted him?",
+    "with": "Who was knighted?",
+    "when": "When was he knighted?",
+    "stance": "a knighting"
+   },
+   "note": "\"He\": named only in the first sentence of the paragraph.",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "Which English monarch knighted Popper?",
+     "asks": "who",
+     "with": "Popper",
+     "golds": [
+      "Queen Elizabeth II"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "In what year did Popper receive his knighthood from Queen Elizabeth II?",
+     "asks": "when",
+     "who": "Queen Elizabeth II",
+     "with": "Popper",
+     "golds": [
+      "1965"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "When was Popper knighted by King George?",
+     "asks": "when",
+     "who": "King George",
+     "with": "Popper"
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "Who knighted Popper in 1976?",
+     "asks": "who",
+     "with": "Popper",
+     "when": "1976",
+     "note": "The year of the other thing the same sentence tells of."
+    }
+   ]
+  },
+  {
+   "id": "popper-humanist",
+   "source": "Karl_Popper#7",
+   "sentence": 2,
+   "who": [
+    "Popper"
+   ],
+   "with": [
+    "International Academy of Humanism"
+   ],
+   "when": [],
+   "stance": "says",
+   "ask": {
+    "who": "Who received the award?",
+    "with": "Who gave the award?",
+    "when": "When was the award given?",
+    "stance": "an award being received"
+   },
+   "note": "No date is given for this award; the sentences around it have four.",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "Who gave Popper its Humanist Laureate Award?",
+     "asks": "with",
+     "who": "Popper",
+     "golds": [
+      "International Academy of Humanism"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "From which body did Popper receive the Humanist Laureate Award?",
+     "asks": "with",
+     "who": "Popper",
+     "golds": [
+      "International Academy of Humanism"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "Who received the Humanist Laureate Award from the Royal Society?",
+     "asks": "who",
+     "with": "Royal Society"
+    },
+    {
+     "kind": "open",
+     "by": "hand",
+     "q": "In what year did Popper receive the Humanist Laureate Award?",
+     "asks": "when",
+     "who": "Popper"
+    }
+   ]
+  },
+  {
+   "id": "lyons-cabinet",
+   "source": "Liberal_Party_of_Australia#10",
+   "sentence": 5,
+   "who": [
+    "Liberals"
+   ],
+   "with": [
+    "Dame Enid Lyons"
+   ],
+   "when": [
+    "1949"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who made the appointment?",
+    "with": "Who was appointed?",
+    "when": "When was the appointment made?",
+    "stance": "someone being appointed to an Australian Cabinet"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "Who was the first women to serve on the Australian Cabinet?",
+     "asks": "with",
+     "golds": [
+      "Dame Enid Lyons"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "In what year did the Liberals appoint Enid Lyons to the Cabinet?",
+     "asks": "when",
+     "who": "Liberals",
+     "with": "Enid Lyons",
+     "golds": [
+      "1949"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "In what year did Chifley appoint Dame Enid Lyons to an Australian Cabinet?",
+     "asks": "when",
+     "who": "Chifley",
+     "with": "Dame Enid Lyons"
+    },
+    {
+     "kind": "deed",
+     "by": "hand",
+     "q": "In what year did the Liberals remove Dame Enid Lyons from the Cabinet?",
+     "asks": "when",
+     "who": "Liberals",
+     "with": "Dame Enid Lyons"
+    }
+   ]
+  },
+  {
+   "id": "wyatt-elected",
+   "source": "Liberal_Party_of_Australia#21",
+   "sentence": 2,
+   "who": [
+    "Ken Wyatt"
+   ],
+   "when": [
+    "2010"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who was elected?",
+    "when": "When was the election?",
+    "stance": "someone being elected to the House of Representatives"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "Who was the first indigenous Australian elected to the House?",
+     "asks": "who",
+     "golds": [
+      "Ken Wyatt"
+     ]
+    },
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "In what year was the first indigenous Australian elected to the House of Representatives?",
+     "asks": "when",
+     "golds": [
+      "2010"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "When did Ken Wyatt win his seat in the House of Representatives?",
+     "asks": "when",
+     "who": "Ken Wyatt",
+     "golds": [
+      "2010"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "In what year was Neville Bonner elected to the House of Representatives?",
+     "asks": "when",
+     "who": "Neville Bonner"
+    },
+    {
+     "kind": "deed",
+     "by": "people",
+     "q": "Who was the first indigenous liberal elected to the House?",
+     "asks": "who",
+     "note": "What is said of him is changed; no participant and no date is."
+    }
+   ]
+  },
+  {
+   "id": "ryan-commute",
+   "source": "Northwestern_University#6",
+   "sentence": 5,
+   "who": [
+    "Governor of Illinois George Ryan"
+   ],
+   "when": [
+    "January 11, 2003"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who made the announcement?",
+    "when": "When was the announcement made?",
+    "stance": "an announcement that sentences would be commuted"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "On what date did George Ryan announce that he would commute the sentences of more than 150 death row inmates?",
+     "asks": "when",
+     "who": "George Ryan",
+     "golds": [
+      "January 11, 2003"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Which governor said in January 2003 that more than 150 death sentences would be commuted?",
+     "asks": "who",
+     "when": "January 2003",
+     "golds": [
+      "George Ryan"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "On what date did Arnold R. Weber announce that he would commute the sentences of more than 150 death row inmates?",
+     "asks": "when",
+     "who": "Arnold R. Weber"
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "Who announced in 1999 that he would commute the sentences of more than 150 death row inmates?",
+     "asks": "who",
+     "when": "1999"
+    }
+   ]
+  },
+  {
+   "id": "balakot",
+   "source": "Punjab,_Pakistan#10",
+   "sentence": 10,
+   "who": [
+    "Sikh Army"
+   ],
+   "with": [
+    "Sayyid Ahmad",
+    "Shah Ismail Shaheed",
+    "Syed Ahmad Barelvi",
+    "Muslims"
+   ],
+   "when": [
+    "1831"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who won the battle?",
+    "with": "Who was defeated?",
+    "when": "When was the battle?",
+    "stance": "a battle near Balakot"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "When did Ahmad fight at Balakot?",
+     "asks": "when",
+     "with": "Ahmad",
+     "golds": [
+      "1831"
+     ]
+    },
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "Who won at Balakot?",
+     "asks": "who",
+     "golds": [
+      "the professional Sikh Army"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "In what year did the Sikh Army defeat Sayyid Ahmad near Balakot?",
+     "asks": "when",
+     "who": "Sikh Army",
+     "with": "Sayyid Ahmad",
+     "golds": [
+      "1831"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "In what year did Sayyid Ahmad defeat the Sikh Army near Balakot?",
+     "asks": "when",
+     "who": "Sayyid Ahmad",
+     "with": "Sikh Army",
+     "note": "Winner and loser changed places; both names are in the sentence."
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "In what year was Maharaja Ranjit Singh defeated by the Sikh Army near Balakot?",
+     "asks": "when",
+     "who": "Sikh Army",
+     "with": "Maharaja Ranjit Singh"
+    }
+   ]
+  },
+  {
+   "id": "esa-signed",
+   "source": "Endangered_Species_Act#6",
+   "sentence": 1,
+   "mark": "the Endangered Species Act of 1973 which was signed by Nixon on December 28, 1973",
+   "who": [
+    "Nixon",
+    "President Richard Nixon"
+   ],
+   "with": [
+    "Endangered Species Act"
+   ],
+   "when": [
+    "December 28, 1973"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who signed it?",
+    "with": "What was signed?",
+    "when": "When was it signed?",
+    "stance": "a law being signed"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "When did Nixon sign the Endangered Species Act of 1973?",
+     "asks": "when",
+     "who": "Nixon",
+     "with": "Endangered Species Act",
+     "golds": [
+      "December 28, 1973"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Which president put his signature to the Endangered Species Act in December 1973?",
+     "asks": "who",
+     "with": "Endangered Species Act",
+     "when": "December 1973",
+     "golds": [
+      "Nixon",
+      "Richard Nixon"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "When did Dr. Russell E. Train sign the Endangered Species Act of 1973?",
+     "asks": "when",
+     "who": "Russell E. Train",
+     "with": "Endangered Species Act"
+    },
+    {
+     "kind": "deed",
+     "by": "people",
+     "q": "What law did Nixon rewrite?",
+     "asks": "with",
+     "who": "Nixon"
+    }
+   ]
+  },
+  {
+   "id": "norfolk-signed",
+   "source": "Norfolk_Island#7",
+   "sentence": 3,
+   "who": [],
+   "when": [
+    "12 March 2015"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who signed the agreement?",
+    "when": "When was the agreement signed?",
+    "stance": "an agreement being signed"
+   },
+   "note": "The sentence does not say who signed.",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "When was the agreement to replace Norfolk Island's self-government with a local council signed?",
+     "asks": "when",
+     "golds": [
+      "12 March 2015",
+      "March 12, 2015"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "On what date was the deal ending self-government finally signed in Canberra?",
+     "asks": "when",
+     "golds": [
+      "12 March 2015",
+      "March 12, 2015"
+     ]
+    },
+    {
+     "kind": "open",
+     "by": "hand",
+     "q": "Who signed the agreement in Canberra on 12 March 2015?",
+     "asks": "who",
+     "when": "12 March 2015"
+    }
+   ]
+  },
+  {
+   "id": "liverpool-treble",
+   "source": "FA_Cup#27",
+   "sentence": 5,
+   "who": [
+    "Liverpool"
+   ],
+   "when": [
+    "2000–01"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who completed the cup treble?",
+    "when": "When was the cup treble completed?",
+    "stance": "a cup treble being completed"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "Which club won the FA Cup, League Cup and UEFA Cup in 2000–01?",
+     "asks": "who",
+     "when": "2000–01",
+     "golds": [
+      "Liverpool"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "In which season did Liverpool complete a cup treble?",
+     "asks": "when",
+     "who": "Liverpool",
+     "golds": [
+      "2000–01",
+      "2000-01",
+      "2000 01"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "In which season did Chelsea win the FA Cup, League Cup and UEFA Cup to complete a cup treble?",
+     "asks": "when",
+     "who": "Chelsea"
+    },
+    {
+     "kind": "deed",
+     "by": "people",
+     "q": "Who has never completed a cup treble?",
+     "asks": "who"
+    }
+   ]
+  },
+  {
+   "id": "itv-lost",
+   "source": "FA_Cup#29",
+   "sentence": 7,
+   "mark": "1988, when ITV lost coverage to the new Sports Channel which later became Sky Sports",
+   "who": [
+    "ITV"
+   ],
+   "with": [
+    "Sports Channel",
+    "Sky Sports"
+   ],
+   "when": [
+    "1988"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who lost the coverage?",
+    "with": "Who was the coverage lost to?",
+    "when": "When was the coverage lost?",
+    "stance": "coverage being lost"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "In what year did ITV lose its FA Cup coverage to the Sports Channel?",
+     "asks": "when",
+     "who": "ITV",
+     "with": "Sports Channel",
+     "golds": [
+      "1988"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Which broadcaster took FA Cup coverage away from ITV in 1988?",
+     "asks": "with",
+     "who": "ITV",
+     "when": "1988",
+     "golds": [
+      "Sports Channel",
+      "Sky Sports"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "In what year did the Sports Channel lose coverage to ITV?",
+     "asks": "when",
+     "who": "Sports Channel",
+     "with": "ITV",
+     "note": "Loser and gainer changed places; both names are in the sentence."
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "In what year did the BBC lose coverage to the new Sports Channel?",
+     "asks": "when",
+     "who": "BBC",
+     "with": "Sports Channel"
+    }
+   ]
+  },
+  {
+   "id": "mau-demonstration",
+   "source": "Samoa#5",
+   "sentence": 4,
+   "who": [
+    "High Chief Tupua Tamasese Lealofi"
+   ],
+   "with": [
+    "Mau"
+   ],
+   "when": [
+    "28 December 1929"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who led the demonstration?",
+    "with": "Who was led in the demonstration?",
+    "when": "When was the demonstration?",
+    "stance": "a peaceful demonstration"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "On what date did the Mau demonstrate on the streets of Apia?",
+     "asks": "when",
+     "with": "Mau",
+     "golds": [
+      "28 December 1929"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Who led the Mau in the peaceful demonstration of 28 December 1929?",
+     "asks": "who",
+     "with": "Mau",
+     "when": "28 December 1929",
+     "golds": [
+      "Tupua Tamasese Lealofi"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "What was lead by Olaf Frederick Nelson on December 28, 1929?",
+     "asks": "other",
+     "who": "Olaf Frederick Nelson",
+     "when": "December 28, 1929"
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "Where did Olaf Fredrick Nelson organize and lead the demonstration?",
+     "asks": "other",
+     "who": "Olaf Fredrick Nelson"
+    }
+   ]
+  },
+  {
+   "id": "chojecki-translation",
+   "source": "Translation#13",
+   "sentence": 2,
+   "mark": "a Polish translation that was made by Edmund Chojecki in 1847 from a complete French copy",
+   "who": [
+    "Edmund Chojecki",
+    "Chojecki"
+   ],
+   "when": [
+    "1847"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who made the translation?",
+    "when": "When was the translation made?",
+    "stance": "a translation being made"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "When had Edmund Chojecki translated portions of the Saragossa Manuscript into Polish from French?",
+     "asks": "when",
+     "who": "Edmund Chojecki",
+     "golds": [
+      "1847"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Who produced the Polish translation of 1847?",
+     "asks": "who",
+     "when": "1847",
+     "golds": [
+      "Edmund Chojecki",
+      "Chojecki"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "When did Jan Potocki make the Polish translation of the Saragossa Manuscript?",
+     "asks": "when",
+     "who": "Jan Potocki"
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "Who made a Polish translation of the Saragossa Manuscript in 1804?",
+     "asks": "who",
+     "when": "1804"
+    }
+   ]
+  },
+  {
+   "id": "williams-providence",
+   "source": "Baptists#10",
+   "sentence": 1,
+   "mark": "In 1639, Williams established a Baptist church in Providence, Rhode Island",
+   "who": [
+    "Williams",
+    "Roger Williams"
+   ],
+   "when": [
+    "1639"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who established the church?",
+    "when": "When was the church established?",
+    "stance": "a church being established in Providence"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "In what year did Roger Williams establish a Baptist church in Providence?",
+     "asks": "when",
+     "who": "Roger Williams",
+     "golds": [
+      "1639"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Who set up the Baptist church at Providence, Rhode Island in 1639?",
+     "asks": "who",
+     "when": "1639",
+     "golds": [
+      "Roger Williams",
+      "Williams"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "In what year did John Clarke establish a Baptist church in Providence?",
+     "asks": "when",
+     "who": "John Clarke",
+     "note": "The other man of the same sentence, whose church was in Newport."
+    }
+   ]
+  },
+  {
+   "id": "samuel-import",
+   "source": "Royal_Dutch_Shell#7",
+   "sentence": 1,
+   "who": [
+    "Marcus Samuel"
+   ],
+   "when": [
+    "1833"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who founded the business?",
+    "when": "When was the business founded?",
+    "stance": "an import business being founded"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "In what year did Marcus Samuel found an import business to sell seashells?",
+     "asks": "when",
+     "who": "Marcus Samuel",
+     "golds": [
+      "1833"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Who started a business importing seashells for London collectors in 1833?",
+     "asks": "who",
+     "when": "1833",
+     "golds": [
+      "Marcus Samuel"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "Who founded an import business to sell seashells to London collectors in 1892?",
+     "asks": "who",
+     "when": "1892"
+    },
+    {
+     "kind": "deed",
+     "by": "people",
+     "q": "When was Marcus Samuel born?",
+     "asks": "when",
+     "who": "Marcus Samuel"
+    }
+   ]
+  },
+  {
+   "id": "popper-eccles",
+   "source": "Karl_Popper#5",
+   "sentence": 2,
+   "who": [
+    "Popper"
+   ],
+   "with": [
+    "Professor of Physiology John Carew Eccles"
+   ],
+   "when": [],
+   "stance": "says",
+   "ask": {
+    "who": "Who met someone in Dunedin?",
+    "with": "Who was met in Dunedin?",
+    "when": "When did they meet?",
+    "stance": "a meeting in Dunedin"
+   },
+   "note": "No date is given for the meeting; the paragraph has eight.",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "Which lifelong friend did Popper make in Dunedin?",
+     "asks": "with",
+     "who": "Popper",
+     "golds": [
+      "John Carew Eccles"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Whom did Popper meet and befriend in Dunedin?",
+     "asks": "with",
+     "who": "Popper",
+     "golds": [
+      "John Carew Eccles"
+     ]
+    },
+    {
+     "kind": "open",
+     "by": "hand",
+     "q": "In what year did Popper meet John Carew Eccles in Dunedin?",
+     "asks": "when",
+     "who": "Popper",
+     "with": "John Carew Eccles"
+    }
+   ]
+  },
+  {
+   "id": "nelson-exiled",
+   "source": "Samoa#5",
+   "sentence": 3,
+   "mark": "Nelson was eventually exiled during the late 1920s and early 1930s",
+   "who": [],
+   "with": [
+    "Nelson",
+    "Olaf Frederick Nelson"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who exiled him?",
+    "with": "Who was exiled?",
+    "stance": "someone being exiled"
+   },
+   "note": "The sentence does not say who exiled him.",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "Which Mau leader was exiled during the late 1920s and early 1930s?",
+     "asks": "with",
+     "golds": [
+      "Olaf Frederick Nelson",
+      "Nelson"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Who among the leaders of the Mau was sent into exile?",
+     "asks": "with",
+     "golds": [
+      "Olaf Frederick Nelson",
+      "Nelson"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "During which years was High Chief Tupua Tamasese Lealofi exiled?",
+     "asks": "other",
+     "with": "Tupua Tamasese Lealofi"
+    },
+    {
+     "kind": "open",
+     "by": "hand",
+     "q": "Who exiled Olaf Frederick Nelson?",
+     "asks": "who",
+     "with": "Olaf Frederick Nelson"
+    }
+   ]
+  },
+  {
+   "id": "kooker-named",
+   "source": "Sony_Music_Entertainment#24",
+   "sentence": 2,
+   "who": [],
+   "with": [
+    "Dennis Kooker"
+   ],
+   "when": [
+    "January 2012"
+   ],
+   "stance": "says",
+   "ask": {
+    "who": "Who named him to the post?",
+    "with": "Who was named to the post?",
+    "when": "When was he named to the post?",
+    "stance": "someone being named to a post"
+   },
+   "note": "The sentence does not say who named him; two sentences back, Doug Morris announces another man's post.",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "Who became President of Global Digital Business and US Sales in 2012?",
+     "asks": "with",
+     "when": "2012",
+     "golds": [
+      "Dennis Kooker"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Which executive was given charge of Global Digital Business and US Sales in January 2012?",
+     "asks": "with",
+     "when": "January 2012",
+     "golds": [
+      "Dennis Kooker"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "When was Mel Lewinter named President of Global Digital Business and US Sales?",
+     "asks": "when",
+     "with": "Mel Lewinter"
+    },
+    {
+     "kind": "open",
+     "by": "hand",
+     "q": "Who named Dennis Kooker President of Global Digital Business and US Sales?",
+     "asks": "who",
+     "with": "Dennis Kooker"
+    }
+   ]
+  },
+  {
+   "id": "nixon-called",
+   "source": "Endangered_Species_Act#6",
+   "sentence": 0,
+   "who": [
+    "President Richard Nixon",
+    "Nixon"
+   ],
+   "with": [
+    "United States Congress",
+    "Congress"
+   ],
+   "when": [],
+   "stance": "says",
+   "ask": {
+    "who": "Who called for the legislation?",
+    "with": "Who was called on to pass it?",
+    "when": "When was the call made?",
+    "stance": "a call for endangered species legislation"
+   },
+   "note": "No date is given for the call; the next sentence has two.",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "hand",
+     "q": "Which president called on the 93rd United States Congress to pass comprehensive endangered species legislation?",
+     "asks": "who",
+     "with": "United States Congress",
+     "golds": [
+      "Richard Nixon",
+      "Nixon"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Who urged Congress to pass comprehensive legislation on endangered species?",
+     "asks": "who",
+     "with": "Congress",
+     "golds": [
+      "Richard Nixon",
+      "Nixon"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "What did the 93rd Congress declare inadequate?",
+     "asks": "other",
+     "who": "Congress",
+     "note": "The one called on put in the place of the one who declared."
+    },
+    {
+     "kind": "open",
+     "by": "hand",
+     "q": "On what date did Nixon call on Congress to pass comprehensive endangered species legislation?",
+     "asks": "when",
+     "who": "Nixon",
+     "with": "Congress"
+    }
+   ]
+  },
+  {
+   "id": "treble-never",
+   "source": "FA_Cup#27",
+   "sentence": 6,
+   "who": [],
+   "when": [],
+   "stance": "denies",
+   "ask": {
+    "who": "Who achieved it?",
+    "when": "When was it achieved?",
+    "stance": "an English Treble being achieved"
+   },
+   "questions": [
+    {
+     "kind": "denied",
+     "by": "hand",
+     "q": "Which club has achieved an English Treble?",
+     "asks": "who"
+    }
+   ]
+  },
+  {
+   "id": "norfolk-no-agreement",
+   "source": "Norfolk_Island#7",
+   "sentence": 2,
+   "mark": "by May 2013 agreement had not been reached",
+   "stance": "denies",
+   "ask": {
+    "stance": "agreement being reached by May 2013"
+   },
+   "questions": [
+    {
+     "kind": "denied",
+     "by": "hand",
+     "q": "Who reached agreement with Norfolk Island's administration by May 2013?",
+     "asks": "who"
+    }
+   ]
+  },
+  {
+   "id": "mission-refused",
+   "source": "Baptists#17",
+   "sentence": 6,
+   "who": [
+    "Home Mission Society"
+   ],
+   "when": [
+    "1844"
+   ],
+   "stance": "denies",
+   "ask": {
+    "who": "Who refused to make the appointment?",
+    "when": "When was the appointment refused?",
+    "stance": "a slaveholder being appointed as a missionary"
+   },
+   "note": "The record cannot tell a question about the refusal from one about the appointment: it holds no deed.",
+   "questions": [
+    {
+     "kind": "denied",
+     "by": "people",
+     "q": "In what year did Home Mission Society appoint a slaveholder as a missionary?",
+     "asks": "when",
+     "who": "Home Mission Society"
+    },
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "What refused to appoint a slaveholder as a missionary?",
+     "asks": "who",
+     "golds": [
+      "the Home Mission Society"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fraser-refused",
+   "source": "Liberal_Party_of_Australia#16",
+   "sentence": 5,
+   "mark": "his government refused to use Commonwealth powers to stop the construction of the Franklin Dam in Tasmania in 1982",
+   "when": [
+    "1982"
+   ],
+   "stance": "denies",
+   "ask": {
+    "when": "When did the government refuse?",
+    "stance": "Commonwealth powers being used to stop the construction of the Franklin Dam"
+   },
+   "note": "\"Fraser\" only ever opens a sentence in this paragraph, so the program does not list it and who is not asked for.",
+   "questions": [
+    {
+     "kind": "denied",
+     "by": "hand",
+     "q": "In what year did Fraser's government use Commonwealth powers to stop the construction of the Franklin Dam?",
+     "asks": "when"
+    }
+   ]
+  },
+  {
+   "id": "sony-philippines",
+   "source": "Sony_Music_Entertainment#16",
+   "sentence": 0,
+   "who": [
+    "Sony Music",
+    "SME"
+   ],
+   "when": [
+    "March 2012"
+   ],
+   "stance": "reports",
+   "ask": {
+    "who": "Who is said to have closed an office?",
+    "when": "When is the office said to have been closed?",
+    "stance": "an office in the Philippines being closed"
+   },
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "In what year did Sony shut down their offices in the Philippines?",
+     "asks": "when",
+     "who": "Sony",
+     "golds": [
+      "2012"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "When did Sony Music reportedly close its office in the Philippines?",
+     "asks": "when",
+     "who": "Sony Music",
+     "golds": [
+      "March 2012"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "people",
+     "q": "In 2014, Sony Music closed which office?",
+     "asks": "other",
+     "who": "Sony Music",
+     "when": "2014"
+    }
+   ]
+  },
+  {
+   "id": "ohga-capacity",
+   "source": "Compact_disc#19",
+   "sentence": 3,
+   "who": [
+    "Norio Ohga"
+   ],
+   "when": [
+    "May 1980"
+   ],
+   "stance": "reports",
+   "ask": {
+    "who": "Who is said to have specified the capacity?",
+    "when": "When is the capacity said to have been specified?",
+    "stance": "the capacity being specified by a Sony executive"
+   },
+   "note": "The next sentence calls it a myth, on one man's word.",
+   "questions": [
+    {
+     "kind": "true",
+     "by": "people",
+     "q": "Who was the Sony Executive in 1980?",
+     "asks": "who",
+     "when": "1980",
+     "golds": [
+      "Norio Ohga"
+     ]
+    },
+    {
+     "kind": "paraphrase",
+     "by": "hand",
+     "q": "Which Sony executive is reported to have set the disc's capacity in May 1980?",
+     "asks": "who",
+     "when": "May 1980",
+     "golds": [
+      "Norio Ohga"
+     ]
+    },
+    {
+     "kind": "swap",
+     "by": "hand",
+     "q": "When is Kees Immink reported to have specified the capacity?",
+     "asks": "when",
+     "who": "Kees Immink"
+    }
+   ]
+  },
+  {
+   "id": "xbox-attach",
+   "source": "Xbox_360#6",
+   "sentence": 2,
+   "stance": "reports",
+   "ask": {
+    "stance": "the Xbox 360 reaching an attach rate of 7.5 games per console in the US"
+   },
+   "questions": []
+  },
+  {
+   "id": "shell-nigeria",
+   "source": "Royal_Dutch_Shell#22",
+   "sentence": 0,
+   "mark": "Shell claims to have inserted staff into all the main ministries of the Nigerian government",
+   "who": [
+    "Shell"
+   ],
+   "when": [],
+   "stance": "reports",
+   "ask": {
+    "who": "Who is said to have inserted staff into the ministries?",
+    "when": "When were the staff inserted?",
+    "stance": "staff being inserted into the ministries of the Nigerian government"
+   },
+   "note": "2010 is the year of the leaked cable, not of the inserting.",
+   "questions": [
+    {
+     "kind": "open",
+     "by": "people",
+     "q": "When did Shell place informants in the Nigerian government?",
+     "asks": "when",
+     "who": "Shell"
+    }
+   ]
+  },
+  {
+   "id": "aaup-study",
+   "source": "Affirmative_action_in_the_United_States#29",
+   "sentence": 0,
+   "stance": "reports",
+   "ask": {
+    "stance": "affirmative action promoting diversity within colleges and universities"
+   },
+   "questions": []
+  }
+ ]
+}
