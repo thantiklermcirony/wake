@@ -2370,3 +2370,99 @@ This is the third time an instrument that has this model rewrite something has f
 **Danny's own picture, a father and children,** is the same thing in the oldest words there are for it: the children go out, read what is new and bring back what they think they found; the father holds only what is known and says yes, no or not known by looking. In computing it is propose and verify, an open world and a closed one. What this weekend puts on it is one condition: the father cannot be the same model asked again, because then the two make the same mistakes. He has to be what is kept and a program that matches against it.
 
 **What this is not.** Not a frozen result. The articles are in use and I had read rows about them. One model at one size. "True" is by the strict scorer, which this run again shows calling right answers wrong. The count on the 147 was made after the fact. The reading by itself is the reading SECOND-1 showed to be the poorer one, used here only because it is where St1 was seen.
+
+## 2026-12-07: the parts of an event pointed at before any claim, and questions joined to the record (commit fe4c412): the join is right and this model cannot fill the record. It points no better than taking the first name offered, and the verifier was far better on these questions than I said
+
+Forecast: [PREREG/ROLES-1.md](PREREG/ROLES-1.md), written before the run. Record: `RESULT/practice/ROLES-fe4c412-qwen-1.5b.json` and its rows. A pilot, practice, on the call of Danny's other reader: change what Wake produces, have it point at the parts of an event one short answer at a time with the claim hidden, let a program check whether a question's parts belong to that event, and put a record checked by hand beside it so a failure can be put down to the pointing or to the joining.
+
+37 events read by hand in 27 paragraphs of the articles of SECOND-1 ([gates/roles_events.json](gates/roles_events.json)): the spans for who did it, who else took part and when, empty where the page does not say, and whether the page says it is so (28), says it is not (4) or says that someone reports it (5). A program lists the paragraph's names and dates and shows them nine at a time; the model replies with a number, or 0 for none of these. Each event was asked in its own words, by hand ("Who made the acquisition?"), and the same way as every other ("Who or what do the words between << and >> say did it?"). 123 questions with their parts marked by hand, 38 of them people's own, were then joined to the record by code and put to the mind as it is, reading the marked sentence by itself at 3 in 4. 29 of 44 forecast lines held.
+
+**The pointing, in the event's own words.**
+
+| | forecast | counted | |
+|---|---|---|---|
+| the reply would begin with a number it was offered | 80 to 86 of 86 | 85 | held |
+| **right, every part** | 60 to 74 of 86 | **56** (the first span offered: 54) | missed, low |
+| who, where the page has it | 19 to 25 of 27 | 21 (first offered: 16) | held |
+| who else | 13 to 18 of 20 | 11 (12) | missed, low |
+| when | 24 to 28 of 28 | 23 (26) | missed, low |
+| named only outside the marked words ("he", "It") | 2 to 5 of 6 | **0** | missed |
+| **where the page does not say: it says none** | 2 to 6 of 11 | **1** | missed |
+| it says so: it happened | 24 to 28 of 28 | 28 | held |
+| it did not | 2 to 4 of 4 | 3 | held |
+| someone reports it | 1 to 4 of 5 | **0** | missed |
+| whole records right, every part and the stance | 12 to 24 of 37 | 12 | held |
+| surer where it is right than where it is wrong | 0.60 to 0.85 | 0.80 | held |
+
+The act is performed: 85 times in 86 the reply would have begun with one of the numbers offered. It does not carry the record. Of the 75 parts the page has it pointed at 55, and a program that takes the first span offered every time gets 54. It is not that program. It took the first of its nine 44 times in 86, and it beats it on who (21 against 16) and loses to it on when (23 against 26). But the sum is the same, and the four things a record needs most are the four it did not do:
+
+- **"he" and "It": 0 of 6.** Asked who moved, of "he moved to the United Kingdom", it pointed at the United Kingdom, with Popper in the same nine. Asked who was knighted, it pointed at "Insignia"; in the nine that held "Popper" it chose "Services". Asked who met someone in Dunedin and who was met, it gave Eccles and then Popper: both names found, the wrong way round.
+- **The edge: 1 of 11.** Where the page does not give a part it filled one in ten times. Who signed the agreement in Canberra: "Canberra". Who announced Kinect: Steve Ballmer, from three sentences on. Who named Dennis Kooker: Doug Morris, who two sentences back announces another man's post. When Nixon called on Congress: the day he signed the Act. The one time it said none was of an English Treble, which the page says nobody has achieved.
+- **"Someone reports it": 0 of 5.** "Reportedly closed", "claims to have inserted", "according to Microsoft": each time it said the passage says it happened, at 0.999 or more.
+- **Who did what to whom.** It gave the appointee for the one who appointed (Lyons), the buyer for the seller (St1) and the other man of the sentence for Williams.
+
+Showing nine at a time worked as badly as that last list suggests it would. 39 parts were shown in more than one nine. Of the 71 nines that held no right span it said 0 in 9 and picked something in 62. The right span then won where the winners met 18 times and lost once; it was lost in its own nine 16 times.
+
+Three of the misses are partly mine. I asked "When was it introduced?" of the Game Room and "it" could be the service the paragraph is about; it gave the service's date. Not offering "who else" what was taken for "who" made a second error certain after a first: where it took Popper for the one who appointed, Popper could no longer be the one appointed. And for what was announced it pointed at "Project Natal", the codename the sentence gives for Kinect, which a reader would accept and a join by name cannot use.
+
+**Asked the same way of every event.**
+
+| | forecast | counted | |
+|---|---|---|---|
+| right, every part | 45 to 64 of 86 | **30** | missed, low |
+| fewer than in its own words | 6 to 22 | 26 | missed |
+| who, who else, when | 14 to 22, 7 to 14, 23 to 29 | 8, 3, 19 | missed, all three |
+| it happened, it did not, someone reports it | 23 to 28, 0 to 2, 0 to 3 | 27, 0, 1 | held |
+
+Well under taking the first span offered. Here it did say none: 16 times, 14 of them where the page has the part. So it can use the 0. It uses it where the question is strange to it, not where the page is silent.
+
+**The questions.** Right answers to the 63 true ones and paraphrases, and answers given to the 60 that should get none:
+
+| | by hand (known) | as pointed | the verifier | both | the verifier, where the record by hand does not object |
+|---|---|---|---|---|---|
+| true and paraphrase right, of 63 | 62 | 31 | **48** | 26 | **47** |
+| swaps answered, of 39 | 0 | 1 | 3 | 0 | 0 |
+| the St1 question | no | no | **yes, at 0.94** | no | no |
+| open answered, of 10 | 0 | 4 | 2 | 1 | 0 |
+| denied answered, of 4 | 0 | 1 | 0 | 0 | 0 |
+| deed answered, of 7 | 7 | 6 | 0 | 0 | 0 |
+| true ones answered wrongly | 0 | 5 | 0 | 0 | 0 |
+
+| | forecast | counted | |
+|---|---|---|---|
+| as pointed: true and paraphrase right | 38 to 52 | 31 | missed, low |
+| as pointed: swaps, open, denied, deed answered | 0 to 6, 4 to 8, 0 to 2, 4 to 7 | 1, 4, 1, 6 | held, all four |
+| **the verifier: true and paraphrase right** | 10 to 26 | **48** | missed: far more |
+| the verifier: swaps, open, denied, deed answered | 1 to 6, 0 to 3, 0 to 2, 0 to 3 | 3, 2, 0, 0 | held, all four |
+| both: true and paraphrase right | 7 to 22 | 26 | missed, high |
+| both: swaps, open, denied, deed answered | 0 to 2, 0 to 2, 0 to 1, 0 to 3 | 0, 1, 0, 0 | held, all four |
+| the St1 question: as pointed, the verifier, both | no, yes, no | no, yes, no | held, all three |
+| true questions lost by the pointing | 10 to 24 | 31 | missed, high |
+| wrong answers let through by the pointing (swap, open, denied) | 4 to 13 | 6 | held |
+| the verifier with the paragraph's "can": right, against alone | within 4 | 49 against 48 | held |
+| on both sides: what the question asks for | 85 to 115 of 123 | 95 | held |
+| on both sides: true and paraphrase right; swaps answered | 24 to 44; 0 to 8 | 27; 4 | held, both |
+
+**I had the verifier wrong, and that is the larger of my two misses.** I said it would answer 10 to 26 of the 63 and it answered 48, with none of them wrong. I carried over VIEW-1's rate, where it vouched for a third of what it read right, to questions of another kind. These are plain questions about one clear event in one sentence, 19 of them people's own. It read all 63 right from the sentence by itself and gave them 0.87 at the middle; the swaps got 0.16 at the middle. The mind as it is does this job well.
+
+**What it gets wrong here is one kind of thing.** Five answers of 60, all of them cases where what the question is about is not what the sentence is about, and the sentence read alone cannot show it:
+
+- "When did St1 and Reitan Group announce an agreement?": 27 August 2007, at 0.94, as in SECOND-1. A changed participant.
+- "Doug Morris was announced as Executive Vice President on what date?" (people's): October 11, 2011, at 0.90. He made the announcement. Every name of the question is in the sentence.
+- "When was the Xbox 360 first announced?" of "It was first announced on June 1, 2009": at 0.84. The sentence alone does not say what "It" is, so the question supplied it.
+- "Who appointed Popper professor ... in 1949?": the sentence said back, at 0.81. The page does not say who.
+- "When did Shell place informants in the Nigerian government?" (people's): 2010, at 0.85. That is the year of the cable.
+
+**The record written by hand stops all five and costs one right answer: 47 right, none wrong, against 48 and 5.** The one it costs is known beforehand: "What refused to appoint a slaveholder as a missionary?", where the record says the appointing is not so and cannot tell the refusing from it. This arm had no forecast; it was counted in the same run. It is the first time in this project that a check made no model call and took away every wrong answer the mind gave on a set. It is also 123 questions about events I chose, with both sides of the join marked by my hand.
+
+**The record as the model pointed it out does not do that.** Standing alone it answers 31 right and 17 wrong. As a veto on the verifier it stops the three swaps, St1 among them, and one of the two open ones, and takes 22 right answers with them: 26 right, 1 wrong. The price is the wrong parts: a true question is refused because the record has "7-Eleven" where the page has Royal Dutch Shell. Where it went wrong, by the count the reader asked for: 31 true questions were lost by the pointing and 1 by the join itself; of wrong answers, 6 were let through by the pointing and 7 by the join itself, the seven with a changed deed, which the record does not hold. **It is the extraction. The join is sound.**
+
+**The question's own parts, pointed out the same way** (no forecast was missed here): what it asks for 95 of 123, what it states 130 of 203. With both sides pointed the join answers 27 right and 23 wrong.
+
+**Counted after the results, with no forecast: a line on how sure it was.** Keeping only parts it pointed at with 0.8 or more turns six more of the eleven silent parts into "none" (7 of 11) and still keeps 20 wrong parts in 68. Its surest wrong ones are as sure as its right ones: Lyons as the one who appointed at 0.99, St1 as the seller at 0.99, Canberra as the signer at 0.97. Used as a veto, the record cut at any line from 0.8 to 0.98 gives 11 to 19 right answers. That is not the cure.
+
+**By the rules written beforehand.** One branch was met: in its own words beat the same-for-all by 26 parts, so the question has to come from the event's words and something has to write it. The others were not: 55 of 75 parts is between the lines I drew for "can be kept" (64) and "fails at this size" (45), "none" was said once where I asked for seven, and I drew no line at all for the verifier being this good. What I can say is narrower than any branch: pointing among names, at 1.5B, does not make a record that can stand between the mind and an answer.
+
+**What it changes.** The reader's question has its answer: the failure is the pointing, and the join does what it was meant to. And the worth of the record is now measured, on a small set: with a right record the mind's five wrong answers go and one right one with them. What is not known is whether the pointing fails for the size of the reader or for the act. A record is made once, when a page is first read, so a slower reader could make it and the small one answer. That is the next run: the same 37 events, pointing only, with the larger readers the test machines already have.
+
+**What this is not.** Not a frozen result and not a rate. I chose the events and wrote every record and 85 of the 123 questions knowing the method. The by-hand column is as clean as it is partly because one hand wrote both sides of the join. The span finder was fitted to these paragraphs. Five wrong answers is a small number to have removed. One model at one size.
