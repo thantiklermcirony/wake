@@ -278,3 +278,37 @@ def test_the_command_line_checks_and_counts(tmp_path):
     assert got["practice"] is True and got["forecast"] == "PREREG/ROLES-1.md" and got["tally"]["events"] == 2
     rows = [json.loads(x) for x in (tmp_path / "ROLES_rows.jsonl").read_text(encoding="utf-8").splitlines()]
     assert [r["id"] for r in rows] == ["room", "kinect"]
+
+
+def test_another_reader_makes_the_records_and_the_first_runs_answers_are_checked_against_them(tmp_path):
+    # the first run: the mind answers, and vouches for the swap
+    first = roles.run_shard(Finger([], reads={TRUE_Q: [("March 24, 2010", "March 24, 2010", 0.95)],
+                                              SWAP_Q: [("March 24, 2010", "March 24, 2010", 0.95)]}),
+                            DATA, UNIT, TARE, evs=EVENTS, log=lambda s: None)
+    # another reader: it points the records out right, and is asked nothing else
+    b = Finger([("<<On March 24", "Who introduced it?", "Microsoft"), ("<<On March 24", "What was introduced?", "Game Room"),
+                ("<<On March 24", "When was it introduced?", "March 24, 2010"), ("<<On March 24", "this happened", "1"),
+                ("<<It was first", "What was announced?", "Kinect"), ("<<It was first", "When was it announced?", "June 1, 2009"),
+                ("<<It was first", "this happened", "1")])
+    res = roles.run_shard(b, DATA, evs=EVENTS, log=lambda s: None, records_only=True)
+    assert all("Question:" not in m[-1]["content"] and "ask for" not in m[-1]["content"] for m in b.seen)
+    q = res["rows"][0]["questions"][1]
+    assert "verifier" not in q and "pointed" not in q and q["every_name_and_number_in"]["the_paragraph"]
+
+    alone = roles.tally(json.loads(json.dumps(res["rows"])))
+    assert set(alone["the_questions"]) == {"by_hand", "as_pointed", "as_pointed_asked_the_same_of_all"}
+    assert alone["the_questions"]["as_pointed"]["in_all"] == {"right": 1, "of": 1, "wrong": 0, "asked": 3}
+    assert "the_questions_own_parts" not in alone and alone["pointing"]["asked_of_it"]["every_part"]["right"] == 6
+
+    shards, rows = tmp_path / "out", tmp_path / "FIRST_rows.jsonl"
+    os.makedirs(shards)
+    (shards / "roles_0.json").write_text(json.dumps(res), encoding="utf-8")
+    rows.write_text("\n".join(json.dumps(r) for r in first["rows"]) + "\n", encoding="utf-8")
+    out = tmp_path / "ROLES-other.json"
+    assert roles.main(["tally", "--shards", str(shards), "--verifier", str(rows), "--out", str(out)]) == 0
+    got = json.loads(out.read_text(encoding="utf-8"))
+    assert got["forecast"] == "PREREG/ROLES-2.md" and got["the_verifier_is_from"] == str(rows)
+    t = got["tally"]["the_questions"]
+    assert t["the_verifier"]["swap"]["wrong"] == 1 and t["the_verifier"]["true"]["right"] == 1      # the first run's answers
+    assert t["both"]["swap"]["held_back"] == 1 and t["both"]["true"]["right"] == 1                  # checked by this record
+    assert t["both_asked_the_same_of_all"]["true"]["held_back"] == 1                                # no record, no answer

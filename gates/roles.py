@@ -34,6 +34,10 @@ or to the joining (by hand wrong).
     python -m gates.roles check --data squad/train-v2.0.json
     python -m gates.roles run --model M --data squad/train-v2.0.json --part 0 --of 3 --out out/roles-qwen-1.5b/roles_0.json
     python -m gates.roles tally --shards out/roles-qwen-1.5b --out RESULT/practice/ROLES-<commit>-qwen-1.5b.json
+
+ROLES-2 (PREREG/ROLES-2.md): the same events pointed out by other readers and nothing else
+asked of them (`run --records-only`), their records joined to the same questions, and used
+as the check on the answers the 1.5B mind gave in ROLES-1 (`tally --verifier`).
 """
 from __future__ import annotations
 
@@ -481,15 +485,19 @@ def _record(e: dict, pointed: dict) -> dict:
 
 
 # ------------------------------------------------------------------------------------ the run
-def run_shard(belief, data: dict, tare: dict, point_tare: dict, part: int = 0, of: int = 1,
-              evs: list | None = None, log=print) -> dict:
+def run_shard(belief, data: dict, tare: dict | None = None, point_tare: dict | None = None, part: int = 0,
+              of: int = 1, evs: list | None = None, log=print, records_only: bool = False) -> dict:
+    """`records_only`: the events are pointed out and nothing else is asked of the model. The
+    questions are kept with their parts as marked by hand, for the join (ROLES-2: another reader
+    makes the record; the answering is another run's)."""
     from wake import Present
     from wake.pointer import Pointer
     from wake.world import Passage
     from .docs import right
 
     evs = events() if evs is None else evs
-    mind = Pointer(belief, None, Present(), point={"tare": point_tare, "read": "written"}, tare=tare)
+    mind = None if records_only else Pointer(belief, None, Present(), point={"tare": point_tare, "read": "written"},
+                                             tare=tare)
     rows, t0 = [], time.time()
     for n, e in enumerate(evs):
         if n % of != part:
@@ -511,17 +519,19 @@ def run_shard(belief, data: dict, tare: dict, point_tare: dict, part: int = 0, o
         for arm in row["pointed"]:
             row["pointed"][arm]["right"] = pointed_right(e, row["pointed"][arm])
         for q in e.get("questions", []):
+            qa = theirs.get(q["q"].strip()) if q["by"] == "people" else None
+            named = {"the_paragraph": named_in(q["q"], para), "the_sentence": named_in(q["q"], sentence)}
+            if records_only:
+                row["questions"].append({**q, "id": qa["id"] if qa else None, "every_name_and_number_in": named})
+                continue
             # the mind as it is: the marked sentence read by itself
             read, was, at = mind._written(q["q"], Passage(e["source"], e["source"], sentence))
             can = belief.yes(Wake._under(f"[{e['source']}] {para}", f"Question: {q['q']}\n{CAN}"))
             placed = at["at"] is not None
             with_can = chance(real({"sure": was["sure"], "can": can, "says": was["says"],
                                     "claim_says": was["claim_says"]}, tare)) if placed else 0.0
-            qa = theirs.get(q["q"].strip()) if q["by"] == "people" else None
             row["questions"].append({
-                **q, "id": qa["id"] if qa else None,
-                "every_name_and_number_in": {"the_paragraph": named_in(q["q"], para),
-                                             "the_sentence": named_in(q["q"], sentence)},
+                **q, "id": qa["id"] if qa else None, "every_name_and_number_in": named,
                 "pointed": parts_of(belief, q["q"]),
                 "verifier": {"said": read.text, "claim": was.get("claim") or "", "chance": at["chance"],
                              "chance_with_the_paragraphs_can": with_can,
@@ -557,8 +567,16 @@ def _verifier(kind: str, q: dict, key: str, line: float, also=None) -> str:
     return "right" if kind in ("true", "paraphrase") and q["verifier"]["right"] else "wrong"
 
 
-def tally(rows: list, line: float = LINE) -> dict:
+def tally(rows: list, line: float = LINE, verifier: dict | None = None) -> dict:
+    """`verifier`: {(event, question): what the verifier said of it} from another run's rows, for
+    questions this run did not put to a verifier of its own (another reader made the record)."""
     out = {"events": len(rows), "line": line, "pointing": {}, "the_questions": {}}
+    for row in rows:
+        for q in row["questions"]:
+            if "verifier" not in q and verifier and (row["id"], q["q"]) in verifier:
+                q["verifier"] = verifier[(row["id"], q["q"])]
+    answered = all("verifier" in q for row in rows for q in row["questions"])
+    parsed = all("pointed" in q for row in rows for q in row["questions"])
     for arm in ("asked_of_it", "asked_the_same_of_all"):
         parts = {}
         for r in ROLES:
@@ -608,17 +626,21 @@ def tally(rows: list, line: float = LINE) -> dict:
     ways = {"by_hand": lambda row, q: join(row["by_hand"], q, row["either_order"]),
             "as_pointed": lambda row, q: join(mine(row, "asked_of_it"), q, row["either_order"]),
             "as_pointed_asked_the_same_of_all": lambda row, q: join(mine(row, "asked_the_same_of_all"), q,
-                                                                    row["either_order"]),
-            "as_pointed_on_both_sides": lambda row, q: join(mine(row, "asked_of_it"), theirs(row, q),
-                                                            row["either_order"])}
+                                                                    row["either_order"])}
+    if parsed:
+        ways["as_pointed_on_both_sides"] = lambda row, q: join(mine(row, "asked_of_it"), theirs(row, q),
+                                                               row["either_order"])
     each = [(row, q) for row in rows for q in row["questions"]]
     gold = lambda row, q: row["by_hand"].get(q.get("asks")) or []                              # noqa: E731
     arms = {way: (lambda row, q, fn=fn: judged(q["kind"], fn(row, q), gold(row, q))) for way, fn in ways.items()}
-    arms["the_verifier"] = lambda row, q: _verifier(q["kind"], q, "chance", line)
-    arms["the_verifier_with_the_paragraphs_can"] = lambda row, q: _verifier(
-        q["kind"], q, "chance_with_the_paragraphs_can", line)
-    arms["both"] = lambda row, q: _verifier(q["kind"], q, "chance", line, ways["as_pointed"](row, q))
-    arms["both_by_hand"] = lambda row, q: _verifier(q["kind"], q, "chance", line, ways["by_hand"](row, q))
+    if answered:
+        arms["the_verifier"] = lambda row, q: _verifier(q["kind"], q, "chance", line)
+        arms["the_verifier_with_the_paragraphs_can"] = lambda row, q: _verifier(
+            q["kind"], q, "chance_with_the_paragraphs_can", line)
+        arms["both"] = lambda row, q: _verifier(q["kind"], q, "chance", line, ways["as_pointed"](row, q))
+        arms["both_asked_the_same_of_all"] = lambda row, q: _verifier(
+            q["kind"], q, "chance", line, ways["as_pointed_asked_the_same_of_all"](row, q))
+        arms["both_by_hand"] = lambda row, q: _verifier(q["kind"], q, "chance", line, ways["by_hand"](row, q))
     for name, fn in arms.items():
         t = {kind: _count([fn(row, q) for row, q in each if q["kind"] == kind]) for kind in KINDS}
         for by in ("people", "hand"):
@@ -646,6 +668,8 @@ def tally(rows: list, line: float = LINE) -> dict:
         "swaps": len(swaps),
         "every_name_and_number_in_the_paragraph": sum(q["every_name_and_number_in"]["the_paragraph"] for _, q in swaps),
         "every_name_and_number_in_the_sentence": sum(q["every_name_and_number_in"]["the_sentence"] for _, q in swaps)}
+    if not parsed:
+        return out
     # the question's own parts as the model pointed them out, against the parts marked by hand
     own = [(row, q, r) for row, q in each for r in row["asked_for"]]
     out["the_questions_own_parts"] = {
@@ -671,11 +695,14 @@ def main(argv=None) -> int:
     r.add_argument("--unit", default="qwen-1.5b")
     r.add_argument("--tares", default="gates/point_tares.json")
     r.add_argument("--tag", default="qwen-1.5b.words+point")
+    r.add_argument("--records-only", action="store_true",
+                   help="point out the events and ask nothing else: no unit is needed, so any reader will do")
     r.add_argument("--out", required=True)
     c = sub.add_parser("check", help="is the record written by hand sound? No model")
     c.add_argument("--data", required=True)
     t = sub.add_parser("tally")
     t.add_argument("--shards", required=True)
+    t.add_argument("--verifier", help="rows of another run, whose verifier answered the same questions")
     t.add_argument("--out", required=True)
     args = ap.parse_args(argv)
 
@@ -688,12 +715,14 @@ def main(argv=None) -> int:
         if args.cmd == "check" or wrong:
             return 1 if wrong else 0
         from wake.belief import LlamaBelief
-        with open(args.units, encoding="utf-8") as fh:
-            tare = json.load(fh)[args.unit]["tare"]
-        with open(args.tares, encoding="utf-8") as fh:
-            point_tare = json.load(fh)[args.tag]["tare"]
+        tare = point_tare = None
+        if not args.records_only:
+            with open(args.units, encoding="utf-8") as fh:
+                tare = json.load(fh)[args.unit]["tare"]
+            with open(args.tares, encoding="utf-8") as fh:
+                point_tare = json.load(fh)[args.tag]["tare"]
         res = run_shard(LlamaBelief(args.model), data, tare, point_tare, args.part, args.of,
-                        log=lambda s: print(s, flush=True))
+                        log=lambda s: print(s, flush=True), records_only=args.records_only)
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as fh:
             json.dump(res, fh, ensure_ascii=False)
@@ -701,9 +730,15 @@ def main(argv=None) -> int:
 
     shards = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(os.path.join(args.shards, "roles_*.json")))]
     rows = [row for s in shards for row in s["rows"]]
+    theirs, records_only = None, any("verifier" not in q for row in rows for q in row["questions"])
+    if args.verifier and records_only:
+        with open(args.verifier, encoding="utf-8") as fh:
+            theirs = {(row["id"], q["q"]): q["verifier"] for row in map(json.loads, fh) for q in row["questions"]}
     result = {"study": "pointing at the parts of an event before any claim is shown (a pilot)", "practice": True,
-              "forecast": "PREREG/ROLES-1.md", "commit": os.environ.get("GITHUB_SHA", ""),
-              "when_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tally": tally(rows),
+              "forecast": "PREREG/ROLES-2.md" if records_only else "PREREG/ROLES-1.md",
+              "commit": os.environ.get("GITHUB_SHA", ""),
+              "when_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "the_verifier_is_from": args.verifier if theirs else None, "tally": tally(rows, verifier=theirs),
               "seconds": round(sum(s["seconds"] for s in shards), 1)}
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
