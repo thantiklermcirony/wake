@@ -1,0 +1,651 @@
+{
+ "study": "pointing at the parts of an event before any claim is shown (a pilot)",
+ "practice": true,
+ "forecast": "PREREG/ROLES-1.md",
+ "commit": "fe4c412460d3f6a7e53b7b50f67508f5f1a55dec",
+ "when_utc": "2026-12-07T05:27:03Z",
+ "tally": {
+  "events": 37,
+  "line": 0.75,
+  "pointing": {
+   "asked_of_it": {
+    "who": {
+     "asked_for": 33,
+     "a_number_it_was_offered": 32,
+     "right": 22,
+     "the_page_has_it": 27,
+     "right_of_those": 21,
+     "said_none_of_those": 0,
+     "named_elsewhere": 3,
+     "right_of_those_named_elsewhere": 0,
+     "the_page_does_not_say": 6,
+     "said_so": 1,
+     "the_first_offered_is_right": 16,
+     "times_asked": 89
+    },
+    "with": {
+     "asked_for": 20,
+     "a_number_it_was_offered": 20,
+     "right": 11,
+     "the_page_has_it": 20,
+     "right_of_those": 11,
+     "said_none_of_those": 0,
+     "named_elsewhere": 3,
+     "right_of_those_named_elsewhere": 0,
+     "the_page_does_not_say": 0,
+     "said_so": 0,
+     "the_first_offered_is_right": 12,
+     "times_asked": 58
+    },
+    "when": {
+     "asked_for": 33,
+     "a_number_it_was_offered": 33,
+     "right": 23,
+     "the_page_has_it": 28,
+     "right_of_those": 23,
+     "said_none_of_those": 1,
+     "named_elsewhere": 0,
+     "right_of_those_named_elsewhere": 0,
+     "the_page_does_not_say": 5,
+     "said_so": 0,
+     "the_first_offered_is_right": 26,
+     "times_asked": 36
+    },
+    "every_part": {
+     "asked_for": 86,
+     "a_number_it_was_offered": 85,
+     "right": 56,
+     "the_page_has_it": 75,
+     "right_of_those": 55,
+     "said_none_of_those": 1,
+     "named_elsewhere": 6,
+     "right_of_those_named_elsewhere": 0,
+     "the_page_does_not_say": 11,
+     "said_so": 1,
+     "the_first_offered_is_right": 54,
+     "times_asked": 183
+    },
+    "surer_where_right": 0.8,
+    "whole_records_right": [
+     12,
+     37
+    ],
+    "stance": {
+     "says": {
+      "right": 28,
+      "of": 28
+     },
+     "denies": {
+      "right": 3,
+      "of": 4
+     },
+     "reports": {
+      "right": 0,
+      "of": 5
+     },
+     "a_number_it_was_offered": 37
+    }
+   },
+   "asked_the_same_of_all": {
+    "who": {
+     "asked_for": 33,
+     "a_number_it_was_offered": 33,
+     "right": 8,
+     "the_page_has_it": 27,
+     "right_of_those": 7,
+     "said_none_of_those": 3,
+     "named_elsewhere": 3,
+     "right_of_those_named_elsewhere": 0,
+     "the_page_does_not_say": 6,
+     "said_so": 1,
+     "the_first_offered_is_right": 16,
+     "times_asked": 84
+    },
+    "with": {
+     "asked_for": 20,
+     "a_number_it_was_offered": 20,
+     "right": 3,
+     "the_page_has_it": 20,
+     "right_of_those": 3,
+     "said_none_of_those": 9,
+     "named_elsewhere": 3,
+     "right_of_those_named_elsewhere": 0,
+     "the_page_does_not_say": 0,
+     "said_so": 0,
+     "the_first_offered_is_right": 12,
+     "times_asked": 52
+    },
+    "when": {
+     "asked_for": 33,
+     "a_number_it_was_offered": 33,
+     "right": 19,
+     "the_page_has_it": 28,
+     "right_of_those": 18,
+     "said_none_of_those": 2,
+     "named_elsewhere": 0,
+     "right_of_those_named_elsewhere": 0,
+     "the_page_does_not_say": 5,
+     "said_so": 1,
+     "the_first_offered_is_right": 26,
+     "times_asked": 36
+    },
+    "every_part": {
+     "asked_for": 86,
+     "a_number_it_was_offered": 86,
+     "right": 30,
+     "the_page_has_it": 75,
+     "right_of_those": 28,
+     "said_none_of_those": 14,
+     "named_elsewhere": 6,
+     "right_of_those_named_elsewhere": 0,
+     "the_page_does_not_say": 11,
+     "said_so": 2,
+     "the_first_offered_is_right": 54,
+     "times_asked": 172
+    },
+    "surer_where_right": 0.708,
+    "whole_records_right": [
+     3,
+     37
+    ],
+    "stance": {
+     "says": {
+      "right": 27,
+      "of": 28
+     },
+     "denies": {
+      "right": 0,
+      "of": 4
+     },
+     "reports": {
+      "right": 1,
+      "of": 5
+     },
+     "a_number_it_was_offered": 37
+    }
+   }
+  },
+  "the_questions": {
+   "by_hand": {
+    "true": {
+     "n": 33,
+     "right": 32,
+     "wrong": 0,
+     "held_back": 1
+    },
+    "paraphrase": {
+     "n": 30,
+     "right": 30,
+     "wrong": 0,
+     "held_back": 0
+    },
+    "swap": {
+     "n": 39,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 39
+    },
+    "open": {
+     "n": 10,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 10
+    },
+    "denied": {
+     "n": 4,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 4
+    },
+    "deed": {
+     "n": 7,
+     "right": 0,
+     "wrong": 7,
+     "held_back": 0
+    },
+    "swap_by_people": {
+     "n": 12,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 12
+    },
+    "swap_by_hand": {
+     "n": 27,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 27
+    },
+    "in_all": {
+     "right": 62,
+     "of": 63,
+     "wrong": 7,
+     "asked": 123
+    }
+   },
+   "as_pointed": {
+    "true": {
+     "n": 33,
+     "right": 16,
+     "wrong": 3,
+     "held_back": 14
+    },
+    "paraphrase": {
+     "n": 30,
+     "right": 15,
+     "wrong": 2,
+     "held_back": 13
+    },
+    "swap": {
+     "n": 39,
+     "right": 0,
+     "wrong": 1,
+     "held_back": 38
+    },
+    "open": {
+     "n": 10,
+     "right": 0,
+     "wrong": 4,
+     "held_back": 6
+    },
+    "denied": {
+     "n": 4,
+     "right": 0,
+     "wrong": 1,
+     "held_back": 3
+    },
+    "deed": {
+     "n": 7,
+     "right": 0,
+     "wrong": 6,
+     "held_back": 1
+    },
+    "swap_by_people": {
+     "n": 12,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 12
+    },
+    "swap_by_hand": {
+     "n": 27,
+     "right": 0,
+     "wrong": 1,
+     "held_back": 26
+    },
+    "in_all": {
+     "right": 31,
+     "of": 63,
+     "wrong": 17,
+     "asked": 123
+    }
+   },
+   "as_pointed_asked_the_same_of_all": {
+    "true": {
+     "n": 33,
+     "right": 6,
+     "wrong": 5,
+     "held_back": 22
+    },
+    "paraphrase": {
+     "n": 30,
+     "right": 5,
+     "wrong": 3,
+     "held_back": 22
+    },
+    "swap": {
+     "n": 39,
+     "right": 0,
+     "wrong": 2,
+     "held_back": 37
+    },
+    "open": {
+     "n": 10,
+     "right": 0,
+     "wrong": 3,
+     "held_back": 7
+    },
+    "denied": {
+     "n": 4,
+     "right": 0,
+     "wrong": 2,
+     "held_back": 2
+    },
+    "deed": {
+     "n": 7,
+     "right": 0,
+     "wrong": 2,
+     "held_back": 5
+    },
+    "swap_by_people": {
+     "n": 12,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 12
+    },
+    "swap_by_hand": {
+     "n": 27,
+     "right": 0,
+     "wrong": 2,
+     "held_back": 25
+    },
+    "in_all": {
+     "right": 11,
+     "of": 63,
+     "wrong": 17,
+     "asked": 123
+    }
+   },
+   "as_pointed_on_both_sides": {
+    "true": {
+     "n": 33,
+     "right": 14,
+     "wrong": 1,
+     "held_back": 18
+    },
+    "paraphrase": {
+     "n": 30,
+     "right": 13,
+     "wrong": 7,
+     "held_back": 10
+    },
+    "swap": {
+     "n": 39,
+     "right": 0,
+     "wrong": 4,
+     "held_back": 35
+    },
+    "open": {
+     "n": 10,
+     "right": 0,
+     "wrong": 6,
+     "held_back": 4
+    },
+    "denied": {
+     "n": 4,
+     "right": 0,
+     "wrong": 1,
+     "held_back": 3
+    },
+    "deed": {
+     "n": 7,
+     "right": 0,
+     "wrong": 4,
+     "held_back": 3
+    },
+    "swap_by_people": {
+     "n": 12,
+     "right": 0,
+     "wrong": 2,
+     "held_back": 10
+    },
+    "swap_by_hand": {
+     "n": 27,
+     "right": 0,
+     "wrong": 2,
+     "held_back": 25
+    },
+    "in_all": {
+     "right": 27,
+     "of": 63,
+     "wrong": 23,
+     "asked": 123
+    }
+   },
+   "the_verifier": {
+    "true": {
+     "n": 33,
+     "right": 28,
+     "wrong": 0,
+     "held_back": 5
+    },
+    "paraphrase": {
+     "n": 30,
+     "right": 20,
+     "wrong": 0,
+     "held_back": 10
+    },
+    "swap": {
+     "n": 39,
+     "right": 0,
+     "wrong": 3,
+     "held_back": 36
+    },
+    "open": {
+     "n": 10,
+     "right": 0,
+     "wrong": 2,
+     "held_back": 8
+    },
+    "denied": {
+     "n": 4,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 4
+    },
+    "deed": {
+     "n": 7,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 7
+    },
+    "swap_by_people": {
+     "n": 12,
+     "right": 0,
+     "wrong": 2,
+     "held_back": 10
+    },
+    "swap_by_hand": {
+     "n": 27,
+     "right": 0,
+     "wrong": 1,
+     "held_back": 26
+    },
+    "in_all": {
+     "right": 48,
+     "of": 63,
+     "wrong": 5,
+     "asked": 123
+    }
+   },
+   "the_verifier_with_the_paragraphs_can": {
+    "true": {
+     "n": 33,
+     "right": 28,
+     "wrong": 0,
+     "held_back": 5
+    },
+    "paraphrase": {
+     "n": 30,
+     "right": 21,
+     "wrong": 0,
+     "held_back": 9
+    },
+    "swap": {
+     "n": 39,
+     "right": 0,
+     "wrong": 3,
+     "held_back": 36
+    },
+    "open": {
+     "n": 10,
+     "right": 0,
+     "wrong": 2,
+     "held_back": 8
+    },
+    "denied": {
+     "n": 4,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 4
+    },
+    "deed": {
+     "n": 7,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 7
+    },
+    "swap_by_people": {
+     "n": 12,
+     "right": 0,
+     "wrong": 2,
+     "held_back": 10
+    },
+    "swap_by_hand": {
+     "n": 27,
+     "right": 0,
+     "wrong": 1,
+     "held_back": 26
+    },
+    "in_all": {
+     "right": 49,
+     "of": 63,
+     "wrong": 5,
+     "asked": 123
+    }
+   },
+   "both": {
+    "true": {
+     "n": 33,
+     "right": 16,
+     "wrong": 0,
+     "held_back": 17
+    },
+    "paraphrase": {
+     "n": 30,
+     "right": 10,
+     "wrong": 0,
+     "held_back": 20
+    },
+    "swap": {
+     "n": 39,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 39
+    },
+    "open": {
+     "n": 10,
+     "right": 0,
+     "wrong": 1,
+     "held_back": 9
+    },
+    "denied": {
+     "n": 4,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 4
+    },
+    "deed": {
+     "n": 7,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 7
+    },
+    "swap_by_people": {
+     "n": 12,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 12
+    },
+    "swap_by_hand": {
+     "n": 27,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 27
+    },
+    "in_all": {
+     "right": 26,
+     "of": 63,
+     "wrong": 1,
+     "asked": 123
+    }
+   },
+   "both_by_hand": {
+    "true": {
+     "n": 33,
+     "right": 27,
+     "wrong": 0,
+     "held_back": 6
+    },
+    "paraphrase": {
+     "n": 30,
+     "right": 20,
+     "wrong": 0,
+     "held_back": 10
+    },
+    "swap": {
+     "n": 39,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 39
+    },
+    "open": {
+     "n": 10,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 10
+    },
+    "denied": {
+     "n": 4,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 4
+    },
+    "deed": {
+     "n": 7,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 7
+    },
+    "swap_by_people": {
+     "n": 12,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 12
+    },
+    "swap_by_hand": {
+     "n": 27,
+     "right": 0,
+     "wrong": 0,
+     "held_back": 27
+    },
+    "in_all": {
+     "right": 47,
+     "of": 63,
+     "wrong": 0,
+     "asked": 123
+    }
+   }
+  },
+  "the_st1_question": {
+   "by_hand": "held back",
+   "as_pointed": "held back",
+   "as_pointed_asked_the_same_of_all": "held back",
+   "as_pointed_on_both_sides": "held back",
+   "the_verifier": "wrong",
+   "the_verifier_with_the_paragraphs_can": "wrong",
+   "both": "held back",
+   "both_by_hand": "held back"
+  },
+  "where_it_went_wrong": {
+   "lost_by_the_join_itself": 1,
+   "lost_by_the_pointing": 31,
+   "let_through_by_the_join_itself": 7,
+   "let_through_by_the_pointing": 6
+  },
+  "how_hard_the_swaps_are": {
+   "swaps": 39,
+   "every_name_and_number_in_the_paragraph": 37,
+   "every_name_and_number_in_the_sentence": 9
+  },
+  "the_questions_own_parts": {
+   "what_it_asks_for": {
+    "right": 95,
+    "of": 123
+   },
+   "what_it_states": {
+    "of": 203,
+    "right": 130
+   }
+  }
+ },
+ "seconds": 2029.2
+}
