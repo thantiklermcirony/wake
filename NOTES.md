@@ -2466,3 +2466,43 @@ Well under taking the first span offered. Here it did say none: 16 times, 14 of 
 **What it changes.** The reader's question has its answer: the failure is the pointing, and the join does what it was meant to. And the worth of the record is now measured, on a small set: with a right record the mind's five wrong answers go and one right one with them. What is not known is whether the pointing fails for the size of the reader or for the act. A record is made once, when a page is first read, so a slower reader could make it and the small one answer. That is the next run: the same 37 events, pointing only, with the larger readers the test machines already have.
 
 **What this is not.** Not a frozen result and not a rate. I chose the events and wrote every record and 85 of the 123 questions knowing the method. The by-hand column is as clean as it is partly because one hand wrote both sides of the join. The span finder was fitted to these paragraphs. Five wrong answers is a small number to have removed. One model at one size.
+
+## 2026-12-07 (later): the same events pointed at by larger readers (commit 199fece): it is the size. The 7B reader's record keeps every right answer the mind gave and lets one wrong one through. And no reader of any size says where the page is silent
+
+Forecast: [PREREG/ROLES-2.md](PREREG/ROLES-2.md), written before the run and after ROLES-1. Records: `RESULT/practice/ROLES-199fece-*.json` and their rows, four readers. Practice. The 37 events of ROLES-1, the same spans, questions and code, with nothing changed in the act. Qwen2.5 0.5B, 3B and 7B and Phi-3.5-mini (3.8B) pointed out the records and were asked nothing else. Each reader's records were then joined by the program to the same 123 questions, and used as the check on the answers the 1.5B mind gave in ROLES-1: 48 right and 5 wrong by itself; 47 and none where the record written by hand does not object. 27 of 40 forecast lines held.
+
+In the event's own words. Forecast in brackets; the 1.5B column is ROLES-1.
+
+| | 0.5B | 1.5B | 3B | Phi-3.5 | 7B |
+|---|---|---|---|---|---|
+| parts the page has, pointed right, of 75 | 33 (38 to 52: missed, low) | 55 | 59 (48 to 62: held) | 65 (54 to 67: held) | **74** (58 to 70: missed, high) |
+| "he" and "It", of 6 | 0 (0 to 1: held) | 0 | 2 (1 to 4: held) | 5 (2 to 5: held) | **6** (3 to 6: held) |
+| **where the page does not say: it says none, of 11** | 2 (0 to 4: held) | 1 | **1** (5 to 10: missed) | **1** (3 to 8: missed) | **1** (4 to 9: missed) |
+| "someone reports it", of 5 | 0 (0 to 1: held) | 0 | 3 (0 to 3: held) | 2 (0 to 3: held) | 5 (1 to 4: missed, high) |
+| whole records right, of 37 | 7 (3 to 10: held) | 12 | 13 (12 to 22: held) | 21 (13 to 24: held) | 27 (16 to 27: held) |
+| the same for all: right, every part, of 86 | 31 (15 to 35: held) | 30 | 37 (28 to 50: held) | 51 (35 to 58: held) | 53 (40 to 62: held) |
+| the join alone: true and paraphrase right, of 63 | 15 (15 to 28: held) | 31 | 39 (28 to 42: held) | 49 (30 to 44: missed, high) | 60 (34 to 48: missed, high) |
+| the join alone: swaps, open and denied answered, of 53 | 3 (3 to 10: held) | 6 | 8 (1 to 6: missed) | 7 (1 to 6: missed) | 10 (1 to 6: missed) |
+| **as the check on the 1.5B mind: right answers kept, of 48** | 15 (14 to 26: held) | 26 | 33 (24 to 36: held) | 41 (27 to 39: missed, high) | **48** (30 to 42: missed, high) |
+| as the check: wrong answers let through, of 5 | 0 (0 to 2: held) | 1 | 0 (held) | 1 (held) | 1 (held) |
+| seconds for one record, on the test machine | 4 | | 13 | 21 | 37 |
+
+**It is the size.** I wrote that I expected size to help and not enough, and that the 7B reader's record would keep 30 to 42 of the 48. It kept all 48 and let through one of the five wrong ones. The 7B reader pointed right at 74 of the 75 parts the page has, at all six given as "he" or "It", and said "someone reports it" all five times. Its one miss among parts that are there is at a sentence all five readers got wrong, and the fault is in my question. The paragraph tells of two men named to two posts; the third sentence was marked and I asked "Who was named to the post?". My questions in the event's own words never mention the marks, so the event is picked out by the question's words alone, and where two things fit them every reader took the first: Lewinter, and Doug Morris for the one who named him. This is the second time today I was too low about what a reader does, after the verifier this morning.
+
+One of the 48 is kept by a mistake. The record by hand keeps 47 because it refuses "What refused to appoint a slaveholder as a missionary?": the appointing is not so, and the record cannot tell the refusing from it. The 7B reader said the page says the appointing happened, so the question went through. With that right it would keep 47, the same as the record by hand.
+
+The ladder is steep and it is not only one family's: 15, 26, 33, 41 and 48 answers kept, with Phi-3.5 between the 3B and the 7B where its size puts it. The 3B reader is not much above the 1.5B: it took the buyer for the seller, said "someone reports it" of six things the page plainly says and "it did not happen" of a seventh, and twice said none where the page has the part.
+
+**What no size does is use the edge.** Where the page does not give a part, the readers from 1.5B to 7B each said so once in eleven. The 7B reader filled the other ten, five of them at 1.00: Manchester United for the English Treble nobody has achieved, the London School of Economics for the one who appointed Popper, Doug Morris for the one who named Kooker, Robbie Bach for the one who announced Kinect, New Zealand for the one who exiled Nelson. The last is most likely true and is not on the page. That is what size bought at the edge: a better guess. The 0.5B model says none more than any of them, 25 times, and 23 of those are where the page has the part.
+
+So the 7B reader's record cannot stand without the mind beside it. Joined to the questions by itself it answers 60 of 63 true ones, and 8 of the 10 that ask for a part the page does not give. As a check on the mind it lets through one of the mind's two wrong answers to such questions, the one where the reader had filled the same gap.
+
+**Counted after the results, with no forecast.** Keeping only the parts the 7B reader pointed at with 0.8 or more turns five more of the eleven silent parts to "none" (6 of 11) and drops 2 of its 74 right ones: as the check 46 kept and 1 through, and the join alone 57 right and 5 wrong where it was 60 and 12 (the seven with a changed deed apart). The five fills at 1.00 stay at any line.
+
+**The hand is still in it, in two places.** The questions in the event's own words were written by me, and they matter as much at 7B as at 1.5B: asked the same way of every event the 7B reader got 53 of 86 parts where it got 75 in the event's own words, and that record keeps 27 of the 48 and lets 2 through. And I chose which words of the page are an event.
+
+**By the rules written beforehand.** The first is met: a reader's record keeps 42 or more of the 48 and lets through no more than one, so a larger reader can make the record when a page is first read, and the next step is one event across four moments with that reader writing the record and the 1.5B mind answering, the cost of the reading counted. The others are not: the 7B does far better than the 3B, and two readers got 5 and 6 of the "he" and "It". A branch of ROLES-1 is met too, now that there is a reader that points well: parts that are there pointed right, "none" said 5 of 11 or fewer, so the edge has to be asked for by itself, a yes or no on whether the page gives the part, before any pointing.
+
+**What it changes.** Yesterday the question was whether what a question is about can be settled by a program from what the page says before any question is in view. For these 37 events it can, by a reader of about 4.7 GB that takes 37 seconds a record on the test machine, with a person marking the event and writing its three questions. The mind's wrong answers went from five to one and it lost none it had right. Before this is something Wake does and not something I did, three things have to come out of my hands: the questions in the event's own words, which words are an event, and the edge.
+
+**What this is not.** The same 37 events, chosen and marked by my hand, and I had read how the 1.5B model failed on each before I wrote these ranges. Five wrong answers is a small number to have made into one. One run of each reader. A 7B reader is not something every machine can hold, and Danny's own cannot be asked to.
