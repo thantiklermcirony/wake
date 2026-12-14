@@ -2520,3 +2520,26 @@ Two things differ from what a reader of the forecast might take it to say. Both 
 **A reading, written before the run. Not a result.** The sentence is one rule, and the page is only the first place to put it: say as known only what stays put under every change that should not matter, and moves with every change that should. Wake already has the other places. The question: change a part of the question that should matter (the swaps a names-and-numbers check passed in 14 of 24 pairs). What is held: the same thing asked in other words (C2 is the lowest bar G1 passes, 64 of 96). What it believed before the look: bare first, which is already the loop. If EDGE-1 holds at the page, those are the next three, each with its own forecast. If it does not, the rule is not the edge, and the asked edge is.
 
 When the run is in, its 84 articles go into `gates/seen_articles.json`.
+
+## 2026-12-14: EDGE-1, the edge by what stays put. It finds where the page is silent and throws away one right answer in three. Off
+
+Run 49253882081, started by hand on the branch, commit 62e0693, the frozen 1.5B, 150 and 150, none unreadable, 3,039 calls. The counts below are the test machine's own, read from the log of its counting job. Its result file and rows are in the run's `EDGE-result` artifact and are not in the repository yet: this session's network would not let me fetch them. Nobody has read the rows.
+
+| way | says so, of the 150 the page does not answer | right span, of the 150 it answers | right acts of 300 |
+|---|---|---|---|
+| the plain pointing | 58 | 110 | 168 |
+| what stays put | 125 | 71 | 196 |
+| the asked edge | 100 | 100 | 200 |
+| the line at 0.8 | 96 | 103 | 199 |
+
+**The bars.** E1 met: 125, where 75 were needed. E2 missed: of the 110 right pointings it kept 71, under two in three, where nine in ten were needed. E3 missed: 28 more right acts than the plain pointing and 4 fewer than the asked edge, where 15 more than each were needed. By the rule written beforehand it is a blunt veto, and it stays off.
+
+**The forecast.** Right about the plain pointing's right spans (110; I said 95 to 125), about the asked edge (100, 100 and 200, each inside its range, at the top), about a right pointing moving when renumbered (23 of 110), about a fill moving (56 of 92), and about the third act being no use (it said none after 4 of 110 right pointings and 13 of 83 fills). Wrong about the plain pointing at the edge (58; I said 15 to 45). Wrong about what stays put both ways (125 where I said 60 to 95; 71 where I said 80 to 110). Wrong about a right pointing following its new name (77 of 99; I said at least 85 in 100), and about the fills a renaming would catch (37 of 72 did not follow; I said 15 to 40 in 100). I gave one chance in three of clearing all three bars. It cleared one.
+
+**What it shows.** A right answer from this model is not steady. One in five moves when the list is only renumbered, and one in five does not follow its own name. A made-up one is less steady still, three in five and one in two. So steadiness tells the two apart on average and cannot be a veto. Asking for the edge by itself, one question, did as well as eight more pointings, and so did the line at 0.8. Where the asked edge and what stays put disagreed, on 119 questions, each was right about as often (46 and 42).
+
+**What it changes.** Nothing in the loop. ROLES-2's rule stands as written: the edge is asked for by itself, a yes or no, before any pointing. That ask now has numbers on fresh pages: it says so for 100 of the 150 the page does not answer, and it costs 10 of 110 right answers. The reading I wrote before the run, one rule at four places, is not carried to the other three as a veto. It failed at the first.
+
+**What it cost, and my mistake.** To reach 150 answered questions I drew from every unused article, so 300 questions were spread over 84 articles. The practice half had 107 unused articles before this run and has 23 now ([gates/seen_articles.json](gates/seen_articles.json), on this branch only). A draw with more questions from each article would have spent a third as many. Nothing was fitted on these rows and nobody has read them, so whether the 84 are spent for every later use, or only for these 300 questions, is Danny's call when the branch is merged.
+
+**What this is not.** Not a gate. One small model, one run. The steadiness is the 1.5B model's. A larger reader may be steadier, and that would be a new forecast, not this result.
