@@ -2565,3 +2565,28 @@ Run 49272839445, started by hand on the branch, commit 2a2c8d9. No model was ask
 **What it changes.** Nothing in the loop. By the rule, next is the size: the asked edge with larger readers on these same 300 questions, which spends no new article.
 
 **What this is not.** The unit was judged on the rows of the run that suggested it, in lots so no article judged itself. Not a test on new pages. Not a gate.
+
+## 2026-12-14: EDGE-3, the edge and the size of the reader. Asked outright, the 7B reader says so 134 times in 150 and is right 245 times in 300. It keeps 111 of its 125 right pointings, two short of nine in ten
+
+Run 49276819231, started by hand on the branch, commit 656c3b9. The same 300 questions as EDGE-1, and all 300 offered the same spans. The test machine wrote the record: [RESULT/practice/EDGE-3-656c3b9.json](RESULT/practice/EDGE-3-656c3b9.json).
+
+| reader | way | says so, of 150 | right span, of 150 | right acts of 300 |
+|---|---|---|---|---|
+| 1.5B (EDGE-1) | the plain pointing | 58 | 110 | 168 |
+| 1.5B (EDGE-1) | the asked edge | 100 | 100 | 200 |
+| 3B | the plain pointing | 78 | 122 | 200 |
+| 3B | the asked edge | 134 | 93 | 227 |
+| 7B | the plain pointing | 90 | 125 | 215 |
+| 7B | the asked edge | 134 | 111 | 245 |
+
+The line at 0.8: 199, 205 and 218 right acts. Of its own right pointings the asked edge keeps 100 of 110 in the 1.5B, 93 of 122 in the 3B and 111 of 125 in the 7B. Seconds a question: 11.3 for the 3B, 24.8 for the 7B. Two of the 3B's replies could not be read.
+
+**The bars**, read on the 7B reader with the asked edge. Z1 met: 245 right acts, where 230 were needed. Z2 met: it says so 134 times, where 110 were needed. Z3 missed: it keeps 111 of 125 right pointings, 88.8 in 100, where 90 were needed. 113 would have met it. By the rule written beforehand: it buys the edge by refusing, a blunt veto at a larger size, and it is not frozen as it stands.
+
+**The forecast.** Right about the 7B's right spans, plain (125; I said 120 to 138) and asked (111; 108 to 130), its right acts asked (245; 218 to 255), the 3B's right acts asked (227; 200 to 235) and the seconds (24.8; 20 to 45). Wrong, and too low both times, about how often the 7B says so: plain (90; I said 50 to 85) and asked (134; I said 105 to 130). I put all three bars at about even. Two were met.
+
+**What it shows.** Asked outright, size buys most of the edge: 100, 134 and 134 said of 150 as the reader grows, and 200, 227 and 245 right acts. The plain pointing uses the edge more with size as well, 58, 78 and 90. That is on people's questions about a whole paragraph, which is not ROLES-2's setting, a part of a marked event, where no size used it. The 3B pays most for asking: it keeps 93 of 122. The line at 0.8 does little for the larger readers, because their pointings are sure whether they are right or not.
+
+**What it changes.** Nothing in the loop. By the rule the 7B's asked edge is not frozen as it stands. What the run leaves is a number: a 7B reader asked the one question is right 245 times in 300 where Wake's pointing is right 168, at 25 seconds a question, and it gives up 14 right answers in 125 to do it.
+
+**What this is not.** These 300 questions have now been counted three times. Anything further tried on them is a fit to them. One run for each reader, one family of models. Not a gate.
