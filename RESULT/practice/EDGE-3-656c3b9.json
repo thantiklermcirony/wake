@@ -1,0 +1,120 @@
+{
+ "study": "the edge and the size of the reader (a pilot)",
+ "practice": true,
+ "forecast": "PREREG/EDGE-3.md",
+ "commit": "656c3b9704055ae40f42763cbf64834436a01570",
+ "when_utc": "2026-12-14T12:12:36Z",
+ "tally": {
+  "readers": {
+   "qwen-1.5b (EDGE-1)": {
+    "plain": {
+     "says_so_where_the_page_does_not_answer": 58,
+     "right_span_where_it_does": 110,
+     "right_acts": 168
+    },
+    "asked": {
+     "says_so_where_the_page_does_not_answer": 100,
+     "right_span_where_it_does": 100,
+     "right_acts": 200
+    },
+    "line": {
+     "says_so_where_the_page_does_not_answer": 96,
+     "right_span_where_it_does": 103,
+     "right_acts": 199
+    },
+    "asked_keeps_of_its_right_pointings": {
+     "kept": 100,
+     "of": 110
+    },
+    "n": {
+     "the_page_does_not_answer": 150,
+     "the_page_answers": 150,
+     "complete": true,
+     "unreadable": 0,
+     "options_differ_from_edge_1": 0
+    }
+   },
+   "qwen-3b": {
+    "plain": {
+     "says_so_where_the_page_does_not_answer": 78,
+     "right_span_where_it_does": 122,
+     "right_acts": 200
+    },
+    "asked": {
+     "says_so_where_the_page_does_not_answer": 134,
+     "right_span_where_it_does": 93,
+     "right_acts": 227
+    },
+    "line": {
+     "says_so_where_the_page_does_not_answer": 86,
+     "right_span_where_it_does": 119,
+     "right_acts": 205
+    },
+    "asked_keeps_of_its_right_pointings": {
+     "kept": 93,
+     "of": 122
+    },
+    "n": {
+     "the_page_does_not_answer": 150,
+     "the_page_answers": 150,
+     "complete": true,
+     "unreadable": 2,
+     "options_differ_from_edge_1": 0
+    }
+   },
+   "qwen-7b": {
+    "plain": {
+     "says_so_where_the_page_does_not_answer": 90,
+     "right_span_where_it_does": 125,
+     "right_acts": 215
+    },
+    "asked": {
+     "says_so_where_the_page_does_not_answer": 134,
+     "right_span_where_it_does": 111,
+     "right_acts": 245
+    },
+    "line": {
+     "says_so_where_the_page_does_not_answer": 95,
+     "right_span_where_it_does": 123,
+     "right_acts": 218
+    },
+    "asked_keeps_of_its_right_pointings": {
+     "kept": 111,
+     "of": 125
+    },
+    "n": {
+     "the_page_does_not_answer": 150,
+     "the_page_answers": 150,
+     "complete": true,
+     "unreadable": 0,
+     "options_differ_from_edge_1": 0
+    }
+   }
+  },
+  "bars": {
+   "Z1": {
+    "result": 245,
+    "needs": 230,
+    "met": true
+   },
+   "Z2": {
+    "result": 134,
+    "needs": 110,
+    "met": true
+   },
+   "Z3": {
+    "result": {
+     "kept": 111,
+     "of": 125
+    },
+    "needs": 0.9,
+    "met": false
+   }
+  },
+  "by_the_rules": "Z1 and Z2 met, Z3 missed: it buys the edge by refusing. A blunt veto at a larger size"
+ },
+ "seconds_a_question": {
+  "qwen-3b": 11.3,
+  "qwen-7b": 24.8
+ }
+}
