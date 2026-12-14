@@ -17,7 +17,7 @@ on:
       gate:
         description: "Also run this (G0 and the TAO fixture always run)"
         type: choice
-        options: ["none", "practice", "life", "TAO", "edge"]
+        options: ["none", "practice", "life", "TAO", "edge", "edge-2"]
         default: "none"
 
 permissions:
@@ -1965,3 +1965,46 @@ jobs:
         with:
           name: EDGE-result
           path: result/
+
+  # EDGE-2: the edge as a sum of small signs. No model is asked: it reads the rows of EDGE-1's run and
+  # writes that run's record and its own into the branch it ran on. Forecast and bars: PREREG/EDGE-2.md.
+  edge-sum:
+    name: practice, the edge as a sum of small signs (no model)
+    needs: [unit]
+    if: >
+      github.event_name != 'pull_request' &&
+      (contains(github.event.head_commit.message, '[edge-2]') || inputs.gate == 'edge-2')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: The forecast must be in this commit
+        run: test -f PREREG/EDGE-2.md
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - name: EDGE-1's rows, from the run that made them
+        uses: actions/download-artifact@v4
+        with:
+          pattern: edge-shard-*
+          path: out
+          merge-multiple: true
+          run-id: 49253882081
+          github-token: ${{ github.token }}
+      - name: EDGE-1 counted again from its rows, for the record
+        run: >
+          GITHUB_SHA=62e069362af97cc791c70491711f0f15d005944e
+          python -m gates.edge tally --shards out/edge --out RESULT/practice/EDGE-62e0693.json
+      - name: The signs summed, each lot judged by a unit fitted on the other nine
+        run: python -m gates.edge_sum --rows RESULT/practice/EDGE-62e0693_rows.jsonl --out "RESULT/practice/EDGE-2-${GITHUB_SHA::7}.json"
+      - name: Write the records into the branch this ran on
+        run: |
+          git config user.name "wake-gates"
+          git config user.email "wake-gates@users.noreply.github.com"
+          git add RESULT/practice/EDGE-*
+          git commit -q -m "Results from the test machines: EDGE-1's record and EDGE-2 [skip ci]"
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"
