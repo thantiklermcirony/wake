@@ -2543,3 +2543,25 @@ Run 49253882081, started by hand on the branch, commit 62e0693, the frozen 1.5B,
 **What it cost, and my mistake.** To reach 150 answered questions I drew from every unused article, so 300 questions were spread over 84 articles. The practice half had 107 unused articles before this run and has 23 now ([gates/seen_articles.json](gates/seen_articles.json), on this branch only). A draw with more questions from each article would have spent a third as many. Nothing was fitted on these rows and nobody has read them, so whether the 84 are spent for every later use, or only for these 300 questions, is Danny's call when the branch is merged.
 
 **What this is not.** Not a gate. One small model, one run. The steadiness is the 1.5B model's. A larger reader may be steadier, and that would be a new forecast, not this result.
+
+## 2026-12-14: EDGE-2, the edge as a sum of small signs. Eleven more than the one question, where fifteen were needed. The next door is the size
+
+Run 49272839445, started by hand on the branch, commit 2a2c8d9. No model was asked. In the same run the test machine wrote EDGE-1's record and its 300 rows into `RESULT/practice`, so they are in the repository now. Its counts are the ones I had read from the log: 168, 196, 200, 199.
+
+| way | says so, of 150 | right span, of 150 | right acts of 300 | right pointings kept, of 110 |
+|---|---|---|---|---|
+| the plain pointing | 58 | 110 | 168 | 110 |
+| the asked edge | 100 | 100 | 200 | 100 |
+| the line at 0.8 | 96 | 103 | 199 | 103 |
+| the cheap unit (the asked share and the pointing's own) | 121 | 90 | 211 | 90 |
+| the full unit (all five signs) | 129 | 83 | 212 | 83 |
+
+**The bars.** The cheap unit goes forward: the full one is one right act more for about eight more pointings. S1 missed: 211, where 215 were needed. S2 missed: it kept 90 right pointings, where 95 were needed. By the rule written beforehand, the signs do not add up to more than the one question, and the next door is the size.
+
+**The forecast.** Right acts were inside both ranges (211 in 198 to 212; 212 in 202 to 218). Wrong about the right pointings the full unit keeps (83; I said 92 to 104). Wrong about the weights: in the cheap unit the pointing's own share weighs more than the asked share (2.88 and 1.71); in the full unit staying put and following are not small (1.61 and 1.12, beside 1.54 for the asked share); and saying none when the span is taken away weighs against a pointing (-0.94). I gave one chance in four for S1. It missed by four.
+
+**What it shows.** The two cheap signs together are worth 11 more right acts than the asked edge and 43 more than the plain pointing. The three dear signs add one. And every way that says more at the edge pays for it in right answers: as 100, 121 and 129 are said where the page is silent, 100, 90 and 83 right pointings are kept. The checks sort. They do not see.
+
+**What it changes.** Nothing in the loop. By the rule, next is the size: the asked edge with larger readers on these same 300 questions, which spends no new article.
+
+**What this is not.** The unit was judged on the rows of the run that suggested it, in lots so no article judged itself. Not a test on new pages. Not a gate.
