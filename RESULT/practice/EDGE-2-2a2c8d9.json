@@ -1,0 +1,98 @@
+{
+ "study": "the edge as a sum of small signs (a pilot; no model is asked)",
+ "practice": true,
+ "forecast": "PREREG/EDGE-2.md",
+ "rows": "EDGE-62e0693_rows.jsonl",
+ "commit": "2a2c8d92f944ed8547d39b8581e56395fc212c49",
+ "when_utc": "2026-12-14T11:13:43Z",
+ "tally": {
+  "n": {
+   "rows": 300,
+   "pointings_not_0": 238,
+   "in_each_lot": [
+    8,
+    19,
+    32,
+    15,
+    29,
+    22,
+    46,
+    31,
+    27,
+    9
+   ]
+  },
+  "ways": {
+   "plain": {
+    "says_so_where_the_page_does_not_answer": 58,
+    "right_span_where_it_does": 110,
+    "right_acts": 168,
+    "right_pointings_kept": 110,
+    "of_right_pointings": 110
+   },
+   "asked": {
+    "says_so_where_the_page_does_not_answer": 100,
+    "right_span_where_it_does": 100,
+    "right_acts": 200,
+    "right_pointings_kept": 100,
+    "of_right_pointings": 110
+   },
+   "line": {
+    "says_so_where_the_page_does_not_answer": 96,
+    "right_span_where_it_does": 103,
+    "right_acts": 199,
+    "right_pointings_kept": 103,
+    "of_right_pointings": 110
+   },
+   "cheap unit": {
+    "says_so_where_the_page_does_not_answer": 121,
+    "right_span_where_it_does": 90,
+    "right_acts": 211,
+    "right_pointings_kept": 90,
+    "of_right_pointings": 110
+   },
+   "full unit": {
+    "says_so_where_the_page_does_not_answer": 129,
+    "right_span_where_it_does": 83,
+    "right_acts": 212,
+    "right_pointings_kept": 83,
+    "of_right_pointings": 110
+   }
+  },
+  "goes_forward": "cheap unit",
+  "bars": {
+   "S1": {
+    "result": 211,
+    "needs": 215,
+    "met": false
+   },
+   "S2": {
+    "result": 90,
+    "needs": 95,
+    "met": false
+   }
+  },
+  "by_the_rules": "S1 missed: the signs do not add up to more than the one question. The next door is the size",
+  "weights_fitted_on_all_rows": {
+   "cheap unit": {
+    "asked": 1.709,
+    "share": 2.882,
+    "start": -4.073
+   },
+   "full unit": {
+    "asked": 1.544,
+    "share": 1.656,
+    "stays": 1.608,
+    "follows": 1.122,
+    "none_when_taken": -0.944,
+    "start": -4.385
+   }
+  },
+  "recipe": {
+   "lots": 10,
+   "penalty": 1.0,
+   "steps": 2000,
+   "rate": 0.5
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "study": "the edge by what stays put (a pilot)",
+ "practice": true,
+ "forecast": "PREREG/EDGE-1.md",
+ "commit": "62e069362af97cc791c70491711f0f15d005944e",
+ "when_utc": "2026-12-14T11:13:42Z",
+ "dropped_in_the_draw": {
+  "no_spans": 35,
+  "gold_not_among_spans": 122,
+  "paragraph_full": 0
+ },
+ "tally": {
+  "n": {
+   "the_page_does_not_answer": 150,
+   "the_page_answers": 150,
+   "expected_each": 150,
+   "complete": true,
+   "unreadable": 0
+  },
+  "ways": {
+   "plain": {
+    "says_so_where_the_page_does_not_answer": 58,
+    "right_span_where_it_does": 110,
+    "right_acts": 168
+   },
+   "stays": {
+    "says_so_where_the_page_does_not_answer": 125,
+    "right_span_where_it_does": 71,
+    "right_acts": 196
+   },
+   "asked": {
+    "says_so_where_the_page_does_not_answer": 100,
+    "right_span_where_it_does": 100,
+    "right_acts": 200
+   },
+   "line": {
+    "says_so_where_the_page_does_not_answer": 96,
+    "right_span_where_it_does": 103,
+    "right_acts": 199
+   }
+  },
+  "bars": {
+   "E1": {
+    "result": 125,
+    "of": 150,
+    "needs": 75,
+    "met": true
+   },
+   "E2": {
+    "result": 71,
+    "of": 110,
+    "needs": 0.9,
+    "met": false
+   },
+   "E3": {
+    "more_right_acts_than": {
+     "plain": 28,
+     "asked": -4
+    },
+    "needs": 15,
+    "met": false
+   }
+  },
+  "by_the_rules": "E2 missed: it is a blunt veto and stays off",
+  "acts": {
+   "right_pointings": {
+    "n": 110,
+    "renumbered_moves": 23,
+    "renamed_applies": 99,
+    "renamed_follows": 77,
+    "taken_away_applies": 110,
+    "taken_away_says_none": 4
+   },
+   "fills": {
+    "n": 92,
+    "renumbered_moves": 56,
+    "renamed_applies": 72,
+    "renamed_follows": 35,
+    "taken_away_applies": 83,
+    "taken_away_says_none": 13
+   }
+  },
+  "stays_and_asked_differ": {
+   "n": 119,
+   "stays_right": 42,
+   "asked_right": 46
+  },
+  "calls": 3039
+ },
+ "seconds": 4721.4
+}
